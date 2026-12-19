@@ -1,0 +1,144 @@
+# Hardware Design, Schematic & Bill of Materials (v2)
+
+| Parameter | Specification |
+| :--- | :--- |
+| **Sensor** | Omega LVN-40 (316 SS, 1/8" NPT male, 300°F, SPST) |
+| **Mount Type** | Rim-Clamp Bosshead Fixture (Option A — All-Metal) |
+| **Controller** | Arduino Nano (5 V / ATmega328P) |
+| **Power Input** | 120 VAC → 12 VDC (Mean Well IRM-10-12) |
+| **Operating Temp** | 145°F – 160°F (63–71°C) |
+
+---
+
+## 1. Key Design Decisions & Rationale
+
+### Sensor Selection: Omega LVN-40
+
+| Sensor Type | Example / Est. Cost | Steam Immunity | Residual Reset Risk | Decision |
+| :--- | :--- | :--- | :--- | :--- |
+| **316 SS Float Switch** | Omega LVN-40 (\~\$114–\$122) | Immune | Low (sugar rinse) | **SELECTED** |
+| Conductive Probe | Lumenite (\~\$272) / DIY (\~\$15–\$40) | Moderate (condensate) | Moderate–High | Not selected |
+| PTFE Capacitive | Balluff BCS0070 (\~\$323+) | Moderate–High | High (clinging drops) | Rejected |
+
+### Mechanical Fixture: All-Metal Rim-Clamp Bosshead (Option A)
+
+Because the kettle's top 1.5" Tri-Clamp port is needed for another brew-day function, the design uses a heavy-duty 2" C-clamp lined with food-grade silicone, a right-angle laboratory bosshead clamp, and a 3/8" OD hollow 316L stainless tube. It requires zero fabrication, handles 160°F vapor without warping, sanitizes easily, and adjusts tool-free with a thumbscrew.
+
+### Microcontroller: Arduino Nano (5 V)
+
+The control box needs only **4 GPIO pins**. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
+
+* **No buck converter needed:** 12 VDC from the Mean Well IRM-10-12 feeds directly into `VIN` (7–12 V recommended).
+* **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity near 120 VAC wiring.
+
+### 3-State Detection: 10 kΩ End-of-Line (EOL) Resistor
+
+Flipping the LVN-40 float to **Normally Closed (NC)** when dry and soldering a **10 kΩ, 1/4 W resistor** across the two pins *inside the probe-side plug* lets a single 10 kΩ pull-up inside the control box resolve all three states on `A0`: **Dry**, **High Water**, and **Disconnected**.
+
+---
+
+## 2. Mechanical Layout & Key Dimensions
+
+```text
+           [Silicone Grommet / Wire Exit]
+                        ||  <-- 2x 24" LVN-40 Lead Wires (with 2" drip loop)
+                        ||
+                        ||  <-- 3/8" OD x 24" 316L Hollow Tube (etched gallon marks)
+    Kettle Rim          ||
+    +-------+   +-------+-------+
+    |       +---+ Horizontal    |  <-- Bosshead Clamp + 1.5"-2.5" Offset
+    |       |   | Thumbscrew    |
+    |       |   +-------+-------+
+    |  Kettle Wall      ||
+    |       |           ||  (Clearance: >= 1.5" from inner wall)
+    |       |        +--+--+  <-- 3/8" Tube -> 1/8" FNPT Compression Adapter
+    |       |        |  v  |  <-- Omega LVN-40 (1/8" NPT male, NC orientation)
+    |       |       (  ===  ) <-- 316 SS Float (25 mm / 1" OD)
+    |       |        +-----+  <-- Actuation point ~1" above bottom
+```
+
+* **Wall Clearance:** 1.5"–2.5" offset from center of tube to inner kettle wall (≥ 1.0" air gap around the 25 mm float).
+* **Sliding Tube:** 3/8" OD × 18"–24" seamless 316L SS hollow tube (0.035"–0.049" wall).
+
+---
+
+## 3. Control Box Architecture & Wiring
+
+### Power Tree & 10 kΩ EOL Sense Circuit
+
+```text
+120 VAC Cord
+ ├── Hot (BLK) ──[1A Slow-Blow Fuse]──> Toggle Switch Pole 1 ──> IRM-10-12 Pin 1 (VAC/L)
+ ├── Neu (WHT) ────────────────────────────────────────────────> IRM-10-12 Pin 2 (VAC/N)
+ └── Grd (GRN) ──> Enclosure Chassis Ground (isolated from DC GND)
+
+IRM-10-12 DC Out (12 VDC, 0.83 A / 10 W)
+ ├── +Vout (+12 VDC) ──> Arduino Nano VIN | 12V Piezo Buzzer (+) | Switch LED (+)
+ └── -Vout (DC GND)  ──> Arduino Nano GND | Q1/Q2 Sources | Mute Btn | Probe Pin 2
+
+10 kΩ EOL Circuit:
+ [5V] ──[10k Pull-Up]──┬──> Nano A0 (+100nF to GND) ──> Probe Pin 1
+                       └── [Inside Probe Plug: LVN-40 (NC) || 10k R_eol] ──> Probe Pin 2 (GND)
+```
+
+### Pin-by-Pin Wiring Table (Arduino Nano)
+
+| Subsystem | Arduino Nano Pin | Destination / Connection | Passives & Notes |
+| :--- | :--- | :--- | :--- |
+| **Power Input** | `VIN` & `GND` | IRM-10-12 `+Vout` (12 VDC) & `-Vout` | 100 µF + 100 nF across `5V`–`GND` |
+| **EOL Pull-Up** | `5V` | 10 kΩ resistor → `A0` | Matches probe-side 10 kΩ EOL resistor |
+| **Probe Signal** | `A0` (ADC) | Probe Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
+| **Probe Ground** | `GND` | Probe Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
+| **Mute Button** | `D2` | Momentary NO button → `GND` | `INPUT_PULLUP` + optional 100 nF cap |
+| **Buzzer Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
+| **Switch LED Driver (Q2)** | `D5` (PWM) | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 2 Hz blink or solid ON |
+
+### 3-State EOL ADC Thresholds & Functional Logic
+
+| State | `A0` Voltage | `analogRead(A0)` | Switch LED | High-dB Alarm & Mute |
+| :--- | :---: | :---: | :--- | :--- |
+| **Power OFF** | N/A | N/A | OFF | OFF (mains cut) |
+| **ON — Disconnected** | \~5.0 V | `> 850` | **BLINKING (2 Hz)** | OFF (won't false-alarm); mute ignored |
+| **ON — Connected & Dry** | \~0.0 V | `< 200` | **SOLID ON** | OFF; resets active mute timer |
+| **ON — High Water** | \~2.5 V | `300 – 720` | **SOLID ON** | **ON** (after 1–2 s debounce) |
+| **ON — Muted (High)** | \~2.5 V | `300 – 720` | **SOLID ON** | OFF until mute timer (2–5 min) expires |
+
+### Component Sizing Summary
+
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + switch LED (15–20 mA) + Arduino Nano (\~20–50 mA) = \~185–370 mA typical (\~675 mA worst-case). Well within the IRM-10-12's 830 mA (10 W) rating.
+* **AC Mains Fuse:** **1 A, 250 VAC Slow-Blow (Time-Delay / T)** 5×20 mm fuse on the AC Hot leg.
+* **MOSFETs:** **Q1 (Buzzer):** `IRLZ44N` or `FQP30N06L` (add `1N4007`/`1N5819` flyback diode if using an inductive siren). **Q2 (Switch LED):** `2N7000` (TO-92) or `AO3400A`.
+
+---
+
+## 4. Complete Bill of Materials (BOM)
+
+| Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
+| :--- | :--- | :--- | :---: | :---: |
+| Sensor | Omega LVN-40 (316 SS, 1/8" NPT male, 24" leads, 300°F) | ZOT Supply / DigiKey / Newark | 1 | \~\$114–\$122 |
+| Fixture | Right-Angle Bosshead Clamp (fits 3/8"–1/2" rods) | hBARSCI / sciencekitstore | 1 | \~\$10–\$18 |
+| Fixture | 316 SS Compression Fitting: 3/8" OD × 1/8" FNPT (SS-7) | Duva Sanitary / ESP Supply | 1 | \~\$14–\$32 |
+| Fixture | Heavy-Duty 2" C-Clamp + food-grade silicone jaw pad | Home Depot / Hardware | 1 | \~\$20–\$30 |
+| Fixture | 3/8" OD × 24" 316L SS seamless hollow tube | McMaster-Carr / Online Metals | 1 | \~\$12–\$20 |
+| Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
+| Control Box | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
+| Control Box | Mean Well IRM-10-12 (120 VAC → 12 VDC, 0.83 A, 10 W) | DigiKey / Mouser | 1 | \~\$10–\$14 |
+| Control Box | 1 A, 250 VAC Slow-Blow Fuse (5×20 mm) + panel holder | DigiKey / Mouser | 1 | \~\$3–\$5 |
+| Control Box | 120 VAC Illuminated Toggle Switch (independent 12 V LED) | Mouser / DigiKey / Amazon | 1 | \~\$6–\$12 |
+| Control Box | 12 VDC Piezo Alarm / Siren (95–105 dB, panel mount) | DigiKey / Mouser | 1 | \~\$8–\$15 |
+| Control Box | Momentary Waterproof Push Button (Mute) | Mouser / DigiKey | 1 | \~\$3–\$6 |
+| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm) | DigiKey / Amazon | 1 | \~\$12–\$20 |
+| Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
+| Passives | MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
+| Passives | Resistors (2× 10 kΩ incl. EOL, 2× 10 kΩ PD, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$175–\$229 | Control Box \~\$67–\$116 | **Complete Build: \~\$242–\$345**.
+
+---
+
+## 5. Assembly & Verification Checklist
+
+1. **EOL Multimeter Check:** Before plugging into the control box, verify resistance across the probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected).
+2. **AC Isolation & Fuse:** Verify 1 A slow-blow fuse is installed on AC Hot, chassis earth is isolated from DC GND, and 12 VDC is present at IRM-10-12 `+Vout` before connecting the Nano.
+3. **Switch LED States:** Mains OFF → LED OFF. Mains ON + probe unplugged → LED blinks at 2 Hz. Probe plugged in → LED shines SOLID ON.
+4. **High-Water Alarm & Reset:** Dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Press Mute to verify silence and timed auto-rearm. Lower water level to confirm clean reset within a few seconds.
