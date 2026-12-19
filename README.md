@@ -1,2 +1,36 @@
-# Stuck_Sparge_Detector
-Small project to create a stuck sparge detector for a Spike Solo homebrewing system.
+# Adjustable Brew Kettle High-Level Alarm
+
+A standalone, food-safe high-level liquid alarm for indoor electric homebrewing kettles (mash/sparge range: 145–160°F / 63–71°C). It monitors wort volume independently of your existing PID controller, alerts you with a high-decibel alarm if liquid rises above your set threshold, and uses a rim-mounted sliding fixture so your kettle's top Tri-Clamp port stays free.
+
+## Safety Disclaimer
+
+**WARNING — 120 VAC MAINS & ISOLATION:** This project combines 120 VAC mains wiring inside the control box with isolated low-voltage DC (12 V / 5 V) logic. Always unplug the power cord before opening the enclosure or servicing wiring, fuse the AC hot leg (1 A slow-blow), shroud all AC terminals with heat-shrink or barrier walls, and keep chassis earth ground isolated from DC GND and the kettle wall. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
+
+## Features
+
+* **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
+* **3-State Probe Detection (10 kΩ EOL):** Distinguishes between **Connected & Dry**, **High Water**, and **Disconnected / Broken Cable** over a single analog pin (`A0`) using a 10 kΩ End-of-Line resistor inside the probe connector.
+* **Illuminated Toggle Switch Feedback:**
+  * **OFF:** Power off.
+  * **BLINKING (2 Hz):** Powered on, probe disconnected.
+  * **SOLID ON:** Powered on, probe connected.
+* **High-dB Alarm & Timed Mute:** 12 V piezo siren (95–105+ dB) with a momentary mute button that silences the alarm for a configurable window (e.g., 2–5 minutes) before automatically re-arming.
+* **Tool-Free Rim Mounting:** Heavy-duty 2" C-clamp + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube with etched gallon/liter marks.
+
+## Repository Structure
+
+* `README.md` — Project overview, safety disclaimer, and quick start.
+* `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
+* `LICENSE` — MIT License.
+
+## Quick Start
+
+1. Assemble the rim-clamp bosshead fixture and route the Omega LVN-40 leads up through the hollow 3/8" 316L tube (see [HARDWARE.md](HARDWARE.md)).
+2. Solder a **10 kΩ, 1/4 W EOL resistor** across the two pins *inside the probe-side plug* (in parallel with the NC float switch).
+3. Build the Arduino Nano control box using the **Mean Well IRM-10-12** power supply (no buck converter required—12 VDC feeds `VIN` directly).
+4. Flash your Arduino Nano sketch (implementing `A0` 3-state reading, 1–2 s debounce, 2 Hz LED blink on disconnect, and timed mute on `D2`).
+5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HARDWARE.md) before your first brew.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
