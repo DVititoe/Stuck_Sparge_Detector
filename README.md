@@ -1,18 +1,16 @@
 # Adjustable Brew Kettle High-Level Alarm
 
-Test
-
 A standalone, food-safe high-level liquid alarm for indoor electric homebrewing kettles (mash/sparge range: 145–160°F / 63–71°C). It monitors wort volume independently of your existing PID controller, alerts you with a high-decibel alarm if liquid rises above your set threshold, and uses a rim-mounted sliding fixture so your kettle's top Tri-Clamp port stays free.
 
 ## Safety Disclaimer
 
-**WARNING — 120 VAC MAINS & ISOLATION:** This project combines 120 VAC mains wiring inside the control box with isolated low-voltage DC (12 V / 5 V) logic. Always unplug the power cord before opening the enclosure or servicing wiring, fuse the AC hot leg (1 A slow-blow), shroud all AC terminals with heat-shrink or barrier walls, and keep chassis earth ground isolated from DC GND and the kettle wall. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
+**WARNING — 120 VAC MAINS & ISOLATION:** This project combines 120 VAC mains wiring inside the control box with isolated low-voltage DC (12 V / 5 V) logic. Always unplug the power cord before opening the enclosure or servicing wiring, fuse the AC hot leg (1 A slow-blow), shroud all AC terminals with heat-shrink or barrier walls, bond earth ground to the metal switch body and any other exposed mains-side metal, and keep earth ground isolated from DC GND and the kettle wall. Plug the unit into a GFCI-protected outlet. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
 
 ## Features
 
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
-* **3-State Probe Detection (10 kΩ EOL):** Distinguishes between **Connected & Dry**, **High Water**, and **Disconnected / Broken Cable** over a single analog pin (`A0`) using a 10 kΩ End-of-Line resistor inside the probe connector.
-* **Illuminated Toggle Switch Feedback:**
+* **3-State Probe Detection (10 kΩ EOL):** Distinguishes between **Connected & Dry**, **High Water**, and **Disconnected** (probe unplugged) over a single analog pin (`A0`) using a 10 kΩ End-of-Line resistor inside the probe connector. A broken wire between the plug and the float reads as High Water and sounds the alarm. A shorted cable reads as Dry and is **not** detected, so test the float before each brew day.
+* **Status Light Feedback** (12 V LED indicator, separate from the mains power switch):
   * **OFF:** Power off.
   * **BLINKING (2 Hz):** Powered on, probe disconnected.
   * **SOLID ON:** Powered on, probe connected.
@@ -23,6 +21,8 @@ A standalone, food-safe high-level liquid alarm for indoor electric homebrewing 
 
 * `README.md` — Project overview, safety disclaimer, and quick start.
 * `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
+* `control-box-wiring.drawio` — Block-style control box wiring diagram (editable draw.io source).
+* `control-box-wiring.png` — Exported image of the wiring diagram, shown in `HARDWARE.md`.
 * `LICENSE` — MIT License.
 
 ## Quick Start
