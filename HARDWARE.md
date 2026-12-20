@@ -22,7 +22,7 @@
 
 ### Mechanical Fixture: All-Metal Rim-Clamp Bosshead (Option A)
 
-Because the kettle's top 1.5" Tri-Clamp port is needed for another brew-day function, the design uses a heavy-duty 2" C-clamp lined with food-grade silicone, a right-angle laboratory bosshead clamp, and a 3/8" OD hollow 316L stainless tube. It requires zero fabrication, handles 160°F vapor without warping, sanitizes easily, and adjusts tool-free with a thumbscrew.
+Because the kettle's top 1.5" Tri-Clamp port is needed for another brew-day function, the design uses a rim clamp with a rod mount, lined with food-grade silicone, a short horizontal stainless rod, a right-angle laboratory bosshead clamp, and a 3/8" OD hollow 316L stainless tube. It requires zero fabrication, handles 160°F vapor without warping, sanitizes easily, and adjusts tool-free with a thumbscrew.
 
 ### Microcontroller: Arduino Nano (5 V)
 
@@ -39,26 +39,20 @@ Flipping the LVN-40 float to **Normally Closed (NC)** when dry and soldering a *
 
 ## 2. Mechanical Layout & Key Dimensions
 
-```text
-           [Silicone Grommet / Wire Exit]
-                        ||  <-- 2x 24" LVN-40 Lead Wires (with 2" drip loop)
-                        ||
-                        ||  <-- 3/8" OD x 24" 316L Hollow Tube (etched gallon marks)
-    Kettle Rim          ||
-    +-------+   +-------+-------+
-    |       +---+ Horizontal    |  <-- Bosshead Clamp + 1.5"-2.5" Offset
-    |       |   | Thumbscrew    |
-    |       |   +-------+-------+
-    |  Kettle Wall      ||
-    |       |           ||  (Clearance: >= 1.5" from inner wall)
-    |       |        +--+--+  <-- 3/8" Tube -> 1/8" FNPT Compression Adapter
-    |       |        |  v  |  <-- Omega LVN-40 (1/8" NPT male, NC orientation)
-    |       |       (  ===  ) <-- 316 SS Float (25 mm / 1" OD)
-    |       |        +-----+  <-- Actuation point ~1" above bottom
-```
+![Mounting the float sensor on the kettle](mechanical-layout.png)
 
-* **Wall Clearance:** 1.5"–2.5" offset from center of tube to inner kettle wall (≥ 1.0" air gap around the 25 mm float).
-* **Sliding Tube:** 3/8" OD × 18"–24" seamless 316L SS hollow tube (0.035"–0.049" wall).
+To edit the diagram, open [mechanical-layout.drawio](mechanical-layout.drawio) in draw.io, then re-export it as `mechanical-layout.png`.
+
+**Supporting details**
+
+* **Setting the height:** Loosen the bosshead thumbscrew and slide the tube until the bottom of the sensor is about 1" above your normal wort level. If the sparge sticks and the wort rises, it lifts the float and the alarm sounds.
+* **Distance from the kettle wall:** Keep the center of the tube 1.5"–2.5" from the inside wall. This leaves at least a 1" gap beside the float so it can move freely.
+* **Rim clamp and rod:** Use a clamp with a mount for a 3/8" rod, often sold as a lab "table clamp". Check that its jaws close far enough to grip the thin kettle wall with the silicone pads in place. The rod runs horizontally over the rim, and the bosshead joins it to the tube.
+* **Tube:** 3/8" outside diameter, 24" long, seamless 316L stainless (0.035"–0.049" wall).
+* **Sensor:** The Omega LVN-40 is 2-1/8" long including its threads, with a float 1" in diameter and 1" tall. Install the float so the switch is closed (about 0 Ω) when the float hangs down.
+* **Splice:** The sensor's 24" wires end near the top of the tube, so splice them to the extension cable inside it. Stagger the two joints and seal each with adhesive-lined heat-shrink so the splice stays slim and dry.
+* **Drip loop:** Let the cable hang lower than the control box connector so condensation drips off before it reaches the box.
+* **Remove the probe before the boil:** The sensor is rated to 300°F, but its wires have PVC insulation that may not be. Use it for the mash and sparge only.
 
 ---
 
@@ -117,9 +111,11 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 | Sensor | Omega LVN-40 (316 SS, 1/8" NPT male, 24" leads, 300°F) | ZOT Supply / DigiKey / Newark | 1 | \~\$114–\$122 |
 | Fixture | Right-Angle Bosshead Clamp (fits 3/8"–1/2" rods) | hBARSCI / sciencekitstore | 1 | \~\$10–\$18 |
 | Fixture | 316 SS Compression Fitting: 3/8" OD × 1/8" FNPT (SS-7) | Duva Sanitary / ESP Supply | 1 | \~\$14–\$32 |
-| Fixture | Heavy-Duty 2" C-Clamp + food-grade silicone jaw pad | Home Depot / Hardware | 1 | \~\$20–\$30 |
+| Fixture | Rim clamp with 3/8" rod mount (lab table clamp, stainless preferred) + food-grade silicone jaw pads | Lab supply / Zoro / Fisher Scientific | 1 | \~\$30–\$45 |
+| Fixture | Horizontal rod: 3/8" OD × 6" 316 SS, solid | McMaster-Carr / Online Metals | 1 | \~\$5–\$10 |
 | Fixture | 3/8" OD × 24" 316L SS seamless hollow tube | McMaster-Carr / Online Metals | 1 | \~\$12–\$20 |
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
+| Sensor | Extension cable: 2-conductor, 22 AWG, \~6 ft, rated 105°C (221°F) or higher + adhesive-lined heat-shrink | DigiKey / Amazon | 1 | \~\$5–\$10 |
 | Control Box | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
 | Control Box | Mean Well IRM-10-12 (120 VAC → 12 VDC, 0.85 A, 10.2 W) | DigiKey / Mouser | 1 | \~\$10–\$14 |
 | Control Box | 1 A, 250 VAC Slow-Blow Fuse (5×20 mm) + panel holder | DigiKey / Mouser | 1 | \~\$3–\$5 |
@@ -133,7 +129,7 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 | Passives | MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
 | Passives | Resistors (2× 10 kΩ incl. EOL, 2× 10 kΩ PD, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$175–\$229 | Control Box \~\$75–\$132 | **Complete Build: \~\$250–\$361**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$75–\$132 | **Complete Build: \~\$270–\$396**.
 
 ---
 

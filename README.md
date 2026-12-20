@@ -15,7 +15,7 @@ A standalone, food-safe high-level liquid alarm for indoor electric homebrewing 
   * **BLINKING (2 Hz):** Powered on, probe disconnected.
   * **SOLID ON:** Powered on, probe connected.
 * **High-dB Alarm & Timed Mute:** 12 V piezo siren (95–105+ dB) with a momentary mute button that silences the alarm for a configurable window (e.g., 2–5 minutes) before automatically re-arming.
-* **Tool-Free Rim Mounting:** Heavy-duty 2" C-clamp + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube with etched gallon/liter marks.
+* **Tool-Free Rim Mounting:** Rim clamp with rod mount + horizontal stainless rod + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube.
 
 ## Repository Structure
 
@@ -23,6 +23,8 @@ A standalone, food-safe high-level liquid alarm for indoor electric homebrewing 
 * `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
 * `control-box-wiring.drawio` — Block-style control box wiring diagram (editable draw.io source).
 * `control-box-wiring.png` — Exported image of the wiring diagram, shown in `HARDWARE.md`.
+* `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
+* `mechanical-layout.png` — Exported image of the mounting diagram, shown in `HARDWARE.md`.
 * `LICENSE` — MIT License.
 
 ## Quick Start
@@ -31,7 +33,7 @@ A standalone, food-safe high-level liquid alarm for indoor electric homebrewing 
 2. Solder a **10 kΩ, 1/4 W EOL resistor** across the two pins *inside the probe-side plug* (in parallel with the NC float switch).
 3. Build the Arduino Nano control box using the **Mean Well IRM-10-12** power supply (no buck converter required—12 VDC feeds `VIN` directly).
 4. Flash your Arduino Nano sketch (implementing `A0` 3-state reading, 1–2 s debounce, 2 Hz LED blink on disconnect, and timed mute on `D2`).
-5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HARDWARE.md) before your first brew.
+5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HARDWARE.md) before your first brew. Remove the probe before the boil; its wires have PVC insulation.
 
 ## License
 
