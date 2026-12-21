@@ -19,13 +19,13 @@ If you've stepped away, you may not notice until it's too late.
 
 ## Safety Disclaimer
 
-**WARNING — 120 VAC MAINS & ISOLATION:** This project combines 120 VAC mains wiring inside the control box with isolated low-voltage DC (12 V / 5 V) logic. Always unplug the power cord before opening the enclosure or servicing wiring, fuse the AC hot leg (1 A slow-blow), shroud all AC terminals with heat-shrink or barrier walls, bond earth ground to the metal switch body and any other exposed mains-side metal, and keep earth ground isolated from DC GND and the kettle wall. Plug the unit into a GFCI-protected outlet. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
+**WARNING — POWER, HEAT & LIQUIDS:** The control box runs on 12 VDC from a UL-listed plug-in adapter, so there is no 120 VAC wiring inside it. Use a center-positive adapter rated 12 VDC and at least 1 A, keep the adapter and its outlet away from wort and water, and plug it into a GFCI-protected outlet. Unplug the adapter before opening the enclosure. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
 
 ## Features
 
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
 * **3-State Probe Detection (10 kΩ EOL):** Distinguishes between **Connected & Dry**, **High Water**, and **Disconnected** (probe unplugged) over a single analog pin (`A0`) using a 10 kΩ End-of-Line resistor inside the probe connector. A broken wire between the plug and the float reads as High Water and sounds the alarm. A shorted cable reads as Dry and is **not** detected, so test the float before each brew day.
-* **Status Light Feedback** (12 V LED indicator, separate from the mains power switch):
+* **Status Light Feedback** (12 V LED indicator, separate from the power switch):
   * **OFF:** Power off.
   * **BLINKING (2 Hz):** Powered on, probe disconnected.
   * **SOLID ON:** Powered on, probe connected.
@@ -46,7 +46,7 @@ If you've stepped away, you may not notice until it's too late.
 
 1. Assemble the rim-clamp bosshead fixture and route the Omega LVN-40 leads up through the hollow 3/8" 316L tube (see [HARDWARE.md](HARDWARE.md)).
 2. Solder a **10 kΩ, 1/4 W EOL resistor** across the two pins *inside the probe-side plug* (in parallel with the NC float switch).
-3. Build the Arduino Nano control box using the **Mean Well IRM-10-12** power supply (no buck converter required—12 VDC feeds `VIN` directly).
+3. Build the Arduino Nano control box, powered by a **12 VDC plug-in adapter** through a panel jack, power switch and reverse-polarity diode (no buck converter required—12 VDC feeds `VIN` directly).
 4. Flash your Arduino Nano sketch (implementing `A0` 3-state reading, 1–2 s debounce, 2 Hz LED blink on disconnect, and timed mute on `D2`).
 5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HARDWARE.md) before your first brew. Remove the probe before lifting out the grain basket, and keep it out for the boil; its wires have PVC insulation.
 

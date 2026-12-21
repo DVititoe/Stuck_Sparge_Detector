@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "stuck_sparge")(type "KiCad")(uri "${KIPRJMOD}/stuck_sparge.kicad_sym")(options "")(descr "Project symbols"))
+)

@@ -5,7 +5,7 @@
 | **Sensor** | Omega LVN-40 (316 SS, 1/8" NPT male, 300°F, SPST) |
 | **Mount Type** | Rim-Clamp Bosshead Fixture (Option A — All-Metal) |
 | **Controller** | Arduino Nano (5 V / ATmega328P) |
-| **Power Input** | 120 VAC → 12 VDC (Mean Well IRM-10-12) |
+| **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug) |
 | **Operating Temp** | 145°F – 160°F (63–71°C) |
 
 ---
@@ -28,8 +28,8 @@ The Spike Solo grain basket's 1.5" Tri-Clamp port is already used to return reci
 
 The control box needs only **4 GPIO pins**. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
 
-* **No buck converter needed:** 12 VDC from the Mean Well IRM-10-12 feeds directly into `VIN` (7–12 V recommended).
-* **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity near 120 VAC wiring.
+* **No buck converter needed:** 12 VDC from the plug-in adapter feeds directly into `VIN` (7–12 V recommended).
+* **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity.
 
 ### 3-State Detection: 10 kΩ End-of-Line (EOL) Resistor
 
@@ -68,9 +68,9 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 
 **Supporting details**
 
-* **AC input:** Hot (black) runs through the 1 A slow-blow fuse, then the power switch, to the IRM-10-12 `AC/L` terminal. Neutral (white) runs directly to `AC/N`. Match the terminal names to the datasheet's **bottom-view** drawing; it does not number the pins.
-* **Earth:** The green wire bonds to the metal body of the power switch and any other exposed mains-side metal. The IRM-10-12 has no earth terminal.
-* **DC output:** `+V` (12 VDC, 0.85 A max, 10.2 W) feeds the Nano `VIN`, alarm (+), and status light (+). `-V` is DC GND, shared by the Nano, the Q1 and Q2 sources, the mute button, the sensor input filter, and sensor connector Pin 2.
+* **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact runs through the power switch to the anode of a **1N5819** Schottky diode. The diode's cathode (striped end) is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
+* **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the Nano. It drops about 0.4 V, so the box runs at about 11.6 V.
+* **+12 V and DC GND:** +12 V feeds the Nano `VIN`, alarm (+), and status light (+). DC GND is shared by the Nano, the Q1 and Q2 sources, the mute button, the sensor input filter, and sensor connector Pin 2.
 * **Sensor input circuit:** Inside the control box, a 10 kΩ pull-up connects `5V` to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to sensor connector Pin 1.
 * **Probe side:** Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
 
@@ -78,7 +78,7 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 
 | Subsystem | Arduino Nano Pin | Destination / Connection | Passives & Notes |
 | :--- | :--- | :--- | :--- |
-| **Power Input** | `VIN` & `GND` | IRM-10-12 `+V` (12 VDC) & `-V` | 100 µF + 100 nF across `5V`–`GND` |
+| **Power Input** | `VIN` & `GND` | +12 V (after the 1N5819) & DC GND | 100 µF + 100 nF across `5V`–`GND` |
 | **EOL Pull-Up** | `5V` | 10 kΩ resistor → `A0` | Matches probe-side 10 kΩ EOL resistor |
 | **Probe Signal** | `A0` (ADC) | Probe Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
 | **Probe Ground** | `GND` | Probe Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
@@ -90,7 +90,7 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 
 | State | `A0` Voltage | `analogRead(A0)` | Status Light | High-dB Alarm & Mute |
 | :--- | :---: | :---: | :--- | :--- |
-| **Power OFF** | N/A | N/A | OFF | OFF (mains cut) |
+| **Power OFF** | N/A | N/A | OFF | OFF (power switch off) |
 | **ON — Disconnected** | \~5.0 V | `> 850` | **BLINKING (2 Hz)** | OFF (won't false-alarm); mute ignored |
 | **ON — Connected & Dry** | \~0.0 V | `< 200` | **SOLID ON** | OFF; resets active mute timer |
 | **ON — High Water** | \~2.5 V | `300 – 720` | **SOLID ON** | **ON** (after 1–2 s debounce) |
@@ -100,8 +100,8 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 
 ### Component Sizing Summary
 
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + status light (15–20 mA) + Arduino Nano (\~20–50 mA) = \~185–370 mA typical (\~675 mA worst-case). Well within the IRM-10-12's 850 mA (10.2 W) rating.
-* **AC Mains Fuse:** **1 A, 250 VAC Slow-Blow (Time-Delay / T)** 5×20 mm fuse on the AC Hot leg.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + status light (15–20 mA) + Arduino Nano (\~20–50 mA) = \~185–370 mA typical (\~675 mA worst-case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse. The 1N5819 diode protects against a reverse-polarity adapter.
 * **MOSFETs:** **Q1 (Buzzer):** `IRLZ44N` or `FQP30N06L` (add `1N4007`/`1N5819` flyback diode if using an inductive siren). **Q2 (Status Light):** `2N7000` (TO-92) or `AO3400A`.
 
 ---
@@ -119,10 +119,10 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
 | Sensor | Extension cable: 2-conductor, 22 AWG, \~6 ft, rated 105°C (221°F) or higher + adhesive-lined heat-shrink | DigiKey / Amazon | 1 | \~\$5–\$10 |
 | Control Box | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
-| Control Box | Mean Well IRM-10-12 (120 VAC → 12 VDC, 0.85 A, 10.2 W) | DigiKey / Mouser | 1 | \~\$10–\$14 |
-| Control Box | 1 A, 250 VAC Slow-Blow Fuse (5×20 mm) + panel holder | DigiKey / Mouser | 1 | \~\$3–\$5 |
-| Control Box | Power Cord: 3-prong (NEMA 5-15P) to bare leads, 18 AWG 3-conductor, \~6 ft, UL-listed; outer diameter must fit the cable gland | Mouser / DigiKey / Hardware | 1 | \~\$6–\$12 |
-| Control Box | Power Switch: SPST toggle, UL-listed, ≥ 125 VAC / 3 A, with rubber sealing boot (not a 12 V automotive type) | Mouser / DigiKey | 1 | \~\$5–\$10 |
+| Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18A12-P1J, 12 V / 1.5 A; check whether it needs a separate AC cord) | DigiKey / Mouser | 1 | \~\$12–\$20 |
+| Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
+| Control Box | Power Switch: SPST toggle, ≥ 12 VDC / 2 A, with rubber sealing boot | Mouser / DigiKey | 1 | \~\$5–\$10 |
+| Control Box | 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | Status Light: 12 VDC panel-mount LED indicator, built-in resistor, IP65 or better | Mouser / DigiKey / Amazon | 1 | \~\$3–\$6 |
 | Control Box | 12 VDC Piezo Alarm / Siren (95–105 dB, panel mount) | DigiKey / Mouser | 1 | \~\$8–\$15 |
 | Control Box | Momentary Waterproof Push Button (Mute) | Mouser / DigiKey | 1 | \~\$3–\$6 |
@@ -131,13 +131,13 @@ To edit the diagram, open [control-box-wiring.drawio](control-box-wiring.drawio)
 | Passives | MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
 | Passives | Resistors (2× 10 kΩ incl. EOL, 2× 10 kΩ PD, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$75–\$132 | **Complete Build: \~\$270–\$396**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$71–\$126 | **Complete Build: \~\$266–\$390**.
 
 ---
 
 ## 5. Assembly & Verification Checklist
 
 1. **EOL Multimeter Check:** Before plugging into the control box, verify resistance across the probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected).
-2. **AC Isolation & Fuse:** Verify 1 A slow-blow fuse is installed on AC Hot, earth ground is bonded to the metal switch body and isolated from DC GND, and 12 VDC is present at IRM-10-12 `+V` before connecting the Nano.
-3. **Status Light States:** Mains OFF → light OFF. Mains ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the 1N5819's striped end) and DC GND before connecting the Nano.
+3. **Status Light States:** Power OFF → light OFF. Power ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
 4. **High-Water Alarm & Reset (repeat the float test before each brew day):** Dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Press Mute to verify silence and timed auto-rearm. Lower water level to confirm clean reset within a few seconds.
