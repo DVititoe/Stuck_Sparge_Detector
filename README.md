@@ -11,7 +11,7 @@ If you've stepped away, you may not notice until it's too late.
 
 **The solution:** The Stuck Sparge Detector watches the wort level inside the grain basket and sounds a loud alarm when it rises too high. It's a standalone, do-it-yourself project that works independently of your brewing controller.
 
-![Float sensor clamped to the rim of a Spike Solo grain basket, about 1 inch above the normal wort level](mechanical-layout.png)
+![Float sensor clamped to the rim of a Spike Solo grain basket, about 1 inch above the normal wort level](HW/mechanical-layout.png)
 
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
@@ -35,20 +35,24 @@ If you've stepped away, you may not notice until it's too late.
 ## Repository Structure
 
 * `README.md` — Project overview, safety disclaimer, and quick start.
-* `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
-* `control-box-wiring.drawio` — Block-style control box wiring diagram (editable draw.io source).
-* `control-box-wiring.png` — Exported image of the wiring diagram, shown in `HARDWARE.md`.
-* `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
-* `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
+* `HW/` — Hardware design files:
+  * `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
+  * `ALT_HARDWARE.md` — Alternate design exploration: a custom control board of logic chips that needs no microcontroller or firmware.
+  * `control-box-wiring.drawio` — Block-style control box wiring diagram (editable draw.io source).
+  * `control-box-wiring.png` — Exported image of the wiring diagram, shown in `HARDWARE.md`.
+  * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
+  * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
+  * `alt-control-board-schematic.png` — Exported image of the alternate board schematic, shown in `ALT_HARDWARE.md`.
+  * `Kicad/stuck_sparge_cntl/` — KiCad 9 project for the alternate control board.
 * `LICENSE` — MIT License.
 
 ## Quick Start
 
-1. Assemble the rim-clamp bosshead fixture and route the Omega LVN-40 leads up through the hollow 3/8" 316L tube (see [HARDWARE.md](HARDWARE.md)).
+1. Assemble the rim-clamp bosshead fixture and route the Omega LVN-40 leads up through the hollow 3/8" 316L tube (see [HARDWARE.md](HW/HARDWARE.md)).
 2. Solder a **10 kΩ, 1/4 W EOL resistor** across the two pins *inside the probe-side plug* (in parallel with the NC float switch).
 3. Build the Arduino Nano control box, powered by a **12 VDC plug-in adapter** through a panel jack, power switch and reverse-polarity diode (no buck converter required—12 VDC feeds `VIN` directly).
 4. Flash your Arduino Nano sketch (implementing `A0` 3-state reading, 1–2 s debounce, 2 Hz LED blink on disconnect, and timed mute on `D2`).
-5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HARDWARE.md) before your first brew. Remove the probe before lifting out the grain basket, and keep it out for the boil; its wires have PVC insulation.
+5. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HW/HARDWARE.md) before your first brew. Remove the probe before lifting out the grain basket, and keep it out for the boil; its wires have PVC insulation.
 
 ## License
 
