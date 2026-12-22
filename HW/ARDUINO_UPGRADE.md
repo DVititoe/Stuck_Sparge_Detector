@@ -1,12 +1,15 @@
 # Optional Upgrade: Arduino Nano Control Box
 
-**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware. The sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware has not been written yet.
+**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware has not been written yet.
 
 | Parameter | Specification |
 | :--- | :--- |
 | **Controller** | Arduino Nano (5 V / ATmega328P) |
-| **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug) |
-| **Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
+| **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug), with a 5 V step-down regulator for the Nano |
+| **Programming Port** | Panel-mount USB-C socket with sealing cap, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
+| **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
+| **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
+| **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with a push button |
 
 ---
 
@@ -16,14 +19,15 @@
 | :--- | :--- | :--- |
 | Alarm delay | None: the siren sounds as soon as the float lifts | 1–2 s debounce rides through splashes |
 | Stirring the mash | Turn ARM off first, then back on | No action needed |
-| Silencing an alarm | ARM switch, turned back on by hand | Mute button; re-arms by itself after 2–5 min |
+| Silencing an alarm | ARM switch, turned back on by hand | Same: ARM switch, turned back on by hand |
 | Probe unplugged | Siren sounds (when armed), light off | Light blinks at 2 Hz; siren stays quiet |
 | Shorted cable | Not detected | Not detected |
+| Temperature readout | None | Optional: PT100 probe and 4-digit display, °F or °C, for any brewing temperature (see [section 2](#temperature-readout-optional)) |
 | Firmware | None | Must be written and loaded onto the Nano |
 
-The upgrade removes the two manual steps of the relay box: turning ARM off to stir, and remembering to turn it back on. In exchange, it needs firmware, and an unplugged probe is shown only by the blinking light rather than the siren.
+The upgrade removes one manual step of the relay box: turning ARM off to stir. In exchange, it needs firmware, and an unplugged probe is shown only by the blinking light rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
 
-**Reused from the relay box:** enclosure, adapter, DC jack, power switch, 1N5819 diode, status light, siren, probe connector and the probe itself. **No longer needed:** the relay, its socket and the flyback diode. The ARM switch can be left out, or kept in series with the siren as a master disable.
+**Reused from the relay box:** enclosure, adapter, DC jack, power switch, 1N5819 diode, ARM switch, status light, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket and the flyback diode.
 
 ---
 
@@ -31,14 +35,90 @@ The upgrade removes the two manual steps of the relay box: turning ARM off to st
 
 ### Microcontroller: Arduino Nano (5 V)
 
-The control box needs only **4 GPIO pins**. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
+The control box uses 10 of the Nano's pins (see the pin table), leaving several spare. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
 
-* **No buck converter needed:** 12 VDC from the plug-in adapter feeds directly into `VIN` (7–12 V recommended).
-* **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity.
+* **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity, and matches the 5 V RTD amplifier and display boards.
+* **Plenty of pins:** hardware SPI for the optional RTD amplifier and I2C for the optional display, with pins to spare.
 
 ### 3-State Detection: 10 kΩ End-of-Line (EOL) Resistor
 
 With the float **normally closed (NC)** when dry and the **10 kΩ, 1/4 W resistor** across the two pins *inside the probe-side plug*, a single 10 kΩ pull-up inside the control box resolves all three states on `A0`: **Dry**, **High Water**, and **Disconnected**.
+
+### Temperature Readout (Optional)
+
+The temperature readout is an **optional, separate feature that only shares the control box**. It has nothing to do with the stuck-mash alarm, and temperature never sounds the siren. Builders who don't want it leave out the RTD amplifier, RTD connector, PT100 probe, display and display button; the rest of the box is wired exactly the same, and the same firmware runs either way.
+
+The optional parts are drawn with dashed borders in the wiring diagram.
+
+**Where the probe goes is up to the brewer.** The author's use is a probe on the wort chiller, to watch the temperature of the wort as it is chilled. Others may put it in the kettle, a fermenter or elsewhere. The control box only needs a PT100 on its connector.
+
+#### Sensor: PT100 RTD + Adafruit MAX31865
+
+| Option | Accuracy | Interface | Est. Cost | Decision |
+| :--- | :--- | :--- | :---: | :--- |
+| **PT100 RTD + Adafruit MAX31865 amplifier** | About ±0.5–1 °C (Class B probe plus amplifier) | SPI, 4 pins | \~\$30–\$55 | **Selected** |
+| DS18B20 digital probe | ±0.5 °C | 1-Wire, 1 pin + 4.7 kΩ pull-up | \~\$5–\$15 | Not selected: mostly PVC cables, 125 °C limit, fewer food-grade probes |
+| Thermocouple + MAX31856 | About ±1–2 °C | SPI | \~\$25–\$40 | Rejected: less accurate |
+
+**Why the PT100:** It is the standard sensor in brewing equipment, so food-grade probes with 316 stainless sheaths, sanitary or compression fittings and high-temperature PTFE leads are easy to find. A brewer can pick whatever probe style suits their spot, such as an inline tee for a chiller or a thermowell for a kettle, and any PT100 will work. The Adafruit MAX31865 breakout (product 3328, the PT100 version with a 430 Ω reference resistor) has its own 3.3 V regulator and level shifting, so it connects directly to the Nano's 5 V pins. It also reports probe faults such as an open or shorted RTD, so the display can show an error instead of a wrong reading.
+
+**Probe details:**
+
+* Use a **3-wire PT100** and set the MAX31865 board's solder jumpers for 3-wire. The third wire cancels the resistance of the cable, which would otherwise add about 2.6 °C of error per ohm of cable. A 2-wire or 4-wire probe also works, with the jumpers set to match.
+* Choose a probe with a 316 stainless sheath and leads rated for boiling wort (PTFE or silicone), since a chiller probe starts out at about 212°F.
+* The probe gets its own **4-pin waterproof panel connector** (GX12 or M12), separate from the float connector, so the two plugs can't be swapped.
+
+#### Display: 0.56" 7-Segment LED
+
+| Option | Readability | Interface | Est. Cost | Decision |
+| :--- | :--- | :--- | :---: | :--- |
+| **4-digit 7-segment LED, 0.56", Adafruit I2C backpack (HT16K33)** | Excellent: bright, readable across the brewery | I2C, 2 pins | \~\$10–\$14 | **Selected** |
+| 16×2 character LCD with I2C backpack | Good up close, backlit | I2C, 2 pins | \~\$8–\$12 | Not selected: small text is hard to read from a distance |
+| 0.96" OLED (SSD1306) | Small; hard to read from a distance | I2C, 2 pins | \~\$6–\$10 | Rejected: its 1 KB screen buffer uses half the Nano's memory |
+
+The reading needs to be visible at a glance from across the brewery, often through steam. Mount the display behind a clear window or a gasketed cutout to keep the enclosure's IP65 rating.
+
+**What it shows:** four characters, with the unit in the last one.
+
+| Reading | °F | °C |
+| :--- | :---: | :---: |
+| Normal | `152F` (whole degrees) | `66.7C` (one decimal place) |
+| 100 °C and above | `212F` | `100C` (whole degrees, to fit) |
+| Probe unplugged or faulty | `----` | `----` |
+
+#### Display Button
+
+A **momentary push button** on the panel changes the display setting. Each press switches between °F and °C. The new unit shows straight away, and the choice is saved in the Nano's EEPROM, so it survives turning the power off. Later settings, such as display brightness, could be added in firmware with a long press, with no new parts.
+
+### Programming Port: Panel-Mount USB-C
+
+Firmware can be loaded or updated without opening the enclosure. A **panel-mount USB-C socket** on the outside of the box connects through a short cable to the Nano's own USB port inside. Plugging a computer into the panel socket is the same as plugging it straight into the Nano.
+
+* **Part:** a panel-mount extension cable with a USB-C socket on the panel end and a plug on the other end that matches the Nano. The official Arduino Nano (A000005) has a **Mini-B** USB port, so use a **USB-C socket to Mini-B plug** cable. If a Nano-compatible board with a USB-C port is used instead, use a USB-C socket to USB-C plug cable.
+* **Data lines:** the cable must carry USB data, not just power. Cables sold as charging-only won't work for loading firmware.
+* **Sealing:** choose a panel socket with a screw-on or captive **sealing cap** (rated IP67 when capped), and keep the cap on while brewing. An open USB socket would break the enclosure's IP65 rating.
+* **Length:** keep the inside cable short (about 15–30 cm) and tie it down so it can't strain the Nano's USB port.
+* **Power while programming:** unplug the 12 V adapter before connecting a computer. The computer's USB power then runs the Nano (and the temperature parts, if fitted) through the Nano's own USB input; the siren stays silent because it runs from 12 V. The back-feed diode (below) keeps USB power from flowing backwards into the unpowered regulator.
+
+### Power: 5 V Step-Down Regulator
+
+The Nano's small onboard regulator turns 12 V into 5 V by burning off the difference as heat. With the optional temperature parts, the 5 V load is about 65–205 mA, depending mostly on the display's brightness. At 11.6 V in, the onboard regulator would dissipate about 0.4–1.4 W, which is too much for it inside a warm, sealed box.
+
+Instead, a small **5 V step-down regulator module** (Pololu D24V5F5, 5 V / 500 mA) runs from +12 V and feeds the Nano's `5V` pin; the Nano's `VIN` pin is not used. The module runs cool, because it converts rather than burns off the extra voltage.
+
+**Fit the regulator in every build,** with or without the temperature parts. Without them the Nano could run from its own regulator, but one wiring scheme keeps the build simple and lets the temperature parts be added later without rewiring the power.
+
+**Back-feed diode:** a **1N5819** Schottky diode sits between the regulator's output and the Nano's `5V` pin, with its stripe toward the Nano. While firmware is loaded with the adapter unplugged, USB power reaches the +5 V net through the Nano's own USB input. Without the diode, it would also push backwards into the regulator's output while its input is unpowered. The Pololu board doesn't allow for that:
+
+* Per the [D24V5Fx schematic](https://www.pololu.com/file/0J792/d24v5x-schematic.pdf), the output connects through the board's inductor straight to the switching (PHASE) pin of its ISL85415 regulator chip, and the chip's internal high-side transistor sits between PHASE and VIN.
+* With VIN unpowered, USB power would flow from PHASE to VIN through that transistor's built-in body diode. The [ISL85415 datasheet](https://www.pololu.com/file/0J795/isl85415-datasheet.pdf) limits PHASE to no more than 0.3 V above VIN (DC), and a conducting body diode holds it about 0.7 V above, which exceeds that absolute maximum rating.
+* The same path would carry the computer's USB power onto the box's 12 V wiring, at about 4 V, where it could dimly light the status light. The reverse-polarity diode stops it from going any further back toward the jack.
+* Pololu's product page says nothing about voltage applied to the output, and notes only that the board has no reverse-voltage protection on its input (which the 1N5819 at the jack already provides). The diode costs about 0.3–0.45 V, so the +5 V net runs at about 4.6 V. That is fine for everything on it:
+
+* The ATmega328P needs only about 3.8 V to run reliably at 16 MHz.
+* The float sensor's pull-up and the ADC reference both come from the same +5 V net, so the reading is ratiometric and its thresholds don't shift.
+* The MAX31865 board makes its own 3.3 V, and the logic-level MOSFETs switch fully at 4.6 V.
+* The display may be slightly dimmer.
 
 ---
 
@@ -53,32 +133,40 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact runs through the power switch to the anode of a **1N5819** Schottky diode. The diode's cathode (striped end) is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the Nano. It drops about 0.4 V, so the box runs at about 11.6 V.
-* **+12 V and DC GND:** +12 V feeds the Nano `VIN`, alarm (+), and status light (+). DC GND is shared by the Nano, the Q1 and Q2 sources, the mute button, the sensor input filter, and sensor connector Pin 2.
-* **Sensor input circuit:** Inside the control box, a 10 kΩ pull-up connects `5V` to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to sensor connector Pin 1.
-* **Probe side:** Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
+* **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
+* **+12 V:** feeds the 5 V regulator, the status light (+), and the alarm (+) through the ARM switch.
+* **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
+* **DC GND:** shared by the regulator, the Nano, the Q1 and Q2 sources, the sensor input filter, float connector Pin 2, and, if fitted, the display button, the MAX31865 board and the display.
+* **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
+* **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
+* **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals (one pin of the connector is spare). Set the board's solder jumpers for 3-wire.
+* **Programming port:** the panel-mount USB-C socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
 
 ### Pin-by-Pin Wiring Table (Arduino Nano)
 
 | Subsystem | Arduino Nano Pin | Destination / Connection | Passives & Notes |
 | :--- | :--- | :--- | :--- |
-| **Power Input** | `VIN` & `GND` | +12 V (after the 1N5819) & DC GND | 100 µF + 100 nF across `5V`–`GND` |
+| **Programming** | USB port | Panel-mount USB-C socket, via its extension cable | Mini-B plug for the official Nano |
+| **Power Input** | `5V` & `GND` | 5 V regulator output, through the 1N5819 back-feed diode, & DC GND | 100 µF + 100 nF across `5V`–`GND`. `VIN` not connected. |
 | **EOL Pull-Up** | `5V` | 10 kΩ resistor → `A0` | Matches probe-side 10 kΩ EOL resistor |
-| **Probe Signal** | `A0` (ADC) | Probe Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
-| **Probe Ground** | `GND` | Probe Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
-| **Mute Button** | `D2` | Momentary NO button → `GND` | `INPUT_PULLUP` + optional 100 nF cap |
+| **Float Signal** | `A0` (ADC) | Float Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
+| **Float Ground** | `GND` | Float Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
 | **Buzzer Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
 | **Status Light Driver (Q2)** | `D5` (PWM) | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 2 Hz blink or solid ON |
+| **Display Button** (optional) | `D4` | Momentary NO button → `GND` | `INPUT_PULLUP`, debounced in firmware |
+| **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
+| **Display** (optional) | `A4` (SDA), `A5` (SCL) | HT16K33 7-segment backpack | I2C. The backpack has its own pull-ups. |
+
+Spare pins: `D2`, `D6`–`D9`, `A1`–`A3`, `A6`, `A7`. Without the temperature readout, `D4`, `D10`–`D13`, `A4` and `A5` are left unconnected.
 
 ### 3-State EOL ADC Thresholds & Functional Logic
 
-| State | `A0` Voltage | `analogRead(A0)` | Status Light | High-dB Alarm & Mute |
+| State | `A0` Voltage | `analogRead(A0)` | Status Light | High-dB Alarm (ARM on) |
 | :--- | :---: | :---: | :--- | :--- |
 | **Power OFF** | N/A | N/A | OFF | OFF (power switch off) |
-| **ON — Disconnected** | \~5.0 V | `> 850` | **BLINKING (2 Hz)** | OFF (won't false-alarm); mute ignored |
-| **ON — Connected & Dry** | \~0.0 V | `< 200` | **SOLID ON** | OFF; resets active mute timer |
+| **ON — Disconnected** | \~5.0 V | `> 850` | **BLINKING (2 Hz)** | OFF (won't false-alarm) |
+| **ON — Connected & Dry** | \~0.0 V | `< 200` | **SOLID ON** | OFF |
 | **ON — High Water** | \~2.5 V | `300 – 720` | **SOLID ON** | **ON** (after 1–2 s debounce) |
-| **ON — Muted (High)** | \~2.5 V | `300 – 720` | **SOLID ON** | OFF until mute timer (2–5 min) expires |
 
 **Cable fault behavior:** "Disconnected" means the plug is out or the wiring is open on the control-box side of the EOL resistor. A break between the plug and the float leaves only the 10 kΩ resistor in circuit, so it reads as **High Water** and sounds the alarm. A **shorted** cable reads as **Connected & Dry**, so the alarm will not sound; check the float before each brew day (see the checklist below).
 
@@ -89,11 +177,16 @@ The sketch must implement:
 * `A0` 3-state reading with the thresholds above.
 * A 1–2 s debounce before the siren sounds.
 * A 2 Hz status light blink while the probe is disconnected.
-* A timed mute on `D2` (2–5 min) that re-arms by itself and is cleared when the probe reads dry.
+* Running with or without the optional temperature parts: at power-up, check for the display on the I2C bus (address `0x70`), and skip all temperature code if it isn't found. If the display is fitted but the RTD amplifier isn't, the amplifier reports a fault and the display shows `----`.
+* Reading the RTD about once a second with the Adafruit MAX31865 library, and showing the result in the selected unit, as in the display table in section 2.
+* Showing `----` if the amplifier reports a fault (probe unplugged, open or shorted).
+* On each press of the display button, switching between °F and °C, updating the display at once, and saving the choice in EEPROM. Reading it back at power-up.
+* Keeping the temperature code independent of the alarm logic, so a probe fault or a slow display update can never delay or block the alarm.
 
 ### Component Sizing Summary
 
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + status light (15–20 mA) + Arduino Nano (\~20–50 mA) = \~185–370 mA typical (\~675 mA worst-case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **5 V Load:** Arduino Nano (\~20–50 mA), plus, if fitted, MAX31865 board (\~3–5 mA) and display (\~40–150 mA, dimmed to full brightness) = \~20–50 mA without the temperature parts, \~65–205 mA with them. Well within the regulator's 500 mA.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + status light (15–20 mA) + 5 V regulator input (\~10–105 mA) = \~175–425 mA typical (\~725 mA worst case, with the temperature parts). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse. The 1N5819 diode protects against a reverse-polarity adapter.
 * **MOSFETs:** **Q1 (Buzzer):** `IRLZ44N` or `FQP30N06L` (add `1N4007`/`1N5819` flyback diode if using an inductive siren). **Q2 (Status Light):** `2N7000` (TO-92) or `AO3400A`.
 
@@ -101,22 +194,53 @@ The sketch must implement:
 
 ## 4. Upgrade Parts
 
-These parts are needed in addition to the reused parts listed in section 1. The sensor, fixture and the rest of the control box are in the [primary BOM](HARDWARE.md#5-complete-bill-of-materials-bom).
+These parts are needed in addition to the reused parts listed in section 1. The float sensor, fixture and the rest of the control box are in the [primary BOM](HARDWARE.md#5-complete-bill-of-materials-bom).
 
-| Part / Specification | Suggested Supplier | Qty | Est. Cost |
-| :--- | :--- | :---: | :---: |
-| Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
-| Momentary Waterproof Push Button (Mute) | Mouser / DigiKey | 1 | \~\$3–\$6 |
-| MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
-| Resistors (1× 10 kΩ pull-up, 2× 10 kΩ gate pull-down, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+### Required
 
-**Estimated upgrade cost:** \~\$22–\$40, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+| Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
+| :--- | :--- | :--- | :---: | :---: |
+| Controller | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
+| Controller | 5 V step-down regulator module (Pololu D24V5F5, 5 V / 500 mA) | Pololu / DigiKey | 1 | \~\$5–\$7 |
+| Controller | 1N5819 Schottky diode (back-feed protection on the regulator output) | DigiKey / Mouser | 1 | \~\$0.25 |
+| Controller | Panel-mount USB-C socket to Mini-B plug extension cable, data-capable, with sealing cap (IP67 capped), \~15–30 cm | Amazon / DigiKey / Adafruit | 1 | \~\$8–\$15 |
+| Controller | MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
+| Controller | Resistors (1× 10 kΩ pull-up, 2× 10 kΩ gate pull-down, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+
+**Required parts:** \~\$32–\$56.
+
+### Optional: Temperature Readout
+
+| Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
+| :--- | :--- | :--- | :---: | :---: |
+| Temperature | Adafruit PT100 RTD amplifier, MAX31865 (product 3328) | Adafruit / DigiKey | 1 | \~\$15 |
+| Temperature | PT100 RTD probe, 3-wire, Class B or better, 316 SS sheath, PTFE leads, fitting to suit where it's used | Auber / Amazon / DigiKey | 1 | \~\$15–\$40 |
+| Temperature | 4-pin waterproof connector (GX12 or M12) for the RTD | Amazon / DigiKey | 1 | \~\$5–\$8 |
+| Display | 0.56" 4-digit 7-segment display with I2C backpack (HT16K33) | Adafruit / DigiKey | 1 | \~\$10–\$14 |
+| Display | Momentary waterproof push button (display setting) | Mouser / DigiKey | 1 | \~\$3–\$6 |
+| Display | Clear window or gasket for the display cutout | Hardware / Amazon | 1 | \~\$3–\$5 |
+
+**Optional parts:** \~\$51–\$88.
+
+**Estimated upgrade cost:** \~\$32–\$56 without the temperature readout, or \~\$83–\$144 with it, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
 ## 5. Assembly & Verification Checklist
 
-1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected).
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the 1N5819's striped end) and DC GND before connecting the Nano.
-3. **Status Light States:** Power OFF → light OFF. Power ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
-4. **High-Water Alarm & Reset (repeat the float test before each brew day):** Dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Press Mute to verify silence and timed auto-rearm. Lower water level to confirm clean reset within a few seconds.
+1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected). If fitted, expect about 108 Ω across the PT100's leads at room temperature.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the 1N5819's striped end) and DC GND.
+3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode.
+4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB-C socket and upload the firmware. Refit the sealing cap afterwards.
+5. **Status Light States:** Power OFF → light OFF. Power ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
+6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
+7. **Temperature Reading (optional):** With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
+8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm and status light are unaffected.
+9. **Display Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
+
+---
+
+## 6. Open Questions
+
+1. **Run from 5 V instead of 12 V?** This would remove the 5 V regulator, its back-feed diode and the reverse-polarity diode, with a USB-C charger and a separate USB-C power socket replacing the 12 V adapter. It depends on whether a 5 V siren is loud enough over the pump and other brewery noise. See [open question 1 in HARDWARE.md](HARDWARE.md#1-run-both-boxes-from-5-v-instead-of-12-v), which applies to both boxes.
+

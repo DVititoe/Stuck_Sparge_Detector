@@ -32,14 +32,14 @@ If you've stepped away, you may not notice until it's too late.
 
 ### Optional Arduino Upgrade
 
-For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, a mute button that re-arms by itself after 2–5 minutes, and a blinking status light for an unplugged probe. It uses the same probe, fixture and enclosure.
+For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and a blinking status light for an unplugged probe. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a sealed USB-C port on the outside of the box, so it never needs opening. It uses the same float probe, fixture and enclosure.
 
 ## Repository Structure
 
 * `README.md` — Project overview, safety disclaimer, and quick start.
 * `HW/` — Hardware design files:
   * `HARDWARE.md` — Primary design: mechanical layout, relay control box wiring, float switch rating, CONOPS, complete Bill of Materials (BOM) and checklist.
-  * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box, pin-by-pin wiring, 10 kΩ EOL thresholds, firmware requirements and upgrade parts.
+  * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box with an optional PT100 temperature display, pin-by-pin wiring, 10 kΩ EOL thresholds, firmware requirements and upgrade parts.
   * `relay-wiring.drawio` — Relay control box wiring diagram (editable draw.io source).
   * `relay-wiring.png` — Exported image of the relay wiring diagram, shown in `HARDWARE.md`.
   * `arduino-wiring.drawio` — Arduino control box wiring diagram (editable draw.io source).

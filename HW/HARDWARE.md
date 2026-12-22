@@ -181,3 +181,36 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 4. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
 5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops while the status light stays off. Turn ARM back on and lower the float.
 6. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds.
+
+---
+
+## 7. Open Questions
+
+### 1. Run Both Boxes from 5 V Instead of 12 V?
+
+**Idea:** power the relay box and the [Arduino upgrade](ARDUINO_UPGRADE.md) from 5 V instead of 12 V. **Not decided.** Everything else in this document still assumes 12 V.
+
+**What 5 V would change:**
+
+* **Power input:** a UL-listed USB-C phone charger and a panel-mount USB-C power socket would replace the 12 V adapter and barrel jack. A USB-C plug can't go in backwards, so the reverse-polarity diode goes too. That matters at 5 V, where its 0.4 V drop would be 8% of the supply. The socket must have 5.1 kΩ resistors on its CC pins, or a USB-C charger won't supply any power. Use a wall charger, not a power bank, since many power banks switch off at light loads.
+* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The status light becomes a 5 V panel LED.
+* **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a second USB-C socket, separate from the programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
+* **Siren:** a 5 V siren is needed, and most are quieter than the 12 V siren. This is the deciding factor.
+
+**Siren loudness:** the best 5 V candidate found so far is the Kingstate KPSM5501-5V (panel mount, IP67, about 85 mA). Distributors list it at 100 dB, but at an unknown distance. Ratings are measured at 10 cm, 30 cm or 1 m, so they don't compare directly. Estimated sound levels, assuming about 6 dB less for each doubling of distance:
+
+| Siren | Rated | At 1 m | At 4 m | At 8 m |
+| :--- | :---: | :---: | :---: | :---: |
+| Typical 12 V siren | 105 dB at 30 cm | \~95 dB | \~83 dB | \~77 dB |
+| Kingstate KPSM5501-5V, if rated at 30 cm | 100 dB at 30 cm | \~90 dB | \~78 dB | \~72 dB |
+| Kingstate KPSM5501-5V, if rated at 10 cm | 100 dB at 10 cm | \~80 dB | \~68 dB | \~62 dB |
+
+**How loud is loud enough:** a warning alarm should be about **15 dB louder than the background noise where the brewer will be**, not next to the kettle. Walls and closed doors cut another 20–40 dB. No published noise figure was found for Spike Brewing's pump or for March pumps. Small magnetic-drive brewing pumps are estimated at roughly 50–65 dBA at 1 m, and a vent hood or exhaust fan (about 60–70 dBA) is often louder.
+
+**To decide:**
+
+1. With the pump running, and the fan on if one is used, measure the sound level with a phone sound-meter app (for example, NIOSH SLM). Take one reading about 1 m from the pump, and one wherever the brewer usually is during the mash.
+2. Add 15 dB to the second reading. That is the level the siren must reach there.
+3. Confirm the KPSM5501-5V's measurement distance from the manufacturer's datasheet, and compare it with the table above.
+4. If a 5 V siren clears the margin, switch both boxes to 5 V. Otherwise, stay at 12 V.
+
