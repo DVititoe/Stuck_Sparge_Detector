@@ -1,3 +1,7 @@
+/**
+ * @file button.cpp
+ * @brief Debounced push button implementation.
+ */
 #include "button.h"
 
 #include "config.h"

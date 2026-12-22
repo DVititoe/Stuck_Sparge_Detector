@@ -1,3 +1,7 @@
+/**
+ * @file status_light.cpp
+ * @brief Status light implementation.
+ */
 #include "status_light.h"
 
 StatusLight::StatusLight(const FloatSensor& sensor, uint8_t lightPin)

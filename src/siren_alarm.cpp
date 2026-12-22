@@ -1,3 +1,7 @@
+/**
+ * @file siren_alarm.cpp
+ * @brief Stuck-mash alarm implementation.
+ */
 #include "siren_alarm.h"
 
 #include "config.h"

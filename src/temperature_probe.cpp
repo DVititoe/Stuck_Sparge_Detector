@@ -1,3 +1,7 @@
+/**
+ * @file temperature_probe.cpp
+ * @brief Non-blocking MAX31865 PT100 reader implementation.
+ */
 #include "temperature_probe.h"
 
 #include <SPI.h>
@@ -5,16 +9,18 @@
 #include "config.h"
 
 namespace {
-// MAX31865 registers and configuration bits (from its datasheet).
-constexpr uint8_t REG_CONFIG = 0x00;
-constexpr uint8_t REG_RTD_MSB = 0x01;
-constexpr uint8_t CONFIG_BIAS = 0x80;
-constexpr uint8_t CONFIG_AUTO_CONVERT = 0x40;
-constexpr uint8_t CONFIG_3WIRE = 0x10;
-constexpr uint8_t CONFIG_FILTER_50HZ = 0x01;
-constexpr uint8_t RTD_FAULT_BIT = 0x01;  // LSB of the RTD LSB register
+/// @name MAX31865 registers and configuration bits (from its datasheet)
+/// @{
+constexpr uint8_t REG_CONFIG = 0x00;           ///< Configuration register.
+constexpr uint8_t REG_RTD_MSB = 0x01;          ///< RTD result, MSB; the LSB register follows.
+constexpr uint8_t CONFIG_BIAS = 0x80;          ///< Bias current on.
+constexpr uint8_t CONFIG_AUTO_CONVERT = 0x40;  ///< Continuous conversion.
+constexpr uint8_t CONFIG_3WIRE = 0x10;         ///< 3-wire RTD.
+constexpr uint8_t CONFIG_FILTER_50HZ = 0x01;   ///< 50 Hz filter (clear = 60 Hz).
+constexpr uint8_t RTD_FAULT_BIT = 0x01;        ///< Fault flag: bit 0 of the RTD LSB register.
+/// @}
 
-// Same SPI settings the Adafruit library uses for this chip.
+/// @brief Same SPI settings the Adafruit library uses for this chip.
 const SPISettings MAX31865_SPI(1000000, MSBFIRST, SPI_MODE1);
 }  // namespace
 

@@ -1,3 +1,7 @@
+/**
+ * @file float_sensor.cpp
+ * @brief Float probe input implementation.
+ */
 #include "float_sensor.h"
 
 #include "config.h"

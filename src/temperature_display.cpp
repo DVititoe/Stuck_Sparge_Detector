@@ -1,3 +1,7 @@
+/**
+ * @file temperature_display.cpp
+ * @brief 7-segment temperature display implementation.
+ */
 #include "temperature_display.h"
 
 #include <Wire.h>
@@ -5,19 +9,23 @@
 #include "config.h"
 
 namespace {
-// Raw segment patterns: bit 0 = segment a ... bit 6 = segment g.
-constexpr uint8_t SEG_BLANK = 0x00;
-constexpr uint8_t SEG_MINUS = 0x40;
-constexpr uint8_t SEG_F = 0x71;
-constexpr uint8_t SEG_C = 0x39;
+/// @name Raw segment patterns (bit 0 = segment a ... bit 6 = segment g)
+/// @{
+constexpr uint8_t SEG_BLANK = 0x00;  ///< All segments off.
+constexpr uint8_t SEG_MINUS = 0x40;  ///< `-`
+constexpr uint8_t SEG_F = 0x71;      ///< `F`
+constexpr uint8_t SEG_C = 0x39;      ///< `C`
+/// @}
 
-// Digit positions on the backpack (position 2 is the colon).
-constexpr uint8_t POS_HUNDREDS = 0;
-constexpr uint8_t POS_TENS = 1;
-constexpr uint8_t POS_ONES = 3;
-constexpr uint8_t POS_UNIT = 4;
+/// @name Digit positions on the backpack (position 2 is the colon)
+/// @{
+constexpr uint8_t POS_HUNDREDS = 0;  ///< Leftmost digit.
+constexpr uint8_t POS_TENS = 1;      ///< Second digit.
+constexpr uint8_t POS_ONES = 3;      ///< Third digit.
+constexpr uint8_t POS_UNIT = 4;      ///< Rightmost digit: unit letter.
+/// @}
 
-constexpr uint32_t I2C_TIMEOUT_US = 25000;  // don't hang if the bus is stuck
+constexpr uint32_t I2C_TIMEOUT_US = 25000;  ///< I2C timeout, so a stuck bus can't hang the firmware.
 }  // namespace
 
 TemperatureDisplay::TemperatureDisplay(uint8_t i2cAddress) : i2cAddress_(i2cAddress) {}

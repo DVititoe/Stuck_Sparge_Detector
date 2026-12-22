@@ -1,3 +1,7 @@
+/**
+ * @file app.cpp
+ * @brief Creates the firmware modules and schedules their tasks.
+ */
 #include "app.h"
 
 #include <TaskManagerIO.h>
@@ -15,22 +19,27 @@
 
 namespace {
 
-// Stuck-mash alarm
-FloatSensor floatSensor(pins::FLOAT_SENSOR);
-SirenAlarm sirenAlarm(floatSensor, pins::SIREN);
-StatusLight statusLight(floatSensor, pins::STATUS_LIGHT);
+/// @name Stuck-mash alarm
+/// @{
+FloatSensor floatSensor(pins::FLOAT_SENSOR);                        ///< Float probe input.
+SirenAlarm sirenAlarm(floatSensor, pins::SIREN);                    ///< Siren with on/off delays.
+StatusLight statusLight(floatSensor, pins::STATUS_LIGHT);           ///< Probe-connected light.
+/// @}
 
-// Optional temperature readout
-TemperatureProbe temperatureProbe(pins::RTD_CS);
-TemperatureDisplay temperatureDisplay(config::DISPLAY_I2C_ADDRESS);
-UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);
-TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);
+/// @name Optional temperature readout
+/// @{
+TemperatureProbe temperatureProbe(pins::RTD_CS);                    ///< PT100 via MAX31865.
+TemperatureDisplay temperatureDisplay(config::DISPLAY_I2C_ADDRESS); ///< 7-segment display.
+UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);               ///< Saved degF/degC choice.
+TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);  ///< Ties them together.
+/// @}
 
+/// @brief Display button handler: switches between degF and degC.
 void onDisplayButtonPressed() {
     temperatureReadout.toggleUnit();
 }
 
-Button displayButton(pins::DISPLAY_BUTTON, onDisplayButtonPressed);
+Button displayButton(pins::DISPLAY_BUTTON, onDisplayButtonPressed);  ///< Display setting button.
 
 }  // namespace
 
