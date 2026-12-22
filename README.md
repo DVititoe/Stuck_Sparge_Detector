@@ -38,6 +38,7 @@ If you've stepped away, you may not notice until it's too late.
 * `HW/` — Hardware design files:
   * `HARDWARE.md` — Full mechanical layout, Arduino Nano pin-by-pin schematic, 10 kΩ EOL thresholds, component sizing, and complete Bill of Materials (BOM).
   * `ALT_HARDWARE.md` — Alternate design exploration: a custom control board of logic chips that needs no microcontroller or firmware.
+  * `SIMPLE_DESIGN.md` — Alternate design exploration: no PCB and no microcontroller. The float holds in a relay that sounds the siren when it releases, with an ARM switch and a status light.
   * `control-box-wiring.drawio` — Block-style control box wiring diagram (editable draw.io source).
   * `control-box-wiring.png` — Exported image of the wiring diagram, shown in `HARDWARE.md`.
   * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
