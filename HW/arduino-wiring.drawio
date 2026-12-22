@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="&lt;b&gt;Stuck Sparge Detector: control box wiring&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#111111;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="title" value="&lt;b&gt;Stuck Sparge Detector: Arduino upgrade wiring&lt;/b&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#111111;html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="200" y="15" width="900" height="36" as="geometry" />
         </mxCell>
         <mxCell id="enclosure" value="&lt;b&gt;Control box (plastic enclosure)&lt;/b&gt;" style="rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;" vertex="1" parent="1">
@@ -213,7 +213,7 @@
         <mxCell id="lt_sig" value="Signal or switched low side" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#111111;html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="1035" y="169" width="320" height="20" as="geometry" />
         </mxCell>
-        <mxCell id="notes" value="All &lt;b&gt;DC GND&lt;/b&gt; tags connect together.&lt;br&gt;No 120 VAC inside the box: a plug-in adapter supplies 12 VDC.&lt;br&gt;Component values: see HARDWARE.md." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#111111;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+        <mxCell id="notes" value="All &lt;b&gt;DC GND&lt;/b&gt; tags connect together.&lt;br&gt;No 120 VAC inside the box: a plug-in adapter supplies 12 VDC.&lt;br&gt;Component values: see ARDUINO_UPGRADE.md." style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#111111;html=1;whiteSpace=wrap;" vertex="1" parent="1">
           <mxGeometry x="985" y="200" width="385" height="80" as="geometry" />
         </mxCell>
       </root>
