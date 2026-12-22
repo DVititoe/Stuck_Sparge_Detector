@@ -1,6 +1,6 @@
 # Optional Upgrade: Arduino Nano Control Box
 
-**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware has not been written yet.
+**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware is a PlatformIO project in [`src/`](../src/) (see [Firmware](#firmware)); it builds, but hasn't been tested on hardware yet.
 
 | Parameter | Specification |
 | :--- | :--- |
@@ -23,7 +23,7 @@
 | Probe unplugged | Siren sounds (when armed), light off | Light blinks at 2 Hz; siren stays quiet |
 | Shorted cable | Not detected | Not detected |
 | Temperature readout | None | Optional: PT100 probe and 4-digit display, °F or °C, for any brewing temperature (see [section 2](#temperature-readout-optional)) |
-| Firmware | None | Must be written and loaded onto the Nano |
+| Firmware | None | Loaded onto the Nano from [`src/`](../src/) with PlatformIO |
 
 The upgrade removes one manual step of the relay box: turning ARM off to stir. In exchange, it needs firmware, and an unplugged probe is shown only by the blinking light rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
 
@@ -172,16 +172,56 @@ Spare pins: `D2`, `D6`–`D9`, `A1`–`A3`, `A6`, `A7`. Without the temperature 
 
 ### Firmware Requirements
 
-The sketch must implement:
+The firmware must implement:
 
 * `A0` 3-state reading with the thresholds above.
-* A 1–2 s debounce before the siren sounds.
+* A 1–2 s debounce before the siren sounds (the firmware uses 1.5 s on and 1 s off).
 * A 2 Hz status light blink while the probe is disconnected.
 * Running with or without the optional temperature parts: at power-up, check for the display on the I2C bus (address `0x70`), and skip all temperature code if it isn't found. If the display is fitted but the RTD amplifier isn't, the amplifier reports a fault and the display shows `----`.
 * Reading the RTD about once a second with the Adafruit MAX31865 library, and showing the result in the selected unit, as in the display table in section 2.
 * Showing `----` if the amplifier reports a fault (probe unplugged, open or shorted).
 * On each press of the display button, switching between °F and °C, updating the display at once, and saving the choice in EEPROM. Reading it back at power-up.
 * Keeping the temperature code independent of the alarm logic, so a probe fault or a slow display update can never delay or block the alarm.
+
+### Firmware
+
+The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) at the top of the repository and the sources in [`src/`](../src/). It targets the Arduino Nano (`nanoatmega328new`, the current bootloader; use `nanoatmega328` for an older Nano or a clone with the old bootloader). Libraries, pinned to exact versions in `platformio.ini`:
+
+* [TaskManagerIO](https://github.com/TcMenu/TaskManagerIO) schedules every job as a task. `loop()` only runs the task manager.
+* Adafruit MAX31865 for the RTD amplifier, and Adafruit LED Backpack for the display.
+
+**To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB-C port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
+
+**Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only `setup()` and `loop()`.
+
+| File | Purpose |
+| :--- | :--- |
+| `main.cpp` | Calls `app::begin()` in `setup()` and runs the task manager in `loop()` |
+| `pins.h` | All pin assignments, matching the pin table above |
+| `config.h` | ADC thresholds, alarm delays, task periods and other constants |
+| `app.h/.cpp` | Creates the modules and schedules their tasks |
+| `float_sensor.h/.cpp` | Reads `A0` and classifies it as dry, high water or disconnected |
+| `siren_alarm.h/.cpp` | Sounds the siren after 1.5 s of high water; silences it after 1 s without |
+| `status_light.h/.cpp` | Solid while the probe is connected, 2 Hz blink while it's unplugged |
+| `button.h/.cpp` | Debounced push button that calls a handler on each press |
+| `unit_setting.h/.cpp` | °F/°C choice, saved in EEPROM |
+| `temperature_probe.h/.cpp` | Reads the MAX31865 without blocking (see below) |
+| `temperature_display.h/.cpp` | Formats `152F`, `66.7C` and `----` on the 7-segment display |
+| `temperature_readout.h/.cpp` | Ties the probe, display and unit setting together |
+
+**Tasks:**
+
+| Task | Period | Runs when |
+| :--- | :---: | :--- |
+| Float sensor sampling | 50 ms | Always |
+| Siren alarm | 50 ms | Always |
+| Status light | 250 ms | Always |
+| Display button | 10 ms | Only if a display is found at power-up |
+| Temperature readout | 1 s | Only if a display is found at power-up |
+
+**Non-blocking RTD reads:** the Adafruit library's `readRTD()` waits about 75 ms with `delay()` on every reading, which would stall the alarm tasks. Instead, the firmware runs the MAX31865 in continuous (auto-convert) mode with its bias current always on, and reads the latest result over SPI without waiting. The library still handles setup, fault clearing and the resistance-to-temperature conversion. The constant bias current warms the PT100 very slightly, which is negligible for a sheathed probe in liquid.
+
+**Memory use:** about 420 bytes of RAM (20%) and 12 KB of flash (40%).
 
 ### Component Sizing Summary
 

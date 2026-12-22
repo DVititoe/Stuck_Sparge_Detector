@@ -1,0 +1,54 @@
+#include "app.h"
+
+#include <TaskManagerIO.h>
+
+#include "button.h"
+#include "config.h"
+#include "float_sensor.h"
+#include "pins.h"
+#include "siren_alarm.h"
+#include "status_light.h"
+#include "temperature_display.h"
+#include "temperature_probe.h"
+#include "temperature_readout.h"
+#include "unit_setting.h"
+
+namespace {
+
+// Stuck-mash alarm
+FloatSensor floatSensor(pins::FLOAT_SENSOR);
+SirenAlarm sirenAlarm(floatSensor, pins::SIREN);
+StatusLight statusLight(floatSensor, pins::STATUS_LIGHT);
+
+// Optional temperature readout
+TemperatureProbe temperatureProbe(pins::RTD_CS);
+TemperatureDisplay temperatureDisplay(config::DISPLAY_I2C_ADDRESS);
+UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);
+TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);
+
+void onDisplayButtonPressed() {
+    temperatureReadout.toggleUnit();
+}
+
+Button displayButton(pins::DISPLAY_BUTTON, onDisplayButtonPressed);
+
+}  // namespace
+
+void app::begin() {
+    // The alarm comes first, so the siren output is driven low straight away.
+    sirenAlarm.begin();
+    statusLight.begin();
+    floatSensor.begin();
+
+    taskManager.scheduleFixedRate(config::FLOAT_SAMPLE_PERIOD_MS, &floatSensor);
+    taskManager.scheduleFixedRate(config::ALARM_UPDATE_PERIOD_MS, &sirenAlarm);
+    taskManager.scheduleFixedRate(config::STATUS_LIGHT_PERIOD_MS, &statusLight);
+
+    // The temperature readout is optional. Without a display, none of its
+    // tasks run and the alarm works exactly the same.
+    if (temperatureReadout.begin()) {
+        displayButton.begin();
+        taskManager.scheduleFixedRate(config::BUTTON_POLL_PERIOD_MS, &displayButton);
+        taskManager.scheduleFixedRate(config::TEMPERATURE_UPDATE_PERIOD_MS, &temperatureReadout);
+    }
+}

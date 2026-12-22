@@ -46,6 +46,8 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
   * `arduino-wiring.png` — Exported image of the Arduino wiring diagram, shown in `ARDUINO_UPGRADE.md`.
   * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
   * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
+* `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
+* `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.
 * `LICENSE` — MIT License.
 
 ## Quick Start
