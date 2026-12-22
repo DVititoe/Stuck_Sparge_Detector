@@ -9509,6 +9509,17 @@
 		)
 		(uuid "20825c10-c274-51c7-a97f-8cd5bba3de95")
 	)
+	(text "U2C and U2D act as an AND gate: the siren turns on\nonly when HIGH_DLY (high water, after the delay)\nand ARMED (not muted) are both high"
+		(exclude_from_sim no)
+		(at 33.02 215.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "49bc6699-0e41-4223-9915-13752bde3ef4")
+	)
 	(text "4. Outputs"
 		(exclude_from_sim no)
 		(at 15.24 202.692 0)
