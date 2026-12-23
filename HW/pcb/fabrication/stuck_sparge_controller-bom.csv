@@ -11,7 +11,7 @@
 "J4","SIREN","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: 12 V siren (1 = +, 2 = -)","1"
 "J5","STATUS LIGHT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: 12 V status light (1 = +, 2 = -)","1"
 "J6","FLOAT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: float connector (1 = Pin 1 signal, 2 = Pin 2 ground)","1"
-"J7","DISPLAY BUTTON","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: momentary display button","1"
+"J7","UNITS SELECT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: momentary units select button (degF / degC)","1"
 "J8","DISPLAY","Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical","JST-XH 4-pin: HT16K33 7-segment backpack (1 = +, 2 = -, 3 = D/SDA, 4 = C/SCL)","1"
 "J9","RESET","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: momentary panel reset button","1"
 "Q1","IRLZ44N","Package_TO_SOT_THT:TO-220-3_Vertical","","1"

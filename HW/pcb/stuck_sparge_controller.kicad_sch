@@ -2,14 +2,14 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "85a4b855-74d3-409b-ac9b-7054b7de6980")
+	(uuid "9102c48f-42fe-5cf1-8698-eb69954e3b50")
 	(paper "A3")
 	(title_block
 		(title "Stuck Sparge Detector - Arduino Controller Board")
 		(date "2026-12-22")
 		(rev "1")
 		(comment 1 "Hardware: HW/ARDUINO_UPGRADE.md. Firmware: src/.")
-		(comment 2 "Off-board parts connect through J1-J8. Nano, MAX31865 and regulator plug into female headers.")
+		(comment 2 "Off-board parts connect through J1-J9. Nano, MAX31865 and regulator plug into female headers.")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
@@ -160,126 +160,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:GND"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "GND_0_1"
-				(polyline
-					(pts
-						(xy 0 0)
-						(xy 0 -1.27)
-						(xy 1.27 -1.27)
-						(xy 0 -2.54)
-						(xy -1.27 -1.27)
-						(xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -500,6 +380,126 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Diode:1N5819"
 			(pin_numbers
 				(hide yes)
@@ -665,148 +665,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:+12V"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+12V"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+12V\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+12V_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+12V_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1133,7 +991,7 @@
 				)
 			)
 		)
-		(symbol "power:+5V"
+		(symbol "power:+12V"
 			(power global)
 			(pin_numbers
 				(hide yes)
@@ -1158,7 +1016,7 @@
 					)
 				)
 			)
-			(property "Value" "+5V"
+			(property "Value" "+12V"
 				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1190,7 +1048,7 @@
 					)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(property "Description" "Power symbol creates a global label with name \"+12V\""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1212,7 +1070,7 @@
 					)
 				)
 			)
-			(symbol "+5V_0_1"
+			(symbol "+12V_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27)
@@ -1253,7 +1111,7 @@
 					)
 				)
 			)
-			(symbol "+5V_1_1"
+			(symbol "+12V_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -1432,6 +1290,148 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -1552,18 +1552,20 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Screw_Terminal_01x03"
-			(pin_names
-				(offset 1.016)
+		(symbol "Device:R"
+			(pin_numbers
 				(hide yes)
+			)
+			(pin_names
+				(offset 0)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
+			(property "Reference" "R"
+				(at 2.032 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1572,8 +1574,8 @@
 					)
 				)
 			)
-			(property "Value" "Screw_Terminal_01x03"
-				(at 0 -5.08 0)
+			(property "Value" "R"
+				(at 0 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1583,7 +1585,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at -1.778 0 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -1604,7 +1606,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Resistor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1615,7 +1617,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "screw terminal"
+			(property "ki_keywords" "R res resistor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1626,7 +1628,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "TerminalBlock*:*"
+			(property "ki_fp_filters" "R_*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1637,133 +1639,24 @@
 					)
 				)
 			)
-			(symbol "Screw_Terminal_01x03_1_1"
+			(symbol "R_0_1"
 				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.5334 2.8702)
-						(xy 0.3302 2.032)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy -0.5334 0.3302)
-						(xy 0.3302 -0.508)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.5334 -2.2098)
-						(xy 0.3302 -3.048)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 3.048)
-						(xy 0.508 2.2098)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 0.508)
-						(xy 0.508 -0.3302)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.3556 -2.032)
-						(xy 0.508 -2.8702)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 2.54)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 0)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -2.54)
-					(radius 0.635)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			)
+			(symbol "R_1_1"
 				(pin passive line
-					(at -5.08 2.54 0)
-					(length 3.81)
-					(name "Pin_1"
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1779,9 +1672,9 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1789,24 +1682,6 @@
 						)
 					)
 					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2151,20 +2026,18 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Connector:Screw_Terminal_01x03"
 			(pin_names
-				(offset 0)
+				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 0 90)
+			(property "Reference" "J"
+				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2173,8 +2046,8 @@
 					)
 				)
 			)
-			(property "Value" "R"
-				(at 0 0 90)
+			(property "Value" "Screw_Terminal_01x03"
+				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2184,7 +2057,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at -1.778 0 90)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2205,7 +2078,7 @@
 					)
 				)
 			)
-			(property "Description" "Resistor"
+			(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2216,7 +2089,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "R res resistor"
+			(property "ki_keywords" "screw terminal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2227,7 +2100,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "R_*"
+			(property "ki_fp_filters" "TerminalBlock*:*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2238,24 +2111,133 @@
 					)
 				)
 			)
-			(symbol "R_0_1"
+			(symbol "Screw_Terminal_01x03_1_1"
 				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
 					(stroke
 						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 2.8702)
+						(xy 0.3302 2.032)
+					)
+					(stroke
+						(width 0.1524)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-			)
-			(symbol "R_1_1"
+				(polyline
+					(pts
+						(xy -0.5334 0.3302)
+						(xy 0.3302 -0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 -2.2098)
+						(xy 0.3302 -3.048)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 3.048)
+						(xy 0.508 2.2098)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 0.508)
+						(xy 0.508 -0.3302)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 -2.032)
+						(xy 0.508 -2.8702)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name ""
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2271,9 +2253,9 @@
 					)
 				)
 				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name ""
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2281,6 +2263,24 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3793,7 +3793,7 @@
 	)
 	(text "POWER INPUT AND 5 V SUPPLY"
 		(exclude_from_sim no)
-		(at 25.4 35.56 0)
+		(at 25.4 43.18 0)
 		(effects
 			(font
 				(size 2 2)
@@ -3801,19 +3801,20 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a0421f2e-071d-4af5-a801-27f1eb766167")
+		(uuid "b377d9a0-c60d-41ba-9496-ec00459adce7")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 40.64 50.8 0)
+		(at 35.56 55.88 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7c623bec-914b-450a-856c-23eea7220391")
+		(uuid "5cec0d0f-ee22-59d1-9e42-d37fba3bb227")
 		(property "Reference" "J1"
-			(at 43.18 49.53 0)
+			(at 33.02 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3822,7 +3823,7 @@
 			)
 		)
 		(property "Value" "DC IN"
-			(at 43.18 52.07 0)
+			(at 33.02 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3831,7 +3832,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
-			(at 40.64 50.8 0)
+			(at 35.56 55.88 0)
 			(hide yes)
 			(effects
 				(font
@@ -3840,7 +3841,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 50.8 0)
+			(at 35.56 55.88 0)
 			(hide yes)
 			(effects
 				(font
@@ -3849,7 +3850,7 @@
 			)
 		)
 		(property "Description" "JST-XH 2-pin: from the panel DC jack (1 = centre +, 2 = sleeve -)"
-			(at 40.64 50.8 0)
+			(at 35.56 55.88 0)
 			(hide yes)
 			(effects
 				(font
@@ -3858,114 +3859,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "a91f03d8-0f9d-437f-9573-68bf73d6460a")
+			(uuid "7b69122b-9425-5a1c-86a2-cbbbc8a21f8f")
 		)
 		(pin "2"
-			(uuid "c2b3a4ff-44b4-45de-ad2a-b602a2012f75")
+			(uuid "64dc5919-5e65-582f-8aa4-bf07fd0770a8")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 50.80)
-			(xy 33.02 50.80)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6320838f-6d5f-40e7-aefa-6d97f55e4892")
-	)
-	(label "DC_IN"
-		(at 33.02 50.80 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4ec81322-966e-477e-b196-ab0a9ed42206")
-	)
-	(wire
-		(pts
-			(xy 35.56 53.34)
-			(xy 27.94 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2053b9f1-3dca-404a-8ba6-7bb300741ca8")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 27.94 53.339999999999996 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "11f842c5-64a6-4c91-8093-e732a412263c")
-		(property "Reference" "#PWR01"
-			(at 27.94 53.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 22.34 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 53.339999999999996 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 53.339999999999996 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 27.94 53.339999999999996 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04edfc5a-e770-4a44-a941-1514c60544ac")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -3973,15 +3875,16 @@
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 40.64 68.58 0)
+		(at 35.56 71.12 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "372c35f0-133b-4269-b57e-c26b83fcfaa5")
+		(uuid "f334450c-0467-5569-9cda-8dbb349bae65")
 		(property "Reference" "J2"
-			(at 43.18 67.31 0)
+			(at 33.02 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3990,7 +3893,7 @@
 			)
 		)
 		(property "Value" "POWER SW"
-			(at 43.18 69.85 0)
+			(at 33.02 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3999,7 +3902,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 40.64 68.58 0)
+			(at 35.56 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -4008,7 +3911,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 68.58 0)
+			(at 35.56 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -4017,7 +3920,7 @@
 			)
 		)
 		(property "Description" "Screw terminal: panel power switch"
-			(at 40.64 68.58 0)
+			(at 35.56 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -4026,14 +3929,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a9a1903-65fb-42c0-a48e-0354ebbb3b9f")
+			(uuid "59d64483-2cfc-50f3-acec-aad903835ea1")
 		)
 		(pin "2"
-			(uuid "6998e74d-86c7-474a-bd1b-f256938da116")
+			(uuid "654ad53f-edb8-5d47-9c52-a87415a12a2a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "J2")
 					(unit 1)
 				)
@@ -4042,57 +3945,70 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 68.58)
-			(xy 33.02 68.58)
+			(xy 40.64 55.88)
+			(xy 50.80 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c5c49ac3-53ef-4e19-8985-66ba38ff58e7")
-	)
-	(label "DC_IN"
-		(at 33.02 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8c17433a-a3e2-4ca3-8b8f-2eb00c1a31aa")
+		(uuid "68114274-e2be-4b36-a5ae-2d73f002eae5")
 	)
 	(wire
 		(pts
-			(xy 35.56 71.12)
-			(xy 33.02 71.12)
+			(xy 50.80 55.88)
+			(xy 50.80 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "959dcfdc-9b11-4377-b878-f1c18f975403")
+		(uuid "64052d75-abf0-473a-be66-b0d401df36c1")
 	)
-	(label "VSW"
-		(at 33.02 71.12 180)
+	(wire
+		(pts
+			(xy 50.80 71.12)
+			(xy 40.64 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1a979f3-5533-4439-b484-a7b436eca7db")
+	)
+	(label "DC_IN"
+		(at 50.80 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "d9ef4d93-237c-4b41-a792-c7447f5a6a3c")
+		(uuid "04ad677d-3df4-46f0-ba94-fe64e97a2d2d")
+	)
+	(wire
+		(pts
+			(xy 40.64 58.42)
+			(xy 45.72 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fbb8c58-78e7-4fe1-9286-187e83406c2a")
 	)
 	(symbol
-		(lib_id "Diode:1N5819")
-		(at 81.28 50.8 0)
+		(lib_id "power:GND")
+		(at 45.72 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(dnp no)
-		(uuid "5e629584-348d-4ece-ace1-126095595b39")
-		(property "Reference" "D1"
-			(at 83.82 49.53 0)
+		(uuid "f7f55ae9-8038-56e3-b0bf-5a26681d1525")
+		(property "Reference" "#PWR01"
+			(at 45.72 58.42 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4100,17 +4016,16 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5819"
-			(at 83.82 52.07 0)
+		(property "Value" "GND"
+			(at 45.72 63.50 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
-			(at 81.28 50.8 0)
+		(property "Footprint" ""
+			(at 45.72 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -4119,7 +4034,71 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 50.8 0)
+			(at 45.72 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 45.72 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e14edd6-94fa-5ad7-9e9e-6cdf3979a354")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N5819")
+		(at 66.04 73.66 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "39653555-01eb-50bc-9065-9dc5b575c0a2")
+		(property "Reference" "D1"
+			(at 66.04 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N5819"
+			(at 66.04 76.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+			(at 66.04 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4128,7 +4107,7 @@
 			)
 		)
 		(property "Description" "Reverse-polarity protection"
-			(at 81.28 50.8 0)
+			(at 66.04 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4137,14 +4116,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "65fdaffc-179e-47a6-94ea-b2bd9eeb7af0")
+			(uuid "13480373-59a5-5366-be02-95900304496e")
 		)
 		(pin "2"
-			(uuid "c63e3370-3acb-448b-94da-a7e22ca6efa0")
+			(uuid "5c3631ac-46b7-5805-8e70-7c2fcb46b7db")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "D1")
 					(unit 1)
 				)
@@ -4153,114 +4132,47 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 50.80)
-			(xy 69.85 50.80)
+			(xy 40.64 73.66)
+			(xy 55.88 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a191ec43-284d-4c46-8528-16fec2f27189")
-	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 69.85 50.8 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "f741c95e-e356-4c46-a269-0207226a9fa6")
-		(property "Reference" "#PWR02"
-			(at 69.85 50.80 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+12V"
-			(at 64.25 50.80 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 69.85 50.8 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 69.85 50.8 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 69.85 50.8 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fefb8105-5807-4a91-a732-ca1311b3c55a")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "ef923699-ee74-443a-aec7-88b029b009b2")
 	)
 	(wire
 		(pts
-			(xy 85.09 50.80)
-			(xy 87.63 50.80)
+			(xy 55.88 73.66)
+			(xy 62.23 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "542fb4d8-8f96-41dd-9efe-552bb8ca22eb")
+		(uuid "ae2e0e4a-670b-42ed-8302-d7ec02f865b5")
 	)
 	(label "VSW"
-		(at 87.63 50.80 0)
+		(at 55.88 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "d88af8d7-9e55-4b33-ada9-abe6d2e6d22a")
+		(uuid "8f5335d0-cd6b-4002-a071-8d7a09e2e95a")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 99.06 58.42 0)
+		(at 78.74 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f5650280-9e03-404f-ab8c-0fa86f2da0b2")
+		(uuid "d301e782-b887-5514-aa35-73007bfc1188")
 		(property "Reference" "C1"
-			(at 101.60 57.15 0)
+			(at 81.28 76.20 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4269,7 +4181,7 @@
 			)
 		)
 		(property "Value" "47uF 25V"
-			(at 101.60 59.69 0)
+			(at 81.28 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4278,7 +4190,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 99.06 58.42 0)
+			(at 78.74 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4287,7 +4199,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 58.42 0)
+			(at 78.74 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4296,7 +4208,7 @@
 			)
 		)
 		(property "Description" "12 V input bulk capacitor (Pololu: 33 uF or more for long leads)"
-			(at 99.06 58.42 0)
+			(at 78.74 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4305,169 +4217,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "488edca4-682b-4c31-8831-c4c9d4d0c602")
+			(uuid "d5a07e1b-4ecd-56f0-8740-a62671e9d76d")
 		)
 		(pin "2"
-			(uuid "2d295ff0-5292-41eb-850a-b91ffb1d9767")
+			(uuid "64cc11c0-11e6-50d1-b6d5-7fc13a87dd10")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 54.61)
-			(xy 99.06 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74bcccb8-11ff-4c40-91d0-acf4e8e89e61")
-	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 99.06 52.07 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "5facc081-5453-4854-a72c-3e16727563b8")
-		(property "Reference" "#PWR03"
-			(at 99.06 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+12V"
-			(at 99.06 47.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 99.06 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "38681759-f743-4a9e-93cc-b64ee698733d")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 99.06 62.23)
-			(xy 99.06 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fbeadeee-c619-477f-948e-575d7aae84db")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 99.06 64.77000000000001 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "babf1430-c905-47c4-8c91-64ca80141a6e")
-		(property "Reference" "#PWR04"
-			(at 99.06 64.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 99.06 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 99.06 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "53747f75-70a7-48ab-91ea-cd481ad73c8b")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -4475,15 +4233,15 @@
 	)
 	(symbol
 		(lib_id "Stuck_Sparge:Pololu_D24V5F5")
-		(at 124.46 55.88 0)
+		(at 111.76 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "03b527a9-afad-4449-b7e7-0ccf4d0ee3ba")
+		(uuid "898fdd98-3d90-52de-b2ad-aeca6a1fb254")
 		(property "Reference" "U1"
-			(at 116.84 48.26 0)
+			(at 104.14 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4492,7 +4250,7 @@
 			)
 		)
 		(property "Value" "Pololu D24V5F5"
-			(at 127.00 64.77 0)
+			(at 114.30 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4501,7 +4259,7 @@
 			)
 		)
 		(property "Footprint" "Stuck_Sparge:Pololu_D24V5Fx"
-			(at 124.46 55.88 0)
+			(at 111.76 76.2 0)
 			(hide yes)
 			(effects
 				(font
@@ -4510,7 +4268,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 55.88 0)
+			(at 111.76 76.2 0)
 			(hide yes)
 			(effects
 				(font
@@ -4519,7 +4277,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 124.46 55.88 0)
+			(at 111.76 76.2 0)
 			(hide yes)
 			(effects
 				(font
@@ -4528,52 +4286,59 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ef10144-6f74-438f-be09-4d38346c21a6")
+			(uuid "3c8e1606-fe34-54ba-a152-35e91373f016")
 		)
 		(pin "2"
-			(uuid "0a40b1fc-6ead-46b8-88eb-0d46b71823dd")
+			(uuid "16930761-7d3e-51ab-a791-b6d965994d3f")
 		)
 		(pin "3"
-			(uuid "d68bd239-0d6e-465f-83f9-091a315a09a6")
+			(uuid "26943fcc-f57d-5f9b-8458-723e4122ee32")
 		)
 		(pin "4"
-			(uuid "c7fc0001-365c-44e3-8134-1f58a656ce42")
+			(uuid "1e8e8176-1de4-5ead-8306-e9a0adc3b961")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "U1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(no_connect
-		(at 114.30 58.42)
-		(uuid "74bdd324-e21b-42ae-a99b-c85f4f878f79")
-	)
 	(wire
 		(pts
-			(xy 114.30 53.34)
-			(xy 106.68 53.34)
+			(xy 69.85 73.66)
+			(xy 78.74 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bc9042cc-f259-4dd5-9737-9b61e503992e")
+		(uuid "83afbeee-16c1-4717-b431-ca969fd24022")
+	)
+	(wire
+		(pts
+			(xy 78.74 73.66)
+			(xy 101.60 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72f706a7-d473-4ba5-bb36-c62ae5eeeb1d")
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 106.67999999999999 53.34 90)
+		(at 78.74 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f3e346f2-f6d7-4cf0-8647-dfb76b8a8a63")
-		(property "Reference" "#PWR05"
-			(at 106.68 53.34 0)
+		(uuid "f378a035-ed91-5fbe-9382-046456763249")
+		(property "Reference" "#PWR02"
+			(at 78.74 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4583,16 +4348,15 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 101.08 53.34 90)
+			(at 78.74 69.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 106.67999999999999 53.34 0)
+			(at 78.74 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4601,7 +4365,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.67999999999999 53.34 0)
+			(at 78.74 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4610,7 +4374,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 106.67999999999999 53.34 0)
+			(at 78.74 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4619,39 +4383,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b73608d-a144-4678-a73a-e3471df954e2")
+			(uuid "46edb372-89d2-5198-a07f-ac7dd80c1d03")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR05")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 124.46 63.50)
-			(xy 124.46 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1afed33f-90a5-4473-b984-ce843ac959bc")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 124.46 66.04 0)
+		(at 78.74 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "16510d62-ec11-42a5-b765-71760d8aa431")
-		(property "Reference" "#PWR06"
-			(at 124.46 66.04 0)
+		(uuid "bb19703c-5710-5ee4-9390-944a4164f214")
+		(property "Reference" "#PWR03"
+			(at 78.74 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -4661,7 +4414,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 124.46 71.12 0)
+			(at 78.74 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4669,7 +4422,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 66.04 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -4678,7 +4431,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 66.04 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -4687,7 +4440,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 124.46 66.04 0)
+			(at 78.74 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -4696,49 +4449,33 @@
 			)
 		)
 		(pin "1"
-			(uuid "668d5e5f-c32d-4e21-b555-3fc1a8c2dd4a")
+			(uuid "a763b715-2fea-570c-b365-2303f886419e")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR06")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 134.62 53.34)
-			(xy 137.16 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2088f5f-dc3a-4104-aa3b-3700487dd19d")
-	)
-	(label "VREG_5V"
-		(at 137.16 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e01488ac-f963-4e81-97b7-4fe991c3923f")
+	(no_connect
+		(at 101.60 78.74)
+		(uuid "a4e4a671-38c6-4bbf-a186-e5e3dfe5134a")
 	)
 	(symbol
-		(lib_id "Diode:1N5819")
-		(at 177.8 53.34 0)
+		(lib_id "power:GND")
+		(at 111.76 83.82 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(dnp no)
-		(uuid "e4792020-3a13-433c-a5c6-c0a00076c450")
-		(property "Reference" "D2"
-			(at 180.34 52.07 0)
+		(uuid "351c28cb-73df-5ccf-b7ba-c319bb88bdbc")
+		(property "Reference" "#PWR04"
+			(at 111.76 83.82 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4746,17 +4483,16 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5819"
-			(at 180.34 54.61 0)
+		(property "Value" "GND"
+			(at 111.76 88.90 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
-			(at 177.8 53.34 0)
+		(property "Footprint" ""
+			(at 111.76 83.82 0)
 			(hide yes)
 			(effects
 				(font
@@ -4765,7 +4501,71 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 53.34 0)
+			(at 111.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 111.76 83.82 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c4d67c34-f7f0-5a51-8f2d-060812d66069")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N5819")
+		(at 134.62 73.66 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "afe51bef-d85d-5c74-a1bb-5db4b25b9d43")
+		(property "Reference" "D2"
+			(at 134.62 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N5819"
+			(at 134.62 76.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+			(at 134.62 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4774,7 +4574,7 @@
 			)
 		)
 		(property "Description" "Back-feed protection: stops USB power reaching the regulator output"
-			(at 177.8 53.34 0)
+			(at 134.62 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -4783,14 +4583,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "1804f52e-becc-4fac-96b5-cc788d7a2c64")
+			(uuid "5150c384-174a-5ade-8359-76115263b5f6")
 		)
 		(pin "2"
-			(uuid "7b9187dc-2e02-4d86-8836-c08592eff190")
+			(uuid "31abe3d1-6261-5785-b682-2ededee109a1")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "D2")
 					(unit 1)
 				)
@@ -4799,114 +4599,47 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 53.34)
-			(xy 166.37 53.34)
+			(xy 121.92 73.66)
+			(xy 124.46 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0c0fa0a0-35ad-4180-90ce-68f1f701294b")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 166.37 53.34 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "e3490ac6-b9d3-40cc-89fb-bc8252ea0131")
-		(property "Reference" "#PWR07"
-			(at 166.37 53.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 160.77 53.34 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 166.37 53.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 166.37 53.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 166.37 53.34 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1ffb1a4b-0aa9-42fc-9040-4d608ede717b")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "983c1904-e92d-4989-8427-445c26500c98")
 	)
 	(wire
 		(pts
-			(xy 181.61 53.34)
-			(xy 184.15 53.34)
+			(xy 124.46 73.66)
+			(xy 130.81 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "91cbc91f-3d9e-4276-b563-2fec3cddace0")
+		(uuid "20a2ce01-5d8c-4b45-817a-9b75bbf00191")
 	)
 	(label "VREG_5V"
-		(at 184.15 53.34 0)
+		(at 124.46 73.66 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "36ded2f0-505c-4398-b6f7-0f33e4c97bff")
+		(uuid "f5a08490-a90f-401e-bff0-39881670ef9f")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 193.04 58.42 0)
+		(at 147.32 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0a52a5b0-6522-4145-974c-7857d363f07b")
+		(uuid "d9cbbdc1-476e-5dbe-b4ca-3cf68fcfc2b4")
 		(property "Reference" "C2"
-			(at 195.58 57.15 0)
+			(at 149.86 76.20 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4915,7 +4648,7 @@
 			)
 		)
 		(property "Value" "100uF 16V"
-			(at 195.58 59.69 0)
+			(at 149.86 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4924,7 +4657,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
-			(at 193.04 58.42 0)
+			(at 147.32 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4933,7 +4666,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 58.42 0)
+			(at 147.32 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4942,7 +4675,7 @@
 			)
 		)
 		(property "Description" "5 V bulk capacitor"
-			(at 193.04 58.42 0)
+			(at 147.32 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -4951,169 +4684,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "36848243-cc78-46f4-814d-f25adf00e22c")
+			(uuid "ad7ab950-95ab-5355-a8cd-9cf844cd7b7a")
 		)
 		(pin "2"
-			(uuid "2410c5dc-8029-463d-869c-6561fdde0ef5")
+			(uuid "d3c69d29-2b83-5462-8445-8739c68e680a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 193.04 54.61)
-			(xy 193.04 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eac2ac19-9c2a-4112-b84c-10e4835ba96d")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 193.04 52.07 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "24ee517a-61c9-4ad9-8892-89f878236c35")
-		(property "Reference" "#PWR08"
-			(at 193.04 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 193.04 47.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 193.04 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 193.04 52.07 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5bbf8a45-c4bd-43f9-b000-d23a8f898cb2")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR08")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 193.04 62.23)
-			(xy 193.04 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "337057fe-805f-4da4-b40e-b25d2db1b097")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 193.04 64.77000000000001 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "791c24dc-3fd3-4ab1-87fa-3ad4e0cacec6")
-		(property "Reference" "#PWR09"
-			(at 193.04 64.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 193.04 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 193.04 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 193.04 64.77000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "485b77aa-e368-4be8-ad2e-05d3fc3d5893")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -5121,15 +4700,15 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 205.74 58.42 0)
+		(at 162.56 77.47 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0c514ac7-04ec-4352-8e7a-7d3b1076d706")
+		(uuid "b639a870-eef0-5f83-b0c5-bbb46ff5cc6f")
 		(property "Reference" "C3"
-			(at 208.28 57.15 0)
+			(at 165.10 76.20 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5138,7 +4717,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 208.28 59.69 0)
+			(at 165.10 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5147,7 +4726,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 205.74 58.42 0)
+			(at 162.56 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -5156,7 +4735,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 58.42 0)
+			(at 162.56 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -5165,7 +4744,7 @@
 			)
 		)
 		(property "Description" "5 V decoupling"
-			(at 205.74 58.42 0)
+			(at 162.56 77.47 0)
 			(hide yes)
 			(effects
 				(font
@@ -5174,14 +4753,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4c324843-65b3-4afd-90de-9b1e7df294dd")
+			(uuid "97fb1d0d-38c5-5266-8262-6dcae0f78bdd")
 		)
 		(pin "2"
-			(uuid "2c22eaa8-f2d7-4f0a-8a36-2929247e5e8c")
+			(uuid "4e3ef7bd-a4f8-5188-b0ff-db69f15ed019")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "C3")
 					(unit 1)
 				)
@@ -5190,26 +4769,48 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 54.61)
-			(xy 205.74 52.07)
+			(xy 138.43 73.66)
+			(xy 147.32 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d2b5f3ed-b8a1-4c7e-999d-a023e6f11aa4")
+		(uuid "67988432-20e6-4aaa-b6ce-eb812ea30fd9")
+	)
+	(wire
+		(pts
+			(xy 147.32 73.66)
+			(xy 162.56 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e257f666-f200-4f24-84d9-22aac5e8e41c")
+	)
+	(wire
+		(pts
+			(xy 162.56 73.66)
+			(xy 172.72 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cb6306d-fc68-4e02-ae45-0c88afc0ca4f")
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 205.74 52.07 0)
+		(at 172.72 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "59579f7c-dc71-47a5-bf4d-bb04c059baa7")
-		(property "Reference" "#PWR10"
-			(at 205.74 52.07 0)
+		(uuid "3ea6af72-8013-5915-9352-fed02a8e87c1")
+		(property "Reference" "#PWR05"
+			(at 172.72 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -5219,7 +4820,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 205.74 47.62 0)
+			(at 172.72 69.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5227,7 +4828,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 52.07 0)
+			(at 172.72 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -5236,7 +4837,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 52.07 0)
+			(at 172.72 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -5245,7 +4846,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 205.74 52.07 0)
+			(at 172.72 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -5254,39 +4855,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "533d5ea3-5b75-409b-8f1b-155d3165df36")
+			(uuid "8d91aab7-711f-5af9-9079-631633bc3fa8")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR10")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 205.74 62.23)
-			(xy 205.74 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2122c4fe-91c6-4aa5-88bf-49f66d90a14d")
-	)
 	(symbol
 		(lib_id "power:GND")
-		(at 205.74 64.77000000000001 0)
+		(at 147.32 81.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bbc917ad-5a25-473d-be0a-1fcf7be07cf9")
-		(property "Reference" "#PWR11"
-			(at 205.74 64.77 0)
+		(uuid "61dd30b8-1bf5-5fcc-a6e6-2b95540662c6")
+		(property "Reference" "#PWR06"
+			(at 147.32 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -5296,7 +4886,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 69.85 0)
+			(at 147.32 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5304,7 +4894,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 64.77000000000001 0)
+			(at 147.32 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -5313,7 +4903,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 64.77000000000001 0)
+			(at 147.32 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -5322,7 +4912,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 205.74 64.77000000000001 0)
+			(at 147.32 81.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -5331,12 +4921,78 @@
 			)
 		)
 		(pin "1"
-			(uuid "5fcccce4-0159-4bb7-89f1-31a5c9be4e92")
+			(uuid "3552f3d8-e75b-59a7-aa74-36f3e8ef84e3")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR11")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 162.56 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "efc992ca-9725-56ef-9c0d-59f2ef7ebac6")
+		(property "Reference" "#PWR07"
+			(at 162.56 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 162.56 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 162.56 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 162.56 81.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2251265f-bff2-5773-82ec-caec0372cdd1")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -5344,15 +5000,15 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 223.52 53.34 0)
+		(at 187.96 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d6bc2229-1083-4645-885c-c7c0c638c7a1")
+		(uuid "f5984fbf-38da-5d10-8fb6-54ce8ff62a20")
 		(property "Reference" "#FLG01"
-			(at 223.52 53.34 0)
+			(at 187.96 63.50 0)
 			(hide yes)
 			(effects
 				(font
@@ -5362,7 +5018,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 219.72 47.84 0)
+			(at 184.16 58.00 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5371,7 +5027,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 223.52 53.34 0)
+			(at 187.96 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5380,7 +5036,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 53.34 0)
+			(at 187.96 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5389,7 +5045,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 223.52 53.34 0)
+			(at 187.96 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5398,11 +5054,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f4b0da8-2010-4a6d-9955-9e5917836cfe")
+			(uuid "352a722b-282e-5cb9-b550-35d9e502a9d2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "#FLG01")
 					(unit 1)
 				)
@@ -5411,26 +5067,26 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 53.34)
-			(xy 223.52 55.88)
+			(xy 187.96 63.50)
+			(xy 187.96 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "12b66c66-cd57-4864-9e55-639c58d1b6eb")
+		(uuid "90d7e547-df4b-4777-8254-78e7e3286b0c")
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 223.52 55.88 180)
+		(at 187.96 66.04 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "aebe7c22-754e-47d1-a045-28f786ddb5c6")
-		(property "Reference" "#PWR12"
-			(at 223.52 55.88 0)
+		(uuid "2437920e-ec6c-5952-8681-7756c1baa39a")
+		(property "Reference" "#PWR08"
+			(at 187.96 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5440,7 +5096,7 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 223.52 60.96 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5448,7 +5104,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 223.52 55.88 0)
+			(at 187.96 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5457,7 +5113,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 55.88 0)
+			(at 187.96 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5466,7 +5122,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 223.52 55.88 0)
+			(at 187.96 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5475,12 +5131,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d5e4706-8395-4075-be62-46ad53258bfd")
+			(uuid "34478c75-f1f1-5dbe-a550-c4c21ca0c111")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR12")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -5488,15 +5144,15 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 236.22 53.34 0)
+		(at 200.66 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c5d55524-4ad1-4b78-9bf6-bb66130dcb6c")
+		(uuid "57276149-c0e6-5e39-9035-9740003bcd8c")
 		(property "Reference" "#FLG02"
-			(at 236.22 53.34 0)
+			(at 200.66 63.50 0)
 			(hide yes)
 			(effects
 				(font
@@ -5506,7 +5162,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 232.42 47.84 0)
+			(at 196.86 58.00 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5515,7 +5171,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 236.22 53.34 0)
+			(at 200.66 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5524,7 +5180,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 53.34 0)
+			(at 200.66 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5533,7 +5189,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 236.22 53.34 0)
+			(at 200.66 63.5 0)
 			(hide yes)
 			(effects
 				(font
@@ -5542,11 +5198,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9bfd2f2-04f0-45ac-ad5e-dc2c5a4e1f36")
+			(uuid "3db583ab-022f-5337-bf7e-e954f0c95d5a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "#FLG02")
 					(unit 1)
 				)
@@ -5555,26 +5211,26 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 53.34)
-			(xy 236.22 55.88)
+			(xy 200.66 63.50)
+			(xy 200.66 66.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fecd29d9-b8c7-4180-9c0b-5c09aa5bbe52")
+		(uuid "6491e184-3c14-4c7e-8435-d075c6598b59")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 236.22 55.88 0)
+		(at 200.66 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "fa94c9fa-343c-49e7-8e8e-35f4d7340ed3")
-		(property "Reference" "#PWR13"
-			(at 236.22 55.88 0)
+		(uuid "088a5dcb-0a70-599d-9b50-4fff1583a51e")
+		(property "Reference" "#PWR09"
+			(at 200.66 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5584,7 +5240,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 236.22 60.96 0)
+			(at 200.66 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5592,7 +5248,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 236.22 55.88 0)
+			(at 200.66 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5601,7 +5257,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 55.88 0)
+			(at 200.66 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5610,7 +5266,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 236.22 55.88 0)
+			(at 200.66 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -5619,20 +5275,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ef5969e-9f23-40ca-89b6-0022ff1e7cf2")
+			(uuid "26a4a99e-875e-5230-99d2-69e0d1388560")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR13")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "SIREN DRIVER  (ARM switch is in series with the siren + lead)"
+	(text "SIREN DRIVER"
 		(exclude_from_sim no)
-		(at 25.4 88.9 0)
+		(at 25.4 93.98 0)
 		(effects
 			(font
 				(size 2 2)
@@ -5640,37 +5296,45 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9a813440-c0f3-41e6-af3d-fd6a28ab4d60")
+		(uuid "9cbec16f-126a-4448-985a-8787d817ee1b")
+	)
+	(label "SIREN_CTL"
+		(at 40.64 127.00 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "848e889b-763f-4c8a-931b-f9ddec95527a")
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x03")
-		(at 40.64 99.06 0)
+		(lib_id "Device:R")
+		(at 53.34 127.0 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e97861e3-549c-4e00-914b-7328359558c7")
-		(property "Reference" "J3"
-			(at 43.18 97.79 0)
+		(uuid "7ab83325-0daf-5de7-8b25-fea7f61d911f")
+		(property "Reference" "R2"
+			(at 53.34 124.46 270)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "ARM SW"
-			(at 43.18 100.33 0)
+		(property "Value" "220"
+			(at 53.34 130.18 270)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
-			(at 40.64 99.06 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 53.34 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -5679,7 +5343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 99.06 0)
+			(at 53.34 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -5687,8 +5351,8 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: panel ARM switch (3 = lamp ground)"
-			(at 40.64 99.06 0)
+		(property "Description" "Gate resistor"
+			(at 53.34 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -5697,211 +5361,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "35ac9e1c-515d-4dc1-a431-db2c644b63cf")
+			(uuid "238fa4db-d0d1-5404-b226-7fe65a7175f3")
 		)
 		(pin "2"
-			(uuid "2e5994dc-30b2-40f8-9342-99a10297bc4e")
-		)
-		(pin "3"
-			(uuid "2bea61a7-c3f4-405c-b57b-bb7a63f38332")
+			(uuid "b24606c3-6c76-5ffb-a225-a7770afcd0fe")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 96.52)
-			(xy 27.94 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "786795a9-1247-4d56-8c23-423fe6bdd026")
-	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 27.94 96.52 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "bf88934c-b2dc-4287-a2b3-025e5605c736")
-		(property "Reference" "#PWR14"
-			(at 27.94 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+12V"
-			(at 22.34 96.52 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 27.94 96.52 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "df58506c-6445-4c9b-be8e-88ea0281cdff")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 99.06)
-			(xy 33.02 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae6674f2-600f-4335-bbab-8d4c9e3e4cfb")
-	)
-	(label "SIREN_P"
-		(at 33.02 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "40fe4d09-739e-49ac-8053-0b3b79bfd069")
-	)
-	(wire
-		(pts
-			(xy 35.56 101.60)
-			(xy 27.94 101.60)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69262f54-a4f3-4720-954b-2ae5813a8e8c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 27.94 101.60000000000001 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "999bb2de-2742-47e7-8f6c-821811d2792e")
-		(property "Reference" "#PWR15"
-			(at 27.94 101.60 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 22.34 101.60 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 101.60000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 101.60000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 27.94 101.60000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c4847961-9335-4c4b-95d2-184044e847d2")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR15")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "R2")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 40.64 119.38 0)
+		(lib_id "Device:R")
+		(at 60.96 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cfcaa19d-95bb-4ff9-9f78-386fb4496580")
-		(property "Reference" "J4"
-			(at 43.18 118.11 0)
+		(uuid "2f1fcfd7-7003-5a24-a789-0ea39a4008c9")
+		(property "Reference" "R3"
+			(at 63.50 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5909,8 +5393,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SIREN"
-			(at 43.18 120.65 0)
+		(property "Value" "10k"
+			(at 63.50 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5918,8 +5402,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 40.64 119.38 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 60.96 134.62 0)
 			(hide yes)
 			(effects
 				(font
@@ -5928,7 +5412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 119.38 0)
+			(at 60.96 134.62 0)
 			(hide yes)
 			(effects
 				(font
@@ -5936,119 +5420,8 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: 12 V siren (1 = +, 2 = -)"
-			(at 40.64 119.38 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "289d6554-810b-4a68-bb73-de18451b6041")
-		)
-		(pin "2"
-			(uuid "877e2fe9-9c2c-461d-a307-54b263fd9ef6")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 119.38)
-			(xy 33.02 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82394dfb-1d4b-4ef9-a327-d824fd85514a")
-	)
-	(label "SIREN_P"
-		(at 33.02 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "49eba602-0a9e-45de-834c-7a5f7528f159")
-	)
-	(wire
-		(pts
-			(xy 35.56 121.92)
-			(xy 33.02 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "594f1292-efd1-49a1-8b66-ee523bbb97ce")
-	)
-	(label "SIREN_N"
-		(at 33.02 121.92 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dec75389-ec94-4c91-b4ef-d1f475ccd5dc")
-	)
-	(symbol
-		(lib_id "Diode:1N5819")
-		(at 68.58 111.76 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e82c7106-afd5-41a5-a919-bc0e0870ee72")
-		(property "Reference" "D3"
-			(at 71.12 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1N5819"
-			(at 71.12 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
-			(at 68.58 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Clamp diode across the siren"
-			(at 68.58 111.76 0)
+		(property "Description" "Gate pull-down"
+			(at 60.96 134.62 0)
 			(hide yes)
 			(effects
 				(font
@@ -6057,73 +5430,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "ab616c7f-da43-4596-a009-99d9179c1bcd")
+			(uuid "80c8aefe-bb32-5aca-b9d1-2315648b15ba")
 		)
 		(pin "2"
-			(uuid "87f3844a-7ee6-4597-8773-e5f030a71b0d")
+			(uuid "0c758c36-bc44-5b16-8d49-334cda521919")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "D3")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "R3")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 64.77 111.76)
-			(xy 62.23 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5871dae-26dd-4d07-87e8-c89b6037ca86")
-	)
-	(label "SIREN_P"
-		(at 62.23 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "94a59c6c-eb47-4b8f-9637-297e1e79f4cc")
-	)
-	(wire
-		(pts
-			(xy 72.39 111.76)
-			(xy 74.93 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9a9bc1f-6a27-4661-882b-bd2ac63f5f78")
-	)
-	(label "SIREN_N"
-		(at 74.93 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4988f329-b35e-4c03-9764-865e6f5649b9")
 	)
 	(symbol
 		(lib_id "Transistor_FET:IRLZ44N")
-		(at 106.68 111.76 0)
+		(at 71.12 127.0 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8a51cb05-8bf6-476b-8f63-c662223c2cb9")
+		(uuid "af361eb4-d062-54f8-94c0-ab729f5f7fbe")
 		(property "Reference" "Q1"
-			(at 111.76 110.49 0)
+			(at 76.20 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6132,7 +5463,7 @@
 			)
 		)
 		(property "Value" "IRLZ44N"
-			(at 111.76 113.03 0)
+			(at 76.20 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6141,7 +5472,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
-			(at 106.68 111.76 0)
+			(at 71.12 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -6150,7 +5481,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 111.76 0)
+			(at 71.12 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -6159,7 +5490,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 106.68 111.76 0)
+			(at 71.12 127.0 0)
 			(hide yes)
 			(effects
 				(font
@@ -6168,17 +5499,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "205fa484-998c-4666-a413-24c974d5e64d")
+			(uuid "9060eac8-fd0a-59ba-abe9-cc1aadfd1748")
 		)
 		(pin "2"
-			(uuid "fb3f85bc-f5b6-4146-8148-893e7d291a03")
+			(uuid "ac2bf9a1-61ca-5a57-b0f9-f55456971b70")
 		)
 		(pin "3"
-			(uuid "90c76897-90ad-4d6d-a22b-5b73eae9c045")
+			(uuid "cc04317b-50e5-52b2-a3a3-6d439b71f077")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "Q1")
 					(unit 1)
 				)
@@ -6187,68 +5518,69 @@
 	)
 	(wire
 		(pts
-			(xy 101.60 111.76)
-			(xy 99.06 111.76)
+			(xy 40.64 127.00)
+			(xy 49.53 127.00)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3e8beb9c-d42b-4b21-8306-218e1b90310b")
-	)
-	(label "Q1_GATE"
-		(at 99.06 111.76 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4eca6dc2-d772-4e50-a00f-f6361dd59aae")
+		(uuid "8e7ec955-a9c4-45cf-87d9-4e04d6a45672")
 	)
 	(wire
 		(pts
-			(xy 109.22 106.68)
-			(xy 109.22 104.14)
+			(xy 57.15 127.00)
+			(xy 60.96 127.00)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d7c44f8a-695a-434f-89ba-0a0cce8f79b2")
+		(uuid "6a237a52-d9aa-41be-af2a-a1ceb93dd9eb")
 	)
-	(label "SIREN_N"
-		(at 109.22 104.14 90)
+	(wire
+		(pts
+			(xy 60.96 127.00)
+			(xy 66.04 127.00)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ef5e623-a78f-4003-a4b6-e97512f0c039")
+	)
+	(label "Q1_GATE"
+		(at 60.96 127.00 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "82681de2-fecb-41a7-acb3-a27979a5cada")
+		(uuid "c2816a27-e6dc-4e95-a643-9a880ddb1ffe")
 	)
 	(wire
 		(pts
-			(xy 109.22 116.84)
-			(xy 109.22 119.38)
+			(xy 60.96 127.00)
+			(xy 60.96 130.81)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "91689984-cca6-4a09-9cd4-e437c4eb42ff")
+		(uuid "e0a24f7c-b2d3-4395-821f-ede312c783b9")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22000000000001 119.38000000000001 0)
+		(at 60.96 138.43 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "fc0699f7-6bf3-4830-95f2-ddd234c6d3e4")
-		(property "Reference" "#PWR16"
-			(at 109.22 119.38 0)
+		(uuid "4a44257f-95d9-5830-b042-469564ae23be")
+		(property "Reference" "#PWR10"
+			(at 60.96 138.43 0)
 			(hide yes)
 			(effects
 				(font
@@ -6258,7 +5590,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 124.46 0)
+			(at 60.96 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6266,7 +5598,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22000000000001 119.38000000000001 0)
+			(at 60.96 138.43 0)
 			(hide yes)
 			(effects
 				(font
@@ -6275,7 +5607,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22000000000001 119.38000000000001 0)
+			(at 60.96 138.43 0)
 			(hide yes)
 			(effects
 				(font
@@ -6284,7 +5616,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 109.22000000000001 119.38000000000001 0)
+			(at 60.96 138.43 0)
 			(hide yes)
 			(effects
 				(font
@@ -6293,240 +5625,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "63fd0cc3-aff5-47a2-9226-13afc2b91aa3")
+			(uuid "a102f851-2df1-5c2d-8477-0b3f542040f6")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR16")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR10")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 129.54 109.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "53f0dd31-d73e-4858-9f7a-7872e72c58e3")
-		(property "Reference" "R2"
-			(at 132.08 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "220"
-			(at 132.08 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 129.54 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Gate resistor"
-			(at 129.54 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bd25ea83-9105-4948-b0ed-fe4e086ba46f")
-		)
-		(pin "2"
-			(uuid "e11ec5b3-ad92-416f-9ea5-f782d6b092f1")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 129.54 105.41)
-			(xy 129.54 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39227c6b-6468-400c-a921-a021c59a20e2")
-	)
-	(label "SIREN_CTL"
-		(at 129.54 102.87 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "90b97285-72dc-4f45-9c51-c23b38a50905")
-	)
-	(wire
-		(pts
-			(xy 129.54 113.03)
-			(xy 129.54 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8b82a83-7146-4ebe-b7c3-26089f873cae")
-	)
-	(label "Q1_GATE"
-		(at 129.54 115.57 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f4f2691a-0653-42d5-9e06-b841ea553c09")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 142.24 109.22 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e66f95d2-b040-4657-bb18-c76f7e4fb123")
-		(property "Reference" "R3"
-			(at 144.78 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 144.78 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 142.24 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Gate pull-down"
-			(at 142.24 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "143d831b-6b3f-4144-8fe7-59cd04850805")
-		)
-		(pin "2"
-			(uuid "be64f9eb-f94e-499b-bdad-39f4f39162b3")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 142.24 105.41)
-			(xy 142.24 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d196b18-36d1-4fcb-baad-109888770768")
-	)
-	(label "Q1_GATE"
-		(at 142.24 102.87 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "51f90515-58eb-4fd8-9b13-b23dc106913c")
-	)
-	(wire
-		(pts
-			(xy 142.24 113.03)
-			(xy 142.24 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "951849ca-5566-4536-b2d2-c1ff56f27dd3")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 142.24 115.57000000000001 0)
+		(at 73.66 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "eab3e83d-05cd-45b4-ba2a-87a96cb2cb32")
-		(property "Reference" "#PWR17"
-			(at 142.24 115.57 0)
+		(uuid "fcb30806-922c-5b55-af03-0075e81bc701")
+		(property "Reference" "#PWR11"
+			(at 73.66 132.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -6536,7 +5656,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 142.24 120.65 0)
+			(at 73.66 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6544,7 +5664,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 115.57000000000001 0)
+			(at 73.66 132.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -6553,7 +5673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 115.57000000000001 0)
+			(at 73.66 132.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -6562,7 +5682,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 142.24 115.57000000000001 0)
+			(at 73.66 132.08 0)
 			(hide yes)
 			(effects
 				(font
@@ -6571,40 +5691,100 @@
 			)
 		)
 		(pin "1"
-			(uuid "c48a265c-2142-4b12-9e63-3478da4abeee")
+			(uuid "82d263e6-e865-531f-a670-b6253688d6bd")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR17")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR11")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "STATUS LIGHT DRIVER"
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x03")
+		(at 111.76 104.14 0)
+		(unit 1)
 		(exclude_from_sim no)
-		(at 25.4 139.7 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4faca703-648e-5cc1-bb7d-d0c841c83eec")
+		(property "Reference" "J3"
+			(at 116.84 101.60 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
-			(justify left bottom)
 		)
-		(uuid "d83dc4b5-0e46-497d-85c3-b9da83edacd0")
+		(property "Value" "ARM SW"
+			(at 116.84 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+			(at 111.76 104.14 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 104.14 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Screw terminal: panel ARM switch (3 = lamp ground)"
+			(at 111.76 104.14 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "202a0db7-610f-5d5f-b6cc-ba6643f0e655")
+		)
+		(pin "2"
+			(uuid "816482d4-82f6-58ad-8c5e-62ca4042061a")
+		)
+		(pin "3"
+			(uuid "5682c42f-85f3-503f-895b-69da56d7c303")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 40.64 152.4 0)
+		(at 111.76 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "de3a3993-29c9-4e47-b92a-d3e46a8979e2")
-		(property "Reference" "J5"
-			(at 43.18 151.13 0)
+		(uuid "e60a73d8-4968-5998-a525-6e1e589f6dfc")
+		(property "Reference" "J4"
+			(at 116.84 114.30 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6612,8 +5792,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STATUS LIGHT"
-			(at 43.18 153.67 0)
+		(property "Value" "SIREN"
+			(at 116.84 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6622,7 +5802,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 40.64 152.4 0)
+			(at 111.76 114.3 0)
 			(hide yes)
 			(effects
 				(font
@@ -6631,7 +5811,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 152.4 0)
+			(at 111.76 114.3 0)
 			(hide yes)
 			(effects
 				(font
@@ -6639,8 +5819,8 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: 12 V status light (1 = +, 2 = -)"
-			(at 40.64 152.4 0)
+		(property "Description" "Screw terminal: 12 V siren (1 = +, 2 = -)"
+			(at 111.76 114.3 0)
 			(hide yes)
 			(effects
 				(font
@@ -6649,15 +5829,82 @@
 			)
 		)
 		(pin "1"
-			(uuid "98eab81a-e46f-4757-bb50-5ec13ca710c0")
+			(uuid "a0baddd6-bf60-5eab-94c5-8989c5669fd5")
 		)
 		(pin "2"
-			(uuid "b1e3d5e3-49b4-4702-a34b-eb344b1d7c79")
+			(uuid "a6591c65-4233-5cfe-85b9-8d2f28cb86f2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J5")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N5819")
+		(at 86.36 113.03 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "48e0c0bc-9666-537b-a440-ab53304b835a")
+		(property "Reference" "D3"
+			(at 81.28 110.49 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N5819"
+			(at 81.28 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+			(at 86.36 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Clamp diode across the siren"
+			(at 86.36 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "858b3bbd-ebea-5fa1-8c66-000202eee25e")
+		)
+		(pin "2"
+			(uuid "e4f58d6d-a490-5bb2-bc53-5e2bb9374a3c")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -6665,26 +5912,134 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 152.40)
-			(xy 27.94 152.40)
+			(xy 86.36 109.22)
+			(xy 96.52 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42998911-e48b-4587-8bf6-7a33e0ea61f0")
+		(uuid "7bf0811e-54d8-4fb4-9592-03de19b15db9")
+	)
+	(wire
+		(pts
+			(xy 96.52 109.22)
+			(xy 96.52 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c367883a-4501-4441-9fa2-d86ea86689bc")
+	)
+	(wire
+		(pts
+			(xy 96.52 104.14)
+			(xy 106.68 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72d7769d-49da-4061-bd02-21ac9ce91737")
+	)
+	(wire
+		(pts
+			(xy 96.52 109.22)
+			(xy 96.52 114.30)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "770dd898-39df-49a1-b6f0-4bb566915171")
+	)
+	(wire
+		(pts
+			(xy 96.52 114.30)
+			(xy 106.68 114.30)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e8a5169-77f5-40ef-959e-3707f0d7e568")
+	)
+	(label "SIREN_P"
+		(at 88.90 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "902ed42c-2d0a-47cf-8b73-742efeda9702")
+	)
+	(wire
+		(pts
+			(xy 73.66 121.92)
+			(xy 73.66 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fedc61b-3dea-42c0-abf8-f59d8a0f2df5")
+	)
+	(wire
+		(pts
+			(xy 73.66 116.84)
+			(xy 86.36 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f2c48b8-5be6-4bbe-bd2b-d6eb68dc7430")
+	)
+	(wire
+		(pts
+			(xy 86.36 116.84)
+			(xy 106.68 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3ea1c9d-54a6-4d82-bacc-a8d0aa56beb2")
+	)
+	(label "SIREN_N"
+		(at 73.66 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d3f84621-8892-42d6-8336-42065df6235a")
+	)
+	(wire
+		(pts
+			(xy 106.68 101.60)
+			(xy 101.60 101.60)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a030c4d3-e57b-47b8-8a94-1a1479b6b718")
 	)
 	(symbol
 		(lib_id "power:+12V")
-		(at 27.94 152.4 90)
+		(at 101.6 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "66d030ed-1c8d-4cc9-b241-aaf42a8ef0a8")
-		(property "Reference" "#PWR18"
-			(at 27.94 152.40 0)
+		(uuid "6d8aa3f4-4f95-564a-8e14-19bfd9e6f2ae")
+		(property "Reference" "#PWR12"
+			(at 101.60 101.60 0)
 			(hide yes)
 			(effects
 				(font
@@ -6694,16 +6049,15 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 22.34 152.40 90)
+			(at 101.60 97.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 27.94 152.4 0)
+			(at 101.6 101.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -6712,7 +6066,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 152.4 0)
+			(at 101.6 101.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -6721,7 +6075,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 27.94 152.4 0)
+			(at 101.6 101.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -6730,12 +6084,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "10fd61f8-0179-4a7e-9112-a66b6b5ccedd")
+			(uuid "2883d38a-ef63-5140-9825-d8ee6d141c85")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR18")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR12")
 					(unit 1)
 				)
 			)
@@ -6743,119 +6097,26 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 154.94)
-			(xy 33.02 154.94)
+			(xy 106.68 106.68)
+			(xy 101.60 106.68)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "af7d63a0-47c0-40f3-9662-6edcb70d5b3d")
-	)
-	(label "LIGHT_N"
-		(at 33.02 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "122a0b9a-fc40-4707-9007-ad913d8149bb")
-	)
-	(symbol
-		(lib_id "Transistor_FET:2N7000")
-		(at 106.68 157.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0d88951a-fe7d-4c31-834c-6b7d1654df63")
-		(property "Reference" "Q2"
-			(at 111.76 156.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "2N7000"
-			(at 111.76 158.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
-			(at 106.68 157.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 157.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 106.68 157.48 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cdd8a2a7-46fc-463d-894b-6e47e5517987")
-		)
-		(pin "2"
-			(uuid "a925c3de-de63-437e-a0d2-ebe3ae5f69b3")
-		)
-		(pin "3"
-			(uuid "f46b3f50-344e-48da-aa9a-f84fe60c564c")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "Q2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 109.22 162.56)
-			(xy 109.22 165.10)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1547df44-6f0d-442c-997b-e51f5d131ed2")
+		(uuid "cba2cbe6-cf5b-4fbf-8338-845281ae1b43")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22000000000001 165.1 0)
+		(at 101.6 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "66ff93ad-6297-45ba-953c-63ef721a6044")
-		(property "Reference" "#PWR19"
-			(at 109.22 165.10 0)
+		(uuid "b2164082-baef-57de-a70c-4ddd27dbb87f")
+		(property "Reference" "#PWR13"
+			(at 101.60 106.68 0)
 			(hide yes)
 			(effects
 				(font
@@ -6865,7 +6126,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 170.18 0)
+			(at 101.60 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6873,7 +6134,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22000000000001 165.1 0)
+			(at 101.6 106.68 0)
 			(hide yes)
 			(effects
 				(font
@@ -6882,7 +6143,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22000000000001 165.1 0)
+			(at 101.6 106.68 0)
 			(hide yes)
 			(effects
 				(font
@@ -6891,7 +6152,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 109.22000000000001 165.1 0)
+			(at 101.6 106.68 0)
 			(hide yes)
 			(effects
 				(font
@@ -6900,88 +6161,77 @@
 			)
 		)
 		(pin "1"
-			(uuid "d693e0e8-98d6-4f71-b43c-2c6ab5f7c61e")
+			(uuid "b27649fc-9498-55bb-9c0e-290345a6226d")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR19")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR13")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 101.60 157.48)
-			(xy 99.06 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "868a28d7-bd57-4f53-941f-a02dbeaadbd6")
-	)
-	(label "Q2_GATE"
-		(at 99.06 157.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "98e58955-263f-4767-9386-a39d42cf9ac9")
-	)
-	(wire
-		(pts
-			(xy 109.22 152.40)
-			(xy 109.22 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a888adeb-91ef-4ae3-91a0-5dca591e3039")
-	)
-	(label "LIGHT_N"
-		(at 109.22 149.86 90)
+	(text "Panel ARM switch on J3:\n1 supply, 2 load (siren +),\n3 lamp ground"
+		(exclude_from_sim no)
+		(at 127.0 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "335853a7-174e-44d0-9aeb-f5393ddd014d")
+		(uuid "41c8eabd-1340-4566-808a-bfe3989b9aeb")
+	)
+	(text "STATUS LIGHT DRIVER"
+		(exclude_from_sim no)
+		(at 25.4 147.32 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a562188-ebc0-4e2e-bce6-242452616ae4")
+	)
+	(label "LIGHT_CTL"
+		(at 40.64 167.64 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1766a19d-1252-4f5c-972d-0bbdbc65f5c9")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 129.54 154.94 0)
+		(at 53.34 167.64 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2fc1d0a0-8d51-476a-b51b-6aa1cd83d69f")
+		(uuid "7bc24623-9ec3-52bf-af7a-4f91ff8ceca0")
 		(property "Reference" "R4"
-			(at 132.08 153.67 0)
+			(at 53.34 165.10 270)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "220"
-			(at 132.08 156.21 0)
+			(at 53.34 170.82 270)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 129.54 154.94 0)
+			(at 53.34 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -6990,7 +6240,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 154.94 0)
+			(at 53.34 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -6999,7 +6249,7 @@
 			)
 		)
 		(property "Description" "Gate resistor"
-			(at 129.54 154.94 0)
+			(at 53.34 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -7008,73 +6258,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "0715f882-96bb-46eb-861e-eaac6533421d")
+			(uuid "d1e851c1-50d6-54dd-946e-c3a2d39a12cb")
 		)
 		(pin "2"
-			(uuid "7f64544a-0039-4790-9d5b-c454844d8a26")
+			(uuid "e5b75e69-db09-5766-9479-5b14ec624166")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "R4")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 129.54 151.13)
-			(xy 129.54 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d57c7ea8-3afc-405b-a1fb-0f915d49b05c")
-	)
-	(label "LIGHT_CTL"
-		(at 129.54 148.59 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c48aef0-50dc-4982-8714-b3cf4e0984e7")
-	)
-	(wire
-		(pts
-			(xy 129.54 158.75)
-			(xy 129.54 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1cbbd615-67b7-4cbb-81ba-304d36d1f694")
-	)
-	(label "Q2_GATE"
-		(at 129.54 161.29 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9abac550-2d8b-48c6-b4c3-ff0ad06d6899")
-	)
 	(symbol
 		(lib_id "Device:R")
-		(at 142.24 154.94 0)
+		(at 60.96 175.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8a7feae3-a816-4479-b9e1-14ab7e9ab74b")
+		(uuid "e61c9a37-d50c-5b0e-8a98-fe48e09717e3")
 		(property "Reference" "R5"
-			(at 144.78 153.67 0)
+			(at 63.50 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7083,7 +6291,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 144.78 156.21 0)
+			(at 63.50 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7092,7 +6300,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 142.24 154.94 0)
+			(at 60.96 175.26 0)
 			(hide yes)
 			(effects
 				(font
@@ -7101,7 +6309,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 154.94 0)
+			(at 60.96 175.26 0)
 			(hide yes)
 			(effects
 				(font
@@ -7110,7 +6318,7 @@
 			)
 		)
 		(property "Description" "Gate pull-down"
-			(at 142.24 154.94 0)
+			(at 60.96 175.26 0)
 			(hide yes)
 			(effects
 				(font
@@ -7119,141 +6327,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6c60119-4bb5-424c-8095-c0a86f01f2a3")
+			(uuid "3ff2ac84-0fdd-5a12-ac18-807804d98e70")
 		)
 		(pin "2"
-			(uuid "2bc003aa-9562-4341-b0a8-f5b4344b2a43")
+			(uuid "9e33b402-5c6c-5c48-8740-958e5ecd919a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "R5")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 142.24 151.13)
-			(xy 142.24 148.59)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5c8b6706-2e78-476e-9dfc-49765e9575ab")
-	)
-	(label "Q2_GATE"
-		(at 142.24 148.59 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a0b5ec50-7bfe-45c3-ae96-cee54f887b84")
-	)
-	(wire
-		(pts
-			(xy 142.24 158.75)
-			(xy 142.24 161.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f75913f-26a7-41f4-8283-45c6e51bbe28")
-	)
 	(symbol
-		(lib_id "power:GND")
-		(at 142.24 161.29 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "60503eac-2ce8-41ff-9fe0-a2325d0341f3")
-		(property "Reference" "#PWR20"
-			(at 142.24 161.29 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 142.24 166.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 161.29 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 161.29 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 142.24 161.29 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ee52e5d1-e3e7-4840-b3c9-a8c6e2a3ba1f")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "FLOAT SENSOR INPUT  (10k EOL resistor is inside the probe plug)"
-		(exclude_from_sim no)
-		(at 25.4 182.88 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "2521f4ac-09a7-4bbe-9884-6ce1c2bdd20f")
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 40.64 198.12 0)
+		(lib_id "Transistor_FET:2N7000")
+		(at 71.12 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f2069d5e-e4e9-494c-885f-2d82d2084944")
-		(property "Reference" "J6"
-			(at 43.18 196.85 0)
+		(uuid "29509050-1193-5aff-84c6-98ad3a929306")
+		(property "Reference" "Q2"
+			(at 76.20 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7261,8 +6359,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "FLOAT"
-			(at 43.18 199.39 0)
+		(property "Value" "2N7000"
+			(at 76.20 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7270,8 +6368,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 40.64 198.12 0)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline_Wide"
+			(at 71.12 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -7280,1404 +6378,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Screw terminal: float connector (1 = Pin 1 signal, 2 = Pin 2 ground)"
-			(at 40.64 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e43d51e-d245-464a-a648-eca604ce80da")
-		)
-		(pin "2"
-			(uuid "0764f895-1a11-4040-a000-0f0234b7e375")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 35.56 198.12)
-			(xy 33.02 198.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1007e4fd-f470-4aa8-ba5a-49f8e23e29d1")
-	)
-	(label "FLOAT"
-		(at 33.02 198.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "47a1b805-20ef-4b38-977d-4b803a742165")
-	)
-	(wire
-		(pts
-			(xy 35.56 200.66)
-			(xy 27.94 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "490e3797-04cd-40b0-9840-f2db31d478d5")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 27.94 200.66 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "f190510b-fc6b-49cf-aae7-bf2a497768f9")
-		(property "Reference" "#PWR21"
-			(at 27.94 200.66 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 22.34 200.66 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 27.94 200.66 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 27.94 200.66 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 27.94 200.66 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25170d0b-171a-45eb-9865-3c6c40c96e30")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR21")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 68.58 198.12 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e220a4ff-ceeb-4db0-b976-0a6439188dcc")
-		(property "Reference" "R1"
-			(at 71.12 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 71.12 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 68.58 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "EOL pull-up"
-			(at 68.58 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "536cef19-e9dc-485e-82bf-db972ce20850")
-		)
-		(pin "2"
-			(uuid "da6768c1-2a35-4b9a-874c-b53f62e0d800")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 68.58 194.31)
-			(xy 68.58 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6e68e72-d31a-4f4d-b020-100b3d33f9f4")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 68.58 191.77 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "eb476c9d-b188-44db-98a2-df08052e2eed")
-		(property "Reference" "#PWR22"
-			(at 68.58 191.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 68.58 187.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 68.58 191.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 68.58 191.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 68.58 191.77 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b51e1050-d4b2-4eae-95fe-e945190cebd0")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 68.58 201.93)
-			(xy 68.58 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46e41555-a11e-41f4-8406-6badbb775af7")
-	)
-	(label "FLOAT"
-		(at 68.58 204.47 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "919c0a27-dd9f-480c-aecf-3d3578a0427f")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 83.82 198.12 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "9cab7c09-1398-4c45-9be0-aea6b5e70504")
-		(property "Reference" "C4"
-			(at 86.36 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 86.36 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 83.82 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "60 Hz noise filter"
-			(at 83.82 198.12 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9510b13a-55f0-42fa-802b-f64ff2b461aa")
-		)
-		(pin "2"
-			(uuid "7467ba9a-3eaa-4b40-93e2-47bb9b0bbc60")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 83.82 194.31)
-			(xy 83.82 191.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fae903a4-0dc9-4da1-8cdd-fdb7ffbf6fec")
-	)
-	(label "FLOAT"
-		(at 83.82 191.77 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "004f951f-de2d-465b-857f-4dc1f42ff72c")
-	)
-	(wire
-		(pts
-			(xy 83.82 201.93)
-			(xy 83.82 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a3f87e02-0b86-4601-9728-0274120ac64f")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 83.82 204.47 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "5c4cfc66-251d-4db4-860f-06b3c3049d70")
-		(property "Reference" "#PWR23"
-			(at 83.82 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 83.82 209.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 83.82 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 83.82 204.47 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "58e0922f-04c1-4324-b2c7-d2d18ebd252e")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR23")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "ARDUINO NANO  (socketed on two 1x15 female headers)"
-		(exclude_from_sim no)
-		(at 182.88 88.9 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "673fe2cf-9479-44f8-a1dd-cc28350c4102")
-	)
-	(symbol
-		(lib_id "MCU_Module:Arduino_Nano_v3.x")
-		(at 210.82 137.16 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c5c0eb9e-baa5-4775-81ad-cd4f9574f302")
-		(property "Reference" "A1"
-			(at 226.06 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Arduino Nano"
-			(at 226.06 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Module:Arduino_Nano"
-			(at 210.82 137.16 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 137.16 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Arduino Nano (A000005), socketed"
-			(at 210.82 137.16 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a56ffc6c-df8a-4b78-a0f4-9ff771ea36c7")
-		)
-		(pin "2"
-			(uuid "eb8d6af0-7fa2-49e7-92b7-9171f72b4125")
-		)
-		(pin "3"
-			(uuid "93f22f24-2a0a-48e2-b29c-12c0a92a8cc3")
-		)
-		(pin "4"
-			(uuid "543da37b-e103-4dcd-9de7-ad640d2f7c91")
-		)
-		(pin "5"
-			(uuid "8fd3e4c5-f372-47a3-9695-f13bf348fb8f")
-		)
-		(pin "6"
-			(uuid "e3a7b518-1dbe-4038-8a16-deab7c8445f1")
-		)
-		(pin "7"
-			(uuid "3e7a7290-a1c8-44d3-8195-ab2b305419d3")
-		)
-		(pin "8"
-			(uuid "2fc430fc-5fe9-4e90-8ab1-4d8f8ec2004f")
-		)
-		(pin "9"
-			(uuid "b8a0fbf7-404f-4fd4-a23b-1b337caa26d7")
-		)
-		(pin "10"
-			(uuid "bce56f3b-77a5-41b0-93f7-fa6073706a7f")
-		)
-		(pin "11"
-			(uuid "b3e5a81f-2507-4557-a4f2-cbad5f84db10")
-		)
-		(pin "12"
-			(uuid "d6362a85-3a4e-4826-909e-605ae9dcc294")
-		)
-		(pin "13"
-			(uuid "570093a3-8844-49e1-ac4d-0c17a68e1acd")
-		)
-		(pin "14"
-			(uuid "c8aef910-face-4200-acf1-0740cd3139bd")
-		)
-		(pin "15"
-			(uuid "93cecca8-1fdd-4955-b620-28315e54d7ba")
-		)
-		(pin "16"
-			(uuid "3d6f163c-64f9-42c7-9657-36a2e88829f2")
-		)
-		(pin "17"
-			(uuid "2d42fc9b-5444-4537-b19f-6732dbc1c2b4")
-		)
-		(pin "18"
-			(uuid "afc7eb1d-1b94-4841-bdf5-df66ea8c0eb8")
-		)
-		(pin "19"
-			(uuid "07940925-dc11-4bd9-98c8-1bee47ed9c9e")
-		)
-		(pin "20"
-			(uuid "3f49b804-5a94-49bf-8c9d-783d55463a8e")
-		)
-		(pin "21"
-			(uuid "d3c3ac8f-3ebd-4667-b4d9-4cf8c8833de9")
-		)
-		(pin "22"
-			(uuid "7b269062-4707-4a22-bcdf-a73bfc2c816f")
-		)
-		(pin "23"
-			(uuid "8fa2d7df-4308-4ba4-9c94-c77ca5991221")
-		)
-		(pin "24"
-			(uuid "bd19b275-1d05-48ce-b727-36d2b861e79f")
-		)
-		(pin "25"
-			(uuid "4c8a0c83-e56c-44c6-8204-d2377309baec")
-		)
-		(pin "26"
-			(uuid "7ae62471-5f71-4647-9f9f-0e91e9856d90")
-		)
-		(pin "27"
-			(uuid "adae0702-6080-459c-b4bb-277dcd37d0b7")
-		)
-		(pin "28"
-			(uuid "cc621053-44a9-4d3a-bf27-b7993f3e63d6")
-		)
-		(pin "29"
-			(uuid "3ea3c332-fd7e-4f63-bc0d-4763fd997f0c")
-		)
-		(pin "30"
-			(uuid "475ba8c7-59a0-4412-a8b6-ea068a2a7e1a")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "A1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 198.12 124.46)
-		(uuid "4a342900-fb73-4534-8c33-90c27f09317c")
-	)
-	(no_connect
-		(at 198.12 121.92)
-		(uuid "d6be36a1-3327-4a9d-a020-ac78b9682dc0")
-	)
-	(no_connect
-		(at 223.52 124.46)
-		(uuid "6f317874-1ba1-4368-970e-da0b115ed4c6")
-	)
-	(wire
-		(pts
-			(xy 210.82 162.56)
-			(xy 210.82 165.10)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80fde99d-878a-49d2-a360-b66f37d7f47b")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 210.82 165.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "db1d282e-6a69-470f-bc76-d452195a5097")
-		(property "Reference" "#PWR24"
-			(at 210.82 165.10 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 210.82 170.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 210.82 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c8bb3bb6-3030-4329-86bd-046bf34e1fbd")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR24")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 198.12 127.00)
-		(uuid "a5a085da-4c9c-4e5d-9989-bcc613c4d0c6")
-	)
-	(wire
-		(pts
-			(xy 198.12 129.54)
-			(xy 195.58 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44724b70-4cec-4566-8711-ba329a5349ed")
-	)
-	(label "SIREN_CTL"
-		(at 195.58 129.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bb32a533-9041-4154-b7e6-9c7d196fb5c2")
-	)
-	(wire
-		(pts
-			(xy 198.12 132.08)
-			(xy 195.58 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aafff05b-cced-4a16-83e7-f82162a561df")
-	)
-	(label "BUTTON"
-		(at 195.58 132.08 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0893911d-a0c7-4d57-8b45-d06a7bb5bb69")
-	)
-	(wire
-		(pts
-			(xy 198.12 134.62)
-			(xy 195.58 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "082a1582-c556-49cf-b8ed-5eb52d398c51")
-	)
-	(label "LIGHT_CTL"
-		(at 195.58 134.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bf40daca-8fb0-40d2-a372-fd664bebf8d0")
-	)
-	(no_connect
-		(at 198.12 137.16)
-		(uuid "eab5d268-9d7a-40d3-95ba-a77a87eb28f1")
-	)
-	(no_connect
-		(at 198.12 139.70)
-		(uuid "dcff2fec-fcb4-4f75-81c4-313d01cf6d53")
-	)
-	(no_connect
-		(at 198.12 142.24)
-		(uuid "6171f7c0-7821-45b2-8019-8396030209b9")
-	)
-	(no_connect
-		(at 198.12 144.78)
-		(uuid "e67fa00d-ca9c-490e-ae3d-435966f39bee")
-	)
-	(wire
-		(pts
-			(xy 198.12 147.32)
-			(xy 195.58 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f0005c1-93fb-4bea-832b-6df8011524b3")
-	)
-	(label "RTD_CS"
-		(at 195.58 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e7343447-beed-4c34-8baf-2e4a8008d7a2")
-	)
-	(wire
-		(pts
-			(xy 198.12 149.86)
-			(xy 195.58 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aceb72a7-507b-42b8-8268-c8199068f53d")
-	)
-	(label "MOSI"
-		(at 195.58 149.86 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8611da26-ca4f-477e-80c7-4bc66552800b")
-	)
-	(wire
-		(pts
-			(xy 198.12 152.40)
-			(xy 195.58 152.40)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a9989de-f3a2-4465-b6ec-7667d04b5fb8")
-	)
-	(label "MISO"
-		(at 195.58 152.40 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b1253cb2-9327-4c17-9d35-b22de7dc7e65")
-	)
-	(wire
-		(pts
-			(xy 198.12 154.94)
-			(xy 195.58 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3f146f9-aa9f-4cf9-9ab6-0c7429f9352d")
-	)
-	(label "SCK"
-		(at 195.58 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "68938798-8388-48cb-8e5c-ea821c557716")
-	)
-	(no_connect
-		(at 213.36 111.76)
-		(uuid "8a573fd8-3c82-4f24-b6bd-ceb46151d05e")
-	)
-	(no_connect
-		(at 223.52 132.08)
-		(uuid "7f9394b8-0f3c-44fc-8213-38e113b7ff60")
-	)
-	(wire
-		(pts
-			(xy 223.52 137.16)
-			(xy 226.06 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5aae5614-73aa-409b-8c48-1c9f9ed56562")
-	)
-	(label "FLOAT"
-		(at 226.06 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bd7d4821-3d5a-448e-b3e2-097043f08313")
-	)
-	(no_connect
-		(at 223.52 139.70)
-		(uuid "2bd21c9d-82f4-418e-861e-297f2f9cb2c3")
-	)
-	(no_connect
-		(at 223.52 142.24)
-		(uuid "50f365e2-ae87-4165-bce6-295b16e6ae5d")
-	)
-	(no_connect
-		(at 223.52 144.78)
-		(uuid "c3367061-7a90-4e8f-b259-7c983c8e334b")
-	)
-	(wire
-		(pts
-			(xy 223.52 147.32)
-			(xy 226.06 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b86f4f3b-947e-4a7a-8317-10873016c180")
-	)
-	(label "SDA"
-		(at 226.06 147.32 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bc49c92f-b597-4967-9ae7-aa01dbb2e7df")
-	)
-	(wire
-		(pts
-			(xy 223.52 149.86)
-			(xy 226.06 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3d96bc7-ad8e-4ea2-b7eb-fd460e045bfc")
-	)
-	(label "SCL"
-		(at 226.06 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0fb0aeaf-ee77-4c69-b124-3fa9024a4452")
-	)
-	(no_connect
-		(at 223.52 152.40)
-		(uuid "e320133b-6b25-4a51-a801-4917498de182")
-	)
-	(no_connect
-		(at 223.52 154.94)
-		(uuid "53c6c31d-37a4-42d6-9776-2361b1ffcd36")
-	)
-	(wire
-		(pts
-			(xy 215.90 111.76)
-			(xy 215.90 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77cfb2de-f2b7-4f1a-b08f-3bf751a39712")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 215.9 109.21999999999998 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "4d42fae4-6bfa-43e2-8bc6-5697d594a70e")
-		(property "Reference" "#PWR25"
-			(at 215.90 109.22 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 215.90 104.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 215.9 109.21999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 215.9 109.21999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 215.9 109.21999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e7ea9ecc-9fb4-4705-8370-3d9d4693beba")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 223.52 121.92)
-			(xy 226.06 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "956b9a84-d32d-4aa6-adb5-c51adb94eb3b")
-	)
-	(label "RESET"
-		(at 226.06 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d92071ed-6b2a-4a02-bfae-749c39fa509b")
-	)
-	(wire
-		(pts
-			(xy 213.36 162.56)
-			(xy 213.36 165.10)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f26040e-8bbc-4220-9eae-28ddbc3935c1")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 213.35999999999999 165.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "1792fa76-b75b-4e8c-bcd0-f805314a349a")
-		(property "Reference" "#PWR26"
-			(at 213.36 165.10 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 213.36 170.18 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 213.35999999999999 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.35999999999999 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 213.35999999999999 165.1 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3b4838a8-595a-4a97-a3e8-8c8c9ed75608")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 208.28 111.76)
-		(uuid "7c4143ec-b4ce-44a0-9368-32e7bd8e3a63")
-	)
-	(text "VIN is not used: the Nano runs from +5V on its 5V pin."
-		(exclude_from_sim no)
-		(at 190.5 177.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ae7325e4-c1ec-456e-ae64-a9e827390a3a")
-	)
-	(text "RESET BUTTON  (the Nano has its own 10k pull-up on RESET)"
-		(exclude_from_sim no)
-		(at 182.88 190.5 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "f76e2cfa-b38d-4460-bf83-2b0e6e7152f3")
-	)
-	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 203.2 203.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c7e06e0c-e849-4779-92ec-2bd5677911d4")
-		(property "Reference" "J9"
-			(at 205.74 201.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "RESET"
-			(at 205.74 204.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 203.2 203.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 203.2 203.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Screw terminal: momentary panel reset button"
-			(at 203.2 203.2 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a4335ca0-9fe8-4149-ae0a-acf794befaf5")
-		)
-		(pin "2"
-			(uuid "28212dd4-3fb3-463a-92d0-28154a9737df")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 198.12 203.20)
-			(xy 195.58 203.20)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6395aaac-da2a-41fd-a979-19e4c76966ae")
-	)
-	(label "RESET"
-		(at 195.58 203.20 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b158d435-2e40-4f81-be9d-2ddb27abc4cc")
-	)
-	(wire
-		(pts
-			(xy 198.12 205.74)
-			(xy 190.50 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acfa4756-5553-4ef2-977c-81975f44914b")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 190.49999999999997 205.73999999999998 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "de7fc55f-857c-4906-8149-dd2c3afeca89")
-		(property "Reference" "#PWR27"
-			(at 190.50 205.74 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 184.90 205.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 190.49999999999997 205.73999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.49999999999997 205.73999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 190.49999999999997 205.73999999999998 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e8f47804-e5f6-434e-86e0-1c8a72552a32")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "TEMPERATURE READOUT (OPTIONAL)"
-		(exclude_from_sim no)
-		(at 287.02 88.9 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "fa82357b-7123-4beb-a2c7-4a7c342d40b1")
-	)
-	(symbol
-		(lib_id "Stuck_Sparge:Adafruit_MAX31865_Breakout")
-		(at 322.58 111.76 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5150140e-56b0-4641-b53c-08a6e679c9a6")
-		(property "Reference" "A2"
-			(at 314.96 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Adafruit MAX31865 (3328)"
-			(at 314.96 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Stuck_Sparge:Adafruit_MAX31865_Breakout"
-			(at 322.58 111.76 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 322.58 111.76 0)
+			(at 71.12 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -8686,7 +6387,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 322.58 111.76 0)
+			(at 71.12 167.64 0)
 			(hide yes)
 			(effects
 				(font
@@ -8695,33 +6396,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "5363fb82-8037-4156-be4c-95e991e4603e")
+			(uuid "6000a927-2ffa-50b2-9086-0bd9c66c4aae")
 		)
 		(pin "2"
-			(uuid "361d7d73-82fb-4fc8-a7a1-c694dc821d15")
+			(uuid "a1907231-687f-59ca-9fef-cb36fecc426e")
 		)
 		(pin "3"
-			(uuid "59632e28-1c7f-4eea-a775-e3552fb8ce21")
-		)
-		(pin "4"
-			(uuid "296cf73b-f537-4f30-a831-20a77f3082f5")
-		)
-		(pin "5"
-			(uuid "5626b932-0890-4a9e-8047-df1ffba0fd1b")
-		)
-		(pin "6"
-			(uuid "61bc9e25-492b-4750-86ed-b20e03ea0d3c")
-		)
-		(pin "7"
-			(uuid "577e964f-5b6e-4323-b4be-fb6a87032384")
-		)
-		(pin "8"
-			(uuid "f33ab55b-b64f-46de-9f95-6a9bb2d89f7b")
+			(uuid "e3de2278-a8c6-537c-8632-2fd7da78eeb8")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "A2")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -8729,438 +6415,69 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 102.87)
-			(xy 304.80 102.87)
+			(xy 40.64 167.64)
+			(xy 49.53 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f4a02a3d-c82c-411f-a01e-22191adaa21b")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 304.79999999999995 102.87 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "7d3e96b4-9ad1-457a-be73-a91d9f6664d2")
-		(property "Reference" "#PWR28"
-			(at 304.80 102.87 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 299.20 102.87 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 304.79999999999995 102.87 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.79999999999995 102.87 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 304.79999999999995 102.87 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e409436d-60e9-4d7f-b1e8-fb15933085e3")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR28")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "ced6dddc-f474-4212-b940-2ae0426f4e6e")
 	)
 	(wire
 		(pts
-			(xy 312.42 105.41)
-			(xy 304.80 105.41)
+			(xy 57.15 167.64)
+			(xy 60.96 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "24723926-7f85-454c-a561-ba4d7d857171")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 304.79999999999995 105.41000000000001 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "80c85b86-632d-4e89-9a89-ab82c51c692f")
-		(property "Reference" "#PWR29"
-			(at 304.80 105.41 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 299.20 105.41 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 304.79999999999995 105.41000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.79999999999995 105.41000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 304.79999999999995 105.41000000000001 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "97dc6bf7-2f85-4c34-a9c4-a064bc0107d2")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 312.42 107.95)
-		(uuid "0146aa69-73ec-4975-b2c8-b5248c893989")
+		(uuid "c1bc38de-d7fe-42dc-90ed-4787cf32a910")
 	)
 	(wire
 		(pts
-			(xy 312.42 110.49)
-			(xy 309.88 110.49)
+			(xy 60.96 167.64)
+			(xy 66.04 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ab2c833a-c0ac-475c-9c3a-a901467cd0cd")
+		(uuid "d6911657-b491-47a9-a073-2cef6bce6774")
 	)
-	(label "SCK"
-		(at 309.88 110.49 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5a850eac-d667-4748-8141-9ec72d10769b")
-	)
-	(wire
-		(pts
-			(xy 312.42 113.03)
-			(xy 309.88 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e896917-858d-4344-9d5c-e310d9d94cb6")
-	)
-	(label "MISO"
-		(at 309.88 113.03 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bebc5391-0222-401c-9664-3a9f55495acf")
-	)
-	(wire
-		(pts
-			(xy 312.42 115.57)
-			(xy 309.88 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f9ea031-5c8e-4815-abbe-ccc447f11bd3")
-	)
-	(label "MOSI"
-		(at 309.88 115.57 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "50103f72-1e99-49f9-b6db-75cb0195ed74")
-	)
-	(wire
-		(pts
-			(xy 312.42 118.11)
-			(xy 309.88 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69f0340f-2cc5-4db5-a1ea-def7245a539a")
-	)
-	(label "RTD_CS"
-		(at 309.88 118.11 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a960c288-af53-4b15-82ac-60fa7a85e5e9")
-	)
-	(no_connect
-		(at 312.42 120.65)
-		(uuid "e3e0ef01-1249-48a8-b7d4-da4325a080cb")
-	)
-	(text "The PT100 wires go to the breakout's own\nscrew terminals, not to this board.\nSet its jumpers for 3-wire."
-		(exclude_from_sim no)
-		(at 337.82 106.68 0)
+	(label "Q2_GATE"
+		(at 60.96 167.64 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9b6d407f-e759-4ff7-a0ea-b01c86129cba")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 322.58 147.32 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "880cb463-1fd5-4721-8450-3775b3178ebc")
-		(property "Reference" "J8"
-			(at 325.12 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DISPLAY"
-			(at 325.12 148.59 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-			(at 322.58 147.32 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 322.58 147.32 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "JST-XH 4-pin: HT16K33 7-segment backpack (1 = +, 2 = -, 3 = D/SDA, 4 = C/SCL)"
-			(at 322.58 147.32 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "32b709de-2a75-4c7d-8f6f-0ceb628091c7")
-		)
-		(pin "2"
-			(uuid "b016cdd3-52a3-4a5f-843e-3c5a500c1e2f")
-		)
-		(pin "3"
-			(uuid "249be6fb-8ccb-4d62-9775-37bb53de2d58")
-		)
-		(pin "4"
-			(uuid "2c5c9de5-72ff-4f2e-899d-4d6b2544b5ce")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J8")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "92694ee7-998c-453b-8dd1-a3dd57e00db7")
 	)
 	(wire
 		(pts
-			(xy 317.50 144.78)
-			(xy 309.88 144.78)
+			(xy 60.96 167.64)
+			(xy 60.96 171.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3df890e2-27ff-4f3f-8043-168ca6db5314")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 309.88 144.78 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "44becdd9-723c-4b86-ae6c-0a1c5db90912")
-		(property "Reference" "#PWR30"
-			(at 309.88 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "+5V"
-			(at 304.28 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 309.88 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 309.88 144.78 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "29d09b90-4759-4391-bbed-35e73d7b5ddf")
-		)
-		(instances
-			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 317.50 147.32)
-			(xy 309.88 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "234bd1d1-c2e3-44d1-9ac4-1266c066be07")
+		(uuid "7936c43b-fdc8-448b-8003-956205e9449c")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 309.88 147.32 270)
+		(at 60.96 179.07 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2c788135-cd9d-4fce-8744-04f5eaeced65")
-		(property "Reference" "#PWR31"
-			(at 309.88 147.32 0)
+		(uuid "dc9c5b45-2199-5bf7-95d2-d46ccae6b4c0")
+		(property "Reference" "#PWR14"
+			(at 60.96 179.07 0)
 			(hide yes)
 			(effects
 				(font
@@ -9170,16 +6487,15 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 304.28 147.32 90)
+			(at 60.96 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 309.88 147.32 0)
+			(at 60.96 179.07 0)
 			(hide yes)
 			(effects
 				(font
@@ -9188,7 +6504,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 147.32 0)
+			(at 60.96 179.07 0)
 			(hide yes)
 			(effects
 				(font
@@ -9197,7 +6513,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 309.88 147.32 0)
+			(at 60.96 179.07 0)
 			(hide yes)
 			(effects
 				(font
@@ -9206,70 +6522,29 @@
 			)
 		)
 		(pin "1"
-			(uuid "e50bb36b-8fcb-46e6-9286-cdbf9c8961c6")
+			(uuid "7fdf0927-9d0e-5a3f-93b9-91dd1af2cf25")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR31")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR14")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 317.50 149.86)
-			(xy 314.96 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5af8bd8-c53e-4a0e-a63f-b6f0312e38b8")
-	)
-	(label "SDA"
-		(at 314.96 149.86 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "69138bda-3e4c-44ff-9a9d-8896f06acd9f")
-	)
-	(wire
-		(pts
-			(xy 317.50 152.40)
-			(xy 314.96 152.40)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "772fa005-e80b-4dbf-b268-f45a77b0f7b7")
-	)
-	(label "SCL"
-		(at 314.96 152.40 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f108ffcd-d76c-40ad-8792-80e0bec330b8")
-	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 322.58 170.18 0)
+		(lib_id "power:GND")
+		(at 73.66 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(dnp no)
-		(uuid "9d10b9d9-31cc-4202-becf-4eb3bdb5825d")
-		(property "Reference" "J7"
-			(at 325.12 168.91 0)
+		(uuid "11069ab2-8120-5f82-9017-1a571d729e85")
+		(property "Reference" "#PWR15"
+			(at 73.66 172.72 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9277,8 +6552,73 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DISPLAY BUTTON"
-			(at 325.12 171.45 0)
+		(property "Value" "GND"
+			(at 73.66 177.80 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 172.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 172.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 73.66 172.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fdf18ace-b843-545b-9cfe-b2ddb4ed37db")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 111.76 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "53a365b6-e6e8-55eb-aec7-8cef8b1ff2c5")
+		(property "Reference" "J5"
+			(at 116.84 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "STATUS LIGHT"
+			(at 116.84 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9287,7 +6627,7 @@
 			)
 		)
 		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 322.58 170.18 0)
+			(at 111.76 154.94 0)
 			(hide yes)
 			(effects
 				(font
@@ -9296,7 +6636,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 322.58 170.18 0)
+			(at 111.76 154.94 0)
 			(hide yes)
 			(effects
 				(font
@@ -9304,8 +6644,8 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: momentary display button"
-			(at 322.58 170.18 0)
+		(property "Description" "Screw terminal: 12 V status light (1 = +, 2 = -)"
+			(at 111.76 154.94 0)
 			(hide yes)
 			(effects
 				(font
@@ -9314,15 +6654,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "785869f9-0b5e-41f0-80a5-f4e759ca126f")
+			(uuid "64735860-d1a4-5698-bfc2-01680e64e9b5")
 		)
 		(pin "2"
-			(uuid "92b27f42-1892-40cb-ad5a-31e615d1d958")
+			(uuid "34faa303-e128-50e6-8f63-ef61a321a14a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "J7")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J5")
 					(unit 1)
 				)
 			)
@@ -9330,47 +6670,452 @@
 	)
 	(wire
 		(pts
-			(xy 317.50 170.18)
-			(xy 314.96 170.18)
+			(xy 73.66 162.56)
+			(xy 73.66 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4578cf1b-5293-4701-9246-494671970e2d")
+		(uuid "c9b0621f-a92d-4326-ba10-e69fd52528e8")
 	)
-	(label "BUTTON"
-		(at 314.96 170.18 180)
+	(wire
+		(pts
+			(xy 73.66 157.48)
+			(xy 106.68 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6c24a99-2b68-4350-ac83-12a36560c997")
+	)
+	(label "LIGHT_N"
+		(at 73.66 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "82c0551a-848a-4784-bfb3-74cb29065762")
+	)
+	(wire
+		(pts
+			(xy 106.68 154.94)
+			(xy 101.60 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18477c8d-3c0e-443d-b073-388bc8d32b9a")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 101.6 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6d79df7c-09bb-5da3-9490-0ceabbe7af55")
+		(property "Reference" "#PWR16"
+			(at 101.60 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+12V"
+			(at 101.60 150.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 101.6 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c0ae58e-2a72-5588-9a13-b32f291865c8")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "FLOAT SENSOR INPUT"
+		(exclude_from_sim no)
+		(at 25.4 190.5 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4d1fa595-29fe-4db1-bd7b-0d5eda677c0a")
+	)
+	(label "FLOAT"
+		(at 40.64 205.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "2c666035-f753-42f7-8ebf-5d27d90b26e5")
+		(uuid "08ed7f4d-3e20-499d-9380-441c36b9da17")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 60.96 201.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "38cdccb5-a3a6-5afd-a948-4e9f956df9b9")
+		(property "Reference" "R1"
+			(at 63.50 200.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 63.50 203.20 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 60.96 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "EOL pull-up"
+			(at 60.96 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a9928bd5-f379-5db0-9f1b-0054243f7948")
+		)
+		(pin "2"
+			(uuid "d955f3fd-0804-5d88-9f56-6dfdba5248db")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 73.66 209.55 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9ebcd4e4-59d0-5971-b1d2-6ca56f00ec52")
+		(property "Reference" "C4"
+			(at 76.20 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 76.20 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 73.66 209.55 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 209.55 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "60 Hz noise filter"
+			(at 73.66 209.55 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "294e69ec-b0c6-56c2-a3ee-9277c2649a99")
+		)
+		(pin "2"
+			(uuid "7171d3e4-b360-58ee-9e97-adb702068794")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 111.76 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "89352c72-b516-53c9-ade1-7e665a1cabe0")
+		(property "Reference" "J6"
+			(at 116.84 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "FLOAT"
+			(at 116.84 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+			(at 111.76 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Screw terminal: float connector (1 = Pin 1 signal, 2 = Pin 2 ground)"
+			(at 111.76 205.74 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88b18478-1e95-57b5-9684-4c834500edbb")
+		)
+		(pin "2"
+			(uuid "cb6c4d3d-48f6-567e-8b6f-98da3eec35b3")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
-			(xy 317.50 172.72)
-			(xy 309.88 172.72)
+			(xy 40.64 205.74)
+			(xy 60.96 205.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e007c3cd-9a96-40bc-9fd5-3c3ae16b253a")
+		(uuid "3a0264d9-4459-44aa-9656-c6c304a00d8b")
+	)
+	(wire
+		(pts
+			(xy 60.96 205.74)
+			(xy 73.66 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b625c070-0814-40ec-87cf-43df41a86d4c")
+	)
+	(wire
+		(pts
+			(xy 73.66 205.74)
+			(xy 106.68 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25437a69-07f0-4e13-90cb-261cd147ba49")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 309.88 172.72 270)
+		(lib_id "power:+5V")
+		(at 60.96 198.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "d7ecda5a-24a2-49a9-a0c6-bf29be204d26")
-		(property "Reference" "#PWR32"
-			(at 309.88 172.72 0)
+		(uuid "63697483-fe8e-5f40-96b1-f1d043249d6e")
+		(property "Reference" "#PWR17"
+			(at 60.96 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 60.96 193.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 60.96 198.12 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ffb3b47d-ec50-52bc-b77f-ab077764b30c")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 73.66 213.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "33bd79f3-545c-539b-8d3b-b9d489837576")
+		(property "Reference" "#PWR18"
+			(at 73.66 213.36 0)
 			(hide yes)
 			(effects
 				(font
@@ -9380,16 +7125,15 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 304.28 172.72 90)
+			(at 73.66 218.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 309.88 172.72 0)
+			(at 73.66 213.36 0)
 			(hide yes)
 			(effects
 				(font
@@ -9398,7 +7142,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 172.72 0)
+			(at 73.66 213.36 0)
 			(hide yes)
 			(effects
 				(font
@@ -9407,7 +7151,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\""
-			(at 309.88 172.72 0)
+			(at 73.66 213.36 0)
 			(hide yes)
 			(effects
 				(font
@@ -9416,40 +7160,40 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff0c8ddc-45b1-4e9f-926e-bda30fe1175a")
+			(uuid "9610d33d-65ce-51cf-918d-ab106867cca3")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
-					(reference "#PWR32")
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "MOUNTING"
-		(exclude_from_sim no)
-		(at 287.02 190.5 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
+	(wire
+		(pts
+			(xy 106.68 208.28)
+			(xy 101.60 208.28)
 		)
-		(uuid "82b7b2b0-2caa-47ad-becb-979e079c9fb2")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd996d6f-090e-4013-9e81-83e19a5099c1")
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 292.1 200.66 0)
+		(lib_id "power:GND")
+		(at 101.6 208.28 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board yes)
+		(on_board no)
 		(dnp no)
-		(uuid "71a0dd47-4657-4898-bb86-ba6e9b5dda9c")
-		(property "Reference" "H1"
-			(at 289.56 196.85 0)
+		(uuid "7e64725e-e9c8-579b-84f6-054be52b5dab")
+		(property "Reference" "#PWR19"
+			(at 101.60 208.28 0)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9457,17 +7201,16 @@
 				(justify left)
 			)
 		)
-		(property "Value" "M3"
-			(at 289.56 205.74 0)
+		(property "Value" "GND"
+			(at 101.60 213.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 292.1 200.66 0)
+		(property "Footprint" ""
+			(at 101.6 208.28 0)
 			(hide yes)
 			(effects
 				(font
@@ -9476,7 +7219,1733 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 292.1 200.66 0)
+			(at 101.6 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 101.6 208.28 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "49a858d0-2063-5f44-a685-a376abd698ca")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "The 10k end-of-line resistor is inside the probe plug:\nabout 0 V dry, about 2.5 V wet, 5 V unplugged."
+		(exclude_from_sim no)
+		(at 25.4 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "68c3cf4a-6cf6-4ad8-80a8-a7dbf88992ba")
+	)
+	(text "ARDUINO NANO  (socketed on two 1x15 female headers)"
+		(exclude_from_sim no)
+		(at 157.48 93.98 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "aafe5767-4214-49aa-bd59-237803bdd544")
+	)
+	(symbol
+		(lib_id "MCU_Module:Arduino_Nano_v3.x")
+		(at 190.5 127.0 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a86e3693-c777-5e7b-9480-3284b8610eb2")
+		(property "Reference" "A1"
+			(at 205.74 101.60 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Arduino Nano"
+			(at 205.74 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Module:Arduino_Nano"
+			(at 190.5 127.0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 127.0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Arduino Nano (A000005), socketed"
+			(at 190.5 127.0 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e467e7ea-cd62-5d66-9280-34a23bc1bdd8")
+		)
+		(pin "2"
+			(uuid "e97e7dc5-21a1-5d13-be2f-8fb054364fcc")
+		)
+		(pin "3"
+			(uuid "b95cc677-b7ff-54ec-b9a9-6af0a71d14c5")
+		)
+		(pin "4"
+			(uuid "afb169ca-ae4d-5e16-8d71-54d20900f3da")
+		)
+		(pin "5"
+			(uuid "5a7c164b-ee6c-5bd6-9688-45c9d0ac5970")
+		)
+		(pin "6"
+			(uuid "784f4fa2-3900-550f-b6eb-a7cc35b70e2c")
+		)
+		(pin "7"
+			(uuid "d3abb074-6051-5c5a-bef5-a3ebebd93afb")
+		)
+		(pin "8"
+			(uuid "04b04be8-02c5-58ca-92ef-a2c35b9c0a9e")
+		)
+		(pin "9"
+			(uuid "ff8f204a-6ba0-505a-8784-8d1b0f76b90e")
+		)
+		(pin "10"
+			(uuid "abd0cc6a-eb9f-5b8a-a857-5df63f9f0d6c")
+		)
+		(pin "11"
+			(uuid "89648b1a-438a-540a-9266-ef0bc4d84797")
+		)
+		(pin "12"
+			(uuid "ddb5239b-9d2b-572f-b5aa-c18cbac65539")
+		)
+		(pin "13"
+			(uuid "63656538-acf3-535a-9daa-ee23be2ef30d")
+		)
+		(pin "14"
+			(uuid "367a1bb5-888f-5c3c-bd68-124b749260cc")
+		)
+		(pin "15"
+			(uuid "1fd6cb5e-0385-5b81-a3fe-2ed890d2bfff")
+		)
+		(pin "16"
+			(uuid "6622ec6c-b5b0-5c47-93ae-565de53b0814")
+		)
+		(pin "17"
+			(uuid "90f42422-3744-5a90-9498-5daca576f679")
+		)
+		(pin "18"
+			(uuid "45587bbe-da01-56b0-b859-22f9ef862233")
+		)
+		(pin "19"
+			(uuid "6f73eef7-a265-513b-8855-7a6d00f246b7")
+		)
+		(pin "20"
+			(uuid "94f86a07-3ad9-5a98-b59e-c20e33b67070")
+		)
+		(pin "21"
+			(uuid "48d2c01c-7da5-5586-96ff-bd312e1b5ed6")
+		)
+		(pin "22"
+			(uuid "c610395a-ac40-54c1-8c2a-aa6b9371dca3")
+		)
+		(pin "23"
+			(uuid "3a988624-5b00-5a6b-bb3d-42ed8e94a1c3")
+		)
+		(pin "24"
+			(uuid "5907e665-8c11-5a9a-a3ab-c412c6529026")
+		)
+		(pin "25"
+			(uuid "64f9136b-e774-5c56-bf42-8a268854f394")
+		)
+		(pin "26"
+			(uuid "2c91a510-fe77-5971-9cec-1cc69896cb4d")
+		)
+		(pin "27"
+			(uuid "7cce65cc-c847-5cdf-8903-a66c8602ca30")
+		)
+		(pin "28"
+			(uuid "e225ae6b-2bd7-52a2-8f1f-98745e0722d8")
+		)
+		(pin "29"
+			(uuid "14359e0f-e695-5a58-81cd-11f841e0dd5a")
+		)
+		(pin "30"
+			(uuid "caaa37fe-9240-50eb-b78c-88f6bef176de")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "A1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 177.80 119.38)
+			(xy 175.26 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96870fb1-04e3-4bca-a2da-75ec2ebf16fa")
+	)
+	(label "SIREN_CTL"
+		(at 175.26 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2b7969c7-f085-4020-9dc8-76d14f77147b")
+	)
+	(wire
+		(pts
+			(xy 177.80 121.92)
+			(xy 175.26 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df074ef-48b8-4dc7-90ae-da2bdc86d570")
+	)
+	(label "UNITS_SEL"
+		(at 175.26 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "55f0cbac-ae74-45c9-b10e-ef89bb025fd0")
+	)
+	(wire
+		(pts
+			(xy 177.80 124.46)
+			(xy 175.26 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c7e6518-ca56-4afc-a210-632ae1b7409c")
+	)
+	(label "LIGHT_CTL"
+		(at 175.26 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6f75112c-1bad-42f1-a5b5-f7e58ef22607")
+	)
+	(wire
+		(pts
+			(xy 177.80 137.16)
+			(xy 175.26 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0bd8ca9-2ead-40e6-94ae-1fa0bcb75cc8")
+	)
+	(label "RTD_CS"
+		(at 175.26 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5f3c2f9-d46a-4ae0-84d9-faa31f236120")
+	)
+	(wire
+		(pts
+			(xy 177.80 139.70)
+			(xy 175.26 139.70)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65f8a460-a9ba-4bdd-96f1-f1531dcbe6c1")
+	)
+	(label "MOSI"
+		(at 175.26 139.70 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8de2067c-4adf-486a-9680-c59bfa0b99f3")
+	)
+	(wire
+		(pts
+			(xy 177.80 142.24)
+			(xy 175.26 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4814349e-aa43-4a5e-870a-672fa2f7ce63")
+	)
+	(label "MISO"
+		(at 175.26 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "dd593b72-d429-46fe-ba5d-705b5cef7f52")
+	)
+	(wire
+		(pts
+			(xy 177.80 144.78)
+			(xy 175.26 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "243ff0b0-acb6-4911-a1c0-7c1fa042aec2")
+	)
+	(label "SCK"
+		(at 175.26 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b04e6140-8d8b-4888-83f2-91ab0a392501")
+	)
+	(wire
+		(pts
+			(xy 203.20 127.00)
+			(xy 205.74 127.00)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dee779b5-b4e3-485f-886b-49a1575213d7")
+	)
+	(label "FLOAT"
+		(at 205.74 127.00 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb1abd02-b7af-42b9-86a4-0f50137541fb")
+	)
+	(wire
+		(pts
+			(xy 203.20 137.16)
+			(xy 205.74 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d11ba2f-2916-4a24-9e05-b3090f3292cb")
+	)
+	(label "SDA"
+		(at 205.74 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9752e0bc-4a32-4a6d-a547-a04dccabb665")
+	)
+	(wire
+		(pts
+			(xy 203.20 139.70)
+			(xy 205.74 139.70)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3ce00b0-d5f2-46de-9cbe-c64cf4d3e3d2")
+	)
+	(label "SCL"
+		(at 205.74 139.70 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "196f3197-a69b-45d9-8712-16e40600d3c4")
+	)
+	(no_connect
+		(at 177.80 114.30)
+		(uuid "72059d38-33fd-40f4-94c2-0d0be14b06fc")
+	)
+	(no_connect
+		(at 177.80 111.76)
+		(uuid "91c73cb1-d33f-476c-8001-caf0d7fc5d8f")
+	)
+	(no_connect
+		(at 177.80 116.84)
+		(uuid "87c8b90f-a9d7-4b29-89d9-e98771ab50d3")
+	)
+	(no_connect
+		(at 177.80 127.00)
+		(uuid "cf52dfe5-3a87-4a89-bded-f750f3e6f5df")
+	)
+	(no_connect
+		(at 177.80 129.54)
+		(uuid "37faa57b-3450-4cd7-9e0c-e56a5df2d184")
+	)
+	(no_connect
+		(at 177.80 132.08)
+		(uuid "da60682f-1619-450f-8975-92ce67faaca5")
+	)
+	(no_connect
+		(at 177.80 134.62)
+		(uuid "20e4f92f-6ac3-4ff5-8954-f669fe3b9a44")
+	)
+	(no_connect
+		(at 203.20 114.30)
+		(uuid "278774c4-e32a-47af-8154-02b5287ad2d0")
+	)
+	(no_connect
+		(at 203.20 121.92)
+		(uuid "ba993101-3b64-42a2-bbe8-c5ad120973f7")
+	)
+	(no_connect
+		(at 203.20 129.54)
+		(uuid "d5893ae5-ec2f-46a2-ab32-fc783b341aa0")
+	)
+	(no_connect
+		(at 203.20 132.08)
+		(uuid "97a868f2-244b-47db-97b2-2aa63541710a")
+	)
+	(no_connect
+		(at 203.20 134.62)
+		(uuid "8cb7c682-0967-4fa0-8f38-5e21deccf4ca")
+	)
+	(no_connect
+		(at 203.20 142.24)
+		(uuid "f7952291-0428-4ba9-98f9-e8f6c12931c7")
+	)
+	(no_connect
+		(at 203.20 144.78)
+		(uuid "0820b745-0079-41e5-ac84-7d72178e4dd0")
+	)
+	(no_connect
+		(at 193.04 101.60)
+		(uuid "832bb33e-b2bf-49c5-80a1-0ae64b1cd075")
+	)
+	(no_connect
+		(at 187.96 101.60)
+		(uuid "0501a4bb-2def-4115-83ff-48434605cd61")
+	)
+	(wire
+		(pts
+			(xy 195.58 101.60)
+			(xy 195.58 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47656430-cdd4-44e3-85f1-432016e2e160")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 195.58 99.05999999999999 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "aa21609a-ab8c-5231-b3ff-d4308d46eafe")
+		(property "Reference" "#PWR20"
+			(at 195.58 99.06 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 195.58 94.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 99.05999999999999 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 99.05999999999999 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 195.58 99.05999999999999 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4cd49268-1816-57fb-96bb-e595b2ef2a65")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 190.50 152.40)
+			(xy 190.50 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "550b1f6c-926b-495b-a58f-0afdd2fcef00")
+	)
+	(wire
+		(pts
+			(xy 190.50 154.94)
+			(xy 193.04 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "397acfad-6854-4170-b090-0d4e27a43d58")
+	)
+	(wire
+		(pts
+			(xy 193.04 154.94)
+			(xy 193.04 152.40)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ebd7902-c833-4754-890f-d5a444be25a6")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 190.5 154.94 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "fb20d459-b659-53d5-bdcf-0368baa1d8bc")
+		(property "Reference" "#PWR21"
+			(at 190.50 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 190.50 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 190.5 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d80acfc0-8720-5c24-9505-f3789454c84a")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "VIN is not used: the Nano runs from +5V on its 5V pin."
+		(exclude_from_sim no)
+		(at 157.48 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3156d0b3-2287-4dea-8ab0-22b0248c5b2d")
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 231.14 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "feb90734-94d4-54f5-83c0-88fed310b1f8")
+		(property "Reference" "J9"
+			(at 236.22 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RESET"
+			(at 236.22 114.30 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+			(at 231.14 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Screw terminal: momentary panel reset button"
+			(at 231.14 111.76 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8a5c815-407c-52aa-a763-31e76382980d")
+		)
+		(pin "2"
+			(uuid "5417a00c-a0fd-554d-a5b1-9a1b797eb7cf")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 203.20 111.76)
+			(xy 213.36 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d2cc58e-5d11-45ff-8e40-f39117f89d8b")
+	)
+	(wire
+		(pts
+			(xy 213.36 111.76)
+			(xy 226.06 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "effb82e6-25e2-47b6-9967-f8e93d16aa11")
+	)
+	(label "RESET"
+		(at 213.36 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3142fed-62c8-4a93-a2ce-9e9166ea90cb")
+	)
+	(wire
+		(pts
+			(xy 226.06 114.30)
+			(xy 220.98 114.30)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da5bf1e2-138e-490a-9eb3-527ccaba9c21")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9a36e809-5da1-5c7d-8a6e-a50cb08537f2")
+		(property "Reference" "#PWR22"
+			(at 220.98 114.30 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 220.98 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 220.98 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 220.98 114.3 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bb60989b-de04-539b-9b6e-9240bba6bc69")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Panel reset button on J9.\nThe Nano has its own 10k pull-up."
+		(exclude_from_sim no)
+		(at 215.9 127.0 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "27a167fc-d4e2-4e35-ab6d-57169d0b5ba8")
+	)
+	(rectangle
+		(start 254 86.36)
+		(end 400.05 200.66)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "fc71cc6c-ce79-4567-bf29-6c8610b8642b")
+	)
+	(text "TEMPERATURE READOUT (OPTIONAL)"
+		(exclude_from_sim no)
+		(at 259.08 93.98 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3620ec3c-40aa-4963-994c-1e6879e364f8")
+	)
+	(symbol
+		(lib_id "Stuck_Sparge:Adafruit_MAX31865_Breakout")
+		(at 297.18 121.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ef94722a-1d84-55fe-bed9-8ac22490c76d")
+		(property "Reference" "A2"
+			(at 289.56 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Adafruit MAX31865 (3328)"
+			(at 289.56 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Stuck_Sparge:Adafruit_MAX31865_Breakout"
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "91edc5cb-ccef-5ced-bec4-297a65f73166")
+		)
+		(pin "2"
+			(uuid "277ae579-fd68-5508-97e2-cd703703ccff")
+		)
+		(pin "3"
+			(uuid "8c7dac59-cf0d-5d65-8321-c24c6d93ec48")
+		)
+		(pin "4"
+			(uuid "b56ece3f-26e4-5fd0-850d-98acda86e174")
+		)
+		(pin "5"
+			(uuid "f51b0c66-0b04-5363-a123-35ef7fc81177")
+		)
+		(pin "6"
+			(uuid "f57a4355-ed93-5431-8e1f-43785cd69629")
+		)
+		(pin "7"
+			(uuid "f6fd6bcd-e359-55e6-9584-9925a664b4f4")
+		)
+		(pin "8"
+			(uuid "6fbdf515-0ba7-5ea4-ba7a-d86f635cfce3")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "A2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 287.02 113.03)
+			(xy 279.40 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a090b2f2-db0f-4609-9c5d-9df136361c6f")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 279.4 113.03 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a5de9256-a2c4-5803-bc18-4a1fc43eac80")
+		(property "Reference" "#PWR23"
+			(at 279.40 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 273.80 113.03 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 279.4 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 279.4 113.03 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1cbe7ba1-59ba-5cb7-be07-4efafa3bed03")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 287.02 115.57)
+			(xy 279.40 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b2b047a-39f8-40ae-b599-b925ea4d0c83")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 279.4 115.57000000000001 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9e6a741d-7705-5834-acfd-6e84fc07335a")
+		(property "Reference" "#PWR24"
+			(at 279.40 115.57 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 273.80 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 279.4 115.57000000000001 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 115.57000000000001 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 279.4 115.57000000000001 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27d102c0-312f-5740-8d80-6d196af8dc70")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 287.02 118.11)
+		(uuid "66d080ba-a02b-45c5-beb4-b874e8192fb9")
+	)
+	(wire
+		(pts
+			(xy 287.02 120.65)
+			(xy 284.48 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6c22e3d-06ba-4e4e-8d9c-2c726df010a3")
+	)
+	(label "SCK"
+		(at 284.48 120.65 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "23f020aa-73b3-402b-b9ad-cbf2f2740d81")
+	)
+	(wire
+		(pts
+			(xy 287.02 123.19)
+			(xy 284.48 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "134c6d8d-c0d3-43a9-b5a0-c7a727fe7bae")
+	)
+	(label "MISO"
+		(at 284.48 123.19 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "727f8848-8e12-4e5e-81ea-474e96584d68")
+	)
+	(wire
+		(pts
+			(xy 287.02 125.73)
+			(xy 284.48 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68d5d925-a014-49c6-9fe1-b1df6bc49d29")
+	)
+	(label "MOSI"
+		(at 284.48 125.73 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2cb543c8-494a-47ab-b1b3-2e9519429120")
+	)
+	(wire
+		(pts
+			(xy 287.02 128.27)
+			(xy 284.48 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b059219-aafe-477f-ab23-944617d81fd9")
+	)
+	(label "RTD_CS"
+		(at 284.48 128.27 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e8fd7a0d-5137-4949-93a8-8143e5164a65")
+	)
+	(no_connect
+		(at 287.02 130.81)
+		(uuid "f3bcf16f-ffe1-4477-ab11-b90fa8984cbb")
+	)
+	(text "The PT100 wires go to the breakout's own\nscrew terminals, not to this board.\nSet its jumpers for 3-wire."
+		(exclude_from_sim no)
+		(at 312.42 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afb51045-e283-45c3-a6fe-72092383f528")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 297.18 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c95c4d25-1f6d-5a46-884f-341b20327628")
+		(property "Reference" "J8"
+			(at 299.72 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DISPLAY"
+			(at 299.72 165.10 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+			(at 297.18 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "JST-XH 4-pin: HT16K33 7-segment backpack (1 = +, 2 = -, 3 = D/SDA, 4 = C/SCL)"
+			(at 297.18 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6eadf2fc-4355-5f2c-b30a-186af36f8c3c")
+		)
+		(pin "2"
+			(uuid "3ed7e4eb-91c4-598a-aa24-21d217aa1c09")
+		)
+		(pin "3"
+			(uuid "d65b4811-9393-5aaf-8dcc-76ca774ba8df")
+		)
+		(pin "4"
+			(uuid "4b24539f-51ab-551d-9fba-b77ac603a29f")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.10 154.94)
+			(xy 284.48 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc593226-1052-4cb4-bb60-780c995a872b")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 284.48 154.94 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "6b63ebcb-b239-5d19-a112-0d4525f32212")
+		(property "Reference" "#PWR25"
+			(at 284.48 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+5V"
+			(at 278.88 154.94 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 284.48 154.94 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2ff2d248-ffed-5b4c-87e5-4716628da2bd")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.10 157.48)
+			(xy 284.48 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b616820-3eb9-44a6-b6ae-1e6e1e7f63bc")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 284.48 157.48 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9f36596c-cf3c-59c1-a7ae-ea7658a3ee78")
+		(property "Reference" "#PWR26"
+			(at 284.48 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 278.88 157.48 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 284.48 157.48 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8a82ed1f-9284-507c-bd78-ae257a24e739")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.10 160.02)
+			(xy 289.56 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eea4cb0b-4fa4-4acc-a4fd-bc79d178545f")
+	)
+	(label "SDA"
+		(at 289.56 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cce29ced-2686-4e48-b792-1c8fedba8596")
+	)
+	(wire
+		(pts
+			(xy 292.10 162.56)
+			(xy 289.56 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa2304fa-7389-45ef-992d-d0b51e954b0c")
+	)
+	(label "SCL"
+		(at 289.56 162.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7d4b3174-1a06-4e71-beac-f7f29e0ba9dd")
+	)
+	(text "HT16K33 backpack: + - D C"
+		(exclude_from_sim no)
+		(at 312.42 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e5ce8ad-9afb-43ce-912a-bd07670743c2")
+	)
+	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 297.18 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1e09f149-b28a-5adb-8326-99d6b60db328")
+		(property "Reference" "J7"
+			(at 299.72 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UNITS SELECT"
+			(at 299.72 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+			(at 297.18 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Screw terminal: momentary units select button (degF / degC)"
+			(at 297.18 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c905ca2d-15fc-587c-96e1-06becf545d6f")
+		)
+		(pin "2"
+			(uuid "01a6806c-c027-59e1-8d8f-884b89d7d14d")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 292.10 182.88)
+			(xy 289.56 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0511a134-d781-4171-bcc4-0ead4c22ba01")
+	)
+	(label "UNITS_SEL"
+		(at 289.56 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "312aef90-6fb1-4dc1-b1e3-3b3b76f74ba6")
+	)
+	(wire
+		(pts
+			(xy 292.10 185.42)
+			(xy 284.48 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a54ee1de-8580-4182-ac39-8774a55d7aed")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 284.48 185.42 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c2046477-c132-5ee7-8807-b797959b1b2a")
+		(property "Reference" "#PWR27"
+			(at 284.48 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 278.88 185.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 284.48 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 284.48 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 284.48 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "136fc2b0-2c99-5026-ac0b-78fe2db7fd29")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
+					(reference "#PWR27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "MOUNTING"
+		(exclude_from_sim no)
+		(at 259.08 218.44 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "55882dd1-474c-4957-a363-cd4b3177c642")
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 264.16 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "38fb3353-fade-5c09-a2e8-2413e59bf717")
+		(property "Reference" "H1"
+			(at 261.62 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "M3"
+			(at 261.62 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 264.16 228.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9485,7 +8954,7 @@
 			)
 		)
 		(property "Description" "M3 mounting hole"
-			(at 292.1 200.66 0)
+			(at 264.16 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9495,7 +8964,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "H1")
 					(unit 1)
 				)
@@ -9504,15 +8973,15 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 304.8 200.66 0)
+		(at 276.86 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "42923e51-61bd-47fc-9365-86348c2ad1ce")
+		(uuid "c78ca02c-83aa-53cf-8574-d86063a2e4a9")
 		(property "Reference" "H2"
-			(at 302.26 196.85 0)
+			(at 274.32 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9521,7 +8990,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 302.26 205.74 0)
+			(at 274.32 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9530,7 +8999,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 304.8 200.66 0)
+			(at 276.86 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9539,7 +9008,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 304.8 200.66 0)
+			(at 276.86 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9548,7 +9017,7 @@
 			)
 		)
 		(property "Description" "M3 mounting hole"
-			(at 304.8 200.66 0)
+			(at 276.86 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9558,7 +9027,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "H2")
 					(unit 1)
 				)
@@ -9567,15 +9036,15 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 317.5 200.66 0)
+		(at 289.56 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "9e63e53f-7253-4baa-aa95-aabc2e930985")
+		(uuid "7720e369-a393-5bad-8d2d-b1192ac338a6")
 		(property "Reference" "H3"
-			(at 314.96 196.85 0)
+			(at 287.02 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9584,7 +9053,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 314.96 205.74 0)
+			(at 287.02 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9593,7 +9062,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 317.5 200.66 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9602,7 +9071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 317.5 200.66 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9611,7 +9080,7 @@
 			)
 		)
 		(property "Description" "M3 mounting hole"
-			(at 317.5 200.66 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9621,7 +9090,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "H3")
 					(unit 1)
 				)
@@ -9630,15 +9099,15 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
-		(at 330.20000000000005 200.66 0)
+		(at 302.26 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b4742a89-b60f-46a1-a34c-49c3d305fa55")
+		(uuid "7d57ed66-1c64-52e7-8d1e-6fda044fbf19")
 		(property "Reference" "H4"
-			(at 327.66 196.85 0)
+			(at 299.72 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9647,7 +9116,7 @@
 			)
 		)
 		(property "Value" "M3"
-			(at 327.66 205.74 0)
+			(at 299.72 233.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9656,7 +9125,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
-			(at 330.20000000000005 200.66 0)
+			(at 302.26 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9665,7 +9134,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 330.20000000000005 200.66 0)
+			(at 302.26 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9674,7 +9143,7 @@
 			)
 		)
 		(property "Description" "M3 mounting hole"
-			(at 330.20000000000005 200.66 0)
+			(at 302.26 228.6 0)
 			(hide yes)
 			(effects
 				(font
@@ -9684,12 +9153,72 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+				(path "/9102c48f-42fe-5cf1-8698-eb69954e3b50"
 					(reference "H4")
 					(unit 1)
 				)
 			)
 		)
+	)
+	(junction
+		(at 60.96 127.00)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9df0ccc2-e065-4ba9-8b46-1f621ef9c8e6")
+	)
+	(junction
+		(at 60.96 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8a8e9582-4c03-4a76-a2f5-946975f390c3")
+	)
+	(junction
+		(at 60.96 205.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e2bd69af-8f6a-4383-8b5b-4148b3fd450e")
+	)
+	(junction
+		(at 73.66 205.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "77e00648-b554-4814-9d18-a23eb3be43bc")
+	)
+	(junction
+		(at 78.74 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "90ca5b42-f9f1-4fc0-9ad9-3e435dd001b7")
+	)
+	(junction
+		(at 86.36 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f69bb28f-372a-464e-823f-718d19f717a4")
+	)
+	(junction
+		(at 96.52 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ae088416-f540-47ad-bcd3-d72eba5f863e")
+	)
+	(junction
+		(at 147.32 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e4253a3d-9348-45d1-9b94-f3645978d845")
+	)
+	(junction
+		(at 162.56 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "314200a4-ba2a-47a3-9c71-8bc18c23f84b")
+	)
+	(junction
+		(at 190.50 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "928a2493-5506-4511-a77d-6fdec5af8b4d")
 	)
 	(sheet_instances
 		(path "/"

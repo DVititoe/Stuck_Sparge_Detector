@@ -34,12 +34,12 @@ UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);               ///< Saved d
 TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);  ///< Ties them together.
 /// @}
 
-/// @brief Display button handler: switches between degF and degC.
-void onDisplayButtonPressed() {
+/// @brief Units select button handler: switches between degF and degC.
+void onUnitsSelectPressed() {
     temperatureReadout.toggleUnit();
 }
 
-Button displayButton(pins::DISPLAY_BUTTON, onDisplayButtonPressed);  ///< Display setting button.
+Button unitsSelectButton(pins::UNITS_SELECT_BUTTON, onUnitsSelectPressed);  ///< Units select button.
 
 }  // namespace
 
@@ -56,8 +56,8 @@ void app::begin() {
     // The temperature readout is optional. Without a display, none of its
     // tasks run and the alarm works exactly the same.
     if (temperatureReadout.begin()) {
-        displayButton.begin();
-        taskManager.scheduleFixedRate(config::BUTTON_POLL_PERIOD_MS, &displayButton);
+        unitsSelectButton.begin();
+        taskManager.scheduleFixedRate(config::BUTTON_POLL_PERIOD_MS, &unitsSelectButton);
         taskManager.scheduleFixedRate(config::TEMPERATURE_UPDATE_PERIOD_MS, &temperatureReadout);
     }
 }

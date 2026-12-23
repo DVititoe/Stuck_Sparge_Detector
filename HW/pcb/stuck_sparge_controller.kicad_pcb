@@ -149,7 +149,7 @@
 				)
 			)
 		)
-		(path "/9cab7c09-1398-4c45-9be0-aea6b5e70504")
+		(path "/9ebcd4e4-59d0-5971-b1d2-6ca56f00ec52")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -338,7 +338,7 @@
 				)
 			)
 		)
-		(path "/f5650280-9e03-404f-ab8c-0fa86f2da0b2")
+		(path "/d301e782-b887-5514-aa35-73007bfc1188")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1851,7 +1851,7 @@
 				)
 			)
 		)
-		(path "/c5c0eb9e-baa5-4775-81ad-cd4f9574f302")
+		(path "/a86e3693-c777-5e7b-9480-3284b8610eb2")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2247,7 +2247,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/BUTTON")
+			(net "/UNITS_SEL")
 			(uuid "198fb1b1-e31b-4e24-8d89-fe45308a8c4c")
 		)
 		(pad "8" thru_hole oval
@@ -2532,7 +2532,7 @@
 				)
 			)
 		)
-		(path "/de3a3993-29c9-4e47-b92a-d3e46a8979e2")
+		(path "/53a365b6-e6e8-55eb-aec7-8cef8b1ff2c5")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2871,7 +2871,7 @@
 				)
 			)
 		)
-		(path "/03b527a9-afad-4449-b7e7-0ccf4d0ee3ba")
+		(path "/898fdd98-3d90-52de-b2ad-aeca6a1fb254")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -3073,7 +3073,7 @@
 				)
 			)
 		)
-		(path "/e220a4ff-ceeb-4db0-b976-0a6439188dcc")
+		(path "/38cdccb5-a3a6-5afd-a948-4e9f956df9b9")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3253,7 +3253,7 @@
 				)
 			)
 		)
-		(path "/9e63e53f-7253-4baa-aa95-aabc2e930985")
+		(path "/7720e369-a393-5bad-8d2d-b1192ac338a6")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3360,7 +3360,7 @@
 				)
 			)
 		)
-		(path "/53f0dd31-d73e-4858-9f7a-7872e72c58e3")
+		(path "/7ab83325-0daf-5de7-8b25-fea7f61d911f")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3482,7 +3482,7 @@
 		(layer "F.Cu")
 		(uuid "5b158ae9-e8bb-4bb3-9194-4279521aa99e")
 		(at 172.7 179.4)
-		(descr "Screw terminal: momentary display button")
+		(descr "Screw terminal: momentary units select button (degF / degC)")
 		(tags "THT Terminal Block Phoenix MKDS-1,5-2-5.08 pitch 5.08mm size 10.2x9.8mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J7"
 			(at 0 0 0)
@@ -3495,7 +3495,7 @@
 				)
 			)
 		)
-		(property "Value" "DISPLAY BUTTON"
+		(property "Value" "UNITS SELECT"
 			(at 2.54 5.72 0)
 			(layer "F.Fab")
 			(uuid "8860ec69-f1a7-46c2-acce-71c96b5e9cf9")
@@ -3517,7 +3517,7 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: momentary display button"
+		(property "Description" "Screw terminal: momentary units select button (degF / degC)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3540,7 +3540,7 @@
 				)
 			)
 		)
-		(path "/9d10b9d9-31cc-4202-becf-4eb3bdb5825d")
+		(path "/1e09f149-b28a-5adb-8326-99d6b60db328")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3806,7 +3806,7 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.096154)
-			(net "/BUTTON")
+			(net "/UNITS_SEL")
 			(uuid "ed75711c-1224-427f-af0a-23c1cdeb205a")
 		)
 		(pad "2" thru_hole circle
@@ -3893,7 +3893,7 @@
 				)
 			)
 		)
-		(path "/c7e06e0c-e849-4779-92ec-2bd5677911d4")
+		(path "/feb90734-94d4-54f5-83c0-88fed310b1f8")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4246,7 +4246,7 @@
 				)
 			)
 		)
-		(path "/cfcaa19d-95bb-4ff9-9f78-386fb4496580")
+		(path "/e60a73d8-4968-5998-a525-6e1e589f6dfc")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4599,7 +4599,7 @@
 				)
 			)
 		)
-		(path "/0c514ac7-04ec-4352-8e7a-7d3b1076d706")
+		(path "/b639a870-eef0-5f83-b0c5-bbb46ff5cc6f")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4788,7 +4788,7 @@
 				)
 			)
 		)
-		(path "/2fc1d0a0-8d51-476a-b51b-6aa1cd83d69f")
+		(path "/7bc24623-9ec3-52bf-af7a-4f91ff8ceca0")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4968,7 +4968,7 @@
 				)
 			)
 		)
-		(path "/71a0dd47-4657-4898-bb86-ba6e9b5dda9c")
+		(path "/38fb3353-fade-5c09-a2e8-2413e59bf717")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -5075,7 +5075,7 @@
 				)
 			)
 		)
-		(path "/e82c7106-afd5-41a5-a919-bc0e0870ee72")
+		(path "/48e0c0bc-9666-537b-a440-ab53304b835a")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5338,7 +5338,7 @@
 				)
 			)
 		)
-		(path "/e97861e3-549c-4e00-914b-7328359558c7")
+		(path "/4faca703-648e-5cc1-bb7d-d0c841c83eec")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5731,7 +5731,7 @@
 				)
 			)
 		)
-		(path "/e66f95d2-b040-4657-bb18-c76f7e4fb123")
+		(path "/2f1fcfd7-7003-5a24-a789-0ea39a4008c9")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5910,7 +5910,7 @@
 				)
 			)
 		)
-		(path "/8a51cb05-8bf6-476b-8f63-c662223c2cb9")
+		(path "/af361eb4-d062-54f8-94c0-ab729f5f7fbe")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6154,7 +6154,7 @@
 				)
 			)
 		)
-		(path "/880cb463-1fd5-4721-8450-3775b3178ebc")
+		(path "/c95c4d25-1f6d-5a46-884f-341b20327628")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6446,7 +6446,7 @@
 				)
 			)
 		)
-		(path "/e4792020-3a13-433c-a5c6-c0a00076c450")
+		(path "/afe51bef-d85d-5c74-a1bb-5db4b25b9d43")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6709,7 +6709,7 @@
 				)
 			)
 		)
-		(path "/f2069d5e-e4e9-494c-885f-2d82d2084944")
+		(path "/89352c72-b516-53c9-ade1-7e665a1cabe0")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7062,7 +7062,7 @@
 				)
 			)
 		)
-		(path "/372c35f0-133b-4269-b57e-c26b83fcfaa5")
+		(path "/f334450c-0467-5569-9cda-8dbb349bae65")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7415,7 +7415,7 @@
 				)
 			)
 		)
-		(path "/42923e51-61bd-47fc-9365-86348c2ad1ce")
+		(path "/c78ca02c-83aa-53cf-8574-d86063a2e4a9")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -7522,7 +7522,7 @@
 				)
 			)
 		)
-		(path "/5e629584-348d-4ece-ace1-126095595b39")
+		(path "/39653555-01eb-50bc-9065-9dc5b575c0a2")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7776,7 +7776,7 @@
 				)
 			)
 		)
-		(path "/0d88951a-fe7d-4c31-834c-6b7d1654df63")
+		(path "/29509050-1193-5aff-84c6-98ad3a929306")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8018,7 +8018,7 @@
 				)
 			)
 		)
-		(path "/b4742a89-b60f-46a1-a34c-49c3d305fa55")
+		(path "/7d57ed66-1c64-52e7-8d1e-6fda044fbf19")
 		(attr exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -8125,7 +8125,7 @@
 				)
 			)
 		)
-		(path "/7c623bec-914b-450a-856c-23eea7220391")
+		(path "/5cec0d0f-ee22-59d1-9e42-d37fba3bb227")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8399,7 +8399,7 @@
 				)
 			)
 		)
-		(path "/0a52a5b0-6522-4145-974c-7857d363f07b")
+		(path "/d9cbbdc1-476e-5dbe-b4ca-3cf68fcfc2b4")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9920,7 +9920,7 @@
 				)
 			)
 		)
-		(path "/8a7feae3-a816-4479-b9e1-14ab7e9ab74b")
+		(path "/e61c9a37-d50c-5b0e-8a98-fe48e09717e3")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10086,7 +10086,7 @@
 				)
 			)
 		)
-		(path "/5150140e-56b0-4641-b53c-08a6e679c9a6")
+		(path "/ef94722a-1d84-55fe-bed9-8ac22490c76d")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
@@ -10547,7 +10547,7 @@
 			)
 		)
 	)
-	(gr_text "Optional: MAX31865, display, button"
+	(gr_text "Optional: MAX31865, display, units button"
 		(at 183.5 157.5 0)
 		(layer "F.SilkS")
 		(uuid "dfc148db-bb38-437a-a49b-c95fac999b3a")
@@ -10668,7 +10668,7 @@
 			)
 		)
 	)
-	(gr_text "BUTTON"
+	(gr_text "UNITS SEL"
 		(at 175.24 171.2 0)
 		(layer "F.SilkS")
 		(uuid "e6a87195-8b75-4d79-95b8-37e559b8dfd7")
@@ -11373,7 +11373,7 @@
 		(end 153.5773 129.0856)
 		(width 0.4)
 		(layer "F.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "1b6ba69f-db8f-4248-a9ef-bbca20a12794")
 	)
 	(segment
@@ -11381,7 +11381,7 @@
 		(end 168.0197 129.0856)
 		(width 0.4)
 		(layer "F.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "4eb51f94-2172-4050-813f-e4fb8542f4a0")
 	)
 	(segment
@@ -11389,7 +11389,7 @@
 		(end 153.2517 128.76)
 		(width 0.4)
 		(layer "F.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "99b5933b-3406-47a1-81c2-f9019ed42771")
 	)
 	(via
@@ -11397,7 +11397,7 @@
 		(size 0.8)
 		(drill 0.4)
 		(layers "F.Cu" "B.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "117fa449-6019-418e-9a26-1d4511c6ab63")
 	)
 	(segment
@@ -11405,7 +11405,7 @@
 		(end 168.0197 139.6252)
 		(width 0.4)
 		(layer "B.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "076269d3-f02d-44be-8378-548bfd755362")
 	)
 	(segment
@@ -11413,7 +11413,7 @@
 		(end 173.4334 145.0389)
 		(width 0.4)
 		(layer "B.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "5068b690-9e2a-411c-9e05-947b33f32a0c")
 	)
 	(segment
@@ -11421,7 +11421,7 @@
 		(end 168.0197 129.0856)
 		(width 0.4)
 		(layer "B.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "5affcdb2-32fe-4675-9732-5730d31cde13")
 	)
 	(segment
@@ -11429,7 +11429,7 @@
 		(end 173.4334 178.6666)
 		(width 0.4)
 		(layer "B.Cu")
-		(net "/BUTTON")
+		(net "/UNITS_SEL")
 		(uuid "e1348e39-4559-4b0d-a21e-c30051623bd7")
 	)
 	(segment

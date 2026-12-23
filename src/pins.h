@@ -21,7 +21,7 @@ constexpr uint8_t STATUS_LIGHT = 5;   ///< Q2 gate: HIGH lights the status light
 /// @name Optional temperature readout
 /// The 7-segment display uses the hardware I2C pins: A4 (SDA) and A5 (SCL).
 /// @{
-constexpr uint8_t DISPLAY_BUTTON = 4;  ///< Momentary button to GND, read with INPUT_PULLUP.
+constexpr uint8_t UNITS_SELECT_BUTTON = 4;  ///< Momentary button to GND, read with INPUT_PULLUP.
 constexpr uint8_t RTD_CS = 10;         ///< MAX31865 chip select (hardware SPI: D11 MOSI, D12 MISO, D13 SCK).
 /// @}
 

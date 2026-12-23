@@ -10,7 +10,7 @@
 | **Reset Button** | Momentary panel button that restarts the Nano |
 | **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
 | **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
-| **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with a push button |
+| **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with the units select button |
 | **Circuit Board** | 2-layer PCB, 100 × 85 mm. The Nano, MAX31865 and regulator plug into female headers; every panel part connects to a screw terminal or JST connector |
 
 ---
@@ -48,9 +48,9 @@ With the float **normally closed (NC)** when dry and the **10 kΩ, 1/4 W resisto
 
 ### Temperature Readout (Optional)
 
-The temperature readout is an **optional, separate feature that only shares the control box**. It has nothing to do with the stuck-mash alarm, and temperature never sounds the siren. Builders who don't want it leave out the RTD amplifier, RTD connector, PT100 probe, display and display button; the rest of the box is wired exactly the same, and the same firmware runs either way.
+The temperature readout is an **optional, separate feature that only shares the control box**. It has nothing to do with the stuck-mash alarm, and temperature never sounds the siren. Builders who don't want it leave out the RTD amplifier, RTD connector, PT100 probe, display and units select button; the rest of the box is wired exactly the same, and the same firmware runs either way.
 
-The optional parts are drawn with dashed borders in the wiring diagram.
+The optional parts are drawn with dashed borders in the overview, the schematic and the panel wiring diagram.
 
 **Where the probe goes is up to the brewer.** The author's use is a probe on the wort chiller, to watch the temperature of the wort as it is chilled. Others may put it in the kettle, a fermenter or elsewhere. The control box only needs a PT100 on its connector.
 
@@ -88,9 +88,9 @@ The reading needs to be visible at a glance from across the brewery, often throu
 | 100 °C and above | `212F` | `100C` (whole degrees, to fit) |
 | Probe unplugged or faulty | `----` | `----` |
 
-#### Display Button
+#### Units Select Button
 
-A **momentary push button** on the panel changes the display setting. Each press switches between °F and °C. The new unit shows straight away, and the choice is saved in the Nano's EEPROM, so it survives turning the power off. Later settings, such as display brightness, could be added in firmware with a long press, with no new parts.
+The **units select button**, a momentary push button on the panel, chooses the units. Each press switches between °F and °C. The new unit shows straight away, and the choice is saved in the Nano's EEPROM, so it survives turning the power off. Later settings, such as display brightness, could be added in firmware with a long press on the same button, with no new parts.
 
 ### Programming Port: Panel-Mount USB-C
 
@@ -126,11 +126,27 @@ Instead, a small **5 V step-down regulator module** (Pololu D24V5F5, 5 V / 500 m
 
 ## 3. Control Box Architecture & Wiring
 
-### Wiring Diagram
+### Drawings
 
-![Arduino control box wiring diagram](arduino-wiring.png)
+The Arduino version is described by three drawings, each for a different job:
+
+| Drawing | Use it for |
+| :--- | :--- |
+| [Overview](arduino-wiring.png) (below) | How the parts fit together and what each one does |
+| [Schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf) | Every component value and pin. Use it to build on perfboard or to troubleshoot with a meter |
+| [Panel wiring](arduino-harness.png) (under [Controller PCB](#controller-pcb)) | Wiring the panel parts to the controller PCB, with a numbered wire list |
+
+### Overview
+
+![Arduino control box overview](arduino-wiring.png)
 
 To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw.io, then re-export it as `arduino-wiring.png`.
+
+### Schematic
+
+![Arduino controller schematic](pcb/stuck_sparge_controller-schematic.png)
+
+Each circuit is drawn with its wires. Net labels mark only the connections to the Nano and to the optional temperature readout, which has a dashed border. The schematic is also the source of the controller PCB. Open `pcb/stuck_sparge_controller.kicad_pro` in KiCad 10 to edit it.
 
 **Supporting details**
 
@@ -139,7 +155,7 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 * **+12 V:** feeds the 5 V regulator, the status light (+), and the alarm (+) through the ARM switch.
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
-* **DC GND:** shared by the regulator, the Nano, the Q1 and Q2 sources, the sensor input filter, float connector Pin 2, and, if fitted, the display button, the MAX31865 board and the display.
+* **DC GND:** shared by the regulator, the Nano, the Q1 and Q2 sources, the sensor input filter, float connector Pin 2, and, if fitted, the units select button, the MAX31865 board and the display.
 * **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on. A lighted toggle has a third terminal for its lamp. Wire it to DC GND, so the lamp lights whenever ARM is on. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. If the lamp terminal is left unconnected, the switch still works but the lamp stays dark.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
@@ -163,7 +179,7 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 | **Float Ground** | `GND` | Float Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
 | **Buzzer Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
 | **Status Light Driver (Q2)** | `D5` (PWM) | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 2 Hz blink or solid ON |
-| **Display Button** (optional) | `D4` | Momentary NO button → `GND` | `INPUT_PULLUP`, debounced in firmware |
+| **Units Select Button** (optional) | `D4` | Momentary NO button → `GND` | `INPUT_PULLUP`, debounced in firmware |
 | **Reset Button** | `RESET` | Momentary NO button → `GND` | The Nano's own 10 kΩ pull-up; no capacitor, no firmware |
 | **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
 | **Display** (optional) | `A4` (SDA), `A5` (SCL) | HT16K33 7-segment backpack | I2C. The backpack has its own pull-ups. |
@@ -200,9 +216,51 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
 | J4 | Screw terminal | + | − | | | Siren |
 | J5 | Screw terminal | + (12 V) | − (Q2) | | | Status light |
 | J6 | Screw terminal | PIN1 | PIN2 | | | Float connector Pin 1 and Pin 2 |
-| J7 | Screw terminal | D4 | GND | | | Display button (optional) |
+| J7 | Screw terminal | D4 | GND | | | Units select button (optional) |
 | J8 | JST-XH, 4-pin | + (5 V) | − (GND) | D (SDA) | C (SCL) | Display backpack (optional) |
 | J9 | Screw terminal | RST | GND | | | Reset button |
+
+#### Panel Wiring
+
+The panel wiring diagram shows every wire from a panel part to its connector on the board. Each wire has a number (W1–W24) that matches the wire list below.
+
+![Arduino controller panel wiring](arduino-harness.png)
+
+To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in draw.io, then re-export it as `arduino-harness.png`.
+
+**Wire list.** The colours are a suggestion. Any colours work if both ends of each wire are labelled with its number.
+* **22 AWG** for the 12 V, siren and light wiring.
+* **24 AWG** for signals.
+* Put ferrules on stranded wire going into the screw terminals.
+* J1 and J8 take JST-XH plugs: crimp the contacts, or buy pre-crimped leads.
+
+| Wire | From (board) | To (panel part) | Colour | Gauge | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| W1 | J1-1 | DC jack, centre (+) | Red | 22 AWG | JST-XH plug |
+| W2 | J1-2 | DC jack, sleeve (−) | Black | 22 AWG | JST-XH plug |
+| W3 | J2-1 (JACK+) | Power switch, either terminal | Red | 22 AWG | |
+| W4 | J2-2 (SW) | Power switch, other terminal | Orange | 22 AWG | |
+| W5 | J3-1 (+12V) | ARM switch, supply terminal | Red | 22 AWG | Terminal names vary: check the switch's data sheet |
+| W6 | J3-2 (SIREN+) | ARM switch, load terminal | Orange | 22 AWG | |
+| W7 | J3-3 (GND) | ARM switch, lamp terminal | Black | 22 AWG | Lamp ground |
+| W8 | J4-1 (+) | Siren, red lead | Red | 22 AWG | Or the siren's own lead |
+| W9 | J4-2 (−) | Siren, black lead | Black | 22 AWG | Goes to Q1, not to ground |
+| W10 | J5-1 (+) | Status light, + lead | Red | 22 AWG | Or the light's own lead |
+| W11 | J5-2 (−) | Status light, − lead | Black | 22 AWG | Goes to Q2, not to ground |
+| W12 | J6-1 (PIN1) | Float connector, Pin 1 | Blue | 24 AWG | Signal |
+| W13 | J6-2 (PIN2) | Float connector, Pin 2 | Black | 24 AWG | Ground |
+| W14 | J7-1 (D4) | Units select button, either terminal | Green | 24 AWG | Optional |
+| W15 | J7-2 (GND) | Units select button, other terminal | Black | 24 AWG | Optional |
+| W16 | J9-1 (RST) | Reset button, either terminal | White | 24 AWG | |
+| W17 | J9-2 (GND) | Reset button, other terminal | Black | 24 AWG | |
+| W18 | J8-1 (+) | Display backpack `+` | Red | 24 AWG | Optional; JST-XH plug |
+| W19 | J8-2 (−) | Display backpack `−` | Black | 24 AWG | Optional |
+| W20 | J8-3 (D) | Display backpack `D` (SDA) | Blue | 24 AWG | Optional |
+| W21 | J8-4 (C) | Display backpack `C` (SCL) | Yellow | 24 AWG | Optional |
+| W22 | MAX31865 `F+` | RTD connector, pin 1 | Red | 24 AWG | Optional; one of the PT100's joined pair |
+| W23 | MAX31865 `RTD+` | RTD connector, pin 2 | Red | 24 AWG | Optional; the other wire of the pair |
+| W24 | MAX31865 `RTD−` | RTD connector, pin 3 | White | 24 AWG | Optional; the PT100's single wire. Pin 4 is spare |
+| USB | Nano USB port | Panel USB-C socket | — | — | The socket's own cable, Mini-B plug for the official Nano |
 
 **Modules:**
 
@@ -214,7 +272,7 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
   * The standoffs should match the height of the socket and pins, about 11 mm for a standard 8.5 mm female header.
   * The PT100's wires go into the breakout's own screw terminals, not into the board. Set its solder jumpers for 3-wire.
 
-**Same circuit as the wiring diagram.** Everything in the box except the panel parts is on the board:
+**Same circuit as the schematic.** Everything in the box except the panel parts is on the board:
 
 * the reverse-polarity diode (D1) and the back-feed diode (D2)
 * the 12 V input capacitor (C1) and the siren clamp diode (D3)
@@ -251,7 +309,7 @@ The firmware must implement:
 * Running with or without the optional temperature parts: at power-up, check for the display on the I2C bus (address `0x70`), and skip all temperature code if it isn't found. If the display is fitted but the RTD amplifier isn't, the amplifier reports a fault and the display shows `----`.
 * Reading the RTD about once a second with the Adafruit MAX31865 library, and showing the result in the selected unit, as in the display table in section 2.
 * Showing `----` if the amplifier reports a fault (probe unplugged, open or shorted).
-* On each press of the display button, switching between °F and °C, updating the display at once, and saving the choice in EEPROM. Reading it back at power-up.
+* On each press of the units select button, switching between °F and °C, updating the display at once, and saving the choice in EEPROM. Reading it back at power-up.
 * Keeping the temperature code independent of the alarm logic, so a probe fault or a slow display update can never delay or block the alarm.
 
 ### Firmware
@@ -287,7 +345,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | Float sensor sampling | 50 ms | Always |
 | Siren alarm | 50 ms | Always |
 | Status light | 250 ms | Always |
-| Display button | 10 ms | Only if a display is found at power-up |
+| Units select button | 10 ms | Only if a display is found at power-up |
 | Temperature readout | 1 s | Only if a display is found at power-up |
 
 **Non-blocking RTD reads:** the Adafruit library's `readRTD()` waits about 75 ms with `delay()` on every reading, which would stall the alarm tasks. Instead, the firmware runs the MAX31865 in continuous (auto-convert) mode with its bias current always on, and reads the latest result over SPI without waiting. The library still handles setup, fault clearing and the resistance-to-temperature conversion. The constant bias current warms the PT100 very slightly, which is negligible for a sheathed probe in liquid.
@@ -329,7 +387,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Temperature | PT100 RTD probe, 3-wire, Class B or better, 316 SS sheath, PTFE leads, fitting to suit where it's used | Auber / Amazon / DigiKey | 1 | \~\$15–\$40 |
 | Temperature | 4-pin waterproof connector (GX12 or M12) for the RTD | Amazon / DigiKey | 1 | \~\$5–\$8 |
 | Display | 0.56" 4-digit 7-segment display with I2C backpack (HT16K33) | Adafruit / DigiKey | 1 | \~\$10–\$14 |
-| Display | Momentary waterproof push button (display setting) | Mouser / DigiKey | 1 | \~\$3–\$6 |
+| Display | Momentary waterproof push button (units select) | Mouser / DigiKey | 1 | \~\$3–\$6 |
 | Display | Clear window or gasket for the display cutout | Hardware / Amazon | 1 | \~\$3–\$5 |
 
 **Optional parts:** \~\$51–\$88.
@@ -363,7 +421,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Turn ARM off to verify silence, then back on. On a lighted switch, the lamp is lit only while ARM is on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
 8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm and status light are unaffected.
-9. **Display Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
+9. **Units Select Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
 10. **Reset Button:** With the float in hot water and the siren sounding, press reset. The siren and status light go off for about a second while the Nano restarts, then the light comes back and the siren sounds again after the 1.5 s delay. The display, if fitted, comes back in the same unit.
 
 ---
