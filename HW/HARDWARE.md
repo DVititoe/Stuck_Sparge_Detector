@@ -80,6 +80,8 @@ K1 is a double-pole relay. The first pole switches the siren; the second drives 
 
 ![Relay control box wiring diagram](relay-wiring.png)
 
+This diagram shows how the circuit works. To wire the box, use the [panel wiring diagram](#panel-wiring) below, which gives the relay socket's terminal numbers and a numbered wire list.
+
 To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io, then re-export it as `relay-wiring.png`.
 
 **Supporting details**
@@ -91,6 +93,48 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 * **D2 flyback diode:** across the relay coil, cathode to the + side. When the float opens, the coil's stored energy would otherwise arc across the float's reed contacts and wear them out. Not needed if K1 has a diode built in.
 * **LED1 status light:** a 12 V panel-mount LED with a built-in resistor, lit through K1's second pole while the relay is held in.
 * **S2 ARM switch:** in series with the siren. OFF disables the alarm without affecting the status light. A lighted toggle has a third terminal for its lamp. Wire it to DC GND, so the lamp lights whenever ARM is on. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. If the lamp terminal is left unconnected, the switch still works but the lamp stays dark.
+
+### Panel Wiring
+
+The panel wiring diagram shows every wire in the box, with the relay socket's real terminal numbers. Each wire has a number (W1–W14) that matches the wire list below.
+
+![Relay control box panel wiring](relay-harness.png)
+
+To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.io, then re-export it as `relay-harness.png`.
+
+**Relay socket terminals.** The screw socket's terminals carry the same numbers as the relay's pins. Omron's MY data sheet shows them, from the top of the socket, as 4 1 / 8 5 / 12 9 / 14 13:
+
+| Terminal | Pole 1 | Terminal | Pole 2 |
+| :--- | :--- | :--- | :--- |
+| 9 | COM 1: from the ARM switch | 12 | COM 2: +12 V |
+| 1 | NC 1: to the siren | 4 | NC 2: not used |
+| 5 | NO 1: not used | 8 | NO 2: to the status light |
+| 14 | **Coil +**: from the float loop | 13 | **Coil −**: to ground |
+
+* **Coil polarity matters.** The MY2N-D2 has a diode and an LED across its coil, so terminal 14 must be + and 13 must be −. Wired the other way round, the relay doesn't pull in.
+* **D2** is needed only with a relay that has no built-in diode. Fit it across 14 and 13, stripe to 14.
+
+**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits in the wire from S1: a 2-way lever connector (Wago 221-412) joins its anode lead to W2. Its striped cathode lead goes into the +12 V junction. Nothing in the box needs soldering, except where a switch or the siren has only solder lugs.
+
+**Wire list.** All wires are 22 AWG stranded. The colours are a suggestion: any colours work if both ends of each wire are labelled with its number. Put ferrules on wire ends that go into the screw terminals.
+
+| Wire | From | To | Colour | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| W1 | DC jack, centre (+) | S1, either terminal | Red | |
+| W2 | S1, other terminal | D1 anode | Red | Joined with a 2-way lever connector |
+| W3 | DC jack, sleeve (−) | Ground junction | Black | |
+| W4 | +12 V junction | S2 ARM switch, supply terminal | Red | S2's terminal names vary: check its data sheet |
+| W5 | +12 V junction | K1 socket 12 (COM 2) | Red | |
+| W6 | +12 V junction | Sensor connector, Pin 1 | Red | |
+| W7 | S2 ARM switch, load terminal | K1 socket 9 (COM 1) | Orange | |
+| W8 | K1 socket 1 (NC 1) | Siren + (red lead) | Orange | Or the siren's own lead |
+| W9 | K1 socket 8 (NO 2) | LED1 status light + | Orange | Or the light's own lead |
+| W10 | Sensor connector, Pin 2 | K1 socket 14 (coil +) | Blue | Float loop |
+| W11 | K1 socket 13 (coil −) | Ground junction | Black | |
+| W12 | Siren − (black lead) | Ground junction | Black | |
+| W13 | LED1 status light − | Ground junction | Black | |
+| W14 | S2 ARM switch, lamp terminal | Ground junction | Black | Lamp ground |
+| — | D1 cathode (stripe) | +12 V junction | — | D1's own lead |
 
 ### Float Switch Rating (Checked)
 
@@ -157,7 +201,9 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Fixture | 3/8" OD × 24" 316L SS seamless hollow tube | McMaster-Carr / Online Metals | 1 | \~\$12–\$20 |
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
 | Control Box | K1: 12 VDC double-pole relay, about 75 mA coil (e.g., Omron MY2N-D2-DC12, with built-in diode and LED; check the part number against the datasheet) | DigiKey / Mouser | 1 | \~\$15–\$25 |
-| Control Box | Relay socket with screw terminals (e.g., Omron PYF08A; DIN-rail or screw mount) | DigiKey / Mouser | 1 | \~\$8–\$12 |
+| Control Box | Relay socket with screw terminals (e.g., Omron PYFZ-08 or PYF08A, terminals numbered like the relay pins; DIN-rail or screw mount) | DigiKey / Mouser | 1 | \~\$8–\$12 |
+| Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 1× 2-way (Wago 221-412) for D1 | DigiKey / Amazon / Hardware | 3 | \~\$3–\$5 |
+| Control Box | Hook-up wire, 22 AWG stranded, several colours + ferrules | DigiKey / Amazon | 1 lot | \~\$5–\$10 |
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18A12-P1J, 12 V / 1.5 A; check whether it needs a separate AC cord) | DigiKey / Mouser | 1 | \~\$12–\$20 |
 | Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
 | Control Box | S1 Power Switch: SPST toggle, ≥ 12 VDC / 2 A, with rubber sealing boot | Mouser / DigiKey | 1 | \~\$5–\$10 |
@@ -169,7 +215,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$77–\$133 | **Complete Build: \~\$272–\$397**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$85–\$148 | **Complete Build: \~\$280–\$412**.
 
 ---
 

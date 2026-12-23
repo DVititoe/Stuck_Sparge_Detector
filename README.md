@@ -42,6 +42,8 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
   * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box with an optional PT100 temperature display, pin-by-pin wiring, 10 kΩ EOL thresholds, controller PCB, firmware requirements and upgrade parts.
   * `relay-wiring.drawio` — Relay control box wiring diagram (editable draw.io source).
   * `relay-wiring.png` — Exported image of the relay wiring diagram, shown in `HARDWARE.md`.
+  * `relay-harness.drawio` — Relay control box panel wiring diagram, with socket terminal numbers and numbered wires (editable draw.io source).
+  * `relay-harness.png` — Exported image of the relay panel wiring diagram, shown in `HARDWARE.md`.
   * `arduino-wiring.drawio` — Arduino control box overview diagram (editable draw.io source).
   * `arduino-wiring.png` — Exported image of the Arduino overview diagram, shown in `ARDUINO_UPGRADE.md`.
   * `arduino-harness.drawio` — Panel wiring diagram for the controller PCB, numbered to match the wire list (editable draw.io source).
