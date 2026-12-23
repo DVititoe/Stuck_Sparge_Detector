@@ -2,17 +2,18 @@
 
 #include <TaskManagerIO.h>
 
-#include "tasks/arm_lamp_task.h"
-#include "tasks/button_task.h"
 #include "config.h"
-#include "tasks/float_sensor_task.h"
 #include "pins.h"
-#include "tasks/probe_buzzer_task.h"
-#include "tasks/siren_alarm_task.h"
 #include "temperature_display.h"
 #include "temperature_probe.h"
-#include "tasks/temperature_readout_task.h"
 #include "unit_setting.h"
+
+#include "tasks/arm_lamp_task.h"
+#include "tasks/button_task.h"
+#include "tasks/float_sensor_task.h"
+#include "tasks/probe_buzzer_task.h"
+#include "tasks/siren_alarm_task.h"
+#include "tasks/temperature_readout_task.h"
 
 namespace {
 
