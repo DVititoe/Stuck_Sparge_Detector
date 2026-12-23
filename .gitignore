@@ -7,3 +7,9 @@
 *-backups/
 *.kicad_prl
 fp-info-cache
+
+# Generator scripts: build folders, the Freerouting jar and Python caches
+tools/pcb/build/
+tools/diagrams/build/
+tools/pcb/freerouting.jar
+__pycache__/

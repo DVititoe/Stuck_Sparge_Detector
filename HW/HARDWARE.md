@@ -82,7 +82,7 @@ K1 is a double-pole relay. The first pole switches the siren; the second drives 
 
 This diagram shows how the circuit works. To wire the box, use the [panel wiring diagram](#panel-wiring) below, which gives the relay socket's terminal numbers and a numbered wire list.
 
-To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io, then re-export it as `relay-wiring.png`.
+To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io, then re-export it as `relay-wiring.png`, or change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it.
 
 **Supporting details**
 
@@ -100,7 +100,7 @@ The panel wiring diagram shows every wire in the box, with the relay socket's re
 
 ![Relay control box panel wiring](relay-harness.png)
 
-To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.io, then re-export it as `relay-harness.png`.
+To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.io, then re-export it as `relay-harness.png`, or change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it.
 
 **Relay socket terminals.** The screw socket's terminals carry the same numbers as the relay's pins. Omron's MY data sheet shows them, from the top of the socket, as 4 1 / 8 5 / 12 9 / 14 13:
 
