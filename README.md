@@ -15,6 +15,17 @@ If you've stepped away, you may not notice until it's too late.
 
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
+**The control box:** The float's cable plugs into a small control box that sits beside the kettle. Its front panel has only what you watch and use while brewing:
+* a **power switch** that lights green while the box is on.
+* an **ARM switch** that lights yellow while the alarm is armed and the probe is plugged in.
+* the **siren**.
+
+The probe connectors and the 12 VDC jack are on the box, but not on the front panel.
+
+![Front panel concept: lighted power and ARM switches on the left, the siren in the middle and an optional temperature display on the right](HW/front-panel.png)
+
+This is a concept only, since the enclosure hasn't been chosen yet. The temperature display on the right comes with the [optional Arduino upgrade](#optional-arduino-upgrade). On that version, the units, reset and USB-C controls go on the side of the box.
+
 **When the alarm sounds:** Turn the ARM switch off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute to clear the screen. Restart the pump, and check that the wort is draining and the kettle has refilled enough to cover the element before turning it back on. Then turn ARM back on.
 
 ## Safety Disclaimer
@@ -48,8 +59,8 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
   * `arduino-wiring.png` — Exported image of the Arduino overview diagram, shown in `ARDUINO_UPGRADE.md`.
   * `arduino-harness.drawio` — Panel wiring diagram for the controller PCB, numbered to match the wire list (editable draw.io source).
   * `arduino-harness.png` — Exported image of the panel wiring diagram, shown in `ARDUINO_UPGRADE.md`.
-  * `front-panel.drawio` — Front panel concept for the Arduino control box (editable draw.io source).
-  * `front-panel.png` — Exported image of the front panel concept, shown in `ARDUINO_UPGRADE.md`.
+  * `front-panel.drawio` — Front panel concept for the control box (editable draw.io source).
+  * `front-panel.png` — Exported image of the front panel concept, shown here and in `ARDUINO_UPGRADE.md`.
   * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
   * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
   * `pcb/` — Optional controller PCB for the Arduino upgrade (KiCad 10 project):
