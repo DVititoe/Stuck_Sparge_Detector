@@ -40,52 +40,50 @@ for i, (c, t) in enumerate([("red", "+12 VDC"), ("blue", "Float loop: through th
     y = 128 + i * 24
     cells.append(f'<mxCell id="lg_l{i}" value="" style="line;strokeWidth=4;strokeColor={COL[c]};html=1;" vertex="1" parent="1"><mxGeometry x="1022" y="{y}" width="40" height="10" as="geometry" /></mxCell>')
     v(f"lg_x{i}", t, txt("left", 12), 1072, y - 7, 300, 24)
-v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry: K1 held in,<br>siren off, status light on.<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 205, 350, 90)
+v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry: K1 held in,<br>siren off, ARM lamp lit (ARM on).<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 205, 350, 90)
 
 # power entry
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
-v("s1", label("S1 Power switch", "SPST, 12 VDC / 2 A+"), BOX_W, 450, 190, 140, 50)
-v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward +12 V"), BOX_W, 650, 185, 180, 60)
+v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward S1"), BOX_W, 445, 185, 180, 60)
+v("s1", label("S1 Power switch", "SPST toggle, lighted green<br>Lamp terminal to DC GND"), BOX_Y, 665, 180, 180, 70)
 v("g_jack", "DC GND", GND, 282, 290, 96, 24)
+v("g_s1", "DC GND", GND, 707, 290, 96, 24)
 e("w_ad", "adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))
-e("w_js", "jack", "s1", "red", "+ (center)", (1, .5), (0, .5))
-e("w_sd", "s1", "d1", "red", "", (1, .5), (0, .5))
+e("w_jd", "jack", "d1", "red", "+ (center)", (1, .5), (0, .5))
+e("w_ds", "d1", "s1", "red", "", (1, .5), (0, .5))
+e("w_s1g", "s1", "g_s1", "grey", "", (.5, 1), (.5, 0))
 e("w_jg", "jack", "g_jack", "grey", "Sleeve (−)", (.5, 1), (.5, 0))
 
 # +12 V bus
 v("j1", "", DOT, 875, 325, 10, 10)
 v("j2", "", DOT, 995, 325, 10, 10)
-e("w_d1j1", "d1", "j1", "red", "+12 VDC", (1, .5), (.5, 0), [(880, 215)])
+e("w_s1j1", "s1", "j1", "red", "+12 VDC", (1, .5), (.5, 0), [(880, 215)])
 e("w_j1j2", "j1", "j2", "red", "", (1, .5), (0, .5))
 
 # relay K1 (x 560-780, y 420-840)
 RX, RY, RW, RH = 560, 420, 220, 420
 v("k1", label("K1 relay", "12 VDC, double pole<br>Omron MY2N-D2-DC12<br>in PYF08A socket<br><br>Coil about 75 mA"), BOX_B, RX, RY, RW, RH)
 def fy(y): return round((y - RY) / RH, 6)
-for id, t, y in [("p_com1", "COM 1", 460), ("p_nc1", "NC 1", 550), ("p_coilp", "Coil +", 730)]:
+for id, t, y in [("p_com1", "COM 1", 445), ("p_no2", "NO 2", 485), ("p_nc1", "NC 1", 550), ("p_coilp", "Coil +", 730)]:
     v(id, f"<b>{t}</b>", txt("right", 12), RX + RW - 85, y - 10, 78, 20)
-for id, t, y in [("p_com2", "COM 2", 480), ("p_no2", "NO 2", 560)]:
+for id, t, y in [("p_com2", "COM 2", 485)]:
     v(id, f"<b>{t}</b>", txt("left", 12), RX + 7, y - 10, 78, 20)
 v("p_coilm", "<b>Coil −</b>", txt("center", 12), RX + 70, RY + RH - 24, 80, 20)
 v("g_k1", "DC GND", GND, 622, 870, 96, 24)
 e("w_k1g", "k1", "g_k1", "grey", "", (.5, 1), (.5, 0))
 
-# pole 2: status light
-e("w_com2", "j1", "k1", "red", "+12 VDC", (0, .5), (0, fy(480)), [(500, 330), (500, 480)])
-v("led", label("LED1 Status light", "12 VDC LED indicator,<br>built-in resistor"), BOX_Y, 250, 530, 200, 60)
-v("g_led", "DC GND", GND, 302, 625, 96, 24)
-e("w_no2", "k1", "led", "orange", "Light (+)", (0, fy(560)), (1, .5))
-e("w_ledg", "led", "g_led", "grey", "", (.5, 1), (.5, 0))
+# pole 2: grounds the ARM lamp while the relay is held in
+v("g_com2", "DC GND", GND, 430, 473, 96, 24)
+e("w_com2", "g_com2", "k1", "grey", "", (1, .5), (0, fy(485)))
 
 # pole 1: ARM and siren
-v("arm", label("S2 ARM switch", "SPST toggle, lighted<br>Lamp terminal to DC GND"), BOX_Y, 900, 430, 200, 60)
-v("g_arm", "DC GND", GND, 1125, 448, 80, 24)
-e("w_armg", "arm", "g_arm", "grey", "", (1, .5), (0, .5))
+v("arm", label("S2 ARM switch", "SPST toggle, lighted yellow<br>Lamp terminal to NO 2:<br>lit while armed and probe OK"), BOX_Y, 900, 420, 200, 80)
 v("siren", label("Siren", "12 VDC piezo, 95–105 dB"), BOX_Y, 900, 520, 200, 60)
 v("g_siren", "DC GND", GND, 952, 610, 96, 24)
 e("w_arm", "j2", "arm", "red", "", (.5, 1), (.5, 0))
-e("w_com1", "arm", "k1", "orange", "To COM 1", (0, .5), (1, fy(460)))
+e("w_com1", "arm", "k1", "orange", "To COM 1", (0, .3125), (1, fy(445)))
+e("w_no2", "k1", "arm", "orange", "Lamp (−)", (1, fy(485)), (0, .8125))
 e("w_nc1", "k1", "siren", "orange", "Siren (+)", (1, fy(550)), (0, .5))
 e("w_sirg", "siren", "g_siren", "grey", "", (.5, 1), (.5, 0))
 

@@ -21,7 +21,7 @@
 * **No PCB and no microcontroller.** Most homebrewers have no experience building circuit boards or loading firmware. Everything in the control box is wired point to point on screw terminals and switch lugs, with no more than one or two loose parts.
 * **Sound an alarm when the float sensor is lifted by the wort.**
 * **Let the user enable and disable the alarm.** A plain on/off switch is enough: automatic re-arming is not required.
-* **Show that the probe is properly connected.**
+* **Show that the probe is properly connected.** The lighted ARM switch does this: it is lit only while the alarm is armed and the probe is plugged in and dry.
 * **No alarm delay.** Little splashing is expected in the kettle, so the siren sounds as soon as the float lifts (see [False alarms](#false-alarms)).
 
 ### Sensor Selection: Omega LVN-40
@@ -74,7 +74,7 @@ To edit the diagram, open [mechanical-layout.drawio](mechanical-layout.drawio) i
 
 ## 3. Control Box Wiring
 
-K1 is a double-pole relay. The first pole switches the siren; the second drives the status light, so the light's current does not pass through the float switch.
+K1 is a double-pole relay. The first pole switches the siren; the second grounds the ARM switch's lamp, so the lamp's current does not pass through the float switch.
 
 ### Wiring Diagram
 
@@ -86,13 +86,13 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 
 **Supporting details**
 
-* **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact runs through S1, the power switch, to the anode of D1, a **1N5819** Schottky diode. D1's cathode (striped end) is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V.
+* **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of D1, a **1N5819** Schottky diode. D1's cathode (striped end) goes to the supply terminal of S1, the power switch, and S1's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
+* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on S1's lamp, which is often an LED.
+* **S1 power switch:** a lighted toggle with a green lamp. Its lamp terminal goes to DC GND, so the lamp lights whenever the power is on.
 * **K1 relay:** a 12 VDC double-pole relay in a socket with screw terminals, so no soldering to a board is needed. The diagram shows it held in, as it is while the probe is dry.
 * **Float loop:** +12 V runs to sensor connector Pin 1, through the float, and back on Pin 2 to the + end of K1's coil. The coil's − end goes to DC GND.
 * **D2 flyback diode:** across the relay coil, cathode to the + side. When the float opens, the coil's stored energy would otherwise arc across the float's reed contacts and wear them out. Not needed if K1 has a diode built in.
-* **LED1 status light:** a 12 V panel-mount LED with a built-in resistor, lit through K1's second pole while the relay is held in.
-* **S2 ARM switch:** in series with the siren. OFF disables the alarm without affecting the status light. A lighted toggle has a third terminal for its lamp. Wire it to DC GND, so the lamp lights whenever ARM is on. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. If the lamp terminal is left unconnected, the switch still works but the lamp stays dark.
+* **S2 ARM switch:** in series with the siren. OFF disables the alarm. It is a lighted toggle with a yellow lamp. The lamp gets its supply from the switch's own load terminal, and its lamp terminal goes to K1's NO 2 contact, whose COM 2 is grounded. So the lamp is lit only while ARM is on **and** the relay is held in: armed, probe plugged in and dry. When the float lifts or the probe is unplugged, the lamp goes out and the siren sounds. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet.
 
 ### Panel Wiring
 
@@ -106,35 +106,34 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 
 | Terminal | Pole 1 | Terminal | Pole 2 |
 | :--- | :--- | :--- | :--- |
-| 9 | COM 1: from the ARM switch | 12 | COM 2: +12 V |
+| 9 | COM 1: from the ARM switch | 12 | COM 2: ground |
 | 1 | NC 1: to the siren | 4 | NC 2: not used |
-| 5 | NO 1: not used | 8 | NO 2: to the status light |
+| 5 | NO 1: not used | 8 | NO 2: to the ARM switch lamp |
 | 14 | **Coil +**: from the float loop | 13 | **Coil −**: to ground |
 
 * **Coil polarity matters.** The MY2N-D2 has a diode and an LED across its coil, so terminal 14 must be + and 13 must be −. Wired the other way round, the relay doesn't pull in.
 * **D2** is needed only with a relay that has no built-in diode. Fit it across 14 and 13, stripe to 14.
 
-**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits in the wire from S1: a 2-way lever connector (Wago 221-412) joins its anode lead to W2. Its striped cathode lead goes into the +12 V junction. Nothing in the box needs soldering, except where a switch or the siren has only solder lugs.
+**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. Nothing in the box needs soldering, except where a switch or the siren has only solder lugs.
 
 **Wire list.** All wires are 22 AWG stranded. The colours are a suggestion: any colours work if both ends of each wire are labelled with its number. Put ferrules on wire ends that go into the screw terminals.
 
 | Wire | From | To | Colour | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| W1 | DC jack, centre (+) | S1, either terminal | Red | |
-| W2 | S1, other terminal | D1 anode | Red | Joined with a 2-way lever connector |
+| W1 | DC jack, centre (+) | D1 anode | Red | Joined with a 2-way lever connector |
+| W2 | D1 cathode (stripe) | S1 power switch, supply terminal | Red | Joined with a 2-way lever connector. S1's terminal names vary: check its data sheet |
 | W3 | DC jack, sleeve (−) | Ground junction | Black | |
-| W4 | +12 V junction | S2 ARM switch, supply terminal | Red | S2's terminal names vary: check its data sheet |
-| W5 | +12 V junction | K1 socket 12 (COM 2) | Red | |
-| W6 | +12 V junction | Sensor connector, Pin 1 | Red | |
-| W7 | S2 ARM switch, load terminal | K1 socket 9 (COM 1) | Orange | |
-| W8 | K1 socket 1 (NC 1) | Siren + (red lead) | Orange | Or the siren's own lead |
-| W9 | K1 socket 8 (NO 2) | LED1 status light + | Orange | Or the light's own lead |
+| W4 | S1 power switch, load terminal | +12 V junction | Red | |
+| W5 | S1 power switch, lamp terminal | Ground junction | Black | Lamp ground |
+| W6 | +12 V junction | S2 ARM switch, supply terminal | Red | S2's terminal names vary: check its data sheet |
+| W7 | +12 V junction | Sensor connector, Pin 1 | Red | |
+| W8 | S2 ARM switch, load terminal | K1 socket 9 (COM 1) | Orange | |
+| W9 | K1 socket 1 (NC 1) | Siren + (red lead) | Orange | Or the siren's own lead |
 | W10 | Sensor connector, Pin 2 | K1 socket 14 (coil +) | Blue | Float loop |
 | W11 | K1 socket 13 (coil −) | Ground junction | Black | |
 | W12 | Siren − (black lead) | Ground junction | Black | |
-| W13 | LED1 status light − | Ground junction | Black | |
-| W14 | S2 ARM switch, lamp terminal | Ground junction | Black | Lamp ground |
-| — | D1 cathode (stripe) | +12 V junction | — | D1's own lead |
+| W13 | Ground junction | K1 socket 12 (COM 2) | Black | |
+| W14 | K1 socket 8 (NO 2) | S2 ARM switch, lamp terminal | Orange | Lamp ground, switched by K1 |
 
 ### Float Switch Rating (Checked)
 
@@ -152,34 +151,34 @@ Neither document gives a separate maximum current for 12 VDC. Using the lower fi
 
 ### Component Sizing Summary
 
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + relay coil (\~75 mA) + status light (15–20 mA) = \~240–395 mA typical (\~695 mA worst case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + relay coil (\~75 mA) + two switch lamps (\~10–30 mA each) = \~245–435 mA typical (\~735 mA worst case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse.
 
 ---
 
 ## 4. CONOPS
 
-| State | Status light | Siren, ARM on | Siren, ARM off |
+| State | ARM lamp (yellow), ARM on | Siren, ARM on | ARM off |
 | :--- | :--- | :--- | :--- |
-| Power off | OFF | OFF | OFF |
-| Probe connected, dry | **ON** | OFF | OFF |
-| High water (float lifted) | OFF | **ON** | OFF |
-| Probe unplugged, or cable broken | OFF | **ON** | OFF |
-| Cable shorted | ON | OFF (**not detected**) | OFF |
+| Power off | OFF | OFF | Lamp and siren OFF |
+| Probe connected, dry | **ON** | OFF | Lamp and siren OFF |
+| High water (float lifted) | OFF | **ON** | Lamp and siren OFF |
+| Probe unplugged, or cable broken | OFF | **ON** | Lamp and siren OFF |
+| Cable shorted | ON | OFF (**not detected**) | Lamp and siren OFF |
 
-Status light OFF with no siren means ARM is off. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
+The power switch's green lamp is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
 
 **Brew-day sequence:**
 
-1. With ARM off, turn the power on and plug in the probe. The status light comes on.
-2. Lift the float by hand. The status light goes out. Lower it again and the light comes back on.
-3. Turn ARM on. The siren stays quiet.
+1. With ARM off, plug in the probe and turn the power on. The power switch lights green.
+2. Turn ARM on. The ARM switch lights yellow and the siren stays quiet. (If the siren sounds and the lamp stays dark, the probe isn't connected.)
+3. Lift the float by hand. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
 4. Set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
 5. Lift the float by hand again to check that the siren sounds, then let it drop.
 6. **Before stirring the mash, turn ARM off.** Stirring is the one time wort is likely to splash onto the float. Turn ARM back on when you finish.
 7. When the alarm sounds, turn ARM off to silence it, deal with the stuck mash, then turn ARM back on.
 
-**Forgetting to re-arm** after a stir or an alarm is the main risk of this design. A lighted ARM switch, or a label such as "ALARM OFF = NO PROTECTION", makes the off state hard to miss.
+**Forgetting to re-arm** after a stir or an alarm is the main risk of this design. The yellow ARM lamp, and a label such as "ALARM OFF = NO PROTECTION", make the off state hard to miss: a dark lamp means no protection.
 
 ### False Alarms
 
@@ -202,31 +201,30 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
 | Control Box | K1: 12 VDC double-pole relay, about 75 mA coil (e.g., Omron MY2N-D2-DC12, with built-in diode and LED; check the part number against the datasheet) | DigiKey / Mouser | 1 | \~\$15–\$25 |
 | Control Box | Relay socket with screw terminals (e.g., Omron PYFZ-08 or PYF08A, terminals numbered like the relay pins; DIN-rail or screw mount) | DigiKey / Mouser | 1 | \~\$8–\$12 |
-| Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 1× 2-way (Wago 221-412) for D1 | DigiKey / Amazon / Hardware | 3 | \~\$3–\$5 |
+| Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 2× 2-way (Wago 221-412) for D1's leads | DigiKey / Amazon / Hardware | 4 | \~\$3–\$6 |
 | Control Box | Hook-up wire, 22 AWG stranded, several colours + ferrules | DigiKey / Amazon | 1 lot | \~\$5–\$10 |
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18A12-P1J, 12 V / 1.5 A; check whether it needs a separate AC cord) | DigiKey / Mouser | 1 | \~\$12–\$20 |
 | Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
-| Control Box | S1 Power Switch: SPST toggle, ≥ 12 VDC / 2 A, with rubber sealing boot | Mouser / DigiKey | 1 | \~\$5–\$10 |
-| Control Box | S2 ARM Switch: SPST toggle, lighted if possible (3 terminals: supply, load, lamp ground), ≥ 12 VDC / 1 A | Mouser / DigiKey | 1 | \~\$5–\$10 |
+| Control Box | S1 Power Switch: SPST lighted toggle, green 12 V lamp (3 terminals: supply, load, lamp ground), ≥ 12 VDC / 2 A, with rubber sealing boot | Mouser / DigiKey | 1 | \~\$5–\$10 |
+| Control Box | S2 ARM Switch: SPST lighted toggle, yellow 12 V lamp (3 terminals: supply, load, lamp ground), lamp ≤ 100 mA, ≥ 12 VDC / 1 A | Mouser / DigiKey | 1 | \~\$5–\$10 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
-| Control Box | LED1 Status Light: 12 VDC panel-mount LED indicator, built-in resistor, IP65 or better | Mouser / DigiKey / Amazon | 1 | \~\$3–\$6 |
 | Control Box | 12 VDC Piezo Alarm / Siren (95–105 dB, panel mount) | DigiKey / Mouser | 1 | \~\$8–\$15 |
 | Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$85–\$148 | **Complete Build: \~\$280–\$412**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$82–\$143 | **Complete Build: \~\$277–\$407**.
 
 ---
 
 ## 6. Assembly & Verification Checklist
 
 1. **Probe Multimeter Check:** Before plugging into the control box, measure across the probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted), `OL` (a broken wire or a missing EOL resistor).
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND.
-3. **Relay & Status Light:** With ARM off, plug in the probe. The relay clicks in and the status light comes on. Unplug the probe: the relay clicks out and the light goes off.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. S1 lights green.
+3. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights yellow and the siren stays quiet. Turn ARM off again.
 4. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
-5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops while the status light stays off. Turn ARM back on and lower the float. On a lighted switch, the lamp is lit only while ARM is on.
-6. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds.
+5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
+6. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds and the ARM lamp goes out.
 
 ---
 
@@ -239,7 +237,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 **What 5 V would change:**
 
 * **Power input:** a UL-listed USB-C phone charger and a panel-mount USB-C power socket would replace the 12 V adapter and barrel jack. A USB-C plug can't go in backwards, so the reverse-polarity diode goes too. That matters at 5 V, where its 0.4 V drop would be 8% of the supply. The socket must have 5.1 kΩ resistors on its CC pins, or a USB-C charger won't supply any power. Use a wall charger, not a power bank, since many power banks switch off at light loads.
-* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The status light becomes a 5 V panel LED.
+* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The switch lamps become 5 V types.
 * **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a second USB-C socket, separate from the programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
 * **Siren:** a 5 V siren is needed, and most are quieter than the 12 V siren. This is the deciding factor.
 

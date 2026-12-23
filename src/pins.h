@@ -15,7 +15,8 @@ namespace pins {
 /// @{
 constexpr uint8_t FLOAT_SENSOR = A0;  ///< Float probe signal: 10 kOhm pull-up, 10 kOhm EOL resistor in the plug.
 constexpr uint8_t SIREN = 3;          ///< Q1 gate: HIGH sounds the siren (when the ARM switch is on).
-constexpr uint8_t STATUS_LIGHT = 5;   ///< Q2 gate: HIGH lights the status light.
+constexpr uint8_t ARM_LAMP = 5;       ///< Q2 gate: HIGH lights the ARM switch lamp (only while ARM is on).
+constexpr uint8_t BUZZER = 6;         ///< Q3 gate: HIGH sounds the board buzzer.
 /// @}
 
 /// @name Optional temperature readout

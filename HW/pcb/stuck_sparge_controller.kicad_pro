@@ -339,7 +339,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/LIGHT_N"
+        "pattern": "/LAMP_N"
       },
       {
         "netclass": "Power",

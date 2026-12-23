@@ -1,6 +1,6 @@
 # Generator Scripts
 
-Scripts that generate the controller PCB and the wiring diagrams in `HW/`. The committed files in `HW/` are the result. You can still edit those files by hand in KiCad or draw.io, but a script overwrites them the next time it runs. For each file, choose one method: edit the script and regenerate, or edit by hand and stop using the script for that file.
+Scripts that generate the controller PCB, the wiring diagrams and the front panel concept in `HW/`. The committed files in `HW/` are the result. You can still edit those files by hand in KiCad or draw.io, but a script overwrites them the next time it runs. For each file, choose one method: edit the script and regenerate, or edit by hand and stop using the script for that file.
 
 ## Requirements
 
@@ -38,7 +38,7 @@ To change only how the schematic is drawn, without re-routing the board: run `ge
 ## Wiring diagrams (`tools/diagrams/`)
 
 ```sh
-sh tools/diagrams/build_diagrams.sh    # regenerate all four diagrams in HW/ (draw.io and PNG)
+sh tools/diagrams/build_diagrams.sh    # regenerate all five diagrams in HW/ (draw.io and PNG)
 ```
 
 | Script | Diagram |
@@ -46,7 +46,8 @@ sh tools/diagrams/build_diagrams.sh    # regenerate all four diagrams in HW/ (dr
 | `make_relay_diagram.py` | `HW/relay-wiring`: relay box, how it works |
 | `make_relay_harness.py` | `HW/relay-harness`: relay box panel wiring, W1–W14 |
 | `make_arduino_diagram.py` | `HW/arduino-wiring`: Arduino box overview |
-| `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W24. Reads connector positions from `HW/pcb` |
+| `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W23. Reads connector positions from `HW/pcb` |
+| `make_front_panel.py` | `HW/front-panel`: front panel concept for the Arduino box, not to scale |
 
 Wire numbers in the panel wiring diagrams match the wire lists in `HW/HARDWARE.md` and `HW/ARDUINO_UPGRADE.md`. Change both together.
 

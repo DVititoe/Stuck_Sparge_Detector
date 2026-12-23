@@ -17,6 +17,13 @@ print("SES import:", ok, "tracks:", len(board.GetTracks()))
 
 W, H, OX, OY = 100.0, 85.0, 100.0, 100.0
 gnd = board.FindNet("GND")
+
+# The Nano's GND pads sit in a column with signal tracks close beside them on
+# B.Cu, which leaves room for only one thermal spoke. A solid connection to the
+# pour avoids a starved thermal; the header still solders easily.
+for pad in board.FindFootprintByReference("A1").Pads():
+    if pad.GetNetCode() == gnd.GetNetCode():
+        pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)

@@ -23,16 +23,16 @@ If you've stepped away, you may not notice until it's too late.
 
 ## Features
 
-* **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay, two switches and a light, wired point to point on screw terminals.
+* **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay and two lighted switches, wired point to point on screw terminals.
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
 * **Fail-Safe Float Loop:** Current through the float holds the relay in. Wort lifting the float, an unplugged probe or a broken wire all release the relay and sound the siren. A shorted cable reads as dry and is **not** detected, so test the float before each brew day.
-* **Status Light:** ON means powered, probe plugged in and dry.
+* **Lighted Switches:** The power switch lights green while the box is on. The ARM switch lights yellow while the alarm is armed and the probe is plugged in and dry.
 * **High-dB Alarm & ARM Switch:** 12 V piezo siren (95–105+ dB), enabled and disabled by an ARM toggle switch. Turn ARM off before stirring the mash, and back on afterwards.
 * **Tool-Free Rim Mounting:** Rim clamp with rod mount + horizontal stainless rod + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube.
 
 ### Optional Arduino Upgrade
 
-For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and a blinking status light for an unplugged probe. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a sealed USB-C port on the outside of the box, so it never needs opening, and a panel reset button restarts the Nano. It uses the same float probe, fixture and enclosure. An optional [controller PCB](HW/ARDUINO_UPGRADE.md#controller-pcb) replaces the point-to-point wiring: the Nano, temperature amplifier and regulator plug into sockets, and every panel part connects to a screw terminal or plug.
+For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and, for an unplugged probe, a blinking ARM lamp and rapid beeps from a small buzzer on the circuit board. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a sealed USB-C port on the outside of the box, so it never needs opening, and a panel reset button restarts the Nano. It uses the same float probe, fixture and enclosure. An optional [controller PCB](HW/ARDUINO_UPGRADE.md#controller-pcb) replaces the point-to-point wiring: the Nano, temperature amplifier and regulator plug into sockets, and every panel part connects to a screw terminal or plug.
 
 ## Repository Structure
 
@@ -48,6 +48,8 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
   * `arduino-wiring.png` — Exported image of the Arduino overview diagram, shown in `ARDUINO_UPGRADE.md`.
   * `arduino-harness.drawio` — Panel wiring diagram for the controller PCB, numbered to match the wire list (editable draw.io source).
   * `arduino-harness.png` — Exported image of the panel wiring diagram, shown in `ARDUINO_UPGRADE.md`.
+  * `front-panel.drawio` — Front panel concept for the Arduino control box (editable draw.io source).
+  * `front-panel.png` — Exported image of the front panel concept, shown in `ARDUINO_UPGRADE.md`.
   * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
   * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
   * `pcb/` — Optional controller PCB for the Arduino upgrade (KiCad 10 project):
@@ -56,7 +58,7 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
     * `stuck_sparge_controller-schematic.pdf` / `.png` — Exported schematic.
     * `controller-board-3d.png` / `controller-board-top.png` — Board renders.
     * `fabrication/` — Gerbers and drill files (and a zip to upload to a PCB maker), plus the board's parts list.
-* `tools/` — Scripts that generate the controller PCB (`pcb/`) and the four wiring diagrams (`diagrams/`). See `tools/README.md`.
+* `tools/` — Scripts that generate the controller PCB (`pcb/`), the four wiring diagrams and the front panel concept (`diagrams/`). See `tools/README.md`.
 * `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
 * `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.
 * `LICENSE` — MIT License.

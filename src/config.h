@@ -37,7 +37,8 @@ constexpr uint32_t ALARM_OFF_DELAY_MS = 1000;  ///< High water must be gone this
 /// @{
 constexpr uint32_t FLOAT_SAMPLE_PERIOD_MS = 50;           ///< Float sensor sampling.
 constexpr uint32_t ALARM_UPDATE_PERIOD_MS = 50;           ///< Siren alarm update.
-constexpr uint32_t STATUS_LIGHT_PERIOD_MS = 250;          ///< Status light toggle period: 250 ms gives a 2 Hz blink.
+constexpr uint32_t ARM_LAMP_PERIOD_MS = 250;              ///< ARM lamp toggle period: 250 ms gives a 2 Hz blink.
+constexpr uint32_t BUZZER_BEEP_PERIOD_MS = 100;           ///< Buzzer toggle period: 100 ms on, 100 ms off.
 constexpr uint32_t BUTTON_POLL_PERIOD_MS = 10;            ///< Units select button polling.
 constexpr uint32_t TEMPERATURE_UPDATE_PERIOD_MS = 1000;   ///< Temperature reading and display update.
 /// @}

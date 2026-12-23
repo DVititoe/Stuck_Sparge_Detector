@@ -54,7 +54,7 @@ def box(fill, stroke, dashed=False, arc=8, size=12):
 PANEL = ("#FFF8E1", "#B28704")
 EXT = ("#FFFFFF", "#444444")
 WIRE = {"red": "#D32F2F", "black": "#212121", "orange": "#F57C00", "blue": "#1565C0",
-        "green": "#2E7D32", "white": "#B0B0B0", "yellow": "#F9A825"}
+        "green": "#2E7D32", "white": "#B0B0B0", "yellow": "#F9A825", "brown": "#795548"}
 TERM = "rounded=0;fillColor=#9E9E9E;strokeColor=#424242;html=1;"
 
 # ---- Board geometry ------------------------------------------------------------
@@ -83,22 +83,22 @@ v("<b>Control box (plastic enclosure)</b>",
   "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;"
   "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1290, 1180)
 
-v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1110, 110, 340, 300)
+v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1110, 110, 340, 322)
 v("<b>Legend</b>", txt("left", 13), 1122, 116, 200, 22)
 for i, (c, t) in enumerate([("red", "Red: +12 V supply"), ("orange", "Orange: switched +12 V"),
                             ("black", "Black: ground"), ("blue", "Blue: float signal, display data"),
                             ("yellow", "Yellow: display clock"), ("green", "Green: units select button"),
-                            ("white", "White: reset; PT100 single wire")]):
+                            ("white", "White: reset; PT100 single wire"), ("brown", "Brown: ARM lamp, switched by Q2")]):
     y = 148 + i * 22
     cells.append(f'<mxCell id="lg{i}" value="" style="line;strokeWidth=4;strokeColor={WIRE[c]};html=1;" vertex="1" '
                  f'parent="1"><mxGeometry x="1122" y="{y}" width="36" height="10" as="geometry" /></mxCell>')
     v(t, txt("left", 11), 1166, y - 6, 280, 22)
 v("", "rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#444444;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;",
-  1122, 306, 36, 14)
-v("Optional: temperature readout", txt("left", 11), 1166, 302, 280, 22)
-v("<b>W1–W24</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md), with gauge and notes.<br>"
+  1122, 328, 36, 14)
+v("Optional: temperature readout", txt("left", 11), 1166, 324, 280, 22)
+v("<b>W1–W23</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md), with gauge and notes.<br>"
   "Colours are a suggestion; any colour works<br>if each wire is labelled.",
-  txt("left", 11, valign="top"), 1122, 330, 320, 76)
+  txt("left", 11, valign="top"), 1122, 352, 320, 76)
 
 # ---- The PCB -----------------------------------------------------------------------------
 v("", "rounded=1;arcSize=2;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;html=1;", BX, BY, S * BW, S * BH)
@@ -124,7 +124,7 @@ def conn(ref, name, label_below=True, pitch_px=None):
 
 conn("J1", "J1 DC IN", label_below=False)
 conn("J8", "J8 DISPLAY", label_below=False)
-for ref, name in (("J2", "J2"), ("J3", "J3"), ("J4", "J4"), ("J5", "J5"), ("J6", "J6"), ("J7", "J7"), ("J9", "J9")):
+for ref, name in (("J2", "J2"), ("J3", "J3"), ("J4", "J4"), ("J6", "J6"), ("J7", "J7"), ("J9", "J9")):
     conn(ref, name)
 
 # ---- Panel parts and external parts -------------------------------------------------------------
@@ -177,8 +177,8 @@ for i, (num, term, col, lane, w) in enumerate([("1", "Centre +", "red", 340, "W1
     line([(sx, sy), (sx, lane), (tx, lane), (tx, ty)], WIRE[col])
     wid(w, tx, ty + 30, WIRE[col])
 # J8 -> display
-for num, term, col, lane, w in [("1", "+", "red", 340, "W18"), ("2", "−", "black", 290, "W19"),
-                                ("3", "D", "blue", 315, "W20"), ("4", "C", "yellow", 340, "W21")]:
+for num, term, col, lane, w in [("1", "+", "red", 340, "W17"), ("2", "−", "black", 290, "W18"),
+                                ("3", "D", "blue", 315, "W19"), ("4", "C", "yellow", 340, "W20")]:
     sx, sy = pad("J8", num)
     tx, ty = disp[term]
     line([(sx, sy), (sx, lane), (tx, lane), (tx, ty)], WIRE[col], dashed=True)
@@ -197,7 +197,7 @@ for i, name in enumerate(["F+", "RTD+", "RTD−"]):
     rtd_t[name] = (rx + 8, BY + S * y0 + 50 + 30 * i)
 rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 1250, 470, 160, 160, ["1", "2", "3", "4"],
               side="left", opt=True)
-for (name, pin, col, w) in [("F+", "1", "red", "W22"), ("RTD+", "2", "red", "W23"), ("RTD−", "3", "white", "W24")]:
+for (name, pin, col, w) in [("F+", "1", "red", "W21"), ("RTD+", "2", "red", "W22"), ("RTD−", "3", "white", "W23")]:
     sx, sy = rtd_t[name]
     tx, ty = rconn[pin]
     mx = 1196 + 10 * int(pin)
@@ -214,10 +214,9 @@ line([(1410, 550), (1500, 550)], "#444444", 2, dashed=True)
 # bottom row: screw terminals -> panel parts
 ROW_Y, ROW_H = 1140, 90
 parts = [  # title, sub, width, terminal names, optional
-    ("Power switch", "SPST", 150, ["1", "2"], False),
-    ("ARM switch", "SPST toggle, lighted", 190, ["Supply", "Load", "Lamp"], False),
+    ("Power switch", "SPST toggle, lighted green", 190, ["Supply", "Load", "Lamp"], False),
+    ("ARM switch", "SPST toggle, lighted yellow", 190, ["Supply", "Load", "Lamp"], False),
     ("Siren", "12 VDC piezo", 150, ["+ (red)", "− (black)"], False),
-    ("Status light", "12 V LED", 150, ["+", "−"], False),
     ("Float connector", "Panel socket", 150, ["Pin 1", "Pin 2"], False),
     ("Units select button", "Momentary (optional)", 150, ["1", "2"], True),
     ("Reset button", "Momentary", 150, ["1", "2"], False),
@@ -232,13 +231,12 @@ for title, sub, w, terms, opt in parts:
     x += w + gap
 v("<b>Panel-mounted parts</b>", txt("left", 12, "#7A5C00"), BX + S * BW / 2 - total / 2, ROW_Y + ROW_H + 6, 200, 20)
 
-sources = [("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4"),
-           ("J3", "1", "red", "W5"), ("J3", "2", "orange", "W6"), ("J3", "3", "black", "W7"),
-           ("J4", "1", "red", "W8"), ("J4", "2", "black", "W9"),
-           ("J5", "1", "red", "W10"), ("J5", "2", "black", "W11"),
-           ("J6", "1", "blue", "W12"), ("J6", "2", "black", "W13"),
-           ("J7", "1", "green", "W14"), ("J7", "2", "black", "W15"),
-           ("J9", "1", "white", "W16"), ("J9", "2", "black", "W17")]
+sources = [("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4"), ("J2", "3", "black", "W5"),
+           ("J3", "1", "red", "W6"), ("J3", "2", "orange", "W7"), ("J3", "3", "brown", "W8"),
+           ("J4", "1", "red", "W9"), ("J4", "2", "black", "W10"),
+           ("J6", "1", "blue", "W11"), ("J6", "2", "black", "W12"),
+           ("J7", "1", "green", "W13"), ("J7", "2", "black", "W14"),
+           ("J9", "1", "white", "W15"), ("J9", "2", "black", "W16")]
 edge_y = BY + S * BH
 src = [pad(r, n) for r, n, _, _ in sources]
 left = [i for i in range(len(sources)) if targets[i][0][0] < src[i][0]]
@@ -254,7 +252,7 @@ for i, ((ref, num, col, w), (sx, sy)) in enumerate(zip(sources, src)):
     wid(w, tx, ty - 16, WIRE[col] if col != "white" else "#757575")
 
 # float probe outside the box
-fx, fy = targets[9][0]
+fx, fy = targets[8][0]
 v("<b>Float probe</b><br><font style=\"font-size:11px\">Omega LVN-40, plugs into the float connector</font>",
   box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), fx - 30, 1300, 200, 60)
 line([(fx + 30, ROW_Y + ROW_H), (fx + 30, 1300)], "#444444", 2)

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regenerate all four wiring diagrams in HW/ (draw.io source and PNG).
+# Regenerate the wiring diagrams and the front panel concept in HW/ (draw.io source and PNG).
 # The Arduino panel wiring diagram reads connector positions from HW/pcb.
 #
 # Needs Python 3, KiCad 10 (for its Python) and draw.io desktop.
@@ -14,7 +14,8 @@ python -I "$T/make_relay_diagram.py" "$HW/relay-wiring.drawio"
 python -I "$T/make_relay_harness.py" "$HW/relay-harness.drawio"
 python -I "$T/make_arduino_diagram.py" "$HW/arduino-wiring.drawio"
 python -I "$T/make_arduino_harness.py" "$B/board.json" "$HW/arduino-harness.drawio"
-for d in relay-wiring relay-harness arduino-wiring arduino-harness; do
+python -I "$T/make_front_panel.py" "$HW/front-panel.drawio"
+for d in relay-wiring relay-harness arduino-wiring arduino-harness front-panel; do
     "$DRAWIO" -x -f png -s 1.5 -b 10 -o "$HW/$d.png" "$HW/$d.drawio" >/dev/null 2>&1
 done
 echo "diagrams written to HW/"

@@ -13,8 +13,8 @@
 /**
  * @brief Shows the PT100 reading on the 7-segment display in the chosen unit.
  *
- * Completely separate from the stuck-mash alarm: it never touches the siren
- * or status light. Runs as a TaskManagerIO task about once a second.
+ * Completely separate from the stuck-mash alarm: it never touches the siren,
+ * ARM lamp or buzzer. Runs as a TaskManagerIO task about once a second.
  */
 class TemperatureReadout : public Executable {
 public:

@@ -57,7 +57,7 @@ PLACE = {
     "A1": (52.0, 44.0, 180),
     # MAX31865 breakout: header column on the left, RTD terminals toward the right edge
     "A2": (72.0, 30.0, 270),
-    # siren and status light drivers (above the terminals)
+    # siren and ARM lamp drivers (above the terminals)
     "R3": (30.0, 51.0, 0),
     "R2": (30.0, 56.0, 0),
     "Q1": (38.0, 63.0, 0),
@@ -65,17 +65,22 @@ PLACE = {
     "R5": (52.0, 51.0, 0),
     "R4": (52.0, 56.0, 0),
     "Q2": (54.0, 63.0, 0),
+    # board buzzer and its driver (top right, between the Nano and the corner hole)
+    "R6": (55.0, 4.0, 0),
+    "R7": (55.0, 8.5, 0),
+    "Q3": (57.0, 14.5, 0),
+    "D4": (68.0, 4.0, 0),
+    "BZ1": (82.2, 10.5, 0),          # pin 1; the 12 mm body is centred 3.8 mm to its right
     # float input
     "R1": (62.0, 68.5, 0),
     "C4": (66.0, 62.0, 0),
     # terminals, left to right
-    "J2": (10.6, TERM_Y, 0),         # POWER SW
-    "J3": (22.0, TERM_Y, 0),         # ARM SW, 3-pin (lamp ground)
-    "J4": (38.5, TERM_Y, 0),         # SIREN
-    "J5": (49.9, TERM_Y, 0),         # STATUS LIGHT
-    "J6": (61.3, TERM_Y, 0),         # FLOAT
-    "J7": (72.7, TERM_Y, 0),         # UNITS SELECT BUTTON
-    "J9": (84.1, TERM_Y, 0),         # RESET BUTTON
+    "J2": (10.6, TERM_Y, 0),         # POWER SW, 3-pin (lamp ground)
+    "J3": (27.08, TERM_Y, 0),        # ARM SW, 3-pin (lamp ground via Q2)
+    "J4": (43.56, TERM_Y, 0),        # SIREN
+    "J6": (54.96, TERM_Y, 0),        # FLOAT
+    "J7": (66.36, TERM_Y, 0),        # UNITS SELECT BUTTON
+    "J9": (77.76, TERM_Y, 0),        # RESET BUTTON
     # M3 mounting holes in the corners
     "H1": (4.0, 4.0, 0),
     "H2": (W - 4.0, 4.0, 0),
@@ -149,10 +154,9 @@ def silk(text, x, y, size=1.0, rot=0, bold=False, layer=pcbnew.F_SilkS):
 
 # Terminal names above each block, and what goes on each screw.
 TERM_LABELS = {
-    "J2": ("POWER SW", "JACK+", "SW"),
-    "J3": ("ARM SW", "+12V", "SIREN+", "GND"),
+    "J2": ("POWER SW", "IN", "+12V", "GND"),
+    "J3": ("ARM SW", "+12V", "SIREN+", "LAMP-"),
     "J4": ("SIREN", "+", "-"),
-    "J5": ("STATUS LT", "+", "-"),
     "J6": ("FLOAT", "PIN1", "PIN2"),
     "J7": ("UNITS SEL", "D4", "GND"),
     "J9": ("RESET", "RST", "GND"),
@@ -170,7 +174,7 @@ silk("DISPLAY", x + 3.75, y + 4.8, 0.9, bold=True)
 silk("+  -  D  C", x + 3.75, y - 3.9, 0.8)
 silk("USB", 44.4, 3.0, 1.0, bold=True)
 silk("STUCK SPARGE DETECTOR", 83.5, 50.0, 1.2, bold=True)
-silk("Arduino controller rev 1", 83.5, 52.5, 0.9)
+silk("Arduino controller rev 2", 83.5, 52.5, 0.9)
 silk("github.com/DVititoe/Stuck_Sparge_Detector", 80.5, 55.0, 0.8)
 silk("Optional: MAX31865, display, units button", 83.5, 57.5, 0.8)
 

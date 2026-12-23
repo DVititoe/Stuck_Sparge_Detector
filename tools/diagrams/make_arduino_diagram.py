@@ -51,19 +51,21 @@ v("lg_n", "All <b>DC GND</b> tags connect together, and<br>all <b>+5 V</b> tags 
 # power entry
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
-v("s1", label("Power switch", "SPST, 12 VDC / 2 A+"), BOX_W, 450, 190, 130, 50)
-v("d1", label("Reverse-polarity diode", "1N5819, stripe toward +12 V"), BOX_W, 640, 185, 170, 60)
+v("d1", label("Reverse-polarity diode", "1N5819, stripe toward switch"), BOX_W, 445, 185, 180, 60)
+v("s1", label("Power switch", "SPST toggle, lighted green<br>Lamp to DC GND"), BOX_Y, 670, 180, 175, 70)
 v("g_jack", "DC GND", GND, 298, 268, 64, 20)
+v("g_s1", "DC GND", GND, 725, 275, 64, 20)
 e("adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))
-e("jack", "s1", "red", "+ (center)", (1, .5), (0, .5))
-e("s1", "d1", "red", "", (1, .5), (0, .5))
+e("jack", "d1", "red", "+ (center)", (1, .5), (0, .5))
+e("d1", "s1", "red", "", (1, .5), (0, .5))
 e("jack", "g_jack", "grey", "", (.5, 1), (.5, 0))
+e("s1", "g_s1", "grey", "", (.5, 1), (.5, 0))
 
 # +12 V bus at y=320
 BUS = 320
 v("j1", "", DOT, 875, BUS - 5, 10, 10)
 v("j2", "", DOT, 1375, 495, 10, 10)
-e("d1", "j1", "red", "+12 VDC", (1, .5), (.5, 0), [(880, 215)])
+e("s1", "j1", "red", "+12 VDC", (1, .5), (.5, 0), [(880, 215)])
 v("j3", "", DOT, 1020, BUS - 5, 10, 10)
 v("cin", label("Input capacitor", "47 µF 25 V electrolytic,<br>+ lead to +12 V"), BOX_G, 930, 345, 190, 55)
 e("j3", "cin", "red", "", (.5, 1), (.5, 0))
@@ -88,8 +90,8 @@ v("usb", label("USB-C port", "Panel mount,<br>sealing cap<br><br>For loading<br>
 v("p_usb", "<b>USB</b>", txt("left", 12), NX + 6, 805, 60, 20)
 v("g_nano", "DC GND", GND, NX + NW / 2 - 32, NY + NH + 18, 64, 20)
 e("nano", "g_nano", "grey", "", (.5, 1), (.5, 0))
-rows = {"D5": 500, "D3": 690, "A0": 810, "D4": 930, "SPI": 1050, "I2C": 1160, "RST": 1270}
-pinlab = {"D5": "D5", "D3": "D3", "A0": "A0", "D4": "D4", "SPI": "D10–D13", "I2C": "A4, A5", "RST": "RESET"}
+rows = {"D5": 500, "D6": 600, "D3": 690, "A0": 810, "D4": 930, "SPI": 1050, "I2C": 1160, "RST": 1270}
+pinlab = {"D5": "D5", "D6": "D6", "D3": "D3", "A0": "A0", "D4": "D4", "SPI": "D10–D13", "I2C": "A4, A5", "RST": "RESET"}
 def fy(y): return round((y - NY) / NH, 6)
 for k, y in rows.items():
     v(f"p_{k}", f"<b>{pinlab[k]}</b>", txt("right", 12), NX + NW - 90, y - 10, 84, 20)
@@ -103,23 +105,30 @@ def pan(id, t, sub, y, h=60, opt=False):
     v(id, label(t + (" (optional)" if opt else ""), sub), BOX_Y + (OPT if opt else ""), PX, y - h / 2, PW, h)
 v("panel", "<b>Panel-mounted parts</b>", txt("center", 12, "#7A5C00"), PX, 432, PW, 22)
 
-# row D5: status light
+# row D5: ARM switch lamp
 y = rows["D5"]
-mid("leddrv", "LED driver", "Q2 (2N7000)", y)
-pan("light", "Status light", "12 VDC LED indicator,<br>built-in resistor", y)
-e("nano", "leddrv", "blue", "Light control", (1, fy(y)), (0, .5))
-e("leddrv", "light", "blue", "Light (−), to GND", (1, .5), (0, .5))
+mid("leddrv", "Lamp driver", "Q2 (2N7000)", y)
+e("nano", "leddrv", "blue", "Lamp control", (1, fy(y)), (0, .5))
 tag("g_led", "gnd", "leddrv", MX, MW, y + 30, .5)
 e("j1", "j3", "red", "", (1, .5), (0, .5))
 e("j3", "j2", "red", "", (1, .5), (.5, 0), [(1380, BUS)])
-e("j2", "light", "red", "", (0, .5), (1, .5))
+
+# row D6: board buzzer
+y = rows["D6"]
+v("buzz", label("Buzzer (on the board)", "Q3 (2N7000), 5 V active buzzer,<br>1N5819 clamp. Rapid beeps<br>while the probe is unplugged"),
+  BOX_G, MX - 10, y - 26, MW + 20, 62)
+e("nano", "buzz", "blue", "Buzzer control", (1, fy(y)), (0, .5))
+v("v_buzz", "+5 V", V5, MX + MW + 25, y - 30, 64, 20)
+v("g_buzz", "DC GND", GND, MX + MW + 25, y + 10, 64, 20)
+e("buzz", "v_buzz", "orange", "", (1, .2), (0, .5))
+e("buzz", "g_buzz", "grey", "", (1, .8), (0, .5))
 
 # row D3: alarm via ARM switch
 y = rows["D3"]
 mid("alarmdrv", "Alarm driver", "Q1 (IRLZ44N)", y)
 pan("alarm", "Alarm", "12 VDC piezo siren", y)
-v("arm", label("ARM switch", "SPST toggle, lighted<br>On: alarm enabled"), BOX_Y, 1160, y - 30, 170, 60)
-tag("g_arm", "gnd", "arm", 1160, 170, y + 30, .5)
+v("arm", label("ARM switch", "SPST toggle, lighted yellow<br>On: alarm enabled. Lamp:<br>steady = probe in, blinks = out"), BOX_Y, 1150, y - 40, 190, 80)
+e("leddrv", "arm", "blue", "Lamp (−), to Q2", (1, .5), (.5, 0), [(1245, rows["D5"])])
 e("nano", "alarmdrv", "blue", "Alarm control", (1, fy(y)), (0, .5))
 e("alarmdrv", "alarm", "blue", "Alarm (−), to GND", (1, .5), (0, .5))
 tag("g_al", "gnd", "alarmdrv", MX, MW, y + 30, .5)

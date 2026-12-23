@@ -407,19 +407,22 @@ def conn_right(x, ytop, n):
 text("POWER INPUT AND 5 V SUPPLY", 25.4, 43.18, 2, True)
 J1 = put("Connector_Generic:Conn_01x02", "J1", "DC IN", FP_JST2, 35.56, 55.88, mirror=True,
          desc="JST-XH 2-pin: from the panel DC jack (1 = centre +, 2 = sleeve -)", **conn_left(35.56, 55.88, 2))
-J2 = put("Connector:Screw_Terminal_01x02", "J2", "POWER SW", FP_SCREW, 35.56, 71.12, mirror=True,
-         desc="Screw terminal: panel power switch", **conn_left(35.56, 71.12, 2))
-path(J1["1"], (50.8, 55.88), (50.8, 71.12), J2["1"])
-label("DC_IN", 50.8, 55.88, "R")
+J2 = put("Connector:Screw_Terminal_01x03", "J2", "POWER SW", FP_SCREW3, 35.56, 73.66, mirror=True,
+         desc="Screw terminal: lighted panel power switch (1 = supply, 2 = load, 3 = lamp ground)",
+         **conn_left(35.56, 71.12, 3))
 path(J1["2"], (45.72, 58.42)); gnd((45.72, 58.42))
-D1 = put("Diode:1N5819", "D1", "1N5819", FP_DIODE, 66.04, 73.66, 180,
-         desc="Reverse-polarity protection", **two_pin_h(66.04, 73.66, 180))
-path(J2["2"], (55.88, 73.66), D1["2"]); label("VSW", 55.88, 73.66, "R")
+# The diode comes before the switch, so the switch's lamp never sees a reversed adapter.
+D1 = put("Diode:1N5819", "D1", "1N5819", FP_DIODE, 60.96, 55.88, 180,
+         desc="Reverse-polarity protection", **two_pin_h(60.96, 55.88, 180))
+path(J1["1"], D1["2"]); label("DC_IN", 50.8, 55.88, "R")
+path(D1["1"], (68.58, 55.88), (68.58, 66.04), (48.26, 66.04), (48.26, 71.12), J2["1"])
+label("VSW", 55.88, 66.04, "R")
+path(J2["3"], (45.72, 76.2)); gnd((45.72, 76.2))
 C1 = put("Device:C_Polarized", "C1", "47uF 25V", FP_CP, 78.74, 77.47,
          desc="12 V input bulk capacitor (Pololu: 33 uF or more for long leads)")
 U1 = put("Stuck_Sparge:Pololu_D24V5F5", "U1", "Pololu D24V5F5", f"{LIBNAME}:Pololu_D24V5Fx", 111.76, 76.2,
          ref_at=(104.14, 67.31), val_at=(114.3, 85.09))
-path(D1["1"], C1["1"], U1["2"]); rail("+12V", C1["1"]); gnd(C1["2"])
+path(J2["2"], C1["1"], U1["2"]); rail("+12V", C1["1"]); gnd(C1["2"])
 no_connect(*U1["1"]); gnd(U1["3"])
 D2 = put("Diode:1N5819", "D2", "1N5819", FP_DIODE, 134.62, 73.66, 180,
          desc="Back-feed protection: stops USB power reaching the regulator output", **two_pin_h(134.62, 73.66, 180))
@@ -437,17 +440,18 @@ for i, net in enumerate(["+12V", "GND"]):
     power(net, x, y + 2.54, "D")
 
 
-def driver(q_lib, q_ref, q_val, q_fp, rg, rp, ctl, gate, yg):
+def driver(q_lib, q_ref, q_val, q_fp, rg, rp, ctl, gate, yg, dx=0.0):
     """Low-side MOSFET driver: ctl label -> gate resistor -> gate, pull-down to GND."""
-    label(ctl, 40.64, yg, "L")
-    R_g = put("Device:R", rg, "220", FP_R, 53.34, yg, 90, desc="Gate resistor", **two_pin_h(53.34, yg, 90))
-    R_p = put("Device:R", rp, "10k", FP_R, 60.96, yg + 7.62, desc="Gate pull-down",
-              ref_at=(63.5, yg + 6.35), val_at=(63.5, yg + 8.89))
-    Q = put(q_lib, q_ref, q_val, q_fp, 71.12, yg, ref_at=(76.2, yg - 1.27), val_at=(76.2, yg + 1.27))
-    path((40.64, yg), R_g["1"])
-    path(R_g["2"], (60.96, yg), Q["1" if q_ref == "Q1" else "2"])
-    label(gate, 60.96, yg, "U")
-    path((60.96, yg), R_p["1"]); gnd(R_p["2"])
+    label(ctl, 40.64 + dx, yg, "L")
+    R_g = put("Device:R", rg, "220", FP_R, 53.34 + dx, yg, 90, desc="Gate resistor",
+              **two_pin_h(53.34 + dx, yg, 90))
+    R_p = put("Device:R", rp, "10k", FP_R, 60.96 + dx, yg + 7.62, desc="Gate pull-down",
+              ref_at=(63.5 + dx, yg + 6.35), val_at=(63.5 + dx, yg + 8.89))
+    Q = put(q_lib, q_ref, q_val, q_fp, 71.12 + dx, yg, ref_at=(76.2 + dx, yg - 1.27), val_at=(76.2 + dx, yg + 1.27))
+    path((40.64 + dx, yg), R_g["1"])
+    path(R_g["2"], (60.96 + dx, yg), Q["1" if q_ref == "Q1" else "2"])
+    label(gate, 60.96 + dx, yg, "U")
+    path((60.96 + dx, yg), R_p["1"]); gnd(R_p["2"])
     return Q
 
 
@@ -457,7 +461,7 @@ Q1 = driver("Transistor_FET:IRLZ44N", "Q1", "IRLZ44N", "Package_TO_SOT_THT:TO-22
             "R2", "R3", "SIREN_CTL", "Q1_GATE", 127.0)
 gnd(Q1["3"])
 J3 = put("Connector:Screw_Terminal_01x03", "J3", "ARM SW", FP_SCREW3, 111.76, 104.14,
-         desc="Screw terminal: panel ARM switch (3 = lamp ground)", **conn_right(111.76, 101.6, 3))
+         desc="Screw terminal: lighted panel ARM switch (3 = lamp ground, switched by Q2)", **conn_right(111.76, 101.6, 3))
 J4 = put("Connector:Screw_Terminal_01x02", "J4", "SIREN", FP_SCREW, 111.76, 114.3,
          desc="Screw terminal: 12 V siren (1 = +, 2 = -)", **conn_right(111.76, 114.3, 2))
 D3 = put("Diode:1N5819", "D3", "1N5819", FP_DIODE, 86.36, 113.03, 270,
@@ -468,18 +472,34 @@ path(D3["1"], P); path(P, (96.52, 104.14), J3["2"]); path(P, (96.52, 114.3), J4[
 label("SIREN_P", 88.9, 109.22, "R")
 path(Q1["2"], (73.66, 116.84), D3["2"], J4["2"]); label("SIREN_N", 73.66, 116.84, "R")
 path(J3["1"], (101.6, 101.6)); rail("+12V", (101.6, 101.6))
-path(J3["3"], (101.6, 106.68)); gnd((101.6, 106.68))
-text("Panel ARM switch on J3:\\n1 supply, 2 load (siren +),\\n3 lamp ground", 127.0, 101.6)
+path(J3["3"], (101.6, 106.68)); label("LAMP_N", 101.6, 106.68, "L")
+text("Panel ARM switch on J3:\\n1 supply, 2 load (siren +),\\n3 lamp ground (Q2)", 127.0, 101.6)
 
-# ---- Status light driver -------------------------------------------------------------
-text("STATUS LIGHT DRIVER", 25.4, 147.32, 2, True)
+# ---- ARM switch lamp driver ----------------------------------------------------------
+text("ARM LAMP DRIVER", 25.4, 147.32, 2, True)
 Q2 = driver("Transistor_FET:2N7000", "Q2", "2N7000", "Package_TO_SOT_THT:TO-92_Inline_Wide",
-            "R4", "R5", "LIGHT_CTL", "Q2_GATE", 167.64)
+            "R4", "R5", "LAMP_CTL", "Q2_GATE", 167.64)
 gnd(Q2["1"])
-J5 = put("Connector:Screw_Terminal_01x02", "J5", "STATUS LIGHT", FP_SCREW, 111.76, 154.94,
-         desc="Screw terminal: 12 V status light (1 = +, 2 = -)", **conn_right(111.76, 154.94, 2))
-path(Q2["3"], (73.66, 157.48), J5["2"]); label("LIGHT_N", 73.66, 157.48, "R")
-path(J5["1"], (101.6, 154.94)); rail("+12V", (101.6, 154.94))
+path(Q2["3"], (73.66, 157.48)); label("LAMP_N", 73.66, 157.48, "R")
+text("Q2 switches the ARM\\nlamp's ground (J3-3).\\nThe lamp lights only\\nwhile ARM is on.", 25.4, 160.02)
+
+# ---- Board buzzer driver ---------------------------------------------------------------
+BX = 50.8
+text("BUZZER DRIVER", 25.4 + BX + 15.24, 147.32, 2, True)
+Q3 = driver("Transistor_FET:2N7000", "Q3", "2N7000", "Package_TO_SOT_THT:TO-92_Inline_Wide",
+            "R6", "R7", "BUZZ_CTL", "Q3_GATE", 167.64, dx=BX)
+gnd(Q3["1"])
+BZ1 = put("Device:Buzzer", "BZ1", "5V active buzzer", "Buzzer_Beeper:Buzzer_12x9.5RM7.6", 127.0, 154.94,
+          desc="5 V internally driven (active) buzzer, 12 mm, 7.6 mm pin spacing, 30 mA or less",
+          ref_at=(129.54, 153.67), val_at=(129.54, 156.21))
+D4 = put("Diode:1N5819", "D4", "1N5819", FP_DIODE, 116.84, 154.94, 270,
+         desc="Clamp diode across the buzzer", ref_at=(111.76, 152.4), val_at=(111.76, 154.94), ref_just="",
+         val_just="", ref_rot=90, val_rot=90)
+path(Q3["3"], (124.46, 160.02), BZ1["2"])
+path(D4["2"], (116.84, 160.02), (124.46, 160.02))
+path(BZ1["1"], (124.46, 149.86))
+path(D4["1"], (116.84, 149.86), (124.46, 149.86)); rail("+5V", (124.46, 149.86))
+text("Rapid beeps while the float\\nprobe is unplugged.", 134.62, 162.56)
 
 # ---- Float sensor input ------------------------------------------------------------------
 text("FLOAT SENSOR INPUT", 25.4, 190.5, 2, True)
@@ -498,14 +518,14 @@ text("The 10k end-of-line resistor is inside the probe plug:\\nabout 0 V dry, ab
 text("ARDUINO NANO  (socketed on two 1x15 female headers)", 157.48, 93.98, 2, True)
 A1 = put("MCU_Module:Arduino_Nano_v3.x", "A1", "Arduino Nano", "Module:Arduino_Nano", 190.5, 127.0,
          desc="Arduino Nano (A000005), socketed", ref_at=(205.74, 101.6), val_at=(205.74, 104.14))
-for num, net in (("6", "SIREN_CTL"), ("7", "UNITS_SEL"), ("8", "LIGHT_CTL"),
+for num, net in (("6", "SIREN_CTL"), ("7", "UNITS_SEL"), ("8", "LAMP_CTL"), ("9", "BUZZ_CTL"),
                  ("13", "RTD_CS"), ("14", "MOSI"), ("15", "MISO"), ("16", "SCK")):
     x, y = A1[num]
     path((x, y), (x - 2.54, y)); label(net, x - 2.54, y, "L")
 for num, net in (("19", "FLOAT"), ("23", "SDA"), ("24", "SCL")):
     x, y = A1[num]
     path((x, y), (x + 2.54, y)); label(net, x + 2.54, y, "R")
-for num in ("1", "2", "5", "9", "10", "11", "12", "3", "18", "20", "21", "22", "25", "26", "17", "30"):
+for num in ("1", "2", "5", "10", "11", "12", "3", "18", "20", "21", "22", "25", "26", "17", "30"):
     no_connect(*A1[num])
 x, y = A1["27"]; path((x, y), (x, y - 2.54)); rail("+5V", (x, y - 2.54))
 g1, g2 = A1["4"], A1["29"]
@@ -557,9 +577,9 @@ lib_syms = "\n".join(dump(s) for s in lib_cache.values())
 sch = f'''(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT_UUID}")
 (paper "A3")
-(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-22") (rev "1")
+(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-22") (rev "2")
   (comment 1 "Hardware: HW/ARDUINO_UPGRADE.md. Firmware: src/.")
-  (comment 2 "Off-board parts connect through J1-J9. Nano, MAX31865 and regulator plug into female headers."))
+  (comment 2 "Panel parts connect to J1-J4 and J6-J9. Modules plug into female headers."))
 (lib_symbols
 {lib_syms}
 )
@@ -572,7 +592,7 @@ with open(os.path.join(OUT, NAME + ".kicad_sch"), "w", encoding="utf-8") as f:
     f.write(dump(tree) + "\n")
 
 # Minimal project file; net classes give power nets wider tracks.
-POWER_NETS = ["DC_IN", "VSW", "+12V", "SIREN_P", "SIREN_N", "LIGHT_N", "GND", "VREG_5V", "+5V"]
+POWER_NETS = ["DC_IN", "VSW", "+12V", "SIREN_P", "SIREN_N", "LAMP_N", "GND", "VREG_5V", "+5V"]
 pro = {
     "meta": {"filename": NAME + ".kicad_pro", "version": 3},
     "net_settings": {
