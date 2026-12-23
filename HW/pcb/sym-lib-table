@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Stuck_Sparge")(type "KiCad")(uri "${KIPRJMOD}/Stuck_Sparge.kicad_sym")(options "")(descr "Stuck Sparge Detector parts"))
+)

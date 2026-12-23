@@ -1,3 +1,9 @@
 # PlatformIO: build output, downloaded libraries and per-machine editor files
 .pio/
 .vscode/
+
+# KiCad: lock files, automatic backups and per-user view settings
+*.lck
+*-backups/
+*.kicad_prl
+fp-info-cache

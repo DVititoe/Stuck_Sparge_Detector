@@ -1,15 +1,17 @@
 # Optional Upgrade: Arduino Nano Control Box
 
-**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware is a PlatformIO project in [`src/`](../src/) (see [Firmware](#firmware)); it builds, but hasn't been tested on hardware yet.
+**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware is a PlatformIO project in [`src/`](../src/) (see [Firmware](#firmware)); it builds, but hasn't been tested on hardware yet. A circuit board for the control box is in [`pcb/`](pcb/) (see [Controller PCB](#controller-pcb)); it passes KiCad's checks but hasn't been made or tested yet.
 
 | Parameter | Specification |
 | :--- | :--- |
 | **Controller** | Arduino Nano (5 V / ATmega328P) |
 | **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug), with a 5 V step-down regulator for the Nano |
 | **Programming Port** | Panel-mount USB-C socket with sealing cap, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
+| **Reset Button** | Momentary panel button that restarts the Nano |
 | **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
 | **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
 | **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with a push button |
+| **Circuit Board** | 2-layer PCB, 100 × 85 mm. The Nano, MAX31865 and regulator plug into female headers; every panel part connects to a screw terminal or JST connector |
 
 ---
 
@@ -135,12 +137,17 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact runs through the power switch to the anode of a **1N5819** Schottky diode. The diode's cathode (striped end) is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
 * **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
 * **+12 V:** feeds the 5 V regulator, the status light (+), and the alarm (+) through the ARM switch.
+* **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
 * **DC GND:** shared by the regulator, the Nano, the Q1 and Q2 sources, the sensor input filter, float connector Pin 2, and, if fitted, the display button, the MAX31865 board and the display.
 * **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
+* **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
 * **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals (one pin of the connector is spare). Set the board's solder jumpers for 3-wire.
 * **Programming port:** the panel-mount USB-C socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
+* **Reset button:** a momentary, normally open panel button from the Nano's `RESET` pin to DC GND. Pressing it restarts the Nano exactly as at power-up; the firmware needs no changes. The Nano's own 10 kΩ pull-up holds `RESET` high the rest of the time.
+  * Don't add a capacitor across the button: it would upset the automatic reset the computer uses to start a firmware upload over USB.
+  * While the Nano restarts, about a second, the siren is off (Q1's gate pull-down holds it off) and the status light is off. The alarm then sounds again 1.5 s later if the float is still lifted. The °F/°C choice is kept.
 
 ### Pin-by-Pin Wiring Table (Arduino Nano)
 
@@ -154,10 +161,71 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 | **Buzzer Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
 | **Status Light Driver (Q2)** | `D5` (PWM) | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 2 Hz blink or solid ON |
 | **Display Button** (optional) | `D4` | Momentary NO button → `GND` | `INPUT_PULLUP`, debounced in firmware |
+| **Reset Button** | `RESET` | Momentary NO button → `GND` | The Nano's own 10 kΩ pull-up; no capacitor, no firmware |
 | **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
 | **Display** (optional) | `A4` (SDA), `A5` (SCL) | HT16K33 7-segment backpack | I2C. The backpack has its own pull-ups. |
 
 Spare pins: `D2`, `D6`–`D9`, `A1`–`A3`, `A6`, `A7`. Without the temperature readout, `D4`, `D10`–`D13`, `A4` and `A5` are left unconnected.
+
+### Controller PCB
+
+The control box can be built on a circuit board instead of being wired point to point. The board carries the drivers, diodes, resistors and capacitors. The three modules plug into female headers, so each one can be swapped out without soldering:
+
+* the Arduino Nano
+* the MAX31865 RTD amplifier
+* the Pololu 5 V regulator
+
+Every part on the panel connects to the board through a screw terminal, or a JST connector for the DC jack and the display.
+
+![Controller PCB, 3D view](pcb/controller-board-3d.png)
+
+The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_pro`. See the [schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf), a [top view](pcb/controller-board-top.png), and the fabrication files in [`pcb/fabrication/`](pcb/fabrication/).
+
+**Board:** 2 layers, 100 × 85 mm, 1.6 mm thick, with an M3 mounting hole in each corner. All parts are through-hole.
+* **Traces:** power traces (12 V, 5 V, siren and light) are 1.0 mm wide; signals are 0.4 mm.
+* **Ground:** fills both copper layers.
+* **USB:** the Nano's USB end faces the top edge, for the cable to the panel USB-C socket.
+* **Terminals:** the screw terminals line the bottom edge, with their wire entries facing out.
+
+**Connectors:** each panel part has its own connector. The name and pin labels are printed on the board.
+
+| Ref | Connector | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Connects to |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| J1 | JST-XH, 2-pin | + (jack centre) | − (jack sleeve) | | | DC jack |
+| J2 | Screw terminal | JACK+ | SW | | | Power switch: both of its terminals |
+| J3 | Screw terminal | +12V | SIREN+ | | | ARM switch: both of its terminals |
+| J4 | Screw terminal | + | − | | | Siren |
+| J5 | Screw terminal | + (12 V) | − (Q2) | | | Status light |
+| J6 | Screw terminal | PIN1 | PIN2 | | | Float connector Pin 1 and Pin 2 |
+| J7 | Screw terminal | D4 | GND | | | Display button (optional) |
+| J8 | JST-XH, 4-pin | + (5 V) | − (GND) | D (SDA) | C (SCL) | Display backpack (optional) |
+| J9 | Screw terminal | RST | GND | | | Reset button |
+
+**Modules:**
+
+* **Arduino Nano (A1):** two 1×15 female headers, with the USB end toward the top edge. The Nano's male pins plug straight in.
+* **Pololu regulator (U1):** a 1×4 female header. The pins are labelled `SHDN VIN GND VOUT` on the board, matching the names printed on the underside of the module.
+  * Plug the module in with its components facing up and its labels matching the board.
+  * Turned around, it would put 12 V on its output and damage the Nano.
+* **MAX31865 (A2, optional):** a 1×8 female header at one end. Two M2.5 standoffs support the other end, under the breakout's mounting holes.
+  * The standoffs should match the height of the socket and pins, about 11 mm for a standard 8.5 mm female header.
+  * The PT100's wires go into the breakout's own screw terminals, not into the board. Set its solder jumpers for 3-wire.
+
+**Same circuit as the wiring diagram.** Everything in the box except the panel parts is on the board:
+
+* the reverse-polarity diode (D1) and the back-feed diode (D2)
+* the 12 V input capacitor (C1) and the siren clamp diode (D3)
+* both MOSFET drivers
+* the float input's pull-up and filter
+
+**Checks:**
+* The schematic passes KiCad's electrical rules check.
+* The board passes the design rules check with no violations or unconnected pads, and it matches the schematic.
+* The board hasn't been made or tested yet.
+
+**Ordering:** upload [`stuck_sparge_controller-gerbers.zip`](pcb/fabrication/stuck_sparge_controller-gerbers.zip) to a PCB maker such as JLCPCB, PCBWay or OSH Park. Choose 2 layers, 1.6 mm thick and HASL finish; the defaults are fine for everything else. The low-cost makers charge a few dollars for five boards, plus shipping. The parts list is in [`stuck_sparge_controller-bom.csv`](pcb/fabrication/stuck_sparge_controller-bom.csv).
+
+**After editing the design in KiCad,** run the design rules check, then plot the Gerbers and drill files to `pcb/fabrication/gerbers/` and rebuild the zip.
 
 ### 3-State EOL ADC Thresholds & Functional Logic
 
@@ -228,7 +296,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 * **5 V Load:** Arduino Nano (\~20–50 mA), plus, if fitted, MAX31865 board (\~3–5 mA) and display (\~40–150 mA, dimmed to full brightness) = \~20–50 mA without the temperature parts, \~65–205 mA with them. Well within the regulator's 500 mA.
 * **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + status light (15–20 mA) + 5 V regulator input (\~10–105 mA) = \~175–425 mA typical (\~725 mA worst case, with the temperature parts). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse. The 1N5819 diode protects against a reverse-polarity adapter.
-* **MOSFETs:** **Q1 (Buzzer):** `IRLZ44N` or `FQP30N06L` (add `1N4007`/`1N5819` flyback diode if using an inductive siren). **Q2 (Status Light):** `2N7000` (TO-92) or `AO3400A`.
+* **MOSFETs:** **Q1 (Buzzer):** `IRLZ44N` or `FQP30N06L`, protected by the 1N5819 clamp diode across the siren. **Q2 (Status Light):** `2N7000` (TO-92) or `AO3400A`.
 
 ---
 
@@ -242,12 +310,13 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | :--- | :--- | :--- | :---: | :---: |
 | Controller | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
 | Controller | 5 V step-down regulator module (Pololu D24V5F5, 5 V / 500 mA) | Pololu / DigiKey | 1 | \~\$5–\$7 |
-| Controller | 1N5819 Schottky diode (back-feed protection on the regulator output) | DigiKey / Mouser | 1 | \~\$0.25 |
+| Controller | 1N5819 Schottky diodes: back-feed protection on the regulator output, and siren clamp | DigiKey / Mouser | 2 | \~\$0.50 |
+| Controller | Momentary waterproof push button, normally open (reset) | Mouser / DigiKey | 1 | \~\$3–\$6 |
 | Controller | Panel-mount USB-C socket to Mini-B plug extension cable, data-capable, with sealing cap (IP67 capped), \~15–30 cm | Amazon / DigiKey / Adafruit | 1 | \~\$8–\$15 |
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 1× `2N7000` (Q2) | DigiKey / Mouser | 2 | \~\$2–\$4 |
-| Controller | Resistors (1× 10 kΩ pull-up, 2× 10 kΩ gate pull-down, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+| Controller | Resistors (1× 10 kΩ pull-up, 2× 10 kΩ gate pull-down, 2× 220 Ω) + Caps (3× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$32–\$56.
+**Required parts:** \~\$36–\$63.
 
 ### Optional: Temperature Readout
 
@@ -262,7 +331,21 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 
 **Optional parts:** \~\$51–\$88.
 
-**Estimated upgrade cost:** \~\$32–\$56 without the temperature readout, or \~\$83–\$144 with it, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+### Optional: Controller PCB
+
+Needed only if the box is built on the [controller PCB](#controller-pcb) instead of wired point to point. The other parts on the board are those in the required list above, plus D1 from the reused parts.
+
+| Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
+| :--- | :--- | :--- | :---: | :---: |
+| PCB | Controller PCB, 2 layers, 100 × 85 mm, from the Gerber zip | JLCPCB / PCBWay / OSH Park | 1 (sold in batches) | \~\$5–\$30 per batch |
+| PCB | Female headers, 2.54 mm: 2× 1×15 (Nano), 1× 1×8 (MAX31865), 1× 1×4 (regulator) | DigiKey / Mouser / Amazon | 4 | \~\$2–\$4 |
+| PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent) | DigiKey / Mouser | 7 | \~\$3–\$7 |
+| PCB | JST-XH headers: 1× 2-pin (B2B-XH-A) and 1× 4-pin (B4B-XH-A), with mating housings and crimped leads | DigiKey / Mouser / Amazon | 1 set | \~\$3–\$6 |
+| PCB | Standoffs and screws: 4× M3 for the board, 2× M2.5 about 11 mm for the MAX31865 | Hardware / Amazon | 1 set | \~\$2–\$4 |
+
+**Controller PCB parts:** \~\$15–\$51.
+
+**Estimated upgrade cost:** \~\$36–\$63 without the temperature readout, or \~\$87–\$151 with it, plus \~\$15–\$51 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
@@ -270,13 +353,14 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 
 1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected). If fitted, expect about 108 Ω across the PT100's leads at room temperature.
 2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the 1N5819's striped end) and DC GND.
-3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode.
+3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure 4.5–4.7 V at the Nano socket's `5V` pin before plugging in the Nano and MAX31865.
 4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB-C socket and upload the firmware. Refit the sealing cap afterwards.
 5. **Status Light States:** Power OFF → light OFF. Power ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
 8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm and status light are unaffected.
 9. **Display Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
+10. **Reset Button:** With the float in hot water and the siren sounding, press reset. The siren and status light go off for about a second while the Nano restarts, then the light comes back and the siren sounds again after the 1.5 s delay. The display, if fitted, comes back in the same unit.
 
 ---
 

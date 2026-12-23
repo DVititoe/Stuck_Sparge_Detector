@@ -1,0 +1,227 @@
+(footprint "Adafruit_MAX31865_Breakout"
+	(version 20241229)
+	(generator "stuck_sparge_gen")
+	(layer "F.Cu")
+	(descr "Adafruit MAX31865 PT100 breakout (3328) on a 1x8 2.54 mm female header, with two M2.5 standoff holes")
+	(attr through_hole)
+	(property "Reference" "REF**"
+		(at 0 4.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1.0 1.0)
+				(thickness 0.150)
+			)
+		)
+	)
+	(property "Value" "Adafruit_MAX31865_Breakout"
+		(at 0 -12 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1.0 1.0)
+				(thickness 0.150)
+			)
+		)
+	)
+	(fp_rect
+		(start -12.7 -25.273000000000003)
+		(end 12.7 2.667)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -12.95 -25.523000000000003)
+		(end 12.95 2.917)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -12.7 -25.273000000000003)
+		(end 12.7 2.667)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_text user "MAX31865"
+		(at 0 -11 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.180)
+			)
+		)
+	)
+	(fp_text user "RTD terminals on this end"
+		(at 0 -17.5 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(fp_text user "M2.5 standoffs"
+		(at 0 -22.73 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -8.89 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "Vin"
+		(at -8.89 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "2" thru_hole circle
+		(at -6.3500000000000005 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "GND"
+		(at -6.3500000000000005 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "3" thru_hole circle
+		(at -3.8100000000000005 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "3Vo"
+		(at -3.8100000000000005 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "4" thru_hole circle
+		(at -1.2700000000000005 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "CLK"
+		(at -1.2700000000000005 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "5" thru_hole circle
+		(at 1.2699999999999996 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "SDO"
+		(at 1.2699999999999996 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "6" thru_hole circle
+		(at 3.8099999999999987 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "SDI"
+		(at 3.8099999999999987 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "7" thru_hole circle
+		(at 6.35 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "CS"
+		(at 6.35 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "8" thru_hole circle
+		(at 8.89 0)
+		(size 1.7 1.7)
+		(drill 1.0)
+		(layers "*.Cu" "*.Mask")
+	)
+	(fp_text user "RDY"
+		(at 8.89 -2.8 90)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.120)
+			)
+		)
+	)
+	(pad "" np_thru_hole circle
+		(at -10.16 -22.732999999999997)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 10.16 -22.732999999999997)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+	)
+)

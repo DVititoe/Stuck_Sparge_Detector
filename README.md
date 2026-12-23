@@ -32,20 +32,26 @@ If you've stepped away, you may not notice until it's too late.
 
 ### Optional Arduino Upgrade
 
-For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and a blinking status light for an unplugged probe. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a sealed USB-C port on the outside of the box, so it never needs opening. It uses the same float probe, fixture and enclosure.
+For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and a blinking status light for an unplugged probe. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a sealed USB-C port on the outside of the box, so it never needs opening, and a panel reset button restarts the Nano. It uses the same float probe, fixture and enclosure. An optional [controller PCB](HW/ARDUINO_UPGRADE.md#controller-pcb) replaces the point-to-point wiring: the Nano, temperature amplifier and regulator plug into sockets, and every panel part connects to a screw terminal or plug.
 
 ## Repository Structure
 
 * `README.md` — Project overview, safety disclaimer, and quick start.
 * `HW/` — Hardware design files:
   * `HARDWARE.md` — Primary design: mechanical layout, relay control box wiring, float switch rating, CONOPS, complete Bill of Materials (BOM) and checklist.
-  * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box with an optional PT100 temperature display, pin-by-pin wiring, 10 kΩ EOL thresholds, firmware requirements and upgrade parts.
+  * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box with an optional PT100 temperature display, pin-by-pin wiring, 10 kΩ EOL thresholds, controller PCB, firmware requirements and upgrade parts.
   * `relay-wiring.drawio` — Relay control box wiring diagram (editable draw.io source).
   * `relay-wiring.png` — Exported image of the relay wiring diagram, shown in `HARDWARE.md`.
   * `arduino-wiring.drawio` — Arduino control box wiring diagram (editable draw.io source).
   * `arduino-wiring.png` — Exported image of the Arduino wiring diagram, shown in `ARDUINO_UPGRADE.md`.
   * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
   * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
+  * `pcb/` — Optional controller PCB for the Arduino upgrade (KiCad 10 project):
+    * `stuck_sparge_controller.kicad_pro` / `.kicad_sch` / `.kicad_pcb` — Project, schematic and board.
+    * `Stuck_Sparge.kicad_sym` / `Stuck_Sparge.pretty/` — Project symbols and footprints for the MAX31865 breakout and the Pololu regulator.
+    * `stuck_sparge_controller-schematic.pdf` / `.png` — Exported schematic.
+    * `controller-board-3d.png` / `controller-board-top.png` — Board renders.
+    * `fabrication/` — Gerbers and drill files (and a zip to upload to a PCB maker), plus the board's parts list.
 * `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
 * `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.
 * `LICENSE` — MIT License.
