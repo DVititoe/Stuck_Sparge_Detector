@@ -60,34 +60,26 @@ The dark block is a stand-in for the Solo controller.
 
 ## Repository Structure
 
-* `README.md` — Project overview, safety disclaimer, and quick start.
-* `HW/` — Hardware design files:
-  * `HARDWARE.md` — Primary design: mechanical layout, relay control box wiring, float switch rating, CONOPS, complete Bill of Materials (BOM) and checklist.
-  * `ARDUINO_UPGRADE.md` — Optional upgrade: Arduino Nano control box with an optional PT100 temperature display, pin-by-pin wiring, 10 kΩ EOL thresholds, controller PCB, firmware requirements and upgrade parts.
-  * `relay-wiring.drawio` — Relay control box wiring diagram (editable draw.io source).
-  * `relay-wiring.png` — Exported image of the relay wiring diagram, shown in `HARDWARE.md`.
-  * `relay-harness.drawio` — Relay control box panel wiring diagram, with socket terminal numbers and numbered wires (editable draw.io source).
-  * `relay-harness.png` — Exported image of the relay panel wiring diagram, shown in `HARDWARE.md`.
-  * `arduino-wiring.drawio` — Arduino control box overview diagram (editable draw.io source).
-  * `arduino-wiring.png` — Exported image of the Arduino overview diagram, shown in `ARDUINO_UPGRADE.md`.
-  * `arduino-harness.drawio` — Panel wiring diagram for the controller PCB, numbered to match the wire list (editable draw.io source).
-  * `arduino-harness.png` — Exported image of the panel wiring diagram, shown in `ARDUINO_UPGRADE.md`.
-  * `front-panel.drawio` — Front panel concept for the control box (editable draw.io source).
-  * `front-panel.png` — Exported image of the front panel concept, shown here and in `ARDUINO_UPGRADE.md`.
-  * `mechanical-layout.drawio` — Sensor mounting diagram (editable draw.io source).
-  * `mechanical-layout.png` — Exported image of the mounting diagram, shown here and in `HARDWARE.md`.
-  * `pcb/` — Optional controller PCB for the Arduino upgrade (KiCad 10 project):
-    * `stuck_sparge_controller.kicad_pro` / `.kicad_sch` / `.kicad_pcb` — Project, schematic and board.
-    * `Stuck_Sparge.kicad_sym` / `Stuck_Sparge.pretty/` — Project symbols and footprints for the MAX31865 breakout and the Pololu regulator.
-    * `stuck_sparge_controller-schematic.pdf` / `.png` — Exported schematic.
-    * `controller-board-3d.png` / `controller-board-top.png` — Board renders.
-    * `fabrication/` — Gerbers and drill files (and a zip to upload to a PCB maker), plus the board's parts list.
-  * `ENCLOSURE.md` — Draft 3D-printed enclosures, for the relay and Arduino boxes, that bolt under the Spike Solo control panel.
-  * `enclosure/` — Their STL and STEP files and pictures, in `relay/` and `arduino/`.
-* `tools/` — Scripts that generate the controller PCB (`pcb/`), the four wiring diagrams and the front panel concept (`diagrams/`), and the enclosures (`enclosure/`). See `tools/README.md`.
-* `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
-* `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.
-* `LICENSE` — MIT License.
+**Guides**
+
+* [`HW/HARDWARE.md`](HW/HARDWARE.md) — Main design: the relay control box, float probe, parts list and checklist.
+* [`HW/ARDUINO_UPGRADE.md`](HW/ARDUINO_UPGRADE.md) — Optional Arduino control box: wiring, controller PCB, firmware and parts.
+* [`HW/ENCLOSURE.md`](HW/ENCLOSURE.md) — Draft 3D-printed enclosures for both boxes.
+* [`tools/README.md`](tools/README.md) — How to regenerate the PCB, diagrams and enclosures.
+
+**Diagrams** (each has an editable `.drawio` file beside it)
+
+* [`HW/mechanical-layout.png`](HW/mechanical-layout.png) — Sensor mounting.
+* [`HW/front-panel.png`](HW/front-panel.png) — Front panel concept.
+* [`HW/relay-wiring.png`](HW/relay-wiring.png) and [`HW/relay-harness.png`](HW/relay-harness.png) — Relay box circuit and panel wiring.
+* [`HW/arduino-wiring.png`](HW/arduino-wiring.png) and [`HW/arduino-harness.png`](HW/arduino-harness.png) — Arduino box overview and panel wiring.
+
+**Folders**
+
+* [`HW/pcb/`](HW/pcb/) — KiCad project for the optional controller PCB, with board pictures and fabrication files.
+* [`HW/enclosure/`](HW/enclosure/) — Enclosure STL and STEP files and pictures, in `relay/` and `arduino/`.
+* [`src/`](src/) — Arduino firmware, built with PlatformIO.
+* [`tools/`](tools/) — Scripts that generate the PCB, diagrams and enclosures.
 
 ## Quick Start
 
