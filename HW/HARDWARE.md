@@ -100,6 +100,8 @@ The panel wiring diagram shows every wire in the box, with the relay socket's re
 
 ![Relay control box panel wiring](relay-harness.png)
 
+The draft [3D-printed enclosure](ENCLOSURE.md#relay-box) has a place for each of these parts.
+
 To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.io, then re-export it as `relay-harness.png`, or change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it.
 
 **Relay socket terminals.** The screw socket's terminals carry the same numbers as the relay's pins. Omron's MY data sheet shows them, from the top of the socket, as 4 1 / 8 5 / 12 9 / 14 13:

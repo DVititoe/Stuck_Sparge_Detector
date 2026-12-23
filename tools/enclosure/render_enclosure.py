@@ -2,6 +2,7 @@
 import math
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import vtk
 from PIL import Image, ImageDraw, ImageFont
@@ -100,36 +101,31 @@ def solo():
     return m.side_profile(0, m.WIDTH, [(0, m.HEIGHT), (d, m.top_z(d)), (d, m.HEIGHT + 75), (0, m.HEIGHT + 75)])
 
 
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
 hood, tray, parts = m.hood(), m.tray(), m.envelopes()
-m.configure(False)
-looks = {"alarm": "c62828", "power switch": "43a047", "ARM switch": "f9c800", "display": "7f1d1d", "board": "2e7d32", "Nano": "1565c0", "RTD amplifier": "1565c0"}
-front = [actor(hood, "cfd8dc"), actor(tray, "78909c"), actor(solo(), "3a3f44"),
-         actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "4a0d0d")]
-for x, c in ((m.POWER_X, "43a047"), (m.ARM_X, "f9c800")):
-    front.append(actor(m.rod("y", 14, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
-    front.append(actor(m.rod("y", 6, 18, (x, -20, m.FRONT_Z)), c))
-front.append(actor(m.rod("y", m.ALARM_FRONT, 9, (m.ALARM_X, -9, m.FRONT_Z)), "c62828"))
-render(front, (-0.55, -1, 0.22), os.path.join(out, "enclosure-front.png"))
-render(front, (-1, 0, 0), os.path.join(out, "enclosure-side.png"))
-LIFT = 125
+LOOKS = {"alarm": "c62828", "power switch": "43a047", "ARM switch": "f9c800", "display": "7f1d1d", "board": "2e7d32",
+         "Nano": "1565c0", "RTD amplifier": "1565c0", "relay": "1565c0", "relay socket": "546e7a"}
 NAMES = {   # inside view: part -> label
     "power switch": "Power switch", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
     "display": "Temperature display", "12 VDC connector": "12 VDC jack", "FLOAT connector": "Float connector",
     "RTD connector": "Temperature probe connector", "UNITS button": "Units button", "USB-C (floor)": "USB-C port",
     "RESET (floor)": "Reset button", "board": "Controller PCB", "Nano": "Arduino Nano",
     "RTD amplifier": "MAX31865 amplifier", "terminals": "Screw terminals", "board buzzer": "Board buzzer",
+    "relay": "K1 relay", "relay socket": "Relay socket", "lever connector 1": "+12 V junction",
+    "lever connector 2": "Ground junction", "small lever connector 1": "D1 connectors",
 }
+LIFT = 125   # how far the hood is raised in the inside view
 
 
 def in_hood(name):
-    return name in ("power switch", "ARM switch", "alarm", "display") or name.endswith(("connector", "button"))
+    return name in ("power switch", "ARM switch", "alarm", "display") or name.endswith(("VDC connector", "FLOAT connector",
+                                                                                        "RTD connector", "button"))
 
 
-def spot(name):
-    b = parts[name].val().BoundingBox()
+def spot(name, part):
+    """Where a label's line ends on a part."""
+    b = part.val().BoundingBox()
     x, y, z = (b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, b.zmax
-    if name.endswith("connector"):
+    if in_hood(name) and name.endswith("connector"):
         x, z = b.xmin, (b.zmin + b.zmax) / 2
     if name == "board":
         x, y = b.xmin + 6, b.ymin + 3
@@ -138,14 +134,42 @@ def spot(name):
     return x, y, z + (LIFT if in_hood(name) else 0)
 
 
-shown = [n for n in parts if not n.startswith("bolt")]
-render([actor(hood, "90a4ae", 0.22, LIFT), actor(tray, "78909c")]
-       + [actor(parts[n], looks.get(n, "b0bec5"), lift=LIFT if in_hood(n) else 0) for n in shown],
-       (-0.45, -1, 1.0), os.path.join(out, "enclosure-inside.png"), zoom=0.95, size=(1700, 1300),
-       labels=[(NAMES[n], spot(n)) for n in shown if n in NAMES])
-under = {"USB-C port": m.FLOOR_HOLES["USB-C"], "Reset button": m.FLOOR_HOLES["RESET"]}
-sides = {"12 VDC jack": "12 VDC", "Float connector": "FLOAT", "Temperature probe connector": "RTD"}
-render([actor(hood, "cfd8dc"), actor(tray, "78909c")], (-0.8, 1, -0.7), os.path.join(out, "enclosure-below.png"),
-       zoom=0.85, labels=[(t, (h[0], h[1], 0)) for t, h in under.items()]
-       + [(t, (0, m.LEFT_HOLES[k][0], m.LEFT_HOLES[k][1])) for t, k in sides.items()]
-       + [("Tray screws (4)", (*m.corners()[2], 0)), ("Drain hole", (m.WIDTH / 2, m.DEPTH - m.WALL - 3, 0))])
+def pictures(relay, out):
+    m.configure(relay)
+    box = "relay" if relay else "arduino"
+    os.makedirs(os.path.join(out, box), exist_ok=True)
+    prefix = os.path.join(out, box, box)
+    hood, tray, parts = m.hood(not relay, not relay), m.tray(relay), m.envelopes(relay)
+
+    front = [actor(hood, "cfd8dc"), actor(tray, "78909c"), actor(solo(), "3a3f44"),
+             actor(m.rod("y", m.ALARM_FRONT, 9, (m.ALARM_X, -9, m.FRONT_Z)), "c62828")]
+    if not relay:
+        front.append(actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "4a0d0d"))
+    for x, c in ((m.POWER_X, "43a047"), (m.ARM_X, "f9c800")):
+        front.append(actor(m.rod("y", 14, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
+        front.append(actor(m.rod("y", 6, 18, (x, -20, m.FRONT_Z)), c))
+    render(front, (-0.55, -1, 0.22), prefix + "-front.png")
+    render(front, (-1, 0, 0), prefix + "-side.png")
+
+    shown = [n for n in parts if not n.startswith("bolt")]
+    render([actor(hood, "90a4ae", 0.22, LIFT), actor(tray, "78909c")]
+           + [actor(parts[n], LOOKS.get(n, "b0bec5"), lift=LIFT if in_hood(n) else 0) for n in shown],
+           (-0.45, -1, 1.0), prefix + "-inside.png", zoom=0.95, size=(1700, 1300),
+           labels=[(NAMES[n], spot(n, parts[n])) for n in shown if n in NAMES])
+
+    sides = {"12 VDC jack": "12 VDC", "Float connector": "FLOAT"}
+    under = {}
+    if not relay:
+        sides["Temperature probe connector"] = "RTD"
+        under = {"USB-C port": m.FLOOR_HOLES["USB-C"], "Reset button": m.FLOOR_HOLES["RESET"]}
+    render([actor(hood, "cfd8dc"), actor(tray, "78909c")], (-0.8, 1, -0.7), prefix + "-below.png",
+           zoom=0.85, labels=[(t, (h[0], h[1], 0)) for t, h in under.items()]
+           + [(t, (0, m.LEFT_HOLES[k][0], m.LEFT_HOLES[k][1])) for t, k in sides.items()]
+           + [("Tray screws (4)", (*m.corners()[2], 0)), ("Drain hole", (m.WIDTH / 2, m.DEPTH - m.WALL - 3, 0))])
+
+
+if __name__ == "__main__":
+    folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        for job in [pool.submit(pictures, relay, folder) for relay in (False, True)]:
+            job.result()

@@ -69,8 +69,8 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
     * `stuck_sparge_controller-schematic.pdf` / `.png` — Exported schematic.
     * `controller-board-3d.png` / `controller-board-top.png` — Board renders.
     * `fabrication/` — Gerbers and drill files (and a zip to upload to a PCB maker), plus the board's parts list.
-  * `ENCLOSURE.md` — Draft 3D-printed enclosure that bolts under the Spike Solo control panel.
-  * `enclosure/` — Its STL and STEP files and pictures.
+  * `ENCLOSURE.md` — Draft 3D-printed enclosures, for the relay and Arduino boxes, that bolt under the Spike Solo control panel.
+  * `enclosure/` — Their STL and STEP files and pictures, in `relay/` and `arduino/`.
 * `tools/` — Scripts that generate the controller PCB (`pcb/`), the four wiring diagrams and the front panel concept (`diagrams/`), and the enclosure (`enclosure/`). See `tools/README.md`.
 * `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
 * `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.

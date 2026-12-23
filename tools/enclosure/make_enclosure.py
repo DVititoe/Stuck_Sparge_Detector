@@ -20,12 +20,14 @@ WIDTH = 152.0          # panel body width, without the mounting flanges (ESTIMAT
 SOLO_DEPTH = None      # depth of the panel's underside, front to back (NOT KNOWN)
 ANGLE = 15.0           # degrees the underside is off square to the front face (ESTIMATE)
                        # + : underside gets lower toward the back; - : higher
-BOLTS = [(14.0, 62.0), (120.0, 62.0)]  # (x, y) of the two M4 bolts into the Solo panel.
+# (x, y) of the two M4 bolts into the Solo panel. The relay box needs its own, to clear the relay socket.
+ARDUINO_BOLTS = [(14.0, 62.0), (120.0, 62.0)]
+RELAY_BOLTS = [(46.0, 44.0), (106.0, 44.0)]
+BOLTS = ARDUINO_BOLTS
                        # NOT CONFIRMED: check for clear space inside the panel first
 
 # ---- Box -------------------------------------------------------------------
-HEIGHTS = {False: 51.0, True: 55.0}   # front face height: Arduino box (set by the Nano), relay box (relay)
-HEIGHT = HEIGHTS[False]
+HEIGHT = 51.0          # front face height, both boxes; the Arduino Nano sets this
 DEPTH = 100.0          # front to back
 WALL = 3.0
 TOP = 4.0              # thicker, because the bolts pull on it
@@ -36,8 +38,11 @@ SWITCH_HOLE = 12.2     # lighted toggles; bodies up to 30 wide x 16 tall x 35 de
 ALARM_HOLE = 16.2      # Auber FLBuz-12 flashing buzzer: 19.2 mm front, 45 mm deep
 ALARM_FRONT, ALARM_BODY, ALARM_DEPTH = 19.2, 16.0, 45.0
 WINDOW = (51.0, 19.6)  # 0.56" 4-digit display
-FRONT_Z = 23.4         # centre line of the front panel parts
-POWER_X, ARM_X, ALARM_X, DISPLAY_X = 18.5, 49.0, 74.0, 122.0
+# Front panel positions: power switch, ARM switch and alarm (x), and the height of their centre line (z)
+ARDUINO_FRONT = (18.5, 49.0, 74.0, 23.4)
+RELAY_FRONT = (23.0, 76.0, 129.0, 25.5)    # evenly spaced about the middle
+POWER_X, ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
+DISPLAY_X = 122.0
 CLAMP_Z = 16.7         # display clamp posts, above and below the display
 CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
 # name: (position, z, hole diameter)
@@ -45,6 +50,12 @@ LEFT_HOLES = {"12 VDC": (46.0, 12, 12.2), "FLOAT": (61.2, 12, 12.2), "RTD": (76.
 RIGHT_HOLES = {"UNITS": (51.3, 20.5, 12.2)}                                                    # position = y
 # name: (x, y, hole diameter, space across, depth)
 FLOOR_HOLES = {"USB-C": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15, 22)}
+
+# ---- Relay box: the socket lies on its side across the back, with the relay pointing forward between
+# the ARM switch and the alarm. A shallow recess in the floor lowers it to clear the sloped top.
+SOCKET_X, SOCKET_BACK, SOCKET_Z = 106.0, 81.5, 1.5                # centre, back face, underside
+SOCKET_W, SOCKET_H, SOCKET_D = 72.0, 23.0, 31.5
+RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
 
 # ---- Controller board (HW/pcb): terminals and USB face the back -------------
 BOARD_X, BOARD_Y = 48.0, 16.0
@@ -56,10 +67,15 @@ INSERT_D, INSERT_DEPTH = 4.0, 6.0   # M3 heat-set inserts
 SLOPE = math.tan(math.radians(ANGLE))
 
 
+RELAY = False
+
+
 def configure(relay):
-    """The relay box is a little taller. Call before building a part."""
-    global HEIGHT
-    HEIGHT = HEIGHTS[relay]
+    """Choose the relay or Arduino box. Call before building a part."""
+    global RELAY, BOLTS, POWER_X, ARM_X, ALARM_X, FRONT_Z
+    RELAY = relay
+    BOLTS = RELAY_BOLTS if relay else ARDUINO_BOLTS
+    POWER_X, ARM_X, ALARM_X, FRONT_Z = RELAY_FRONT if relay else ARDUINO_FRONT
 
 
 def top_z(y):
@@ -96,8 +112,10 @@ def on_board(px, py):
 
 
 def corners():
-    """Tray screw positions (x, y)."""
-    return [(x, y) for x in (WALL + 3.7, WIDTH - WALL - 3.7) for y in (WALL + 3.7, DEPTH - WALL - 4.1)]
+    """Tray screw positions (x, y): front left, back left, front right, back right."""
+    front, back = WALL + 3.7, DEPTH - WALL - 4.1
+    left, right = WALL + 3.7, WIDTH - WALL - 3.7
+    return [(left, front), (left, back), (right, front), (right, back)]
 
 
 def engrave(text, size, x, z):
@@ -127,8 +145,9 @@ def hood(display=True, extras=True):
     for x in (POWER_X, ARM_X):
         body = body.cut(rod("y", SWITCH_HOLE, WALL + 2, (x, -1, FRONT_Z)))
     body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
-    labels = [("POWER", 4, POWER_X, 9), ("ARM", 4, ARM_X, 9), ("ALARM", 4, ALARM_X, 9),
-              ("OFF     ON", 3.4, POWER_X, 37), ("OFF     ON", 3.4, ARM_X, 37)]
+    up = FRONT_Z - ARDUINO_FRONT[3]   # the labels move with the parts
+    labels = [("POWER", 4, POWER_X, 9 + up), ("ARM", 4, ARM_X, 9 + up), ("ALARM", 4, ALARM_X, 9 + up),
+              ("OFF     ON", 3.4, POWER_X, 37 + up), ("OFF     ON", 3.4, ARM_X, 37 + up)]
     if display:
         w, h = WINDOW
         body = body.cut(box(DISPLAY_X - w / 2, DISPLAY_X + w / 2, -1, WALL + 1, FRONT_Z - h / 2, FRONT_Z + h / 2))
@@ -168,10 +187,14 @@ def tray(relay=False):
     body = body.cut(rod("z", 4, WALL + 2, (WIDTH / 2, yb - 3, -1)))   # weep hole
 
     if relay:
-        # The relay socket lies on its side against this upright: slots for its screws or cable ties.
-        body = body.union(box(146, 148.6, 11.5, 82.8, WALL - 1, 26))
-        for y in (15, 29, 45, 61, 75):
-            body = body.cut(box(145, 149.5, y, y + 4, 7, 22))
+        # The relay socket stands against this upright: slots for its screws or cable ties
+        x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, SOCKET_BACK + 0.3
+        body = body.union(box(x0, x1, y, y + 2.6, WALL - 1, 23.5))
+        for x in (76, 90, 104, 118, 132):
+            body = body.cut(box(x, x + 4, y - 1, y + 3.6, 7, 20))
+        body = body.cut(box(x0 - 0.5, x1 + 0.5, SOCKET_BACK - SOCKET_D - 0.5, y, SOCKET_Z, WALL + 1))
+        body = body.cut(box(SOCKET_X - RELAY_W / 2 - 0.5, SOCKET_X + RELAY_W / 2 + 0.5,
+                            SOCKET_BACK - SOCKET_D - RELAY_D - 0.5, y - 5, SOCKET_Z, WALL + 1))
     else:
         for hole in BOARD_HOLES:
             x, y = on_board(*hole)
@@ -230,8 +253,12 @@ def envelopes(relay=False):
         if not (relay and name == "RTD"):
             parts[f"{name} connector"] = rod("x", 15, 21, (WALL, y, z))
     if relay:
-        parts["relay socket"] = box(114.5, 146, 10.8, 82.8, WALL, 26)
-        parts["relay"] = box(82, 114.5, 33, 61, WALL, 26)
+        front, top = SOCKET_BACK - SOCKET_D, SOCKET_Z + SOCKET_H
+        parts["relay socket"] = box(SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, front, SOCKET_BACK, SOCKET_Z, top)
+        parts["relay"] = box(SOCKET_X - RELAY_W / 2, SOCKET_X + RELAY_W / 2, front - RELAY_D, front, SOCKET_Z, top)
+        for i in range(2):   # 5-way for +12 V and ground, each with a 2-way beside it for D1
+            parts[f"lever connector {i + 1}"] = box(25, 55, 50 + 19.5 * i, 69 + 19.5 * i, WALL, 12)
+            parts[f"small lever connector {i + 1}"] = box(56, 69, 50 + 19.5 * i, 69 + 19.5 * i, WALL, 12)
         return parts
     bz = WALL + STANDOFF
 
@@ -303,12 +330,22 @@ PARTS = {
     "relay-tray": lambda: tray(True),
     "display-clamp": display_clamp,
     "angle-gauge": angle_gauge,
-    "drill-template": drill_template,
+    "arduino-drill-template": drill_template,
+    "relay-drill-template": drill_template,
 }
+
+
+def folder(name):
+    """Subfolder for a part: one for each box, and none for the angle gauge, which both use."""
+    if name.startswith("relay"):
+        return "relay"
+    return "" if name == "angle-gauge" else "arduino"
 
 
 def export(name, out):
     """Build one part, check that it is a single valid solid, and write its STL and STEP."""
+    out = os.path.join(out, folder(name))
+    os.makedirs(out, exist_ok=True)
     configure(name.startswith("relay"))
     part = PARTS[name]()
     solids = part.solids().vals()
@@ -325,7 +362,6 @@ def export(name, out):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
-    os.makedirs(out, exist_ok=True)
     with ProcessPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(check, r) for r in (False, True)] + [pool.submit(export, n, out) for n in PARTS]
         results = [j.result() for j in jobs]

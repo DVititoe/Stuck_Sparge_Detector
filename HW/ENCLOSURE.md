@@ -1,41 +1,57 @@
-# 3D-Printed Enclosure (Draft)
+# 3D-Printed Enclosures (Draft)
 
-**Status:** fourth draft. Nothing has been printed, and the Solo controller's dimensions are estimates. **Don't print the box, drill the Solo or order the controller PCB until they are measured:** see [open question 2 in HARDWARE.md](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller).
+**Status:** fifth draft. Nothing has been printed, and the Solo controller's dimensions are estimates. **Don't print the box, drill the Solo or order the controller PCB until they are measured:** see [open question 2 in HARDWARE.md](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller).
 
-The control box bolts to the underside of the Spike Solo controller. The Solo's underside gets lower toward the back: laid on its back, its bottom end touches an upright book at the table first. The box's top slopes down toward the back by the same angle, so the two front faces line up. The Arduino box is 51 mm tall at the front and about 24 mm at the back; the relay box is 4 mm taller.
-
-![Enclosure under a stand-in for the Solo controller](enclosure/enclosure-front.png)
+There are two boxes with the same outside size: one for the main [relay design](HARDWARE.md) and one for the optional [Arduino upgrade](ARDUINO_UPGRADE.md). Either one bolts to the underside of the Spike Solo controller. The Solo's underside gets lower toward the back: laid on its back, its bottom end touches an upright book at the table first. The box's top slopes down toward the back by the same angle, so the two front faces line up. Each box is 152 mm wide, 100 mm deep, 51 mm tall at the front and about 24 mm at the back.
 
 ## Layout
 
-| Face | Parts |
-| :--- | :--- |
-| Front | Power switch, ARM switch, alarm, temperature display |
-| Left side | 12 VDC jack, float connector, temperature probe connector |
-| Right side | Units select button |
-| Floor | USB-C port and reset button, facing down |
+| Face | Relay box | Arduino box |
+| :--- | :--- | :--- |
+| Front | Power switch, ARM switch, alarm | The same, plus the temperature display |
+| Left side | 12 VDC jack, float connector | The same, plus the temperature probe connector |
+| Right side | None | Units select button |
+| Floor | Drain hole | Drain hole, USB-C port and reset button, facing down |
 
-* **Height:** the Arduino Nano, plugged into its socket, sets the front height, because the top slopes down over it.
+* **Height:** the Arduino Nano, plugged into its socket, sets the front height, because the top slopes down over it. The relay box uses the same height.
 * **Alarm:** an Auber FLBuz-12 flashing buzzer: 16 mm hole, 19.2 mm front, 45 mm deep behind the panel. It is rated 85 dB at 10 cm, quieter than a siren, but the author has used it before and found it loud enough.
 * **Hood:** front, sides and sloped top. It bolts to the Solo.
 * **Tray:** floor and back, carrying the electronics. Four M3 screws from below release it, so the box opens without being unbolted.
 
-The blocks and cylinders below show the space each part needs, not its real shape.
+In the pictures of the insides, the blocks and cylinders show the space each part needs, not its real shape.
 
-![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/enclosure-inside.png)
+### Relay Box
 
-![The box from below and behind](enclosure/enclosure-below.png)
+![Relay box under a stand-in for the Solo controller](enclosure/relay/relay-front.png)
+
+![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
+
+![The relay box from below and behind](enclosure/relay/relay-below.png)
+
+* **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. A shallow recess in the floor lowers it to clear the sloped top. Hold it with cable ties through the slots in the upright, or screw it on.
+* **Lever connectors:** they lie on the floor at the back left. Hold them with double-sided foam tape.
+
+### Arduino Box
+
+![Arduino box under a stand-in for the Solo controller](enclosure/arduino/arduino-front.png)
+
+![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
+
+![The Arduino box from below and behind](enclosure/arduino/arduino-below.png)
 
 ## Files
 
-In [`enclosure/`](enclosure/), as STL and STEP:
+Each box has its own folder with everything needed to print it, as STL and STEP, and its pictures:
 
-| File | Use |
-| :--- | :--- |
-| `arduino-hood`, `arduino-tray`, `display-clamp` | Arduino box, for the 98 × 64 mm controller PCB (revision 3) |
-| `relay-hood`, `relay-tray` | Relay box: no display, and an upright to hold the relay socket on its side |
-| `angle-gauge` | Checks the angle: it should touch the Solo's front face and underside with no gap |
-| `drill-template` | Marks the two bolt holes: hook its lip over the Solo's lower front edge and centre it left to right |
+| Folder | File | Use |
+| :--- | :--- | :--- |
+| [`enclosure/relay/`](enclosure/relay/) | `relay-hood`, `relay-tray` | Relay box |
+| | `relay-drill-template` | Marks its two bolt holes |
+| [`enclosure/arduino/`](enclosure/arduino/) | `arduino-hood`, `arduino-tray`, `display-clamp` | Arduino box, for the 98 × 64 mm controller PCB (revision 3) |
+| | `arduino-drill-template` | Marks its two bolt holes |
+| [`enclosure/`](enclosure/) | `angle-gauge` | For both boxes. Checks the angle: it should touch the Solo's front face and underside with no gap |
+
+The bolt holes differ between the boxes, so use the template from your box's folder. Hook its lip over the Solo's lower front edge and centre it left to right.
 
 The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py), which checks for collisions each time it runs.
 
@@ -43,15 +59,15 @@ The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosu
 
 * **Material:** PETG or ASA. PLA can soften near hot kettles and steam.
 * **Orientation:** the STL files are already turned for printing. Use at least 4 walls, since the top carries the bolts.
-* **Inserts:** M3 heat-set inserts (4.0 mm holes): 4 in the hood, 4 in the PCB standoffs and, for the display clamp, 2 M2.5 inserts (3.5 mm holes).
-* **Display window:** a 1 mm clear sheet, about 54 × 23 mm, sealed into the pocket behind the opening with silicone.
+* **Inserts:** M3 heat-set inserts (4.0 mm holes): 4 in the hood of either box. The Arduino box also needs 4 in the PCB standoffs and, for the display clamp, 2 M2.5 inserts (3.5 mm holes).
+* **Display window (Arduino box):** a 1 mm clear sheet, about 54 × 23 mm, sealed into the pocket behind the opening with silicone.
 
 ## Bolting It to the Solo
 
 **The Solo has mains wiring inside (120 or 240 V).** Unplug it before opening it, and keep it unplugged until it is closed again. Opening and drilling it may void its warranty.
 
-1. Open the Solo and choose two spots on the bottom panel that are clear of wiring and components. If they differ from the draft, change `BOLTS` and regenerate the hood and the template.
-2. Mark the holes from outside with the template.
+1. Open the Solo and choose two spots on the bottom panel that are clear of wiring and components. If they differ from the draft, change `RELAY_BOLTS` or `ARDUINO_BOLTS` and regenerate the hood and the template.
+2. Mark the holes from outside with your box's template. Both holes are in different places on the two boxes, so switching boxes later means drilling two more.
 3. Cover or move aside everything near the holes, and use a drill stop so the bit can't reach the wiring. Drill 4.5 mm holes.
 4. Deburr the holes and remove every metal chip. A loose chip can short the mains wiring.
 5. Fit two M4 bolts with wide washers and lock nuts. Put the bolt heads inside the Solo and the nuts in the box, so the box can come off without opening the Solo. Keep the bolt heads well clear of live parts.
@@ -62,7 +78,7 @@ The two boxes share only the bolts. No wires pass between them, and the detector
 
 ## Limits
 
-* **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. Keep the USB-C port's cap on, since it faces down toward rising steam.
-* **The ARM lever is close to the alarm.** There are about 15 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
+* **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB-C port's cap on, since it faces down toward rising steam.
+* **On the Arduino box, the ARM lever is close to the alarm.** There are about 15 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
 * **The Nano's USB cable needs a right-angle plug,** because the box is low behind it.
-* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; buttons and round connectors in 12.2 mm holes; the USB-C socket in a 22.2 mm hole.
+* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; the USB-C socket in a 22.2 mm hole.

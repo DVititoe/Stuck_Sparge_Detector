@@ -39,7 +39,7 @@ To change only how the schematic is drawn, without re-routing the board: run `ge
 
 ```sh
 pip install cadquery
-python tools/enclosure/make_enclosure.py      # check for collisions, write STL and STEP files to HW/enclosure
+python tools/enclosure/make_enclosure.py      # check for collisions, write STL and STEP files to HW/enclosure/relay and /arduino
 python tools/enclosure/render_enclosure.py    # regenerate the pictures
 ```
 
