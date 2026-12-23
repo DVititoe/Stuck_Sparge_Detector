@@ -40,6 +40,14 @@ constexpr float RTD_REFERENCE_OHMS = 430.0f;  // Reference resistor on the Adafr
 constexpr float TEMPERATURE_MIN_C = -40.0f;   // Readings below this are treated as a probe fault.
 constexpr float TEMPERATURE_MAX_C = 200.0f;   // Readings above this are treated as a probe fault.
 
+// Temperature simulation (turned on or off in main.cpp)
+//
+// The simulated temperature ramps from the minimum to the maximum and back,
+// changing by one step on each reading.
+constexpr float SIMULATED_MIN_C = 20.0f;   // Bottom of the ramp, and the first reading.
+constexpr float SIMULATED_MAX_C = 105.0f;  // Top of the ramp.
+constexpr float SIMULATED_STEP_C = 0.5f;   // Change per reading.
+
 // 7-segment display (HT16K33 backpack)
 constexpr uint8_t DISPLAY_I2C_ADDRESS = 0x70;  // Default HT16K33 backpack address.
 constexpr uint8_t DISPLAY_BRIGHTNESS = 8;      // 0-15; lower saves power on the 5 V supply.

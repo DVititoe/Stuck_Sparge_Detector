@@ -37,7 +37,7 @@ Button unitsSelectButton(pins::UNITS_SELECT_BUTTON, onUnitsSelectPressed);  // U
 
 }  // namespace
 
-void app::begin() {
+void app::begin(bool simulateTemperature) {
     // The alarm comes first, so the siren output is driven low straight away.
     sirenAlarm.begin();
     armLamp.begin();
@@ -51,7 +51,7 @@ void app::begin() {
 
     // The temperature readout is optional. Without a display, none of its
     // tasks run and the alarm works exactly the same.
-    if (temperatureReadout.begin()) {
+    if (temperatureReadout.begin(simulateTemperature)) {
         unitsSelectButton.begin();
         taskManager.scheduleFixedRate(config::BUTTON_POLL_PERIOD_MS, &unitsSelectButton);
         taskManager.scheduleFixedRate(config::TEMPERATURE_UPDATE_PERIOD_MS, &temperatureReadout);

@@ -353,11 +353,11 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 
 **To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB-C port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
 
-**Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only `setup()` and `loop()`. The files in `src/tasks/` each provide a TaskManagerIO task, and their names end in `_task`.
+**Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only the temperature simulation switch, `setup()` and `loop()`. The files in `src/tasks/` each provide a TaskManagerIO task, and their names end in `_task`.
 
 | File | Purpose |
 | :--- | :--- |
-| `main.cpp` | Calls `app::begin()` in `setup()` and runs the task manager in `loop()` |
+| `main.cpp` | Turns temperature simulation on or off, calls `app::begin()` in `setup()` and runs the task manager in `loop()` |
 | `pins.h` | All pin assignments, matching the pin table above |
 | `config.h` | ADC thresholds, alarm delays, task periods and other constants |
 | `app.h/.cpp` | Creates the modules and schedules their tasks |
@@ -367,7 +367,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | `tasks/probe_buzzer_task.h/.cpp` | Board buzzer: rapid beeps while the probe is unplugged |
 | `tasks/button_task.h/.cpp` | Debounced push button that calls a handler on each press |
 | `unit_setting.h/.cpp` | °F/°C choice, saved in EEPROM |
-| `temperature_probe.h/.cpp` | Reads the MAX31865 without blocking (see below) |
+| `temperature_probe.h/.cpp` | Reads the MAX31865 without blocking, or simulates temperatures (see below) |
 | `temperature_display.h/.cpp` | Formats `152F`, `66.7C` and `----` on the 7-segment display |
 | `tasks/temperature_readout_task.h/.cpp` | Ties the probe, display and unit setting together |
 
@@ -383,6 +383,8 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | Temperature readout | 1 s | Only if a display is found at power-up |
 
 **Non-blocking RTD reads:** the Adafruit library's `readRTD()` waits about 75 ms with `delay()` on every reading, which would stall the alarm tasks. Instead, the firmware runs the MAX31865 in continuous (auto-convert) mode with its bias current always on, and reads the latest result over SPI without waiting. The library still handles setup, fault clearing and the resistance-to-temperature conversion. The constant bias current warms the PT100 very slightly, which is negligible for a sheathed probe in liquid.
+
+**Temperature simulation:** to test the software without the RTD connected, set `SIMULATE_TEMPERATURE` to `true` at the top of `main.cpp`. The display then shows made-up temperatures that ramp between 20 and 105 °C, by 0.5 °C a second, and the MAX31865 is never accessed. The display must still be fitted, and the alarm is unaffected. The range and step are in `config.h`. Simulation is **currently on**: set it to `false` and upload again before using a real probe.
 
 **Memory use:** about 435 bytes of RAM (21%) and 12 KB of flash (40%).
 
@@ -454,7 +456,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB-C socket and upload the firmware. Refit the sealing cap afterwards.
 5. **ARM Lamp and Buzzer:** With ARM on and the probe unplugged, the yellow ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; the siren stays quiet. Plug the probe in: the lamp is SOLID ON and the buzzer stops. Turn ARM off: the lamp goes dark. Unplug the probe with ARM off: the buzzer beeps again.
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. The ARM lamp stays on. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
-7. **Temperature Reading (optional):** With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
+7. **Temperature Reading (optional):** Check that `SIMULATE_TEMPERATURE` is `false` in `main.cpp`, so the display shows real readings. With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
 8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm, ARM lamp and buzzer are unaffected.
 9. **Units Select Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
 10. **Reset Button:** With the float in hot water and the siren sounding, press reset. The siren and ARM lamp go off for about a second while the Nano restarts, then the lamp comes back and the siren sounds again after the 1.5 s delay. The display, if fitted, comes back in the same unit.

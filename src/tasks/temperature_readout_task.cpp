@@ -4,12 +4,12 @@ TemperatureReadout::TemperatureReadout(TemperatureProbe& probe, TemperatureDispl
                                        UnitSetting& unitSetting)
     : probe_(probe), display_(display), unitSetting_(unitSetting) {}
 
-bool TemperatureReadout::begin() {
+bool TemperatureReadout::begin(bool simulateTemperature) {
     if (!display_.begin()) {
         return false;
     }
     unitSetting_.load();
-    probePresent_ = probe_.begin();
+    probePresent_ = probe_.begin(simulateTemperature);
     return true;
 }
 

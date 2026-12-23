@@ -20,7 +20,9 @@ public:
     // Starts the display, loads the saved unit and starts the probe. Returns
     // false if no display is fitted; don't schedule the task in that case.
     // With a display but no RTD board, the display shows "----".
-    bool begin();
+    // With simulateTemperature true, the probe gives simulated values and
+    // needs no RTD board.
+    bool begin(bool simulateTemperature);
 
     // Runs on each task tick: reads the probe and updates the display.
     void exec() override;

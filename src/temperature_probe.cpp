@@ -2,8 +2,6 @@
 
 #include <SPI.h>
 
-#include "config.h"
-
 namespace {
 // MAX31865 registers and configuration bits (from its datasheet)
 constexpr uint8_t REG_CONFIG = 0x00;           // Configuration register.
@@ -20,7 +18,12 @@ const SPISettings MAX31865_SPI(1000000, MSBFIRST, SPI_MODE1);
 
 TemperatureProbe::TemperatureProbe(uint8_t csPin) : csPin_(csPin), max31865_(csPin) {}
 
-bool TemperatureProbe::begin() {
+bool TemperatureProbe::begin(bool simulate) {
+    simulate_ = simulate;
+    if (simulate_) {
+        return true;
+    }
+
     max31865_.begin(MAX31865_3WIRE);
     max31865_.enable50Hz(false);  // 60 Hz mains filter (North America)
     max31865_.enableBias(true);
@@ -38,6 +41,11 @@ bool TemperatureProbe::begin() {
 }
 
 bool TemperatureProbe::read(float& temperatureC) {
+    if (simulate_) {
+        temperatureC = nextSimulatedTemperature();
+        return true;
+    }
+
     uint8_t raw[2] = {0, 0};
     readRegisters(REG_RTD_MSB, raw, 2);
 
@@ -50,6 +58,21 @@ bool TemperatureProbe::read(float& temperatureC) {
     temperatureC = max31865_.calculateTemperature(rtd, config::RTD_NOMINAL_OHMS, config::RTD_REFERENCE_OHMS);
 
     return temperatureC >= config::TEMPERATURE_MIN_C && temperatureC <= config::TEMPERATURE_MAX_C;
+}
+
+float TemperatureProbe::nextSimulatedTemperature() {
+    const float temperatureC = simulatedC_;
+
+    simulatedC_ += simulatedRising_ ? config::SIMULATED_STEP_C : -config::SIMULATED_STEP_C;
+    if (simulatedC_ >= config::SIMULATED_MAX_C) {
+        simulatedC_ = config::SIMULATED_MAX_C;
+        simulatedRising_ = false;
+    } else if (simulatedC_ <= config::SIMULATED_MIN_C) {
+        simulatedC_ = config::SIMULATED_MIN_C;
+        simulatedRising_ = true;
+    }
+
+    return temperatureC;
 }
 
 void TemperatureProbe::readRegisters(uint8_t address, uint8_t* buffer, uint8_t count) {
