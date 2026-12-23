@@ -1,8 +1,4 @@
-/**
- * @file probe_buzzer.cpp
- * @brief Board buzzer implementation.
- */
-#include "probe_buzzer.h"
+#include "probe_buzzer_task.h"
 
 ProbeBuzzer::ProbeBuzzer(const FloatSensor& sensor, uint8_t buzzerPin)
     : sensor_(sensor), buzzerPin_(buzzerPin) {}

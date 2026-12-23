@@ -1,47 +1,39 @@
-/**
- * @file app.cpp
- * @brief Creates the firmware modules and schedules their tasks.
- */
 #include "app.h"
 
 #include <TaskManagerIO.h>
 
-#include "arm_lamp.h"
-#include "button.h"
+#include "tasks/arm_lamp_task.h"
+#include "tasks/button_task.h"
 #include "config.h"
-#include "float_sensor.h"
+#include "tasks/float_sensor_task.h"
 #include "pins.h"
-#include "probe_buzzer.h"
-#include "siren_alarm.h"
+#include "tasks/probe_buzzer_task.h"
+#include "tasks/siren_alarm_task.h"
 #include "temperature_display.h"
 #include "temperature_probe.h"
-#include "temperature_readout.h"
+#include "tasks/temperature_readout_task.h"
 #include "unit_setting.h"
 
 namespace {
 
-/// @name Stuck-mash alarm
-/// @{
-FloatSensor floatSensor(pins::FLOAT_SENSOR);                        ///< Float probe input.
-SirenAlarm sirenAlarm(floatSensor, pins::SIREN);                    ///< Siren with on/off delays.
-ArmLamp armLamp(floatSensor, pins::ARM_LAMP);                       ///< ARM switch lamp: probe connected.
-ProbeBuzzer probeBuzzer(floatSensor, pins::BUZZER);                 ///< Board buzzer: probe unplugged.
-/// @}
+// Stuck-mash alarm
+FloatSensor floatSensor(pins::FLOAT_SENSOR);                        // Float probe input.
+SirenAlarm sirenAlarm(floatSensor, pins::SIREN);                    // Siren with on/off delays.
+ArmLamp armLamp(floatSensor, pins::ARM_LAMP);                       // ARM switch lamp: probe connected.
+ProbeBuzzer probeBuzzer(floatSensor, pins::BUZZER);                 // Board buzzer: probe unplugged.
 
-/// @name Optional temperature readout
-/// @{
-TemperatureProbe temperatureProbe(pins::RTD_CS);                    ///< PT100 via MAX31865.
-TemperatureDisplay temperatureDisplay(config::DISPLAY_I2C_ADDRESS); ///< 7-segment display.
-UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);               ///< Saved degF/degC choice.
-TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);  ///< Ties them together.
-/// @}
+// Optional temperature readout
+TemperatureProbe temperatureProbe(pins::RTD_CS);                    // PT100 via MAX31865.
+TemperatureDisplay temperatureDisplay(config::DISPLAY_I2C_ADDRESS); // 7-segment display.
+UnitSetting unitSetting(config::EEPROM_UNIT_ADDRESS);               // Saved degF/degC choice.
+TemperatureReadout temperatureReadout(temperatureProbe, temperatureDisplay, unitSetting);  // Ties them together.
 
-/// @brief Units select button handler: switches between degF and degC.
+// Units select button handler: switches between degF and degC.
 void onUnitsSelectPressed() {
     temperatureReadout.toggleUnit();
 }
 
-Button unitsSelectButton(pins::UNITS_SELECT_BUTTON, onUnitsSelectPressed);  ///< Units select button.
+Button unitsSelectButton(pins::UNITS_SELECT_BUTTON, onUnitsSelectPressed);  // Units select button.
 
 }  // namespace
 

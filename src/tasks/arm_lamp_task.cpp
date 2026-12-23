@@ -1,8 +1,4 @@
-/**
- * @file arm_lamp.cpp
- * @brief ARM switch lamp implementation.
- */
-#include "arm_lamp.h"
+#include "arm_lamp_task.h"
 
 ArmLamp::ArmLamp(const FloatSensor& sensor, uint8_t lampPin)
     : sensor_(sensor), lampPin_(lampPin) {}

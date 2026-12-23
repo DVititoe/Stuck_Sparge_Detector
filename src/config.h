@@ -1,70 +1,50 @@
-/**
- * @file config.h
- * @brief Tunable constants for the Stuck Sparge Detector firmware.
- *
- * Values come from HW/ARDUINO_UPGRADE.md unless noted.
- */
+// Tunable constants for the firmware.
+// Values come from HW/ARDUINO_UPGRADE.md unless noted.
 #pragma once
 
 #include <Arduino.h>
 
-/// @brief Firmware configuration constants.
+// Firmware configuration constants.
 namespace config {
 
-/**
- * @name Float sensor (A0)
- *
- * A 10 kOhm pull-up to +5 V and a 10 kOhm EOL resistor in the probe plug give
- * three voltages. The pull-up and the ADC reference share the +5 V net, so
- * these thresholds don't depend on the supply voltage. Readings in the gaps
- * between ranges keep the previous state.
- * @{
- */
-constexpr uint16_t ADC_DRY_MAX = 200;           ///< ~0 V: float down, switch closed.
-constexpr uint16_t ADC_HIGH_WATER_MIN = 300;    ///< ~2.5 V: float lifted, EOL resistor only (lower bound).
-constexpr uint16_t ADC_HIGH_WATER_MAX = 720;    ///< ~2.5 V: float lifted, EOL resistor only (upper bound).
-constexpr uint16_t ADC_DISCONNECTED_MIN = 850;  ///< ~5 V: probe unplugged.
-constexpr uint8_t FLOAT_SAMPLES_PER_READ = 4;   ///< ADC samples averaged on each read.
-/// @}
+// Float sensor (A0)
+//
+// A 10 kOhm pull-up to +5 V and a 10 kOhm EOL resistor in the probe plug give
+// three voltages. The pull-up and the ADC reference share the +5 V net, so
+// these thresholds don't depend on the supply voltage. Readings in the gaps
+// between ranges keep the previous state.
+constexpr uint16_t ADC_DRY_MAX = 200;           // ~0 V: float down, switch closed.
+constexpr uint16_t ADC_HIGH_WATER_MIN = 300;    // ~2.5 V: float lifted, EOL resistor only (lower bound).
+constexpr uint16_t ADC_HIGH_WATER_MAX = 720;    // ~2.5 V: float lifted, EOL resistor only (upper bound).
+constexpr uint16_t ADC_DISCONNECTED_MIN = 850;  // ~5 V: probe unplugged.
+constexpr uint8_t FLOAT_SAMPLES_PER_READ = 4;   // ADC samples averaged on each read.
 
-/// @name Alarm timing
-/// @{
-constexpr uint32_t ALARM_ON_DELAY_MS = 1500;   ///< High water must last this long to sound the siren.
-constexpr uint32_t ALARM_OFF_DELAY_MS = 1000;  ///< High water must be gone this long to silence it.
-/// @}
+// Alarm timing
+constexpr uint32_t ALARM_ON_DELAY_MS = 1500;   // High water must last this long to sound the siren.
+constexpr uint32_t ALARM_OFF_DELAY_MS = 1000;  // High water must be gone this long to silence it.
 
-/// @name Task periods
-/// @{
-constexpr uint32_t FLOAT_SAMPLE_PERIOD_MS = 50;           ///< Float sensor sampling.
-constexpr uint32_t ALARM_UPDATE_PERIOD_MS = 50;           ///< Siren alarm update.
-constexpr uint32_t ARM_LAMP_PERIOD_MS = 250;              ///< ARM lamp toggle period: 250 ms gives a 2 Hz blink.
-constexpr uint32_t BUZZER_BEEP_PERIOD_MS = 100;           ///< Buzzer toggle period: 100 ms on, 100 ms off.
-constexpr uint32_t BUTTON_POLL_PERIOD_MS = 10;            ///< Units select button polling.
-constexpr uint32_t TEMPERATURE_UPDATE_PERIOD_MS = 1000;   ///< Temperature reading and display update.
-/// @}
+// Task periods
+constexpr uint32_t FLOAT_SAMPLE_PERIOD_MS = 50;           // Float sensor sampling.
+constexpr uint32_t ALARM_UPDATE_PERIOD_MS = 50;           // Siren alarm update.
+constexpr uint32_t ARM_LAMP_PERIOD_MS = 250;              // ARM lamp toggle period: 250 ms gives a 2 Hz blink.
+constexpr uint32_t BUZZER_BEEP_PERIOD_MS = 100;           // Buzzer toggle period: 100 ms on, 100 ms off.
+constexpr uint32_t BUTTON_POLL_PERIOD_MS = 10;            // Units select button polling.
+constexpr uint32_t TEMPERATURE_UPDATE_PERIOD_MS = 1000;   // Temperature reading and display update.
 
-/// @name Units select button
-/// @{
-constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;  ///< The button must be stable this long to count.
-/// @}
+// Units select button
+constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;  // The button must be stable this long to count.
 
-/// @name Temperature probe (Adafruit MAX31865, product 3328)
-/// @{
-constexpr float RTD_NOMINAL_OHMS = 100.0f;    ///< PT100: 100 Ohm at 0 degC.
-constexpr float RTD_REFERENCE_OHMS = 430.0f;  ///< Reference resistor on the Adafruit PT100 board.
-constexpr float TEMPERATURE_MIN_C = -40.0f;   ///< Readings below this are treated as a probe fault.
-constexpr float TEMPERATURE_MAX_C = 200.0f;   ///< Readings above this are treated as a probe fault.
-/// @}
+// Temperature probe (Adafruit MAX31865, product 3328)
+constexpr float RTD_NOMINAL_OHMS = 100.0f;    // PT100: 100 Ohm at 0 degC.
+constexpr float RTD_REFERENCE_OHMS = 430.0f;  // Reference resistor on the Adafruit PT100 board.
+constexpr float TEMPERATURE_MIN_C = -40.0f;   // Readings below this are treated as a probe fault.
+constexpr float TEMPERATURE_MAX_C = 200.0f;   // Readings above this are treated as a probe fault.
 
-/// @name 7-segment display (HT16K33 backpack)
-/// @{
-constexpr uint8_t DISPLAY_I2C_ADDRESS = 0x70;  ///< Default HT16K33 backpack address.
-constexpr uint8_t DISPLAY_BRIGHTNESS = 8;      ///< 0-15; lower saves power on the 5 V supply.
-/// @}
+// 7-segment display (HT16K33 backpack)
+constexpr uint8_t DISPLAY_I2C_ADDRESS = 0x70;  // Default HT16K33 backpack address.
+constexpr uint8_t DISPLAY_BRIGHTNESS = 8;      // 0-15; lower saves power on the 5 V supply.
 
-/// @name EEPROM layout
-/// @{
-constexpr int EEPROM_UNIT_ADDRESS = 0;  ///< Byte that stores the degF/degC setting.
-/// @}
+// EEPROM layout
+constexpr int EEPROM_UNIT_ADDRESS = 0;  // Byte that stores the degF/degC setting.
 
 }  // namespace config

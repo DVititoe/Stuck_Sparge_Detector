@@ -344,7 +344,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 
 **To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB-C port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
 
-**Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only `setup()` and `loop()`.
+**Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only `setup()` and `loop()`. The files in `src/tasks/` each provide a TaskManagerIO task, and their names end in `_task`.
 
 | File | Purpose |
 | :--- | :--- |
@@ -352,15 +352,15 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | `pins.h` | All pin assignments, matching the pin table above |
 | `config.h` | ADC thresholds, alarm delays, task periods and other constants |
 | `app.h/.cpp` | Creates the modules and schedules their tasks |
-| `float_sensor.h/.cpp` | Reads `A0` and classifies it as dry, high water or disconnected |
-| `siren_alarm.h/.cpp` | Sounds the siren after 1.5 s of high water; silences it after 1 s without |
-| `arm_lamp.h/.cpp` | ARM lamp: solid while the probe is connected, 2 Hz blink while it's unplugged |
-| `probe_buzzer.h/.cpp` | Board buzzer: rapid beeps while the probe is unplugged |
-| `button.h/.cpp` | Debounced push button that calls a handler on each press |
+| `tasks/float_sensor_task.h/.cpp` | Reads `A0` and classifies it as dry, high water or disconnected |
+| `tasks/siren_alarm_task.h/.cpp` | Sounds the siren after 1.5 s of high water; silences it after 1 s without |
+| `tasks/arm_lamp_task.h/.cpp` | ARM lamp: solid while the probe is connected, 2 Hz blink while it's unplugged |
+| `tasks/probe_buzzer_task.h/.cpp` | Board buzzer: rapid beeps while the probe is unplugged |
+| `tasks/button_task.h/.cpp` | Debounced push button that calls a handler on each press |
 | `unit_setting.h/.cpp` | °F/°C choice, saved in EEPROM |
 | `temperature_probe.h/.cpp` | Reads the MAX31865 without blocking (see below) |
 | `temperature_display.h/.cpp` | Formats `152F`, `66.7C` and `----` on the 7-segment display |
-| `temperature_readout.h/.cpp` | Ties the probe, display and unit setting together |
+| `tasks/temperature_readout_task.h/.cpp` | Ties the probe, display and unit setting together |
 
 **Tasks:**
 

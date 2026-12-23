@@ -1,17 +1,10 @@
-/**
- * @file app.h
- * @brief Application wiring: creates every module and schedules its task.
- */
+// Application setup: creates every module and schedules the tasks.
 #pragma once
 
-/// @brief Application setup.
 namespace app {
 
-/**
- * @brief Initializes the hardware and schedules all tasks on TaskManagerIO.
- *
- * Call once from setup().
- */
+// Initializes the hardware and schedules all tasks on TaskManagerIO.
+// Call once from setup().
 void begin();
 
 }  // namespace app

@@ -1,8 +1,4 @@
-/**
- * @file temperature_readout.cpp
- * @brief Temperature readout implementation.
- */
-#include "temperature_readout.h"
+#include "temperature_readout_task.h"
 
 TemperatureReadout::TemperatureReadout(TemperatureProbe& probe, TemperatureDisplay& display,
                                        UnitSetting& unitSetting)
