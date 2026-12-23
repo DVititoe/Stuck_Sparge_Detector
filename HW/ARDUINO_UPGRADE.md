@@ -140,10 +140,13 @@ To edit the diagram, open [arduino-wiring.drawio](arduino-wiring.drawio) in draw
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
 * **DC GND:** shared by the regulator, the Nano, the Q1 and Q2 sources, the sensor input filter, float connector Pin 2, and, if fitted, the display button, the MAX31865 board and the display.
-* **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
+* **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on. A lighted toggle has a third terminal for its lamp. Wire it to DC GND, so the lamp lights whenever ARM is on. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. If the lamp terminal is left unconnected, the switch still works but the lamp stays dark.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
-* **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals (one pin of the connector is spare). Set the board's solder jumpers for 3-wire.
+* **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals. Set the board's solder jumpers for 3-wire, as in Adafruit's guide.
+  * Two of the probe's wires join at the same end of the sensing element. Find this pair with a multimeter: about 2 Ω between them, and about 110 Ω from either one to the third wire at room temperature. They are usually the same colour, but measure rather than trust the colours.
+  * The pair goes to connector pins 1 and 2, then on to the MAX31865's **F+** and **RTD+** terminals (either way round). The single wire goes to pin 3, then to **RTD−**. Pin 4 is spare.
+* **Wire:** about 22 AWG for the 12 V, siren and status light wiring, and 24–26 AWG for the signal wires. Put ferrules on stranded wire that goes into the PCB's screw terminals.
 * **Programming port:** the panel-mount USB-C socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
 * **Reset button:** a momentary, normally open panel button from the Nano's `RESET` pin to DC GND. Pressing it restarts the Nano exactly as at power-up; the firmware needs no changes. The Nano's own 10 kΩ pull-up holds `RESET` high the rest of the time.
   * Don't add a capacitor across the button: it would upset the automatic reset the computer uses to start a firmware upload over USB.
@@ -193,7 +196,7 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | J1 | JST-XH, 2-pin | + (jack centre) | − (jack sleeve) | | | DC jack |
 | J2 | Screw terminal | JACK+ | SW | | | Power switch: both of its terminals |
-| J3 | Screw terminal | +12V | SIREN+ | | | ARM switch: both of its terminals |
+| J3 | Screw terminal, 3-pin | +12V | SIREN+ | GND | | ARM switch: supply, load, lamp ground |
 | J4 | Screw terminal | + | − | | | Siren |
 | J5 | Screw terminal | + (12 V) | − (Q2) | | | Status light |
 | J6 | Screw terminal | PIN1 | PIN2 | | | Float connector Pin 1 and Pin 2 |
@@ -339,7 +342,8 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 | :--- | :--- | :--- | :---: | :---: |
 | PCB | Controller PCB, 2 layers, 100 × 85 mm, from the Gerber zip | JLCPCB / PCBWay / OSH Park | 1 (sold in batches) | \~\$5–\$30 per batch |
 | PCB | Female headers, 2.54 mm: 2× 1×15 (Nano), 1× 1×8 (MAX31865), 1× 1×4 (regulator) | DigiKey / Mouser / Amazon | 4 | \~\$2–\$4 |
-| PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent) | DigiKey / Mouser | 7 | \~\$3–\$7 |
+| PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent) | DigiKey / Mouser | 6 | \~\$3–\$6 |
+| PCB | 3-pole PCB screw terminal, 5.08 mm pitch (Phoenix MKDS 1,5/3-5,08 or equivalent), for the ARM switch | DigiKey / Mouser | 1 | \~\$1 |
 | PCB | JST-XH headers: 1× 2-pin (B2B-XH-A) and 1× 4-pin (B4B-XH-A), with mating housings and crimped leads | DigiKey / Mouser / Amazon | 1 set | \~\$3–\$6 |
 | PCB | Standoffs and screws: 4× M3 for the board, 2× M2.5 about 11 mm for the MAX31865 | Hardware / Amazon | 1 set | \~\$2–\$4 |
 
@@ -356,7 +360,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure 4.5–4.7 V at the Nano socket's `5V` pin before plugging in the Nano and MAX31865.
 4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB-C socket and upload the firmware. Refit the sealing cap afterwards.
 5. **Status Light States:** Power OFF → light OFF. Power ON + probe unplugged → light blinks at 2 Hz. Probe plugged in → light is SOLID ON.
-6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
+6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. Turn ARM off to verify silence, then back on. On a lighted switch, the lamp is lit only while ARM is on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
 8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm and status light are unaffected.
 9. **Display Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.

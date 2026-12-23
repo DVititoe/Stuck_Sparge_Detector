@@ -90,7 +90,7 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 * **Float loop:** +12 V runs to sensor connector Pin 1, through the float, and back on Pin 2 to the + end of K1's coil. The coil's − end goes to DC GND.
 * **D2 flyback diode:** across the relay coil, cathode to the + side. When the float opens, the coil's stored energy would otherwise arc across the float's reed contacts and wear them out. Not needed if K1 has a diode built in.
 * **LED1 status light:** a 12 V panel-mount LED with a built-in resistor, lit through K1's second pole while the relay is held in.
-* **S2 ARM switch:** in series with the siren. OFF disables the alarm without affecting the status light.
+* **S2 ARM switch:** in series with the siren. OFF disables the alarm without affecting the status light. A lighted toggle has a third terminal for its lamp. Wire it to DC GND, so the lamp lights whenever ARM is on. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. If the lamp terminal is left unconnected, the switch still works but the lamp stays dark.
 
 ### Float Switch Rating (Checked)
 
@@ -161,7 +161,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18A12-P1J, 12 V / 1.5 A; check whether it needs a separate AC cord) | DigiKey / Mouser | 1 | \~\$12–\$20 |
 | Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
 | Control Box | S1 Power Switch: SPST toggle, ≥ 12 VDC / 2 A, with rubber sealing boot | Mouser / DigiKey | 1 | \~\$5–\$10 |
-| Control Box | S2 ARM Switch: SPST toggle, lighted if possible, ≥ 12 VDC / 1 A | Mouser / DigiKey | 1 | \~\$5–\$10 |
+| Control Box | S2 ARM Switch: SPST toggle, lighted if possible (3 terminals: supply, load, lamp ground), ≥ 12 VDC / 1 A | Mouser / DigiKey | 1 | \~\$5–\$10 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | LED1 Status Light: 12 VDC panel-mount LED indicator, built-in resistor, IP65 or better | Mouser / DigiKey / Amazon | 1 | \~\$3–\$6 |
@@ -179,7 +179,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND.
 3. **Relay & Status Light:** With ARM off, plug in the probe. The relay clicks in and the status light comes on. Unplug the probe: the relay clicks out and the light goes off.
 4. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
-5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops while the status light stays off. Turn ARM back on and lower the float.
+5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops while the status light stays off. Turn ARM back on and lower the float. On a lighted switch, the lamp is lit only while ARM is on.
 6. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds.
 
 ---

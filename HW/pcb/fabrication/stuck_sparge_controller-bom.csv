@@ -7,7 +7,7 @@
 "D1-D3","1N5819","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal","Back-feed protection: stops USB power reaching the regulator output,Clamp diode across the siren,Reverse-polarity protection","3"
 "J1","DC IN","Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical","JST-XH 2-pin: from the panel DC jack (1 = centre +, 2 = sleeve -)","1"
 "J2","POWER SW","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: panel power switch","1"
-"J3","ARM SW","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: panel ARM switch","1"
+"J3","ARM SW","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal","Screw terminal: panel ARM switch (3 = lamp ground)","1"
 "J4","SIREN","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: 12 V siren (1 = +, 2 = -)","1"
 "J5","STATUS LIGHT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: 12 V status light (1 = +, 2 = -)","1"
 "J6","FLOAT","TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Screw terminal: float connector (1 = Pin 1 signal, 2 = Pin 2 ground)","1"

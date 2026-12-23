@@ -2,7 +2,7 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "2fc9beeb-4981-4270-a414-bcf137cb9f62")
+	(uuid "85a4b855-74d3-409b-ac9b-7054b7de6980")
 	(paper "A3")
 	(title_block
 		(title "Stuck Sparge Detector - Arduino Controller Board")
@@ -1547,6 +1547,271 @@
 					)
 					(fill
 						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector:Screw_Terminal_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Screw_Terminal_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "screw terminal"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TerminalBlock*:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Screw_Terminal_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 2.8702)
+						(xy 0.3302 2.032)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 0.3302)
+						(xy 0.3302 -0.508)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.5334 -2.2098)
+						(xy 0.3302 -3.048)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 3.048)
+						(xy 0.508 2.2098)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 0.508)
+						(xy 0.508 -0.3302)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 -2.032)
+						(xy 0.508 -2.8702)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 			)
@@ -3536,7 +3801,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "124f5718-6080-4c87-bbc8-e05db38fa0b8")
+		(uuid "a0421f2e-071d-4af5-a801-27f1eb766167")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
@@ -3546,7 +3811,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7372290b-7252-4bad-b5ea-7e5d57465ecc")
+		(uuid "7c623bec-914b-450a-856c-23eea7220391")
 		(property "Reference" "J1"
 			(at 43.18 49.53 0)
 			(effects
@@ -3593,14 +3858,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e755d87-6f3b-4d1d-bd74-a902e36840e1")
+			(uuid "a91f03d8-0f9d-437f-9573-68bf73d6460a")
 		)
 		(pin "2"
-			(uuid "b9fa08fa-51b0-4104-92fe-32a2a69c7213")
+			(uuid "c2b3a4ff-44b4-45de-ad2a-b602a2012f75")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J1")
 					(unit 1)
 				)
@@ -3616,7 +3881,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a36e9e5f-46b7-4f38-95b7-559d23c1bdc4")
+		(uuid "6320838f-6d5f-40e7-aefa-6d97f55e4892")
 	)
 	(label "DC_IN"
 		(at 33.02 50.80 180)
@@ -3626,7 +3891,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4e55dd99-0499-40f8-8a4e-1ac5c7dab659")
+		(uuid "4ec81322-966e-477e-b196-ab0a9ed42206")
 	)
 	(wire
 		(pts
@@ -3637,7 +3902,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb475931-99e8-4672-b260-9dd97f38c79e")
+		(uuid "2053b9f1-3dca-404a-8ba6-7bb300741ca8")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3647,7 +3912,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f5796c3b-af7b-403f-a1e5-4ccb4d70433a")
+		(uuid "11f842c5-64a6-4c91-8093-e732a412263c")
 		(property "Reference" "#PWR01"
 			(at 27.94 53.34 0)
 			(hide yes)
@@ -3695,11 +3960,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff6b1165-af41-4cbf-ab77-348df7e09f05")
+			(uuid "04edfc5a-e770-4a44-a941-1514c60544ac")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR01")
 					(unit 1)
 				)
@@ -3714,7 +3979,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "65f5d47d-3a64-4649-aad6-2587b835390b")
+		(uuid "372c35f0-133b-4269-b57e-c26b83fcfaa5")
 		(property "Reference" "J2"
 			(at 43.18 67.31 0)
 			(effects
@@ -3761,14 +4026,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "37b8fef1-30b4-44a9-a81e-3689ce4ad917")
+			(uuid "0a9a1903-65fb-42c0-a48e-0354ebbb3b9f")
 		)
 		(pin "2"
-			(uuid "64339694-b911-425b-b385-a17e5d51139f")
+			(uuid "6998e74d-86c7-474a-bd1b-f256938da116")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J2")
 					(unit 1)
 				)
@@ -3784,7 +4049,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0c6643b8-b1e0-465b-8023-c5f335224517")
+		(uuid "c5c49ac3-53ef-4e19-8985-66ba38ff58e7")
 	)
 	(label "DC_IN"
 		(at 33.02 68.58 180)
@@ -3794,7 +4059,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e3a794dd-4dd6-42af-9e06-878c789b0b48")
+		(uuid "8c17433a-a3e2-4ca3-8b8f-2eb00c1a31aa")
 	)
 	(wire
 		(pts
@@ -3805,7 +4070,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "633787bd-147e-4569-b579-c5d1c16ff5cd")
+		(uuid "959dcfdc-9b11-4377-b878-f1c18f975403")
 	)
 	(label "VSW"
 		(at 33.02 71.12 180)
@@ -3815,7 +4080,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "46da0281-67e2-4bce-823c-dfd32d557e0b")
+		(uuid "d9ef4d93-237c-4b41-a792-c7447f5a6a3c")
 	)
 	(symbol
 		(lib_id "Diode:1N5819")
@@ -3825,7 +4090,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1c04dbdf-8677-4649-809a-24c1b2a866bf")
+		(uuid "5e629584-348d-4ece-ace1-126095595b39")
 		(property "Reference" "D1"
 			(at 83.82 49.53 0)
 			(effects
@@ -3872,14 +4137,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e5059b8-4e4f-4187-80c7-a0ed3adcb76d")
+			(uuid "65fdaffc-179e-47a6-94ea-b2bd9eeb7af0")
 		)
 		(pin "2"
-			(uuid "8f370c78-398e-4f52-a6e4-871c36cf54bb")
+			(uuid "c63e3370-3acb-448b-94da-a7e22ca6efa0")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "D1")
 					(unit 1)
 				)
@@ -3895,7 +4160,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e49830e2-3f7b-4394-8335-55c8c9068777")
+		(uuid "a191ec43-284d-4c46-8528-16fec2f27189")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -3905,7 +4170,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "294cfc81-bef2-4b46-a622-26317021d9b1")
+		(uuid "f741c95e-e356-4c46-a269-0207226a9fa6")
 		(property "Reference" "#PWR02"
 			(at 69.85 50.80 0)
 			(hide yes)
@@ -3953,11 +4218,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "4fbf9922-8dfd-4077-8e76-faac4ae0b5b1")
+			(uuid "fefb8105-5807-4a91-a732-ca1311b3c55a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR02")
 					(unit 1)
 				)
@@ -3973,7 +4238,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "55e65974-af48-40aa-af86-ada91df28516")
+		(uuid "542fb4d8-8f96-41dd-9efe-552bb8ca22eb")
 	)
 	(label "VSW"
 		(at 87.63 50.80 0)
@@ -3983,7 +4248,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b43fdbd9-fd14-4e2f-89d1-015596ba0fe5")
+		(uuid "d88af8d7-9e55-4b33-ada9-abe6d2e6d22a")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -3993,7 +4258,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b35cf6bc-b88c-4c08-a452-58bef62d315c")
+		(uuid "f5650280-9e03-404f-ab8c-0fa86f2da0b2")
 		(property "Reference" "C1"
 			(at 101.60 57.15 0)
 			(effects
@@ -4040,14 +4305,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7cd36b7b-10b2-4fb5-ac34-c74b68a607d2")
+			(uuid "488edca4-682b-4c31-8831-c4c9d4d0c602")
 		)
 		(pin "2"
-			(uuid "44609d80-dfe1-4367-8168-b1f6513e2943")
+			(uuid "2d295ff0-5292-41eb-850a-b91ffb1d9767")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "C1")
 					(unit 1)
 				)
@@ -4063,7 +4328,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "64f86133-28df-48ba-93ef-fcf1ffa76441")
+		(uuid "74bcccb8-11ff-4c40-91d0-acf4e8e89e61")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -4073,7 +4338,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "43875d11-afe4-4d62-8635-e9c77f81b303")
+		(uuid "5facc081-5453-4854-a72c-3e16727563b8")
 		(property "Reference" "#PWR03"
 			(at 99.06 52.07 0)
 			(hide yes)
@@ -4120,11 +4385,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f7429c9-7706-43b2-b4e0-eee555040359")
+			(uuid "38681759-f743-4a9e-93cc-b64ee698733d")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR03")
 					(unit 1)
 				)
@@ -4140,7 +4405,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c50df4d4-5a30-4b28-b409-d5aad898f7da")
+		(uuid "fbeadeee-c619-477f-948e-575d7aae84db")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4150,7 +4415,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "671083f1-68c3-426c-8386-1d17de75d9b7")
+		(uuid "babf1430-c905-47c4-8c91-64ca80141a6e")
 		(property "Reference" "#PWR04"
 			(at 99.06 64.77 0)
 			(hide yes)
@@ -4197,11 +4462,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0fcce39e-4875-419a-83b1-e1ad9894b5ca")
+			(uuid "53747f75-70a7-48ab-91ea-cd481ad73c8b")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR04")
 					(unit 1)
 				)
@@ -4216,7 +4481,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "44b0b9f3-7f4f-4358-bcb0-10f4c76fe4bf")
+		(uuid "03b527a9-afad-4449-b7e7-0ccf4d0ee3ba")
 		(property "Reference" "U1"
 			(at 116.84 48.26 0)
 			(effects
@@ -4263,20 +4528,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e47974d-7ade-4135-9bfe-d28e43b834e4")
+			(uuid "1ef10144-6f74-438f-be09-4d38346c21a6")
 		)
 		(pin "2"
-			(uuid "9599ca0c-1366-456a-b876-9577c2376406")
+			(uuid "0a40b1fc-6ead-46b8-88eb-0d46b71823dd")
 		)
 		(pin "3"
-			(uuid "e17d9ffa-c836-4938-974b-afeed1ffbd32")
+			(uuid "d68bd239-0d6e-465f-83f9-091a315a09a6")
 		)
 		(pin "4"
-			(uuid "f21ec923-dff8-4c13-a612-2989ea81547d")
+			(uuid "c7fc0001-365c-44e3-8134-1f58a656ce42")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "U1")
 					(unit 1)
 				)
@@ -4285,7 +4550,7 @@
 	)
 	(no_connect
 		(at 114.30 58.42)
-		(uuid "8b68e4c7-6e7f-4da8-8868-b2db51e89343")
+		(uuid "74bdd324-e21b-42ae-a99b-c85f4f878f79")
 	)
 	(wire
 		(pts
@@ -4296,7 +4561,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc16f861-4820-40ea-a751-5268297c1920")
+		(uuid "bc9042cc-f259-4dd5-9737-9b61e503992e")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -4306,7 +4571,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b19c21d5-dbf8-496b-9dad-a46b841d9c13")
+		(uuid "f3e346f2-f6d7-4cf0-8647-dfb76b8a8a63")
 		(property "Reference" "#PWR05"
 			(at 106.68 53.34 0)
 			(hide yes)
@@ -4354,11 +4619,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "2bed3952-5a51-46eb-9339-8c89a58da70f")
+			(uuid "1b73608d-a144-4678-a73a-e3471df954e2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR05")
 					(unit 1)
 				)
@@ -4374,7 +4639,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4e32d956-41b0-4592-91ba-73f1823c856d")
+		(uuid "1afed33f-90a5-4473-b984-ce843ac959bc")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4384,7 +4649,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7e84b292-1d0a-4ddb-a8bc-2ce247cfa60c")
+		(uuid "16510d62-ec11-42a5-b765-71760d8aa431")
 		(property "Reference" "#PWR06"
 			(at 124.46 66.04 0)
 			(hide yes)
@@ -4431,11 +4696,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "52721922-2b1b-4fa9-9329-f26e46e451f9")
+			(uuid "668d5e5f-c32d-4e21-b555-3fc1a8c2dd4a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR06")
 					(unit 1)
 				)
@@ -4451,7 +4716,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "35eb2f26-21ea-4e71-af7f-d54fe17a1181")
+		(uuid "b2088f5f-dc3a-4104-aa3b-3700487dd19d")
 	)
 	(label "VREG_5V"
 		(at 137.16 53.34 0)
@@ -4461,7 +4726,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1a41a27f-cbe0-4ecb-9b96-82fb5d9ec1b1")
+		(uuid "e01488ac-f963-4e81-97b7-4fe991c3923f")
 	)
 	(symbol
 		(lib_id "Diode:1N5819")
@@ -4471,7 +4736,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9d41158b-537e-47e0-acbf-f02aa4d55f8f")
+		(uuid "e4792020-3a13-433c-a5c6-c0a00076c450")
 		(property "Reference" "D2"
 			(at 180.34 52.07 0)
 			(effects
@@ -4518,14 +4783,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1cebede-a22b-447c-a48b-70608e83c368")
+			(uuid "1804f52e-becc-4fac-96b5-cc788d7a2c64")
 		)
 		(pin "2"
-			(uuid "80b62ac9-c4e6-4e3d-a561-c01db5a01c95")
+			(uuid "7b9187dc-2e02-4d86-8836-c08592eff190")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "D2")
 					(unit 1)
 				)
@@ -4541,7 +4806,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ab4a5f4-056e-47cd-a167-8a21b482d253")
+		(uuid "0c0fa0a0-35ad-4180-90ce-68f1f701294b")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -4551,7 +4816,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "3bc091d2-99fd-40c1-b0c6-243a9d0071e5")
+		(uuid "e3490ac6-b9d3-40cc-89fb-bc8252ea0131")
 		(property "Reference" "#PWR07"
 			(at 166.37 53.34 0)
 			(hide yes)
@@ -4599,11 +4864,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "9302121f-4b0c-4010-bb4b-2b8312d6396e")
+			(uuid "1ffb1a4b-0aa9-42fc-9040-4d608ede717b")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR07")
 					(unit 1)
 				)
@@ -4619,7 +4884,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "39110622-20b7-486b-b547-16e5bfbae0a5")
+		(uuid "91cbc91f-3d9e-4276-b563-2fec3cddace0")
 	)
 	(label "VREG_5V"
 		(at 184.15 53.34 0)
@@ -4629,7 +4894,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6964fadf-f2a7-4701-878f-0beaf97a75cb")
+		(uuid "36ded2f0-505c-4398-b6f7-0f33e4c97bff")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -4639,7 +4904,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1b94eeec-c01d-4f66-a046-72d042b477a8")
+		(uuid "0a52a5b0-6522-4145-974c-7857d363f07b")
 		(property "Reference" "C2"
 			(at 195.58 57.15 0)
 			(effects
@@ -4686,14 +4951,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ecc93103-3494-44e6-b873-3cdcae68a9b0")
+			(uuid "36848243-cc78-46f4-814d-f25adf00e22c")
 		)
 		(pin "2"
-			(uuid "68c6f1a6-99b2-4501-a6ec-614a32dffbd8")
+			(uuid "2410c5dc-8029-463d-869c-6561fdde0ef5")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "C2")
 					(unit 1)
 				)
@@ -4709,7 +4974,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e67f25c0-cb1c-441c-ae72-cb8749d06b2e")
+		(uuid "eac2ac19-9c2a-4112-b84c-10e4835ba96d")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -4719,7 +4984,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c270bf67-e444-4b94-b9bf-d725bdd36b53")
+		(uuid "24ee517a-61c9-4ad9-8892-89f878236c35")
 		(property "Reference" "#PWR08"
 			(at 193.04 52.07 0)
 			(hide yes)
@@ -4766,11 +5031,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "f3e4bfdc-16d7-4e25-ba3b-b323e4e8b792")
+			(uuid "5bbf8a45-c4bd-43f9-b000-d23a8f898cb2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR08")
 					(unit 1)
 				)
@@ -4786,7 +5051,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ee2c53e-29fa-4f84-bcf4-52e582de75c4")
+		(uuid "337057fe-805f-4da4-b40e-b25d2db1b097")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4796,7 +5061,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "81ae6447-8c3c-4007-be8d-00d0162d42c7")
+		(uuid "791c24dc-3fd3-4ab1-87fa-3ad4e0cacec6")
 		(property "Reference" "#PWR09"
 			(at 193.04 64.77 0)
 			(hide yes)
@@ -4843,11 +5108,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7103bf59-9a4e-4e0e-b71d-791cc216f574")
+			(uuid "485b77aa-e368-4be8-ad2e-05d3fc3d5893")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR09")
 					(unit 1)
 				)
@@ -4862,7 +5127,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a4d7702a-f719-4baf-8ac9-3e0dc957d730")
+		(uuid "0c514ac7-04ec-4352-8e7a-7d3b1076d706")
 		(property "Reference" "C3"
 			(at 208.28 57.15 0)
 			(effects
@@ -4909,14 +5174,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "002f082f-4229-4cc7-a49f-d376629c79a5")
+			(uuid "4c324843-65b3-4afd-90de-9b1e7df294dd")
 		)
 		(pin "2"
-			(uuid "ef8a62a5-f5c6-45d4-a138-65efd8fb767e")
+			(uuid "2c22eaa8-f2d7-4f0a-8a36-2929247e5e8c")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "C3")
 					(unit 1)
 				)
@@ -4932,7 +5197,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e66ef74-6e6d-4914-a0a0-f4aecb4caca2")
+		(uuid "d2b5f3ed-b8a1-4c7e-999d-a023e6f11aa4")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -4942,7 +5207,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "92999701-0777-4e23-b90a-911519c4c49d")
+		(uuid "59579f7c-dc71-47a5-bf4d-bb04c059baa7")
 		(property "Reference" "#PWR10"
 			(at 205.74 52.07 0)
 			(hide yes)
@@ -4989,11 +5254,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7df7dcef-c7ab-497b-96bf-4079ba379757")
+			(uuid "533d5ea3-5b75-409b-8f1b-155d3165df36")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR10")
 					(unit 1)
 				)
@@ -5009,7 +5274,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7d3ab6c-366d-4688-be17-f24b22831652")
+		(uuid "2122c4fe-91c6-4aa5-88bf-49f66d90a14d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5019,7 +5284,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9d999a79-7dae-420d-8fbc-31eae860df72")
+		(uuid "bbc917ad-5a25-473d-be0a-1fcf7be07cf9")
 		(property "Reference" "#PWR11"
 			(at 205.74 64.77 0)
 			(hide yes)
@@ -5066,11 +5331,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "88b73d8e-d153-4a44-87be-d238bd05e69a")
+			(uuid "5fcccce4-0159-4bb7-89f1-31a5c9be4e92")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR11")
 					(unit 1)
 				)
@@ -5085,7 +5350,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "adbbe72d-759d-4176-9931-c7401051d36b")
+		(uuid "d6bc2229-1083-4645-885c-c7c0c638c7a1")
 		(property "Reference" "#FLG01"
 			(at 223.52 53.34 0)
 			(hide yes)
@@ -5133,11 +5398,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "811b16b3-cc43-4a7d-b73b-09b64aeb4bf7")
+			(uuid "5f4b0da8-2010-4a6d-9955-9e5917836cfe")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#FLG01")
 					(unit 1)
 				)
@@ -5153,7 +5418,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2fffadbd-08ba-4075-8182-0b296de21847")
+		(uuid "12b66c66-cd57-4864-9e55-639c58d1b6eb")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -5163,7 +5428,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "0cb358d5-8528-402b-984a-065e2d6e832c")
+		(uuid "aebe7c22-754e-47d1-a045-28f786ddb5c6")
 		(property "Reference" "#PWR12"
 			(at 223.52 55.88 0)
 			(hide yes)
@@ -5210,11 +5475,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f3ff633-c30d-4693-b4a9-c4c85937c6fb")
+			(uuid "0d5e4706-8395-4075-be62-46ad53258bfd")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR12")
 					(unit 1)
 				)
@@ -5229,7 +5494,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4319b5f2-dc15-433c-b637-a18d5f5316d1")
+		(uuid "c5d55524-4ad1-4b78-9bf6-bb66130dcb6c")
 		(property "Reference" "#FLG02"
 			(at 236.22 53.34 0)
 			(hide yes)
@@ -5277,11 +5542,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "87287bcf-83b6-4d09-9625-299161224dde")
+			(uuid "f9bfd2f2-04f0-45ac-ad5e-dc2c5a4e1f36")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#FLG02")
 					(unit 1)
 				)
@@ -5297,7 +5562,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e876b74e-9453-4789-b74a-2d2d1c974b31")
+		(uuid "fecd29d9-b8c7-4180-9c0b-5c09aa5bbe52")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5307,7 +5572,7 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4ae8071d-8ddc-4fe1-8c40-870bdc6cacfc")
+		(uuid "fa94c9fa-343c-49e7-8e8e-35f4d7340ed3")
 		(property "Reference" "#PWR13"
 			(at 236.22 55.88 0)
 			(hide yes)
@@ -5354,11 +5619,11 @@
 			)
 		)
 		(pin "1"
-			(uuid "7a48dd37-f75b-433f-bf66-22393d60e53c")
+			(uuid "2ef5969e-9f23-40ca-89b6-0022ff1e7cf2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "#PWR13")
 					(unit 1)
 				)
@@ -5375,19 +5640,19 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb1ea945-2446-4bae-b3ec-63a089a42214")
+		(uuid "9a813440-c0f3-41e6-af3d-fd6a28ab4d60")
 	)
 	(symbol
-		(lib_id "Connector:Screw_Terminal_01x02")
-		(at 40.64 101.6 0)
+		(lib_id "Connector:Screw_Terminal_01x03")
+		(at 40.64 99.06 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "602d7b8a-0503-43fc-bb10-94d1a7e60544")
+		(uuid "e97861e3-549c-4e00-914b-7328359558c7")
 		(property "Reference" "J3"
-			(at 43.18 100.33 0)
+			(at 43.18 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5396,7 +5661,7 @@
 			)
 		)
 		(property "Value" "ARM SW"
-			(at 43.18 102.87 0)
+			(at 43.18 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5404,8 +5669,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
-			(at 40.64 101.6 0)
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+			(at 40.64 99.06 0)
 			(hide yes)
 			(effects
 				(font
@@ -5414,7 +5679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 101.6 0)
+			(at 40.64 99.06 0)
 			(hide yes)
 			(effects
 				(font
@@ -5422,8 +5687,8 @@
 				)
 			)
 		)
-		(property "Description" "Screw terminal: panel ARM switch"
-			(at 40.64 101.6 0)
+		(property "Description" "Screw terminal: panel ARM switch (3 = lamp ground)"
+			(at 40.64 99.06 0)
 			(hide yes)
 			(effects
 				(font
@@ -5432,19 +5697,121 @@
 			)
 		)
 		(pin "1"
-			(uuid "733017f6-a8c9-449c-8f6b-67fe40b2ebb0")
+			(uuid "35ac9e1c-515d-4dc1-a431-db2c644b63cf")
 		)
 		(pin "2"
-			(uuid "82f7fced-eea8-4c6a-906e-00058a0cc083")
+			(uuid "2e5994dc-30b2-40f8-9342-99a10297bc4e")
+		)
+		(pin "3"
+			(uuid "2bea61a7-c3f4-405c-b57b-bb7a63f38332")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J3")
 					(unit 1)
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 35.56 96.52)
+			(xy 27.94 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "786795a9-1247-4d56-8c23-423fe6bdd026")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 27.94 96.52 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "bf88934c-b2dc-4287-a2b3-025e5605c736")
+		(property "Reference" "#PWR14"
+			(at 27.94 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+12V"
+			(at 22.34 96.52 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 27.94 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 27.94 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 27.94 96.52 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df58506c-6445-4c9b-be8e-88ea0281cdff")
+		)
+		(instances
+			(project "stuck_sparge_controller"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 35.56 99.06)
+			(xy 33.02 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae6674f2-600f-4335-bbab-8d4c9e3e4cfb")
+	)
+	(label "SIREN_P"
+		(at 33.02 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "40fe4d09-739e-49ac-8053-0b3b79bfd069")
 	)
 	(wire
 		(pts
@@ -5455,18 +5822,18 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "536ab519-0a3f-4a9d-a783-b70dd0c08550")
+		(uuid "69262f54-a4f3-4720-954b-2ae5813a8e8c")
 	)
 	(symbol
-		(lib_id "power:+12V")
-		(at 27.94 101.6 90)
+		(lib_id "power:GND")
+		(at 27.94 101.60000000000001 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "84bc9699-4e24-42ba-96ef-d8a2ba83041d")
-		(property "Reference" "#PWR14"
+		(uuid "999bb2de-2742-47e7-8f6c-821811d2792e")
+		(property "Reference" "#PWR15"
 			(at 27.94 101.60 0)
 			(hide yes)
 			(effects
@@ -5476,17 +5843,17 @@
 				(justify left)
 			)
 		)
-		(property "Value" "+12V"
+		(property "Value" "GND"
 			(at 22.34 101.60 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
-			(at 27.94 101.6 0)
+			(at 27.94 101.60000000000001 0)
 			(hide yes)
 			(effects
 				(font
@@ -5495,7 +5862,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 101.6 0)
+			(at 27.94 101.60000000000001 0)
 			(hide yes)
 			(effects
 				(font
@@ -5503,8 +5870,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+12V\""
-			(at 27.94 101.6 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\""
+			(at 27.94 101.60000000000001 0)
 			(hide yes)
 			(effects
 				(font
@@ -5513,37 +5880,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "766d9b32-36aa-41a2-aa7c-c441954373ff")
+			(uuid "c4847961-9335-4c4b-95d2-184044e847d2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR14")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR15")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 35.56 104.14)
-			(xy 33.02 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46961edc-322d-4fd5-9c6f-ee7d85f93e8c")
-	)
-	(label "SIREN_P"
-		(at 33.02 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "039d1851-1d78-4b4b-a9cf-cf0014b23a30")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -5553,7 +5899,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4998f81f-e6ab-4bf5-af44-de21d0f663e0")
+		(uuid "cfcaa19d-95bb-4ff9-9f78-386fb4496580")
 		(property "Reference" "J4"
 			(at 43.18 118.11 0)
 			(effects
@@ -5600,14 +5946,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e966a21-397c-4841-8815-4ff85cfa24bb")
+			(uuid "289d6554-810b-4a68-bb73-de18451b6041")
 		)
 		(pin "2"
-			(uuid "f01d36b9-a1f3-439a-af37-2ec80538c061")
+			(uuid "877e2fe9-9c2c-461d-a307-54b263fd9ef6")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J4")
 					(unit 1)
 				)
@@ -5623,7 +5969,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa265465-ea42-4b9c-8e56-bb2ab7ef491b")
+		(uuid "82394dfb-1d4b-4ef9-a327-d824fd85514a")
 	)
 	(label "SIREN_P"
 		(at 33.02 119.38 180)
@@ -5633,7 +5979,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "00ca343e-bad5-4f7d-bd56-10d35f7d1338")
+		(uuid "49eba602-0a9e-45de-834c-7a5f7528f159")
 	)
 	(wire
 		(pts
@@ -5644,7 +5990,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5b102128-e4a4-4c8f-9699-c40b083e2261")
+		(uuid "594f1292-efd1-49a1-8b66-ee523bbb97ce")
 	)
 	(label "SIREN_N"
 		(at 33.02 121.92 180)
@@ -5654,7 +6000,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3310a6a7-2280-4402-bb2a-60c5ef3b22a8")
+		(uuid "dec75389-ec94-4c91-b4ef-d1f475ccd5dc")
 	)
 	(symbol
 		(lib_id "Diode:1N5819")
@@ -5664,7 +6010,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e54e8b00-842f-46ca-a2d4-17246db9c6e7")
+		(uuid "e82c7106-afd5-41a5-a919-bc0e0870ee72")
 		(property "Reference" "D3"
 			(at 71.12 110.49 0)
 			(effects
@@ -5711,14 +6057,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "72227db3-c028-4474-a47c-d589d5a734cd")
+			(uuid "ab616c7f-da43-4596-a009-99d9179c1bcd")
 		)
 		(pin "2"
-			(uuid "dcd6618e-efc8-4adb-a460-5983c55c7331")
+			(uuid "87f3844a-7ee6-4597-8773-e5f030a71b0d")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "D3")
 					(unit 1)
 				)
@@ -5734,7 +6080,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "884c72eb-0193-4c9a-aaa1-de052ae300ea")
+		(uuid "a5871dae-26dd-4d07-87e8-c89b6037ca86")
 	)
 	(label "SIREN_P"
 		(at 62.23 111.76 180)
@@ -5744,7 +6090,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ec397f2f-7b3a-47ea-9363-5c5c1a2a4277")
+		(uuid "94a59c6c-eb47-4b8f-9637-297e1e79f4cc")
 	)
 	(wire
 		(pts
@@ -5755,7 +6101,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7484c51f-c082-4381-b2bb-c2d9c04419e3")
+		(uuid "f9a9bc1f-6a27-4661-882b-bd2ac63f5f78")
 	)
 	(label "SIREN_N"
 		(at 74.93 111.76 0)
@@ -5765,7 +6111,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e6443303-e097-4c24-9b17-9cd6059003c1")
+		(uuid "4988f329-b35e-4c03-9764-865e6f5649b9")
 	)
 	(symbol
 		(lib_id "Transistor_FET:IRLZ44N")
@@ -5775,7 +6121,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ec61656d-f43f-4ace-845f-4c2881e11297")
+		(uuid "8a51cb05-8bf6-476b-8f63-c662223c2cb9")
 		(property "Reference" "Q1"
 			(at 111.76 110.49 0)
 			(effects
@@ -5822,17 +6168,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "81c1691d-4ebf-4135-8c6e-09fabfb92506")
+			(uuid "205fa484-998c-4666-a413-24c974d5e64d")
 		)
 		(pin "2"
-			(uuid "742f93f0-16d3-4280-a92b-6977d8e78701")
+			(uuid "fb3f85bc-f5b6-4146-8148-893e7d291a03")
 		)
 		(pin "3"
-			(uuid "9eba9ea8-8316-4f6b-8723-3f864a4ceed8")
+			(uuid "90c76897-90ad-4d6d-a22b-5b73eae9c045")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "Q1")
 					(unit 1)
 				)
@@ -5848,7 +6194,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "322d8bba-39b2-4d73-a748-58552f4a8f1e")
+		(uuid "3e8beb9c-d42b-4b21-8306-218e1b90310b")
 	)
 	(label "Q1_GATE"
 		(at 99.06 111.76 180)
@@ -5858,7 +6204,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ac858036-9796-4586-8dde-b920ba01d389")
+		(uuid "4eca6dc2-d772-4e50-a00f-f6361dd59aae")
 	)
 	(wire
 		(pts
@@ -5869,7 +6215,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "68a86d2b-e19e-4539-8226-5964d56d6208")
+		(uuid "d7c44f8a-695a-434f-89ba-0a0cce8f79b2")
 	)
 	(label "SIREN_N"
 		(at 109.22 104.14 90)
@@ -5879,7 +6225,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2379e082-6b65-40e2-a2cd-9d2aadd954a8")
+		(uuid "82681de2-fecb-41a7-acb3-a27979a5cada")
 	)
 	(wire
 		(pts
@@ -5890,7 +6236,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cceb6705-352e-4483-ad01-6bb35ca4c309")
+		(uuid "91689984-cca6-4a09-9cd4-e437c4eb42ff")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5900,8 +6246,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "95647d1b-25fa-4b20-830f-ea65d946f034")
-		(property "Reference" "#PWR15"
+		(uuid "fc0699f7-6bf3-4830-95f2-ddd234c6d3e4")
+		(property "Reference" "#PWR16"
 			(at 109.22 119.38 0)
 			(hide yes)
 			(effects
@@ -5947,12 +6293,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d544edc-bfa2-4411-9d5d-40db26392c98")
+			(uuid "63fd0cc3-aff5-47a2-9226-13afc2b91aa3")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR15")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR16")
 					(unit 1)
 				)
 			)
@@ -5966,7 +6312,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c9631e1c-c91f-49e3-94b8-3d958ba6c5c3")
+		(uuid "53f0dd31-d73e-4858-9f7a-7872e72c58e3")
 		(property "Reference" "R2"
 			(at 132.08 107.95 0)
 			(effects
@@ -6013,14 +6359,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "4dafb15d-77ab-4a2a-8dae-1b25c3c7c323")
+			(uuid "bd25ea83-9105-4948-b0ed-fe4e086ba46f")
 		)
 		(pin "2"
-			(uuid "de660e25-e87c-4187-8778-eb2cd41558c8")
+			(uuid "e11ec5b3-ad92-416f-9ea5-f782d6b092f1")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "R2")
 					(unit 1)
 				)
@@ -6036,7 +6382,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "37943b39-9f0e-4d85-b6dd-8284b6689cc2")
+		(uuid "39227c6b-6468-400c-a921-a021c59a20e2")
 	)
 	(label "SIREN_CTL"
 		(at 129.54 102.87 90)
@@ -6046,7 +6392,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "685d6ade-278c-4e20-bb74-d6f86e2fcd9c")
+		(uuid "90b97285-72dc-4f45-9c51-c23b38a50905")
 	)
 	(wire
 		(pts
@@ -6057,7 +6403,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "38c4b087-ad12-4167-8cfe-e6e5cc1190f2")
+		(uuid "f8b82a83-7146-4ebe-b7c3-26089f873cae")
 	)
 	(label "Q1_GATE"
 		(at 129.54 115.57 270)
@@ -6067,7 +6413,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6be7634d-bea1-4bc2-bdc7-11aaa692b58b")
+		(uuid "f4f2691a-0653-42d5-9e06-b841ea553c09")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6077,7 +6423,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f9065ff0-0ecd-4fd2-8672-5ee9826d2c55")
+		(uuid "e66f95d2-b040-4657-bb18-c76f7e4fb123")
 		(property "Reference" "R3"
 			(at 144.78 107.95 0)
 			(effects
@@ -6124,14 +6470,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "53e154c7-43e1-4821-bcc5-69ef620159cf")
+			(uuid "143d831b-6b3f-4144-8fe7-59cd04850805")
 		)
 		(pin "2"
-			(uuid "5a481357-d262-4f2b-ba47-a08130b252f1")
+			(uuid "be64f9eb-f94e-499b-bdad-39f4f39162b3")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "R3")
 					(unit 1)
 				)
@@ -6147,7 +6493,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "041e791d-bcb8-4835-aa72-8d028eaa6a8c")
+		(uuid "2d196b18-36d1-4fcb-baad-109888770768")
 	)
 	(label "Q1_GATE"
 		(at 142.24 102.87 90)
@@ -6157,7 +6503,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2adba795-f3bb-4a70-9bf1-3d71ebd49f5e")
+		(uuid "51f90515-58eb-4fd8-9b13-b23dc106913c")
 	)
 	(wire
 		(pts
@@ -6168,7 +6514,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "41bbe397-bc17-4fdb-8728-d369a9ca46a0")
+		(uuid "951849ca-5566-4536-b2d2-c1ff56f27dd3")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6178,8 +6524,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ee625c2d-b9de-4115-9bf8-5adb74bd14c7")
-		(property "Reference" "#PWR16"
+		(uuid "eab3e83d-05cd-45b4-ba2a-87a96cb2cb32")
+		(property "Reference" "#PWR17"
 			(at 142.24 115.57 0)
 			(hide yes)
 			(effects
@@ -6225,12 +6571,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7d27b455-cabb-4c94-a65e-f2af850d75fe")
+			(uuid "c48a265c-2142-4b12-9e63-3478da4abeee")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR16")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR17")
 					(unit 1)
 				)
 			)
@@ -6246,7 +6592,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "40e362f7-e264-4c55-a6e0-02f1bc8afea2")
+		(uuid "d83dc4b5-0e46-497d-85c3-b9da83edacd0")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -6256,7 +6602,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eb3b8e63-66d0-4201-9357-a7acff8a908b")
+		(uuid "de3a3993-29c9-4e47-b92a-d3e46a8979e2")
 		(property "Reference" "J5"
 			(at 43.18 151.13 0)
 			(effects
@@ -6303,14 +6649,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "68e74573-dc41-41b2-8b6b-eae10a43963a")
+			(uuid "98eab81a-e46f-4757-bb50-5ec13ca710c0")
 		)
 		(pin "2"
-			(uuid "aef848cf-e0ad-4300-aac4-1f31ce915783")
+			(uuid "b1e3d5e3-49b4-4702-a34b-eb344b1d7c79")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J5")
 					(unit 1)
 				)
@@ -6326,7 +6672,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "af4ce3f4-4dbe-4d41-823b-57847fe23324")
+		(uuid "42998911-e48b-4587-8bf6-7a33e0ea61f0")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -6336,8 +6682,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2163c1ed-255a-439e-972b-2e8b59b85b86")
-		(property "Reference" "#PWR17"
+		(uuid "66d030ed-1c8d-4cc9-b241-aaf42a8ef0a8")
+		(property "Reference" "#PWR18"
 			(at 27.94 152.40 0)
 			(hide yes)
 			(effects
@@ -6384,12 +6730,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "27096c96-a548-44a9-a860-0a1d68da3d8c")
+			(uuid "10fd61f8-0179-4a7e-9112-a66b6b5ccedd")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR17")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR18")
 					(unit 1)
 				)
 			)
@@ -6404,7 +6750,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f6fe1ac0-f110-47a2-a700-092458104c01")
+		(uuid "af7d63a0-47c0-40f3-9662-6edcb70d5b3d")
 	)
 	(label "LIGHT_N"
 		(at 33.02 154.94 180)
@@ -6414,7 +6760,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a650645f-fa65-4aa9-a9f3-79716f9cd466")
+		(uuid "122a0b9a-fc40-4707-9007-ad913d8149bb")
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
@@ -6424,7 +6770,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9d132357-684c-4100-b692-a0ffbce33cb6")
+		(uuid "0d88951a-fe7d-4c31-834c-6b7d1654df63")
 		(property "Reference" "Q2"
 			(at 111.76 156.21 0)
 			(effects
@@ -6471,17 +6817,17 @@
 			)
 		)
 		(pin "1"
-			(uuid "a0362d92-2303-4f02-84a1-9674de9a9092")
+			(uuid "cdd8a2a7-46fc-463d-894b-6e47e5517987")
 		)
 		(pin "2"
-			(uuid "50afc6cc-fe62-4526-80b2-e5892ddafab7")
+			(uuid "a925c3de-de63-437e-a0d2-ebe3ae5f69b3")
 		)
 		(pin "3"
-			(uuid "d1f651d8-bf13-4993-bb03-a51c204c1166")
+			(uuid "f46b3f50-344e-48da-aa9a-f84fe60c564c")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "Q2")
 					(unit 1)
 				)
@@ -6497,7 +6843,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "851d4caa-aab3-4869-8f85-c8c8ce43e082")
+		(uuid "1547df44-6f0d-442c-997b-e51f5d131ed2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6507,8 +6853,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "0c8f3eb3-9593-4651-ac90-225ff75405f7")
-		(property "Reference" "#PWR18"
+		(uuid "66ff93ad-6297-45ba-953c-63ef721a6044")
+		(property "Reference" "#PWR19"
 			(at 109.22 165.10 0)
 			(hide yes)
 			(effects
@@ -6554,12 +6900,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d825f50f-3ed3-4bcd-853e-27f69901bdce")
+			(uuid "d693e0e8-98d6-4f71-b43c-2c6ab5f7c61e")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR18")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR19")
 					(unit 1)
 				)
 			)
@@ -6574,7 +6920,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b6329f05-73a2-47d9-8807-ab0fe21d5613")
+		(uuid "868a28d7-bd57-4f53-941f-a02dbeaadbd6")
 	)
 	(label "Q2_GATE"
 		(at 99.06 157.48 180)
@@ -6584,7 +6930,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6eafc005-1c4c-4e63-b144-e3f9a81e4228")
+		(uuid "98e58955-263f-4767-9386-a39d42cf9ac9")
 	)
 	(wire
 		(pts
@@ -6595,7 +6941,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1a83b8e8-820e-43be-9fb7-8dd4d6403f8f")
+		(uuid "a888adeb-91ef-4ae3-91a0-5dca591e3039")
 	)
 	(label "LIGHT_N"
 		(at 109.22 149.86 90)
@@ -6605,7 +6951,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "049de777-0839-4910-83ed-6594c4c83ddb")
+		(uuid "335853a7-174e-44d0-9aeb-f5393ddd014d")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6615,7 +6961,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "13fe553b-cf34-48d4-84ff-a6bb6d50d450")
+		(uuid "2fc1d0a0-8d51-476a-b51b-6aa1cd83d69f")
 		(property "Reference" "R4"
 			(at 132.08 153.67 0)
 			(effects
@@ -6662,14 +7008,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "93017a50-66af-4439-bb7a-42b8f53b1712")
+			(uuid "0715f882-96bb-46eb-861e-eaac6533421d")
 		)
 		(pin "2"
-			(uuid "c4a3b50d-d786-4372-bee1-af0c9a52c4dd")
+			(uuid "7f64544a-0039-4790-9d5b-c454844d8a26")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "R4")
 					(unit 1)
 				)
@@ -6685,7 +7031,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "059735e4-d2a0-4aad-889b-0688c6ea4bf8")
+		(uuid "d57c7ea8-3afc-405b-a1fb-0f915d49b05c")
 	)
 	(label "LIGHT_CTL"
 		(at 129.54 148.59 90)
@@ -6695,7 +7041,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ba3a23fc-5cd1-47d3-b7e9-a7650fe6c71a")
+		(uuid "6c48aef0-50dc-4982-8714-b3cf4e0984e7")
 	)
 	(wire
 		(pts
@@ -6706,7 +7052,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a26c3d5c-c7ba-433a-949e-7a0bdb0cd6fb")
+		(uuid "1cbbd615-67b7-4cbb-81ba-304d36d1f694")
 	)
 	(label "Q2_GATE"
 		(at 129.54 161.29 270)
@@ -6716,7 +7062,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "19266d4e-d2d5-4b9d-94f3-abfdef56bb35")
+		(uuid "9abac550-2d8b-48c6-b4c3-ff0ad06d6899")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6726,7 +7072,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c83801e9-951e-4db7-bcd4-6d8f34d4ecce")
+		(uuid "8a7feae3-a816-4479-b9e1-14ab7e9ab74b")
 		(property "Reference" "R5"
 			(at 144.78 153.67 0)
 			(effects
@@ -6773,14 +7119,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "65c21b3d-6828-46c0-a9ac-283720aaa59e")
+			(uuid "d6c60119-4bb5-424c-8095-c0a86f01f2a3")
 		)
 		(pin "2"
-			(uuid "47b3eb86-3dd7-4f92-9a39-7e2da79d72a9")
+			(uuid "2bc003aa-9562-4341-b0a8-f5b4344b2a43")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "R5")
 					(unit 1)
 				)
@@ -6796,7 +7142,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1cd44456-9359-4793-87d0-c906ecc67868")
+		(uuid "5c8b6706-2e78-476e-9dfc-49765e9575ab")
 	)
 	(label "Q2_GATE"
 		(at 142.24 148.59 90)
@@ -6806,7 +7152,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "adbdc96b-4c7d-4b28-8781-2fb1625a7307")
+		(uuid "a0b5ec50-7bfe-45c3-ae96-cee54f887b84")
 	)
 	(wire
 		(pts
@@ -6817,7 +7163,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e015195c-bcf2-4fb6-b663-d5fa2071a860")
+		(uuid "4f75913f-26a7-41f4-8283-45c6e51bbe28")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6827,8 +7173,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "353170fd-3fc5-4e86-a715-188d50719c39")
-		(property "Reference" "#PWR19"
+		(uuid "60503eac-2ce8-41ff-9fe0-a2325d0341f3")
+		(property "Reference" "#PWR20"
 			(at 142.24 161.29 0)
 			(hide yes)
 			(effects
@@ -6874,12 +7220,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5b305d20-d7e0-473a-920b-13f101b1f692")
+			(uuid "ee52e5d1-e3e7-4840-b3c9-a8c6e2a3ba1f")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR19")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR20")
 					(unit 1)
 				)
 			)
@@ -6895,7 +7241,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "509e7082-2196-456f-88be-7c7fca14d19f")
+		(uuid "2521f4ac-09a7-4bbe-9884-6ce1c2bdd20f")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -6905,7 +7251,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b1da8103-0f31-4d52-a1ee-97ce8f593977")
+		(uuid "f2069d5e-e4e9-494c-885f-2d82d2084944")
 		(property "Reference" "J6"
 			(at 43.18 196.85 0)
 			(effects
@@ -6952,14 +7298,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "017a546f-2f7b-4e39-ae02-f8119090820c")
+			(uuid "2e43d51e-d245-464a-a648-eca604ce80da")
 		)
 		(pin "2"
-			(uuid "2328a59f-4f5e-442e-bfef-0ae63b6b684f")
+			(uuid "0764f895-1a11-4040-a000-0f0234b7e375")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J6")
 					(unit 1)
 				)
@@ -6975,7 +7321,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fbb9faaf-88d3-4e40-9f27-5bed39c517d9")
+		(uuid "1007e4fd-f470-4aa8-ba5a-49f8e23e29d1")
 	)
 	(label "FLOAT"
 		(at 33.02 198.12 180)
@@ -6985,7 +7331,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c8957c3c-9fca-4bda-a0fd-fa5961ede010")
+		(uuid "47a1b805-20ef-4b38-977d-4b803a742165")
 	)
 	(wire
 		(pts
@@ -6996,7 +7342,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "73a8f444-a198-4ae3-b054-b93cf95f8d2e")
+		(uuid "490e3797-04cd-40b0-9840-f2db31d478d5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7006,8 +7352,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "87963ca5-02e7-4e01-9502-98843f801c28")
-		(property "Reference" "#PWR20"
+		(uuid "f190510b-fc6b-49cf-aae7-bf2a497768f9")
+		(property "Reference" "#PWR21"
 			(at 27.94 200.66 0)
 			(hide yes)
 			(effects
@@ -7054,12 +7400,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "56dcd775-6963-4ed3-b4f8-17418841c7db")
+			(uuid "25170d0b-171a-45eb-9865-3c6c40c96e30")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR20")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR21")
 					(unit 1)
 				)
 			)
@@ -7073,7 +7419,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ea7b0880-92b0-41fc-b04d-51333821fea4")
+		(uuid "e220a4ff-ceeb-4db0-b976-0a6439188dcc")
 		(property "Reference" "R1"
 			(at 71.12 196.85 0)
 			(effects
@@ -7120,14 +7466,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "33378f7e-fc79-4ad8-ab38-e54f9e181fd2")
+			(uuid "536cef19-e9dc-485e-82bf-db972ce20850")
 		)
 		(pin "2"
-			(uuid "71665a3c-73f0-4651-90f5-fcf310e51ba6")
+			(uuid "da6768c1-2a35-4b9a-874c-b53f62e0d800")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "R1")
 					(unit 1)
 				)
@@ -7143,7 +7489,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6be78192-c3e6-4ecc-9ebb-4e720dffcc52")
+		(uuid "b6e68e72-d31a-4f4d-b020-100b3d33f9f4")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -7153,8 +7499,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4c2a1701-ab4a-421e-9931-f2b125aaa2cf")
-		(property "Reference" "#PWR21"
+		(uuid "eb476c9d-b188-44db-98a2-df08052e2eed")
+		(property "Reference" "#PWR22"
 			(at 68.58 191.77 0)
 			(hide yes)
 			(effects
@@ -7200,12 +7546,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "411f0c60-95ec-4bd8-87f9-73149914a06c")
+			(uuid "b51e1050-d4b2-4eae-95fe-e945190cebd0")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR21")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR22")
 					(unit 1)
 				)
 			)
@@ -7220,7 +7566,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf0710af-e949-4453-9868-10690ef0020c")
+		(uuid "46e41555-a11e-41f4-8406-6badbb775af7")
 	)
 	(label "FLOAT"
 		(at 68.58 204.47 270)
@@ -7230,7 +7576,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b56fe7e0-3def-44e1-8877-c8a7f4107922")
+		(uuid "919c0a27-dd9f-480c-aecf-3d3578a0427f")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -7240,7 +7586,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5fcc300d-ac8a-43ed-9b4d-99df8ed34110")
+		(uuid "9cab7c09-1398-4c45-9be0-aea6b5e70504")
 		(property "Reference" "C4"
 			(at 86.36 196.85 0)
 			(effects
@@ -7287,14 +7633,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea5c4add-67dd-433e-8a73-6bb719cabc34")
+			(uuid "9510b13a-55f0-42fa-802b-f64ff2b461aa")
 		)
 		(pin "2"
-			(uuid "86fa4ac1-af9a-4a83-8a43-03147849854c")
+			(uuid "7467ba9a-3eaa-4b40-93e2-47bb9b0bbc60")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "C4")
 					(unit 1)
 				)
@@ -7310,7 +7656,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ddd9a001-0faf-44a7-863a-c314b6ce2891")
+		(uuid "fae903a4-0dc9-4da1-8cdd-fdb7ffbf6fec")
 	)
 	(label "FLOAT"
 		(at 83.82 191.77 90)
@@ -7320,7 +7666,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9a08d150-01f9-4c88-a981-737ef3552ad9")
+		(uuid "004f951f-de2d-465b-857f-4dc1f42ff72c")
 	)
 	(wire
 		(pts
@@ -7331,7 +7677,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7fedd84-bdfa-4279-a718-9252482c7b74")
+		(uuid "a3f87e02-0b86-4601-9728-0274120ac64f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7341,8 +7687,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "49bb90a3-682a-453b-ba8a-6101924c3320")
-		(property "Reference" "#PWR22"
+		(uuid "5c4cfc66-251d-4db4-860f-06b3c3049d70")
+		(property "Reference" "#PWR23"
 			(at 83.82 204.47 0)
 			(hide yes)
 			(effects
@@ -7388,12 +7734,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e4f7d93-a6e2-46d9-aac7-de2b0222137d")
+			(uuid "58e0922f-04c1-4324-b2c7-d2d18ebd252e")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR22")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR23")
 					(unit 1)
 				)
 			)
@@ -7409,7 +7755,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "93e509ee-0a2f-4e1c-aad8-dc62ffb15677")
+		(uuid "673fe2cf-9479-44f8-a1dd-cc28350c4102")
 	)
 	(symbol
 		(lib_id "MCU_Module:Arduino_Nano_v3.x")
@@ -7419,7 +7765,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4fe4cc3e-2ec6-4ebd-85c8-7b57ce1fa313")
+		(uuid "c5c0eb9e-baa5-4775-81ad-cd4f9574f302")
 		(property "Reference" "A1"
 			(at 226.06 109.22 0)
 			(effects
@@ -7466,98 +7812,98 @@
 			)
 		)
 		(pin "1"
-			(uuid "14622c26-48cf-4e46-84d8-f27888548e0f")
+			(uuid "a56ffc6c-df8a-4b78-a0f4-9ff771ea36c7")
 		)
 		(pin "2"
-			(uuid "84b3a5e6-83d0-494d-8f1c-ea94544415cf")
+			(uuid "eb8d6af0-7fa2-49e7-92b7-9171f72b4125")
 		)
 		(pin "3"
-			(uuid "d229e8f1-c6a5-4737-aa31-8d0518f7e8fc")
+			(uuid "93f22f24-2a0a-48e2-b29c-12c0a92a8cc3")
 		)
 		(pin "4"
-			(uuid "16033199-ceef-4eeb-b5b2-6d6e6de5cf8b")
+			(uuid "543da37b-e103-4dcd-9de7-ad640d2f7c91")
 		)
 		(pin "5"
-			(uuid "639cee7e-a431-4cb5-b620-3686381aa0b6")
+			(uuid "8fd3e4c5-f372-47a3-9695-f13bf348fb8f")
 		)
 		(pin "6"
-			(uuid "6dd4099d-a10c-4d74-b932-61ff7bf284d8")
+			(uuid "e3a7b518-1dbe-4038-8a16-deab7c8445f1")
 		)
 		(pin "7"
-			(uuid "6dfb4a13-b31a-4fbd-be8c-7cfd5e266de6")
+			(uuid "3e7a7290-a1c8-44d3-8195-ab2b305419d3")
 		)
 		(pin "8"
-			(uuid "12253471-c816-4359-b545-c794ecf79589")
+			(uuid "2fc430fc-5fe9-4e90-8ab1-4d8f8ec2004f")
 		)
 		(pin "9"
-			(uuid "7b6b1f55-08a1-433e-b4fc-9fbbd6e4830c")
+			(uuid "b8a0fbf7-404f-4fd4-a23b-1b337caa26d7")
 		)
 		(pin "10"
-			(uuid "493d0b4b-e491-428f-8cbf-d3b701cfda3c")
+			(uuid "bce56f3b-77a5-41b0-93f7-fa6073706a7f")
 		)
 		(pin "11"
-			(uuid "cbe44b5b-1ec7-4179-be4a-2d47b621a00a")
+			(uuid "b3e5a81f-2507-4557-a4f2-cbad5f84db10")
 		)
 		(pin "12"
-			(uuid "cac25a4f-052c-473b-9aa7-b52c5de2e49b")
+			(uuid "d6362a85-3a4e-4826-909e-605ae9dcc294")
 		)
 		(pin "13"
-			(uuid "edbd82c2-e3a7-446e-8966-f6f440e85907")
+			(uuid "570093a3-8844-49e1-ac4d-0c17a68e1acd")
 		)
 		(pin "14"
-			(uuid "088cd9f2-b832-4cfd-a962-4141e3c23f49")
+			(uuid "c8aef910-face-4200-acf1-0740cd3139bd")
 		)
 		(pin "15"
-			(uuid "3e3fe0df-79ec-468e-9fd6-04ed72cd7162")
+			(uuid "93cecca8-1fdd-4955-b620-28315e54d7ba")
 		)
 		(pin "16"
-			(uuid "256ae57a-216d-48bf-adc4-1b939f182a85")
+			(uuid "3d6f163c-64f9-42c7-9657-36a2e88829f2")
 		)
 		(pin "17"
-			(uuid "4231bd8b-e7bb-4c41-95f0-5baf79f88364")
+			(uuid "2d42fc9b-5444-4537-b19f-6732dbc1c2b4")
 		)
 		(pin "18"
-			(uuid "e9ae192c-62b9-4a98-8147-62f230a6c8c7")
+			(uuid "afc7eb1d-1b94-4841-bdf5-df66ea8c0eb8")
 		)
 		(pin "19"
-			(uuid "a2595363-e4da-4887-bf88-174baf939d94")
+			(uuid "07940925-dc11-4bd9-98c8-1bee47ed9c9e")
 		)
 		(pin "20"
-			(uuid "a7e40896-5665-477d-b55b-abe8955a4df3")
+			(uuid "3f49b804-5a94-49bf-8c9d-783d55463a8e")
 		)
 		(pin "21"
-			(uuid "8ee21ec3-8a50-4239-b267-6a1f67ad7a79")
+			(uuid "d3c3ac8f-3ebd-4667-b4d9-4cf8c8833de9")
 		)
 		(pin "22"
-			(uuid "3c6e057d-2ce5-4c6e-87c3-a6f49f739c03")
+			(uuid "7b269062-4707-4a22-bcdf-a73bfc2c816f")
 		)
 		(pin "23"
-			(uuid "792b2947-369c-42dc-b89e-15b844b8c236")
+			(uuid "8fa2d7df-4308-4ba4-9c94-c77ca5991221")
 		)
 		(pin "24"
-			(uuid "1885a0cf-b8ad-4662-9c69-e33eb317185a")
+			(uuid "bd19b275-1d05-48ce-b727-36d2b861e79f")
 		)
 		(pin "25"
-			(uuid "970ac894-e583-4355-824f-9d71e60c1d6d")
+			(uuid "4c8a0c83-e56c-44c6-8204-d2377309baec")
 		)
 		(pin "26"
-			(uuid "85f2d33a-9a01-44d5-9600-ddf49e76bc20")
+			(uuid "7ae62471-5f71-4647-9f9f-0e91e9856d90")
 		)
 		(pin "27"
-			(uuid "b4d4922b-adc1-428f-b7e0-5f824db49a96")
+			(uuid "adae0702-6080-459c-b4bb-277dcd37d0b7")
 		)
 		(pin "28"
-			(uuid "e2c0a52f-e3ec-46e1-a557-52ec9e4abb6d")
+			(uuid "cc621053-44a9-4d3a-bf27-b7993f3e63d6")
 		)
 		(pin "29"
-			(uuid "f1032db3-db42-42a1-a72b-bb5de8b95f9b")
+			(uuid "3ea3c332-fd7e-4f63-bc0d-4763fd997f0c")
 		)
 		(pin "30"
-			(uuid "e820d586-aaa7-466c-b8fb-6321205ce7bf")
+			(uuid "475ba8c7-59a0-4412-a8b6-ea068a2a7e1a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "A1")
 					(unit 1)
 				)
@@ -7566,15 +7912,15 @@
 	)
 	(no_connect
 		(at 198.12 124.46)
-		(uuid "27ae9302-85bc-4874-b119-c04128c89e96")
+		(uuid "4a342900-fb73-4534-8c33-90c27f09317c")
 	)
 	(no_connect
 		(at 198.12 121.92)
-		(uuid "3777aef7-d281-47e9-b8f4-b9c78eaee5b4")
+		(uuid "d6be36a1-3327-4a9d-a020-ac78b9682dc0")
 	)
 	(no_connect
 		(at 223.52 124.46)
-		(uuid "275f067e-5ab8-4498-acf9-d655e01c932c")
+		(uuid "6f317874-1ba1-4368-970e-da0b115ed4c6")
 	)
 	(wire
 		(pts
@@ -7585,7 +7931,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0b43ee2b-1a76-4631-bcc6-2398aaf5d2a0")
+		(uuid "80fde99d-878a-49d2-a360-b66f37d7f47b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7595,8 +7941,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "59c0daf7-318a-495a-8e92-49e776b619ba")
-		(property "Reference" "#PWR23"
+		(uuid "db1d282e-6a69-470f-bc76-d452195a5097")
+		(property "Reference" "#PWR24"
 			(at 210.82 165.10 0)
 			(hide yes)
 			(effects
@@ -7642,12 +7988,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "65a733d6-b452-4125-8b2d-2b732117085c")
+			(uuid "c8bb3bb6-3030-4329-86bd-046bf34e1fbd")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR23")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR24")
 					(unit 1)
 				)
 			)
@@ -7655,7 +8001,7 @@
 	)
 	(no_connect
 		(at 198.12 127.00)
-		(uuid "f2532426-a717-453b-ba54-8533c28b2bdb")
+		(uuid "a5a085da-4c9c-4e5d-9989-bcc613c4d0c6")
 	)
 	(wire
 		(pts
@@ -7666,7 +8012,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2368bfe2-f1b0-472a-a4f5-7b50d9bb70e7")
+		(uuid "44724b70-4cec-4566-8711-ba329a5349ed")
 	)
 	(label "SIREN_CTL"
 		(at 195.58 129.54 180)
@@ -7676,7 +8022,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "042d627f-8df5-415c-bb47-e04e70ba722e")
+		(uuid "bb32a533-9041-4154-b7e6-9c7d196fb5c2")
 	)
 	(wire
 		(pts
@@ -7687,7 +8033,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afdc6700-7c6a-4bbb-9abf-05184c3a1ada")
+		(uuid "aafff05b-cced-4a16-83e7-f82162a561df")
 	)
 	(label "BUTTON"
 		(at 195.58 132.08 180)
@@ -7697,7 +8043,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "829a5a46-c648-457f-bc91-e21461c18836")
+		(uuid "0893911d-a0c7-4d57-8b45-d06a7bb5bb69")
 	)
 	(wire
 		(pts
@@ -7708,7 +8054,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "80dcd60f-80c5-4f4b-a30d-da31f9571991")
+		(uuid "082a1582-c556-49cf-b8ed-5eb52d398c51")
 	)
 	(label "LIGHT_CTL"
 		(at 195.58 134.62 180)
@@ -7718,23 +8064,23 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "82f6d53a-8fd2-4b7f-b8a6-7816a387b0ee")
+		(uuid "bf40daca-8fb0-40d2-a372-fd664bebf8d0")
 	)
 	(no_connect
 		(at 198.12 137.16)
-		(uuid "76136bfa-78b9-4468-ae06-c47d1630b355")
+		(uuid "eab5d268-9d7a-40d3-95ba-a77a87eb28f1")
 	)
 	(no_connect
 		(at 198.12 139.70)
-		(uuid "9b4cc207-24ba-4dc7-933b-5db5056d8167")
+		(uuid "dcff2fec-fcb4-4f75-81c4-313d01cf6d53")
 	)
 	(no_connect
 		(at 198.12 142.24)
-		(uuid "67d2f05f-ddb3-4c00-ae6d-17e4b2c050a8")
+		(uuid "6171f7c0-7821-45b2-8019-8396030209b9")
 	)
 	(no_connect
 		(at 198.12 144.78)
-		(uuid "62d51b89-5f0b-4838-ba06-1fbc4176704e")
+		(uuid "e67fa00d-ca9c-490e-ae3d-435966f39bee")
 	)
 	(wire
 		(pts
@@ -7745,7 +8091,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36187464-361b-458d-b757-5806cbeb5ce0")
+		(uuid "7f0005c1-93fb-4bea-832b-6df8011524b3")
 	)
 	(label "RTD_CS"
 		(at 195.58 147.32 180)
@@ -7755,7 +8101,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2eb3e86f-3b3d-474f-bf39-5ba5b14a202d")
+		(uuid "e7343447-beed-4c34-8baf-2e4a8008d7a2")
 	)
 	(wire
 		(pts
@@ -7766,7 +8112,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8cac2691-f5a0-49bb-8551-2177a6eb251f")
+		(uuid "aceb72a7-507b-42b8-8268-c8199068f53d")
 	)
 	(label "MOSI"
 		(at 195.58 149.86 180)
@@ -7776,7 +8122,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a3f7399d-182a-44da-b450-bb2e0a022921")
+		(uuid "8611da26-ca4f-477e-80c7-4bc66552800b")
 	)
 	(wire
 		(pts
@@ -7787,7 +8133,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2df8f791-f7af-4793-8a82-3e31f29a79d3")
+		(uuid "3a9989de-f3a2-4465-b6ec-7667d04b5fb8")
 	)
 	(label "MISO"
 		(at 195.58 152.40 180)
@@ -7797,7 +8143,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "83e9e463-056c-49f7-a183-3bec0d6c0f9c")
+		(uuid "b1253cb2-9327-4c17-9d35-b22de7dc7e65")
 	)
 	(wire
 		(pts
@@ -7808,7 +8154,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e1fafa31-2905-41d7-b6e2-509abf43e99e")
+		(uuid "c3f146f9-aa9f-4cf9-9ab6-0c7429f9352d")
 	)
 	(label "SCK"
 		(at 195.58 154.94 180)
@@ -7818,15 +8164,15 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "625f754c-cc24-47c0-b620-cf0e6cf8c90d")
+		(uuid "68938798-8388-48cb-8e5c-ea821c557716")
 	)
 	(no_connect
 		(at 213.36 111.76)
-		(uuid "1ba83313-0abe-4157-bc57-1404e6f5080f")
+		(uuid "8a573fd8-3c82-4f24-b6bd-ceb46151d05e")
 	)
 	(no_connect
 		(at 223.52 132.08)
-		(uuid "724dea9f-e5a5-433a-a92f-686ca4ef9e7d")
+		(uuid "7f9394b8-0f3c-44fc-8213-38e113b7ff60")
 	)
 	(wire
 		(pts
@@ -7837,7 +8183,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8233de09-f31d-4800-b9c4-4221d4d720e8")
+		(uuid "5aae5614-73aa-409b-8c48-1c9f9ed56562")
 	)
 	(label "FLOAT"
 		(at 226.06 137.16 0)
@@ -7847,19 +8193,19 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c289b158-5275-4d2e-acc6-3135d1ca8e76")
+		(uuid "bd7d4821-3d5a-448e-b3e2-097043f08313")
 	)
 	(no_connect
 		(at 223.52 139.70)
-		(uuid "7839e794-e262-4d60-a08c-4e17725da463")
+		(uuid "2bd21c9d-82f4-418e-861e-297f2f9cb2c3")
 	)
 	(no_connect
 		(at 223.52 142.24)
-		(uuid "92c2fdad-d41f-4cfe-840f-2a0560a32d3b")
+		(uuid "50f365e2-ae87-4165-bce6-295b16e6ae5d")
 	)
 	(no_connect
 		(at 223.52 144.78)
-		(uuid "d1fde4c9-4bea-405d-a2e9-cacbdb91ae53")
+		(uuid "c3367061-7a90-4e8f-b259-7c983c8e334b")
 	)
 	(wire
 		(pts
@@ -7870,7 +8216,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e3cc6ebb-2cbe-4a23-8226-42d1d65344ef")
+		(uuid "b86f4f3b-947e-4a7a-8317-10873016c180")
 	)
 	(label "SDA"
 		(at 226.06 147.32 0)
@@ -7880,7 +8226,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6b1f1ca2-f646-4182-adcb-50f8decee1d1")
+		(uuid "bc49c92f-b597-4967-9ae7-aa01dbb2e7df")
 	)
 	(wire
 		(pts
@@ -7891,7 +8237,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a32ff92e-3b7a-4907-9779-91d8fcaaea7e")
+		(uuid "f3d96bc7-ad8e-4ea2-b7eb-fd460e045bfc")
 	)
 	(label "SCL"
 		(at 226.06 149.86 0)
@@ -7901,15 +8247,15 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3f80a3ef-021b-4755-95eb-2b1ba87d8ffb")
+		(uuid "0fb0aeaf-ee77-4c69-b124-3fa9024a4452")
 	)
 	(no_connect
 		(at 223.52 152.40)
-		(uuid "e3735218-a089-4344-a15b-56367dedd498")
+		(uuid "e320133b-6b25-4a51-a801-4917498de182")
 	)
 	(no_connect
 		(at 223.52 154.94)
-		(uuid "50c10278-508d-45da-b00a-7c80e91f832c")
+		(uuid "53c6c31d-37a4-42d6-9776-2361b1ffcd36")
 	)
 	(wire
 		(pts
@@ -7920,7 +8266,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ec51717a-33f2-4ef6-8742-64d6f97d59ee")
+		(uuid "77cfb2de-f2b7-4f1a-b08f-3bf751a39712")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -7930,8 +8276,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7fa868e1-0d12-49cb-8cba-0e86205f81d2")
-		(property "Reference" "#PWR24"
+		(uuid "4d42fae4-6bfa-43e2-8bc6-5697d594a70e")
+		(property "Reference" "#PWR25"
 			(at 215.90 109.22 0)
 			(hide yes)
 			(effects
@@ -7977,12 +8323,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "05cde5c4-a054-4db1-9241-8692266cd026")
+			(uuid "e7ea9ecc-9fb4-4705-8370-3d9d4693beba")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR24")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR25")
 					(unit 1)
 				)
 			)
@@ -7997,7 +8343,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8fac483f-bdcf-4fd3-80f4-173e3364a88e")
+		(uuid "956b9a84-d32d-4aa6-adb5-c51adb94eb3b")
 	)
 	(label "RESET"
 		(at 226.06 121.92 0)
@@ -8007,7 +8353,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6280e30f-e6c5-4037-86a2-ca9aa1efa6df")
+		(uuid "d92071ed-6b2a-4a02-bfae-749c39fa509b")
 	)
 	(wire
 		(pts
@@ -8018,7 +8364,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "522e3598-bb4a-4e28-9332-a4cb1ab6ff6c")
+		(uuid "9f26040e-8bbc-4220-9eae-28ddbc3935c1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8028,8 +8374,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1fef315f-8f12-4545-ace3-73323d420d33")
-		(property "Reference" "#PWR25"
+		(uuid "1792fa76-b75b-4e8c-bcd0-f805314a349a")
+		(property "Reference" "#PWR26"
 			(at 213.36 165.10 0)
 			(hide yes)
 			(effects
@@ -8076,12 +8422,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9f8ff15f-fca4-42c0-8b42-bbc32e1b5d04")
+			(uuid "3b4838a8-595a-4a97-a3e8-8c8c9ed75608")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR25")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR26")
 					(unit 1)
 				)
 			)
@@ -8089,7 +8435,7 @@
 	)
 	(no_connect
 		(at 208.28 111.76)
-		(uuid "b5d0a8dc-302f-4d3c-a6eb-c7ad547e216b")
+		(uuid "7c4143ec-b4ce-44a0-9368-32e7bd8e3a63")
 	)
 	(text "VIN is not used: the Nano runs from +5V on its 5V pin."
 		(exclude_from_sim no)
@@ -8100,7 +8446,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9ab813d-ffeb-4ef4-b8ad-b90cc2bfeef0")
+		(uuid "ae7325e4-c1ec-456e-ae64-a9e827390a3a")
 	)
 	(text "RESET BUTTON  (the Nano has its own 10k pull-up on RESET)"
 		(exclude_from_sim no)
@@ -8112,7 +8458,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd984865-f025-4896-bd55-451a1224d567")
+		(uuid "f76e2cfa-b38d-4460-bf83-2b0e6e7152f3")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -8122,7 +8468,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "29fe90e2-6e81-4830-bdb4-92862a8597c3")
+		(uuid "c7e06e0c-e849-4779-92ec-2bd5677911d4")
 		(property "Reference" "J9"
 			(at 205.74 201.93 0)
 			(effects
@@ -8169,14 +8515,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "276ba6f4-9741-4797-9da8-3a07c1037f51")
+			(uuid "a4335ca0-9fe8-4149-ae0a-acf794befaf5")
 		)
 		(pin "2"
-			(uuid "83845553-2835-4058-8f0e-e19002c12d2b")
+			(uuid "28212dd4-3fb3-463a-92d0-28154a9737df")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J9")
 					(unit 1)
 				)
@@ -8192,7 +8538,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "03c37e14-f046-405f-b4fa-773bccd2bdcd")
+		(uuid "6395aaac-da2a-41fd-a979-19e4c76966ae")
 	)
 	(label "RESET"
 		(at 195.58 203.20 180)
@@ -8202,7 +8548,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e96a11d0-c143-4650-8be5-a3007c531844")
+		(uuid "b158d435-2e40-4f81-be9d-2ddb27abc4cc")
 	)
 	(wire
 		(pts
@@ -8213,7 +8559,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb16b221-165e-4cb7-b482-d3fd0ffa9e94")
+		(uuid "acfa4756-5553-4ef2-977c-81975f44914b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8223,8 +8569,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "695ada60-7887-4cdb-91ea-043e1b0b6fe0")
-		(property "Reference" "#PWR26"
+		(uuid "de7fc55f-857c-4906-8149-dd2c3afeca89")
+		(property "Reference" "#PWR27"
 			(at 190.50 205.74 0)
 			(hide yes)
 			(effects
@@ -8271,12 +8617,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcba516b-a690-485e-b388-4292442c566a")
+			(uuid "e8f47804-e5f6-434e-86e0-1c8a72552a32")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR26")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR27")
 					(unit 1)
 				)
 			)
@@ -8292,7 +8638,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4a8e21a6-ef2c-40d5-9be3-c9b35601b435")
+		(uuid "fa82357b-7123-4beb-a2c7-4a7c342d40b1")
 	)
 	(symbol
 		(lib_id "Stuck_Sparge:Adafruit_MAX31865_Breakout")
@@ -8302,7 +8648,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "210df225-c7ec-4d1f-98e5-4a935b2ee5f0")
+		(uuid "5150140e-56b0-4641-b53c-08a6e679c9a6")
 		(property "Reference" "A2"
 			(at 314.96 97.79 0)
 			(effects
@@ -8349,32 +8695,32 @@
 			)
 		)
 		(pin "1"
-			(uuid "16c16d6b-b066-4f42-9a92-c9ad50e44a84")
+			(uuid "5363fb82-8037-4156-be4c-95e991e4603e")
 		)
 		(pin "2"
-			(uuid "bc2357ad-4924-4fb4-96a1-c54be2751913")
+			(uuid "361d7d73-82fb-4fc8-a7a1-c694dc821d15")
 		)
 		(pin "3"
-			(uuid "d3ea857d-c461-4cc2-af05-b398d7b25c96")
+			(uuid "59632e28-1c7f-4eea-a775-e3552fb8ce21")
 		)
 		(pin "4"
-			(uuid "7850b1d6-d7f1-462b-82f0-ff6a37928e8c")
+			(uuid "296cf73b-f537-4f30-a831-20a77f3082f5")
 		)
 		(pin "5"
-			(uuid "f610c12c-99cd-4879-ad1b-04c669e77185")
+			(uuid "5626b932-0890-4a9e-8047-df1ffba0fd1b")
 		)
 		(pin "6"
-			(uuid "3464e072-a71c-4475-84ff-4df1220268b6")
+			(uuid "61bc9e25-492b-4750-86ed-b20e03ea0d3c")
 		)
 		(pin "7"
-			(uuid "28d91b6d-aeea-4dc3-81e8-497ee22f3a71")
+			(uuid "577e964f-5b6e-4323-b4be-fb6a87032384")
 		)
 		(pin "8"
-			(uuid "149db615-7203-4281-ba5c-de3fa2025fa3")
+			(uuid "f33ab55b-b64f-46de-9f95-6a9bb2d89f7b")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "A2")
 					(unit 1)
 				)
@@ -8390,7 +8736,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "89ee2c0a-bcf9-4c23-a9d9-cdf5782227d9")
+		(uuid "f4a02a3d-c82c-411f-a01e-22191adaa21b")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -8400,8 +8746,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "fc4727a0-5add-4875-9206-9c1f1682c6a8")
-		(property "Reference" "#PWR27"
+		(uuid "7d3e96b4-9ad1-457a-be73-a91d9f6664d2")
+		(property "Reference" "#PWR28"
 			(at 304.80 102.87 0)
 			(hide yes)
 			(effects
@@ -8448,12 +8794,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "909ab1a8-cad5-42eb-8ba9-119da49f8815")
+			(uuid "e409436d-60e9-4d7f-b1e8-fb15933085e3")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR27")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR28")
 					(unit 1)
 				)
 			)
@@ -8468,7 +8814,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cce0241e-23c1-4248-90c7-00a950de61a8")
+		(uuid "24723926-7f85-454c-a561-ba4d7d857171")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8478,8 +8824,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2569018f-9ffc-4a9f-802e-cd8cf9e3130e")
-		(property "Reference" "#PWR28"
+		(uuid "80c85b86-632d-4e89-9a89-ab82c51c692f")
+		(property "Reference" "#PWR29"
 			(at 304.80 105.41 0)
 			(hide yes)
 			(effects
@@ -8526,12 +8872,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9255111c-4be9-41a4-9613-056a78e941f4")
+			(uuid "97dc6bf7-2f85-4c34-a9c4-a064bc0107d2")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR28")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR29")
 					(unit 1)
 				)
 			)
@@ -8539,7 +8885,7 @@
 	)
 	(no_connect
 		(at 312.42 107.95)
-		(uuid "5eca997b-9aa5-422d-a010-58aa55cff953")
+		(uuid "0146aa69-73ec-4975-b2c8-b5248c893989")
 	)
 	(wire
 		(pts
@@ -8550,7 +8896,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cb12d4cc-77cf-49b8-ba8f-f1b04d563478")
+		(uuid "ab2c833a-c0ac-475c-9c3a-a901467cd0cd")
 	)
 	(label "SCK"
 		(at 309.88 110.49 180)
@@ -8560,7 +8906,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0d65b0f9-9942-4009-8452-ed70294c69ff")
+		(uuid "5a850eac-d667-4748-8141-9ec72d10769b")
 	)
 	(wire
 		(pts
@@ -8571,7 +8917,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "684184b4-1a90-4ffb-9c9d-a79247affeee")
+		(uuid "9e896917-858d-4344-9d5c-e310d9d94cb6")
 	)
 	(label "MISO"
 		(at 309.88 113.03 180)
@@ -8581,7 +8927,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "35acbeaa-510c-4ca4-bdc0-427d4e60e688")
+		(uuid "bebc5391-0222-401c-9664-3a9f55495acf")
 	)
 	(wire
 		(pts
@@ -8592,7 +8938,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8cfd0322-4334-4b17-925a-d8b77247109c")
+		(uuid "9f9ea031-5c8e-4815-abbe-ccc447f11bd3")
 	)
 	(label "MOSI"
 		(at 309.88 115.57 180)
@@ -8602,7 +8948,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2eed4cb5-8247-4ec0-935d-a749e3a4b005")
+		(uuid "50103f72-1e99-49f9-b6db-75cb0195ed74")
 	)
 	(wire
 		(pts
@@ -8613,7 +8959,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a1c7977-6bd8-4444-909f-567d340fe729")
+		(uuid "69f0340f-2cc5-4db5-a1ea-def7245a539a")
 	)
 	(label "RTD_CS"
 		(at 309.88 118.11 180)
@@ -8623,11 +8969,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cf11505e-7b11-41a4-a8da-4325f05688d0")
+		(uuid "a960c288-af53-4b15-82ac-60fa7a85e5e9")
 	)
 	(no_connect
 		(at 312.42 120.65)
-		(uuid "c40aac52-84fe-4b62-92ca-8ebcf625f98d")
+		(uuid "e3e0ef01-1249-48a8-b7d4-da4325a080cb")
 	)
 	(text "The PT100 wires go to the breakout's own\nscrew terminals, not to this board.\nSet its jumpers for 3-wire."
 		(exclude_from_sim no)
@@ -8638,7 +8984,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0f5066b3-c192-4b2f-8b1f-b38bb92d4072")
+		(uuid "9b6d407f-e759-4ff7-a0ea-b01c86129cba")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
@@ -8648,7 +8994,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "12624672-2a56-4b02-9629-9690993ab570")
+		(uuid "880cb463-1fd5-4721-8450-3775b3178ebc")
 		(property "Reference" "J8"
 			(at 325.12 146.05 0)
 			(effects
@@ -8695,20 +9041,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "d90750a4-552f-4913-be86-bdd9d12939fd")
+			(uuid "32b709de-2a75-4c7d-8f6f-0ceb628091c7")
 		)
 		(pin "2"
-			(uuid "41db0174-a104-4eda-9232-39f3c7f493aa")
+			(uuid "b016cdd3-52a3-4a5f-843e-3c5a500c1e2f")
 		)
 		(pin "3"
-			(uuid "28f9b9e9-85c1-48e7-afe1-fced30719967")
+			(uuid "249be6fb-8ccb-4d62-9775-37bb53de2d58")
 		)
 		(pin "4"
-			(uuid "36b4683d-e629-4fb8-97c3-dc7be252ed82")
+			(uuid "2c5c9de5-72ff-4f2e-899d-4d6b2544b5ce")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J8")
 					(unit 1)
 				)
@@ -8724,7 +9070,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e0f58021-8296-4afc-86fe-73a7ea566bdf")
+		(uuid "3df890e2-27ff-4f3f-8043-168ca6db5314")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -8734,8 +9080,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "63c2b4b8-b59c-44a4-a9b1-fa73041f03a0")
-		(property "Reference" "#PWR29"
+		(uuid "44becdd9-723c-4b86-ae6c-0a1c5db90912")
+		(property "Reference" "#PWR30"
 			(at 309.88 144.78 0)
 			(hide yes)
 			(effects
@@ -8782,12 +9128,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d34085b3-20f5-474b-af6d-47b4893e5a26")
+			(uuid "29d09b90-4759-4391-bbed-35e73d7b5ddf")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR29")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR30")
 					(unit 1)
 				)
 			)
@@ -8802,7 +9148,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "010513ef-abc8-4651-a01f-8f64ae893a50")
+		(uuid "234bd1d1-c2e3-44d1-9ac4-1266c066be07")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8812,8 +9158,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "2a44e0a1-edb4-4491-b739-aebd6d368c48")
-		(property "Reference" "#PWR30"
+		(uuid "2c788135-cd9d-4fce-8744-04f5eaeced65")
+		(property "Reference" "#PWR31"
 			(at 309.88 147.32 0)
 			(hide yes)
 			(effects
@@ -8860,12 +9206,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8af5a953-d920-41fd-a0b2-249b1fcc83fe")
+			(uuid "e50bb36b-8fcb-46e6-9286-cdbf9c8961c6")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR30")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR31")
 					(unit 1)
 				)
 			)
@@ -8880,7 +9226,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "57dfb0e1-e7f6-4edb-953f-40887082b0f9")
+		(uuid "c5af8bd8-c53e-4a0e-a63f-b6f0312e38b8")
 	)
 	(label "SDA"
 		(at 314.96 149.86 180)
@@ -8890,7 +9236,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "407a194b-3cda-4cf7-b27e-5fc8fe1c9ed9")
+		(uuid "69138bda-3e4c-44ff-9a9d-8896f06acd9f")
 	)
 	(wire
 		(pts
@@ -8901,7 +9247,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a55fbee7-169c-4493-adad-eb1e3cee6886")
+		(uuid "772fa005-e80b-4dbf-b268-f45a77b0f7b7")
 	)
 	(label "SCL"
 		(at 314.96 152.40 180)
@@ -8911,7 +9257,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d0c5daad-ef8f-453e-bb6a-26597a5ce96a")
+		(uuid "f108ffcd-d76c-40ad-8792-80e0bec330b8")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -8921,7 +9267,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ec27a24a-9788-4f79-9c1e-c159f82b5946")
+		(uuid "9d10b9d9-31cc-4202-becf-4eb3bdb5825d")
 		(property "Reference" "J7"
 			(at 325.12 168.91 0)
 			(effects
@@ -8968,14 +9314,14 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9b1d5ba-378a-4ce7-b885-d4c605176344")
+			(uuid "785869f9-0b5e-41f0-80a5-f4e759ca126f")
 		)
 		(pin "2"
-			(uuid "822e89ac-a4ac-45eb-ba20-d75969d29073")
+			(uuid "92b27f42-1892-40cb-ad5a-31e615d1d958")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "J7")
 					(unit 1)
 				)
@@ -8991,7 +9337,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "394c6903-ed41-4d59-a53f-7a1a705443ff")
+		(uuid "4578cf1b-5293-4701-9246-494671970e2d")
 	)
 	(label "BUTTON"
 		(at 314.96 170.18 180)
@@ -9001,7 +9347,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "caa912be-569e-4b0c-b93e-64c2200d22fe")
+		(uuid "2c666035-f753-42f7-8ebf-5d27d90b26e5")
 	)
 	(wire
 		(pts
@@ -9012,7 +9358,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "57a66a16-08c9-401a-9514-171a38d5df88")
+		(uuid "e007c3cd-9a96-40bc-9fd5-3c3ae16b253a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9022,8 +9368,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7154a866-8302-4a65-a2bf-ecda0bfd33ef")
-		(property "Reference" "#PWR31"
+		(uuid "d7ecda5a-24a2-49a9-a0c6-bf29be204d26")
+		(property "Reference" "#PWR32"
 			(at 309.88 172.72 0)
 			(hide yes)
 			(effects
@@ -9070,12 +9416,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2533cda9-7c58-4f30-9213-67f6b7aa2a90")
+			(uuid "ff0c8ddc-45b1-4e9f-926e-bda30fe1175a")
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
-					(reference "#PWR31")
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
+					(reference "#PWR32")
 					(unit 1)
 				)
 			)
@@ -9091,7 +9437,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "baf0d3fd-2028-4b99-8985-03878de5a6bf")
+		(uuid "82b7b2b0-2caa-47ad-becb-979e079c9fb2")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole")
@@ -9101,7 +9447,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2bec9cc1-53d5-495c-9b67-d602bedc434e")
+		(uuid "71a0dd47-4657-4898-bb86-ba6e9b5dda9c")
 		(property "Reference" "H1"
 			(at 289.56 196.85 0)
 			(effects
@@ -9149,7 +9495,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "H1")
 					(unit 1)
 				)
@@ -9164,7 +9510,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "482ad12f-7456-487c-a7b5-ffa4fc0e28e2")
+		(uuid "42923e51-61bd-47fc-9365-86348c2ad1ce")
 		(property "Reference" "H2"
 			(at 302.26 196.85 0)
 			(effects
@@ -9212,7 +9558,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "H2")
 					(unit 1)
 				)
@@ -9227,7 +9573,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8ad7c222-07f9-47a3-9b7d-94b217e3b7b1")
+		(uuid "9e63e53f-7253-4baa-aa95-aabc2e930985")
 		(property "Reference" "H3"
 			(at 314.96 196.85 0)
 			(effects
@@ -9275,7 +9621,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "H3")
 					(unit 1)
 				)
@@ -9290,7 +9636,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "a9b2c494-979b-418f-9b7d-2a2e4db1fbe4")
+		(uuid "b4742a89-b60f-46a1-a34c-49c3d305fa55")
 		(property "Reference" "H4"
 			(at 327.66 196.85 0)
 			(effects
@@ -9338,7 +9684,7 @@
 		)
 		(instances
 			(project "stuck_sparge_controller"
-				(path "/2fc9beeb-4981-4270-a414-bcf137cb9f62"
+				(path "/85a4b855-74d3-409b-ac9b-7054b7de6980"
 					(reference "H4")
 					(unit 1)
 				)
