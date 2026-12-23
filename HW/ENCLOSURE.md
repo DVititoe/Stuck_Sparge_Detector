@@ -1,6 +1,6 @@
 # 3D-Printed Enclosures (Draft)
 
-**Status:** fifth draft. Nothing has been printed, and the Solo controller's dimensions are estimates. **Don't print the box, drill the Solo or order the controller PCB until they are measured:** see [open question 2 in HARDWARE.md](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller).
+**Status:** draft. Nothing has been printed, and the Solo controller's dimensions are estimates. **Don't print the box, drill the Solo or order the controller PCB until they are measured:** see [open question 2 in HARDWARE.md](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller).
 
 There are two boxes with the same outside size: one for the main [relay design](HARDWARE.md) and one for the optional [Arduino upgrade](ARDUINO_UPGRADE.md). Either one bolts to the underside of the Spike Solo controller. The Solo's underside gets lower toward the back: laid on its back, its bottom end touches an upright book at the table first. The box's top slopes down toward the back by the same angle, so the two front faces line up. Each box is 152 mm wide, 100 mm deep, 51 mm tall at the front and about 24 mm at the back.
 
@@ -39,6 +39,10 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 
 ![The Arduino box from below and behind](enclosure/arduino/arduino-below.png)
 
+* **Controller PCB:** it sits on four standoffs, with its screw terminals and the Nano's USB end facing the back.
+* **Display:** it sits behind a clear window, held by the `display-clamp` bar across its back.
+* **USB-C port and reset button:** they are in the floor, so they hang from the tray, not the hood.
+
 ## Files
 
 Each box has its own folder with everything needed to print it, as STL and STEP, and its pictures:
@@ -55,12 +59,36 @@ The bolt holes differ between the boxes, so use the template from your box's fol
 
 The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py), which checks for collisions each time it runs.
 
+## Hardware
+
+The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of-materials-bom) and the [upgrade parts list](ARDUINO_UPGRADE.md#4-upgrade-parts). The box itself also needs:
+
+| Part | Relay box | Arduino box | Use |
+| :--- | :---: | :---: | :--- |
+| M3 heat-set inserts, for 4.0 mm holes, up to 6 mm long (up to 5 mm for the PCB) | 4 | 8 | Hood; PCB standoffs |
+| M3 × 8 screws | 4 | 4 | Tray to hood |
+| M3 × 6 screws | 0 | 4 | PCB to standoffs |
+| M2.5 heat-set inserts, for 3.5 mm holes, and M2.5 × 8 screws | 0 | 2 | Display clamp |
+| M4 bolts with wide washers and lock nuts | 2 | 2 | Box to Solo |
+| Clear sheet, 1 mm thick, about 54 × 23 mm | 0 | 1 | Display window |
+| Cable ties; double-sided foam tape | A few | 0 | Relay socket; lever connectors |
+
+**M4 bolt length:** the nut and the end of the bolt must not reach more than 7 mm below the inside of the hood's top. That is about 14 mm long for a 2 mm thick Solo panel, so measure the panel before buying.
+
 ## Printing
 
 * **Material:** PETG or ASA. PLA can soften near hot kettles and steam.
 * **Orientation:** the STL files are already turned for printing. Use at least 4 walls, since the top carries the bolts.
-* **Inserts:** M3 heat-set inserts (4.0 mm holes): 4 in the hood of either box. The Arduino box also needs 4 in the PCB standoffs and, for the display clamp, 2 M2.5 inserts (3.5 mm holes).
-* **Display window (Arduino box):** a 1 mm clear sheet, about 54 × 23 mm, sealed into the pocket behind the opening with silicone.
+
+## Assembly
+
+1. Press the heat-set inserts into the hood with a soldering iron and, for the Arduino box, into the PCB standoffs.
+2. **Arduino box:** seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and its clamp.
+3. Bolt the empty hood to the Solo, following the steps in the next section. The nuts are hard to reach once the switches are in.
+4. Fit the switches, alarm and side connectors to the hood.
+5. Fit the electronics to the tray. **Relay box:** plug the relay into its socket first, then tie the socket to the upright, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB-C port and reset button.
+6. Connect the wires, following the wire list for the [relay box](HARDWARE.md#panel-wiring) or the [Arduino box](ARDUINO_UPGRADE.md#panel-wiring). Leave enough slack to lower the tray while the hood stays on the Solo.
+7. Tuck the wires clear of the switches and the relay or PCB, raise the tray into the hood and fit the four screws from below.
 
 ## Bolting It to the Solo
 

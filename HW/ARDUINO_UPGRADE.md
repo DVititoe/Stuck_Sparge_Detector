@@ -31,7 +31,7 @@
 
 The upgrade removes one manual step of the relay box: turning ARM off to stir. In exchange, it needs firmware, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
 
-**Reused from the relay box:** enclosure, adapter, DC jack, lighted power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket and the flyback diode.
+**Reused from the relay box:** adapter, DC jack, lighted power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket and the flyback diode. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings and different bolt holes.
 
 ---
 
@@ -141,11 +141,19 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB-C port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing. On the relay box, the same panel works without the temperature display.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB-C port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
 To edit the drawing, change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it, or open [front-panel.drawio](front-panel.drawio) in draw.io and re-export it as `front-panel.png`.
+
+### Enclosure
+
+The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and bolts to the underside of the Spike Solo controller. It is the same size as the relay box: 152 mm wide, 100 mm deep and 51 mm tall at the front.
+
+![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
+
+[ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, printing, assembly and bolting. It isn't rated IP65; see [its limits](ENCLOSURE.md#limits).
 
 ### Overview
 

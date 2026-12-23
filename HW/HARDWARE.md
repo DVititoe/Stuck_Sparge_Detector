@@ -100,8 +100,6 @@ The panel wiring diagram shows every wire in the box, with the relay socket's re
 
 ![Relay control box panel wiring](relay-harness.png)
 
-The draft [3D-printed enclosure](ENCLOSURE.md#relay-box) has a place for each of these parts.
-
 To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.io, then re-export it as `relay-harness.png`, or change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it.
 
 **Relay socket terminals.** The screw socket's terminals carry the same numbers as the relay's pins. Omron's MY data sheet shows them, from the top of the socket, as 4 1 / 8 5 / 12 9 / 14 13:
@@ -136,6 +134,18 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | W12 | Siren − (black lead) | Ground junction | Black | |
 | W13 | Ground junction | K1 socket 12 (COM 2) | Black | |
 | W14 | K1 socket 8 (NO 2) | S2 ARM switch, lamp terminal | Orange | Lamp ground, switched by K1 |
+
+### Enclosure
+
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) bolts to the underside of the Spike Solo controller. It is 152 mm wide, 100 mm deep and 51 mm tall at the front.
+
+![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
+
+* **Front:** S1 power switch, S2 ARM switch and the alarm, evenly spaced.
+* **Left side:** 12 VDC jack and float connector.
+* **Inside:** K1 and its socket lie on their side at the back, and the lever connectors are at the back left.
+
+[ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, printing, assembly and bolting. Until the Solo has been measured ([open question 2](#2-exact-dimensions-of-the-spike-solo-controller)), or if you don't want to drill it, use an ordinary project box.
 
 ### Float Switch Rating (Checked)
 
@@ -212,7 +222,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
-| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that bolts under the Spike Solo panel | DigiKey / Amazon | 1 | \~\$12–\$20 |
+| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that bolts under the Spike Solo panel (its [inserts, screws and bolts](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
 **Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$82–\$143 | **Complete Build: \~\$277–\$407**.
