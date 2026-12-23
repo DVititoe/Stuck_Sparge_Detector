@@ -74,6 +74,8 @@ PLACE = {
     # float input
     "R1": (62.0, 68.5, 0),
     "C4": (66.0, 62.0, 0),
+    # units select button pull-up
+    "R8": (76.0, 66.0, 0),
     # terminals, left to right
     "J2": (10.6, TERM_Y, 0),         # POWER SW, 3-pin (lamp ground)
     "J3": (27.08, TERM_Y, 0),        # ARM SW, 3-pin (lamp ground via Q2)

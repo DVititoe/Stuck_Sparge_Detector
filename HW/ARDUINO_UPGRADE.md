@@ -173,6 +173,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 * **Board buzzer:** a small 5 V internally driven (active) buzzer on the circuit board, switched on its − side by Q3, a 2N7000 MOSFET driven from `D6`. A 1N5819 across it, stripe to its + lead, clamps the spike from a magnetic buzzer. It beeps rapidly (100 ms on, 100 ms off) while the float probe is unplugged, whether ARM is on or off, since the siren stays quiet then.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
+* **Units select button pull-up:** a 10 kΩ resistor from +5 V to `D4`. The firmware also turns on the Nano's internal pull-up (about 20–50 kΩ), but the stronger external one keeps a long button wire from picking up noise, for example from the siren wiring.
 * **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals. Set the board's solder jumpers for 3-wire, as in Adafruit's guide.
   * Two of the probe's wires join at the same end of the sensing element. Find this pair with a multimeter: about 2 Ω between them, and about 110 Ω from either one to the third wire at room temperature. They are usually the same colour, but measure rather than trust the colours.
   * The pair goes to connector pins 1 and 2, then on to the MAX31865's **F+** and **RTD+** terminals (either way round). The single wire goes to pin 3, then to **RTD−**. Pin 4 is spare.
@@ -194,7 +195,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 | **Siren Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
 | **ARM Lamp Driver (Q2)** | `D5` | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; switches the ARM lamp's ground: 2 Hz blink or solid ON |
 | **Board Buzzer Driver (Q3)** | `D6` | 220 Ω → Q3 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 5 V active buzzer from +5 V, 1N5819 across it |
-| **Units Select Button** (optional) | `D4` | Momentary NO button → `GND` | `INPUT_PULLUP`, debounced in firmware |
+| **Units Select Button** (optional) | `D4` | Momentary NO button → `GND` | 10 kΩ pull-up to +5 V (R8), backed by `INPUT_PULLUP`; debounced in firmware |
 | **Reset Button** | `RESET` | Momentary NO button → `GND` | The Nano's own 10 kΩ pull-up; no capacitor, no firmware |
 | **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
 | **Display** (optional) | `A4` (SDA), `A5` (SCL) | HT16K33 7-segment backpack | I2C. The backpack has its own pull-ups. |
@@ -294,7 +295,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 * the 12 V input capacitor (C1), the siren clamp diode (D3) and the buzzer clamp diode (D4)
 * all three MOSFET drivers (siren, ARM lamp, buzzer)
 * the 5 V board buzzer (BZ1)
-* the float input's pull-up and filter
+* the float input's pull-up and filter, and the units select button's 10 kΩ pull-up (R8)
 
 **Checks:**
 * The schematic passes KiCad's electrical rules check.
@@ -400,7 +401,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | Momentary waterproof push button, normally open (reset) | Mouser / DigiKey | 1 | \~\$3–\$6 |
 | Controller | Panel-mount USB-C socket to Mini-B plug extension cable, data-capable, with sealing cap (IP67 capped), \~15–30 cm | Amazon / DigiKey / Adafruit | 1 | \~\$8–\$15 |
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
-| Controller | Resistors (1× 10 kΩ pull-up, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (3× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+| Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (3× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
 **Required parts:** \~\$38–\$67.
 

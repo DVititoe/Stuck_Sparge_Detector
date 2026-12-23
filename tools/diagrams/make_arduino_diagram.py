@@ -153,7 +153,7 @@ tag("g_conn", "gnd", "conn", PX, PW, y + 35, .5)
 # row D4: units select button
 y = rows["D4"]
 pan("btn", "Units select button", "Momentary, normally open<br>Each press: °F ↔ °C", y, opt=True)
-e("nano", "btn", "blue", "Press connects D4 to GND", (1, fy(y)), (0, .5))
+e("nano", "btn", "blue", "10 kΩ pull-up to 5 V;<br>press connects D4 to GND", (1, fy(y)), (0, .5))
 tag("g_btn", "gnd", "btn", PX, PW, y + 30, .5)
 
 # row SPI: RTD amplifier

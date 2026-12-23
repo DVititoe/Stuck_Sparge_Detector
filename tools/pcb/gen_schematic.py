@@ -557,6 +557,9 @@ text("HT16K33 backpack: + - D C", 312.42, 160.02)
 part("Connector:Screw_Terminal_01x02", "J7", "UNITS SELECT", FP_SCREW, 297.18, 182.88,
      {"1": "UNITS_SEL", "2": "GND"}, "Screw terminal: momentary units select button (degF / degC)",
      ref_at=(299.72, 182.88), val_at=(299.72, 185.42))
+part("Device:R", "R8", "10k", FP_R, 274.32, 179.07, {"1": "+5V", "2": "UNITS_SEL"},
+     "Units select button pull-up (backs up the Nano's internal pull-up)",
+     ref_at=(276.86, 177.8), val_at=(276.86, 180.34))
 
 # ---- Mounting holes -------------------------------------------------------------------------------
 text("MOUNTING", 259.08, 218.44, 2, True)
