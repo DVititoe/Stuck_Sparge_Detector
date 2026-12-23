@@ -35,6 +35,16 @@ sh tools/pcb/export_outputs.sh    # copy the build into HW/pcb and regenerate al
 
 To change only how the schematic is drawn, without re-routing the board: run `gen_schematic.py` into a copy of `HW/pcb`, export its netlist with `kicad-cli sch export netlist -o net.net`, then run `relink_board.py` on the copy, and check it with DRC before copying it back.
 
+## Enclosure (`tools/enclosure/`)
+
+```sh
+pip install cadquery
+python tools/enclosure/make_enclosure.py      # check for collisions, write STL and STEP files to HW/enclosure
+python tools/enclosure/render_enclosure.py    # regenerate the pictures
+```
+
+The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`.
+
 ## Wiring diagrams (`tools/diagrams/`)
 
 ```sh
