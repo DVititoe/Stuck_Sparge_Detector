@@ -13,7 +13,7 @@
 | **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
 | **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
 | **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with the units select button |
-| **Circuit Board** | 2-layer PCB, 100 × 85 mm. The Nano, MAX31865 and regulator plug into female headers; every panel part connects to a screw terminal or JST connector |
+| **Circuit Board** | 2-layer PCB, 98 × 64 mm. The Nano, MAX31865 and regulator plug into female headers; every panel part connects to a screw terminal or JST connector |
 
 ---
 
@@ -141,7 +141,7 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale: the enclosure hasn't been chosen yet. The two lighted switches are on the left, the siren in the middle and the temperature display on the right. The probe connectors and the 12 VDC jack aren't on the front panel, and the units select button, reset button and USB-C port go on the side of the box, so the front panel has only what the brewer watches and uses while brewing. On the relay box, the same panel works without the temperature display.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB-C port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing. On the relay box, the same panel works without the temperature display.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
@@ -216,12 +216,13 @@ Every part on the panel connects to the board through a screw terminal, or a JST
 
 The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_pro`. See the [schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf), a [top view](pcb/controller-board-top.png), and the fabrication files in [`pcb/fabrication/`](pcb/fabrication/).
 
-**Board:** 2 layers, 100 × 85 mm, 1.6 mm thick, with an M3 mounting hole in each corner. All parts are through-hole.
+**Board:** 2 layers, 98 × 64 mm, 1.6 mm thick, with four M3 mounting holes. Revision 3 has the same circuit as revision 2, laid out smaller to fit the [3D-printed enclosure](ENCLOSURE.md). All parts are through-hole.
 * **Traces:** power traces (12 V, 5 V, siren and ARM lamp) are 1.0 mm wide; signals are 0.4 mm.
 * **Ground:** fills both copper layers.
-* **USB:** the Nano's USB end faces the top edge, for the cable to the panel USB-C socket.
+* **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the UNITS SEL and SIREN terminals. The enclosure is low there, so use a cable with a **right-angle** Mini-B plug that reaches no more than 12 mm from the Nano.
 * **Terminals:** the screw terminals line the bottom edge, with their wire entries facing out.
-* **Buzzer:** BZ1 sits in the top right corner, beside the Nano's USB end.
+* **Buzzer:** BZ1 sits beside the Nano, above the UNITS SEL terminals.
+* **Low parts:** the panel switches sit above the top right corner in the enclosure, and the units select button above the left edge, so those areas hold only flat parts.
 
 **Connectors:** each panel part has its own connector. The name and pin labels are printed on the board.
 
@@ -281,7 +282,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 
 **Modules:**
 
-* **Arduino Nano (A1):** two 1×15 female headers, with the USB end toward the top edge. The Nano's male pins plug straight in.
+* **Arduino Nano (A1):** two 1×15 female headers, with the USB end toward the bottom edge. The Nano's male pins plug straight in.
 * **Pololu regulator (U1):** a 1×4 female header. The pins are labelled `SHDN VIN GND VOUT` on the board, matching the names printed on the underside of the module.
   * Plug the module in with its components facing up and its labels matching the board.
   * Turned around, it would put 12 V on its output and damage the Nano.
@@ -424,7 +425,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 | Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
 | :--- | :--- | :--- | :---: | :---: |
-| PCB | Controller PCB, 2 layers, 100 × 85 mm, from the Gerber zip | JLCPCB / PCBWay / OSH Park | 1 (sold in batches) | \~\$5–\$30 per batch |
+| PCB | Controller PCB, 2 layers, 98 × 64 mm, from the Gerber zip | JLCPCB / PCBWay / OSH Park | 1 (sold in batches) | \~\$5–\$30 per batch |
 | PCB | Female headers, 2.54 mm: 2× 1×15 (Nano), 1× 1×8 (MAX31865), 1× 1×4 (regulator) | DigiKey / Mouser / Amazon | 4 | \~\$2–\$4 |
 | PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent) | DigiKey / Mouser | 4 | \~\$2–\$4 |
 | PCB | 3-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/3-5,08 or equivalent), for the power and ARM switches | DigiKey / Mouser | 2 | \~\$2 |
@@ -455,4 +456,4 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 ## 6. Open Questions
 
 1. **Run from 5 V instead of 12 V?** This would remove the 5 V regulator, its back-feed diode and the reverse-polarity diode, with a USB-C charger and a separate USB-C power socket replacing the 12 V adapter. It depends on whether a 5 V siren is loud enough over the pump and other brewery noise. See [open question 1 in HARDWARE.md](HARDWARE.md#1-run-both-boxes-from-5-v-instead-of-12-v), which applies to both boxes.
-
+2. **Exact dimensions of the Spike Solo controller.** The enclosure, and so the controller PCB's size, can't be finalized without them. Don't order the PCB yet. See [open question 2 in HARDWARE.md](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller).

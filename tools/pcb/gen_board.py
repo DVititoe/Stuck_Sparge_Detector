@@ -15,7 +15,7 @@ from sexp import find, parse  # noqa: E402
 PRJ = sys.argv[2]
 NAME = "stuck_sparge_controller"
 STD = os.environ.get("KICAD10_FOOTPRINT_DIR", "C:/Program Files/KiCad/10.0/share/kicad/footprints").rstrip("/\\") + "/"
-W, H = 100.0, 85.0          # board size, mm
+W, H = 98.0, 64.0           # board size, mm (finish_board.py uses the same)
 OX, OY = 100.0, 100.0       # board origin on the KiCad page
 
 
@@ -42,52 +42,53 @@ for n in find(find(net_root, "nets")[0], "net"):
 
 # ---- Placement (x, y, rotation in degrees), board coordinates in mm --------
 # Screw terminals sit on the bottom edge with their wire entries facing out.
+# That edge faces the back of the enclosure; the right side is the box's left.
 TERM_Y = H - 5.6
 PLACE = {
-    # power input and 5 V supply (top left)
-    "J1": (12.0, 6.0, 0),            # DC IN, JST-XH 2
-    "J8": (24.0, 6.0, 0),            # DISPLAY, JST-XH 4
-    "D1": (5.0, 14.0, 0),
-    "C1": (19.0, 15.0, 0),
-    "U1": (10.0, 32.0, 0),           # Pololu socket, module extends toward -Y
-    "D2": (25.16, 39.0, 180),
-    "C2": (20.0, 48.0, 0),
-    "C3": (27.0, 48.0, 0),
-    # Arduino Nano: rotated so its USB end faces the top edge
-    "A1": (52.0, 44.0, 180),
-    # MAX31865 breakout: header column on the left, RTD terminals toward the right edge
-    "A2": (72.0, 30.0, 270),
-    # siren and ARM lamp drivers (above the terminals)
-    "R3": (30.0, 51.0, 0),
-    "R2": (30.0, 56.0, 0),
-    "Q1": (38.0, 63.0, 0),
-    "D3": (25.5, 68.5, 0),
-    "R5": (52.0, 51.0, 0),
-    "R4": (52.0, 56.0, 0),
-    "Q2": (54.0, 63.0, 0),
-    # board buzzer and its driver (top right, between the Nano and the corner hole)
-    "R6": (55.0, 4.0, 0),
-    "R7": (55.0, 8.5, 0),
-    "Q3": (57.0, 14.5, 0),
-    "D4": (68.0, 4.0, 0),
-    "BZ1": (82.2, 10.5, 0),          # pin 1; the 12 mm body is centred 3.8 mm to its right
-    # float input
-    "R1": (62.0, 68.5, 0),
-    "C4": (66.0, 62.0, 0),
-    # units select button pull-up
-    "R8": (76.0, 66.0, 0),
-    # terminals, left to right
-    "J2": (10.6, TERM_Y, 0),         # POWER SW, 3-pin (lamp ground)
-    "J3": (27.08, TERM_Y, 0),        # ARM SW, 3-pin (lamp ground via Q2)
-    "J4": (43.56, TERM_Y, 0),        # SIREN
-    "J6": (54.96, TERM_Y, 0),        # FLOAT
-    "J7": (66.36, TERM_Y, 0),        # UNITS SELECT BUTTON
-    "J9": (77.76, TERM_Y, 0),        # RESET BUTTON
-    # M3 mounting holes in the corners
+    # Arduino Nano: USB end toward the terminals, set back 16 mm so the plug
+    # passes over the board through the gap between J7 and J4
+    "A1": (38.8, 5.8, 0),
+    # MAX31865 breakout: header column on the right, RTD terminals to the left
+    "A2": (33.6, 14.4, 90),
+    # display connector, board buzzer and its driver (left)
+    "J8": (23.0, 32.0, 0),           # DISPLAY, JST-XH 4
+    "BZ1": (25.3, 42.6, 0),          # pin 1; the 12 mm body is centred 3.8 mm to its right
+    # left edge: flat parts, because the units button sits above them
+    "R7": (4.0, 31.0, 0),
+    "D4": (4.5, 34.5, 0),
+    "R6": (4.0, 38.0, 0),
+    "Q3": (12.0, 46.5, 0),
+    # right, front: only flat parts, because the panel switches sit above them
+    "R1": (58.2, 2.5, 0),
+    "R8": (72.0, 2.5, 0),
+    "R2": (58.2, 6.0, 0),
+    "R3": (72.0, 6.0, 0),
+    "R4": (58.2, 9.5, 0),
+    "R5": (72.0, 9.5, 0),
+    "D1": (85.2, 12.0, 0),
+    "D3": (58.6, 13.2, 0),
+    "D2": (82.2, 13.2, 180),
+    # right, behind the switches and the alarm: transistors, capacitors, 5 V supply
+    "J1": (89.0, 27.0, 0),           # DC IN, JST-XH 2
+    "Q1": (59.0, 37.5, 0),
+    "Q2": (69.0, 38.0, 0),
+    "C1": (91.8, 38.0, 0),
+    "C2": (59.5, 45.0, 0),
+    "C3": (68.0, 43.5, 0),
+    "C4": (68.0, 47.3, 0),
+    "U1": (84.0, 47.0, 0),           # Pololu socket, module extends toward -Y
+    # terminals, left to right, with a gap for the USB plug
+    "J6": (3.7, TERM_Y, 0),          # FLOAT
+    "J9": (15.1, TERM_Y, 0),         # RESET BUTTON
+    "J7": (26.5, TERM_Y, 0),         # UNITS SELECT BUTTON
+    "J4": (56.4, TERM_Y, 0),         # SIREN
+    "J3": (67.8, TERM_Y, 0),         # ARM SW, 3-pin (lamp ground via Q2)
+    "J2": (84.3, TERM_Y, 0),         # POWER SW, 3-pin (lamp ground)
+    # M3 mounting holes; the lower pair sit above the terminals
     "H1": (4.0, 4.0, 0),
     "H2": (W - 4.0, 4.0, 0),
-    "H3": (4.0, H - 4.0, 0),
-    "H4": (W - 4.0, H - 4.0, 0),
+    "H3": (4.0, 47.5, 0),
+    "H4": (W - 4.0, 47.5, 0),
 }
 
 board = pcbnew.NewBoard(os.path.join(PRJ, NAME + ".kicad_pcb"))
@@ -125,6 +126,18 @@ for ref, c in comps.items():
         # reference designator on the assembly (fab) layer only.
         fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Reference().SetPosition(fp.GetPosition())
+    elif ref[0] in "RD":
+        # Parts are packed closely: print the reference inside the part's outline
+        fp.Reference().SetPosition(P(x + (-5.08 if rot == 180 else 5.08), y))
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+        fp.Reference().SetTextThickness(pcbnew.FromMM(0.12))
+    elif ref in ("C1", "C2", "C3", "C4", "BZ1"):
+        fp.Reference().SetPosition(P(x + (3.8 if ref == "BZ1" else 1.25 if ref in ("C1", "C2") else 2.5),
+                                     y - (4.4 if ref in ("C1", "C2") else 0)))
+        fp.Reference().SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(0.8), pcbnew.FromMM(0.8)))
+        fp.Reference().SetTextThickness(pcbnew.FromMM(0.12))
+    elif ref in ("A2", "U1"):
+        fp.Reference().SetLayer(pcbnew.F_Fab)   # its name is already printed
     for pad in fp.Pads():
         n = pad_nets.get((ref, pad.GetNumber()))
         if n:
@@ -151,6 +164,7 @@ def silk(text, x, y, size=1.0, rot=0, bold=False, layer=pcbnew.F_SilkS):
     t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(size), pcbnew.FromMM(size)))
     t.SetTextThickness(pcbnew.FromMM(size * (0.2 if bold else 0.15)))
     t.SetTextAngleDegrees(rot)
+    t.SetMirrored(layer == pcbnew.B_SilkS)
     board.Add(t)
 
 
@@ -169,16 +183,16 @@ for ref, (title, *pins) in TERM_LABELS.items():
     for i, name in enumerate(pins):
         silk(name, x + 5.08 * i, y - 6.6, 0.8)
 x, y, _ = PLACE["J1"]
-silk("DC IN", x + 1.25, y + 4.8, 0.9, bold=True)
+silk("DC IN", x + 1.25, y - 5.3, 0.9, bold=True)
 silk("+  -", x + 1.25, y - 3.9, 0.8)
 x, y, _ = PLACE["J8"]
-silk("DISPLAY", x + 3.75, y + 4.8, 0.9, bold=True)
+silk("DISPLAY", x - 4.6, y + 0.5, 0.9, rot=90, bold=True)
 silk("+  -  D  C", x + 3.75, y - 3.9, 0.8)
-silk("USB", 44.4, 3.0, 1.0, bold=True)
-silk("STUCK SPARGE DETECTOR", 83.5, 50.0, 1.2, bold=True)
-silk("Arduino controller rev 2", 83.5, 52.5, 0.9)
-silk("github.com/DVititoe/Stuck_Sparge_Detector", 80.5, 55.0, 0.8)
-silk("Optional: MAX31865, display, units button", 83.5, 57.5, 0.8)
+silk("USB", 46.4, 50.5, 1.0, bold=True)
+# The top is full, so the title goes on the back
+for i, line in enumerate(("STUCK SPARGE DETECTOR", "Arduino controller rev 3", "github.com/DVititoe/",
+                          "Stuck_Sparge_Detector", "Optional: MAX31865,", "display, units button")):
+    silk(line, 21.0, 7.0 + 2.4 * i, 0.9, bold=i == 0, layer=pcbnew.B_SilkS)
 
 pcbnew.SaveBoard(os.path.join(PRJ, NAME + ".kicad_pcb"), board)
 print("DSN export:", pcbnew.ExportSpecctraDSN(board, os.path.join(PRJ, NAME + ".dsn")))

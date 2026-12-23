@@ -18,13 +18,13 @@ If you've stepped away, you may not notice until it's too late.
 **The control box:** The float's cable plugs into a small control box that sits beside the kettle. Its front panel has only what you watch and use while brewing:
 * a **power switch** that lights green while the box is on.
 * an **ARM switch** that lights yellow while the alarm is armed and the probe is plugged in.
-* the **siren**.
+* the **alarm**.
 
-The probe connectors and the 12 VDC jack are on the box, but not on the front panel.
+The probe connectors and the 12 VDC jack are on the left side.
 
-![Front panel concept: lighted power and ARM switches on the left, the siren in the middle and an optional temperature display on the right](HW/front-panel.png)
+![Front panel concept: lighted power and ARM switches, the alarm and an optional temperature display](HW/front-panel.png)
 
-This is a concept only, since the enclosure hasn't been chosen yet. The temperature display on the right comes with the [optional Arduino upgrade](#optional-arduino-upgrade). On that version, the units, reset and USB-C controls go on the side of the box.
+This is a concept only. A [3D-printed enclosure](HW/ENCLOSURE.md) that bolts under the Spike Solo control panel is in draft, waiting for the panel's exact dimensions. The temperature display on the right comes with the [optional Arduino upgrade](#optional-arduino-upgrade). On that version, the units button goes on the right side of the box, and the USB-C port and reset button go underneath.
 
 **When the alarm sounds:** Turn the ARM switch off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute to clear the screen. Restart the pump, and check that the wort is draining and the kettle has refilled enough to cover the element before turning it back on. Then turn ARM back on.
 
@@ -69,7 +69,9 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
     * `stuck_sparge_controller-schematic.pdf` / `.png` — Exported schematic.
     * `controller-board-3d.png` / `controller-board-top.png` — Board renders.
     * `fabrication/` — Gerbers and drill files (and a zip to upload to a PCB maker), plus the board's parts list.
-* `tools/` — Scripts that generate the controller PCB (`pcb/`), the four wiring diagrams and the front panel concept (`diagrams/`). See `tools/README.md`.
+  * `ENCLOSURE.md` — Draft 3D-printed enclosure that bolts under the Spike Solo control panel.
+  * `enclosure/` — Its STL and STEP files and pictures.
+* `tools/` — Scripts that generate the controller PCB (`pcb/`), the four wiring diagrams and the front panel concept (`diagrams/`), and the enclosure (`enclosure/`). See `tools/README.md`.
 * `platformio.ini` — PlatformIO project for the Arduino upgrade's firmware.
 * `src/` — Firmware source (C++, TaskManagerIO). See the Firmware section of `ARDUINO_UPGRADE.md`.
 * `LICENSE` — MIT License.

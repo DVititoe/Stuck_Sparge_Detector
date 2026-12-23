@@ -59,8 +59,8 @@ TERM = "rounded=0;fillColor=#9E9E9E;strokeColor=#424242;html=1;"
 
 # ---- Board geometry ------------------------------------------------------------
 S = 6.0                     # px per mm
-BX, BY = 520.0, 360.0       # board origin on the page
-BW, BH = 100.0, 85.0
+BX, BY = 520.0, 450.0       # board origin on the page
+BW, BH = 98.0, 64.0
 
 
 def P(xy):
@@ -81,7 +81,7 @@ def fp_rect(ref, label, fill, stroke, dashed=False, size=11):
 v("<b>Stuck Sparge Detector: Arduino controller panel wiring</b>", txt("left", 20), 180, 30, 1000, 36)
 v("<b>Control box (plastic enclosure)</b>",
   "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;"
-  "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1290, 1180)
+  "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1290, 1040)
 
 v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1110, 110, 340, 322)
 v("<b>Legend</b>", txt("left", 13), 1122, 116, 200, 22)
@@ -102,12 +102,12 @@ v("<b>W1–W23</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md), with 
 
 # ---- The PCB -----------------------------------------------------------------------------
 v("", "rounded=1;arcSize=2;fillColor=#E8F5E9;strokeColor=#2E7D32;strokeWidth=2;html=1;", BX, BY, S * BW, S * BH)
-v("<b>Controller PCB</b> (top view)", txt("left", 12, "#2E7D32"), BX + 8, BY + S * BH - 150, 200, 20)
+v("<b>Controller PCB</b> (top view)", txt("left", 12, "#2E7D32"), BX + S * 57, BY + S * 17, 180, 20)
 fp_rect("A1", "<b>Arduino Nano</b>", "#E3F2FD", "#1565C0")
 fp_rect("A2", "<b>MAX31865</b><br>(optional)", "#F1F8E9", "#558B2F", dashed=True)
 fp_rect("U1", "5 V reg", "#FFFFFF", "#2E7D32", size=10)
-ux = P((44.4, 0))[0]
-v("USB", "rounded=0;fillColor=#CFD8DC;strokeColor=#455A64;fontSize=9;html=1;", ux - 24, BY + 6, 48, 18)
+ux, uy = P((46.4, 48.0))       # the Nano's USB end
+v("USB", "rounded=0;fillColor=#CFD8DC;strokeColor=#455A64;fontSize=9;html=1;", ux - 24, uy - 20, 48, 18)
 
 
 def conn(ref, name, label_below=True, pitch_px=None):
@@ -122,8 +122,9 @@ def conn(ref, name, label_below=True, pitch_px=None):
     v(f"<b>{name}</b>", txt("center", 10, "#263238"), BX + S * x0 - 10, ly, S * (x1 - x0) + 20, 14)
 
 
-conn("J1", "J1 DC IN", label_below=False)
-conn("J8", "J8 DISPLAY", label_below=False)
+conn("J1", "J1 DC IN")
+conn("J8", "")
+v("<b>J8 DISPLAY</b>", txt("right", 10, "#263238"), BX + S * board["J8"]["bbox"][0] - 86, pad("J8", "1")[1] - 7, 80, 14)
 for ref, name in (("J2", "J2"), ("J3", "J3"), ("J4", "J4"), ("J6", "J6"), ("J7", "J7"), ("J9", "J9")):
     conn(ref, name)
 
@@ -137,6 +138,8 @@ def panel(title, sub, x, y, w, h, terms, side="top", opt=False, ext=False):
     st = box(fill, stroke, opt)
     if side == "bottom":
         st = st.replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=top;spacingTop=6")
+    if side == "right":
+        st = st.replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle;spacingRight=30")
     if side == "left":
         st = st.replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle;spacingLeft=40")
     v(f"<b>{title}</b><br><font style=\"font-size:11px\">{sub}</font>", st, x, y, w, h)
@@ -149,9 +152,9 @@ def panel(title, sub, x, y, w, h, terms, side="top", opt=False, ext=False):
             v("", TERM, tx - 6, ty - 6, 12, 12)
             v(t, txt("center", 10, "#5D4037"), tx - 30, ty + (8 if side == "top" else -24), 60, 16)
         else:
-            tx, ty = x, y + h * (i + 1) / (n + 1)
+            tx, ty = x if side == "left" else x + w, y + h * (i + 1) / (n + 1)
             v("", TERM, tx - 6, ty - 6, 12, 12)
-            v(t, txt("left", 10, "#5D4037"), tx + 10, ty - 8, 40, 16)
+            v(t, txt(side, 10, "#5D4037"), tx + 10 if side == "left" else tx - 50, ty - 8, 40, 16)
         pts[t] = (tx, ty)
     return pts
 
@@ -161,65 +164,53 @@ def wid(text, x, y, color, side="right"):
       x + 4 if side == "right" else x - 44, y - 8, 40, 16)
 
 
-# top row
-jack = panel("DC jack", "Panel mount, 2.1 mm", 400, 170, 170, 80, ["Centre +", "Sleeve −"], side="bottom")
-disp = panel("Temperature display", "HT16K33 backpack (optional)", 610, 170, 230, 80, ["+", "−", "D", "C"],
-             side="bottom", opt=True)
-usb = panel("USB-C port", "Panel mount, sealing cap", 870, 170, 170, 80, ["Cable"], side="bottom")
-v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>",
-  box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), 20, 170, 140, 70)
-line([(160, 205), (400, 205)], "#444444", 2)
-
-# J1 -> DC jack: fan left, leftmost turns first
-for i, (num, term, col, lane, w) in enumerate([("1", "Centre +", "red", 340, "W1"), ("2", "Sleeve −", "black", 312, "W2")]):
-    sx, sy = pad("J1", num)
-    tx, ty = jack[term]
-    line([(sx, sy), (sx, lane), (tx, lane), (tx, ty)], WIRE[col])
-    wid(w, tx, ty + 30, WIRE[col])
-# J8 -> display
-for num, term, col, lane, w in [("1", "+", "red", 340, "W17"), ("2", "−", "black", 290, "W18"),
-                                ("3", "D", "blue", 315, "W19"), ("4", "C", "yellow", 340, "W20")]:
+# left side: display, below the RTD connector; the leftmost pin turns first
+disp = panel("Display", "HT16K33<br>backpack<br>(optional)", 200, 657, 170, 90, ["+", "−", "D", "C"], side="right", opt=True)
+for i, (num, term, col, w) in enumerate([("1", "+", "red", "W17"), ("2", "−", "black", "W18"),
+                                         ("3", "D", "blue", "W19"), ("4", "C", "yellow", "W20")]):
     sx, sy = pad("J8", num)
     tx, ty = disp[term]
-    line([(sx, sy), (sx, lane), (tx, lane), (tx, ty)], WIRE[col], dashed=True)
-    wid(w, tx, ty + 22, WIRE[col])
-# Nano USB -> panel USB-C
-tx, ty = usb["Cable"]
-line([(ux, BY + 6), (ux, 352), (tx, 352), (tx, ty)], "#7B1FA2", 4)
-v("USB cable to the Nano's Mini-B port", txt("left", 10, "#7B1FA2"), tx + 6, 290, 150, 30)
+    line([(sx, sy), (sx, ty), (tx, ty)], WIRE[col], dashed=True)
+    wid(w, tx + 6, ty - 9, WIRE[col])
 
-# right side: RTD
+# right side: DC jack
+jack = panel("DC jack", "Panel mount, 2.1 mm", 1250, 750, 190, 90, ["Centre +", "Sleeve −"], side="left")
+for num, term, col, lane, dy, w in [("1", "Centre +", "red", 1186, -15, "W1"), ("2", "Sleeve −", "black", 1170, 0, "W2")]:
+    sx, sy = pad("J1", num)
+    tx, ty = jack[term]
+    line([(sx, sy), (sx, sy + dy), (lane, sy + dy), (lane, ty), (tx, ty)], WIRE[col])
+    wid(w, tx - 40, ty - 10, WIRE[col])
+v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>",
+  box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), 1500, 760, 190, 70)
+line([(1440, 795), (1500, 795)], "#444444", 2)
+
+# left side: RTD. The breakout is turned round, so RTD− is at the top
 x0, y0, x1, y1 = board["A2"]["bbox"]
-rx = BX + S * x1 - 22
-rtd_t = {}
-v("", "rounded=0;fillColor=#2E7D32;strokeColor=#1B5E20;html=1;", rx - 8, BY + S * y0 + 30, 16, 100)
-for i, name in enumerate(["F+", "RTD+", "RTD−"]):
-    rtd_t[name] = (rx + 8, BY + S * y0 + 50 + 30 * i)
-rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 1250, 470, 160, 160, ["1", "2", "3", "4"],
-              side="left", opt=True)
-for (name, pin, col, w) in [("F+", "1", "red", "W21"), ("RTD+", "2", "red", "W22"), ("RTD−", "3", "white", "W23")]:
-    sx, sy = rtd_t[name]
+rx = BX + S * x0 + 22
+v("", "rounded=0;fillColor=#2E7D32;strokeColor=#1B5E20;html=1;", rx - 8, BY + S * y0 + 4, 16, 120)
+rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 200, 450, 170, 160, ["4", "3", "2", "1"],
+              side="right", opt=True)
+for (name, pin, col, w) in [("RTD−", "3", "white", "W23"), ("RTD+", "2", "red", "W22"), ("F+", "1", "red", "W21")]:
     tx, ty = rconn[pin]
-    mx = 1196 + 10 * int(pin)
-    line([(sx, sy), (mx, sy), (mx, ty), (tx, ty)], WIRE[col], dashed=True)
-    v(f"<b>{w}</b> {name}", txt("left", 10, WIRE[col] if col != "white" else "#757575"),
-      BX + S * BW + 8, sy - 17, 70, 16)
-v("spare", txt("left", 10, "#757575"), 1196, rconn["4"][1] - 8, 40, 16)
-v("<b>PT100 probe</b> (optional)<br><font style=\"font-size:11px\">3-wire: the joined pair to pins 1, 2;<br>"
+    line([(rx - 8, ty), (tx, ty)], WIRE[col], dashed=True)
+    v(f"<b>{w}</b> {name}", txt("left", 10, WIRE[col] if col != "white" else "#757575"), tx + 10, ty - 17, 70, 16)
+v("spare", txt("left", 10, "#757575"), rconn["4"][0] + 10, rconn["4"][1] - 8, 40, 16)
+v("<b>PT100 probe</b> (optional)<br><font style=\"font-size:11px\">3-wire: joined pair to pins 1, 2; "
   "single wire to pin 3</font>",
   box(*EXT, dashed=True).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"),
-  1500, 505, 190, 90)
-line([(1410, 550), (1500, 550)], "#444444", 2, dashed=True)
+  0, 480, 150, 100)
+line([(150, 530), (200, 530)], "#444444", 2, dashed=True)
 
 # bottom row: screw terminals -> panel parts
-ROW_Y, ROW_H = 1140, 90
-parts = [  # title, sub, width, terminal names, optional
-    ("Power switch", "SPST toggle, lighted green", 190, ["Supply", "Load", "Lamp"], False),
-    ("ARM switch", "SPST toggle, lighted yellow", 190, ["Supply", "Load", "Lamp"], False),
-    ("Siren", "12 VDC piezo", 150, ["+ (red)", "− (black)"], False),
-    ("Float connector", "Panel socket", 150, ["Pin 1", "Pin 2"], False),
+ROW_Y, ROW_H = 990, 90
+parts = [  # title, sub, width, terminal names, optional; left to right as on the board
+    ("Float connector", "Panel socket", 140, ["Pin 1", "Pin 2"], False),
+    ("Reset button", "Momentary", 140, ["1", "2"], False),
     ("Units select button", "Momentary (optional)", 150, ["1", "2"], True),
-    ("Reset button", "Momentary", 150, ["1", "2"], False),
+    ("USB-C port", "Panel mount, sealing cap", 160, ["Cable"], False),
+    ("Alarm (siren)", "12 VDC buzzer", 140, ["+ (red)", "− (black)"], False),
+    ("ARM switch", "SPST toggle, lighted yellow", 180, ["Supply", "Load", "Lamp"], False),
+    ("Power switch", "SPST toggle, lighted green", 180, ["Supply", "Load", "Lamp"], False),
 ]
 gap = 20
 total = sum(p[2] for p in parts) + gap * (len(parts) - 1)
@@ -229,16 +220,18 @@ for title, sub, w, terms, opt in parts:
     pts = panel(title, sub, x, ROW_Y, w, ROW_H, terms, opt=opt)
     targets += [(pts[t], opt) for t in terms]
     x += w + gap
-v("<b>Panel-mounted parts</b>", txt("left", 12, "#7A5C00"), BX + S * BW / 2 - total / 2, ROW_Y + ROW_H + 6, 200, 20)
+v("<b>Panel-mounted parts</b>", txt("left", 12, "#7A5C00"), BX + S * BW / 2 - total / 2 + 160, ROW_Y + ROW_H + 6, 200, 20)
 
-sources = [("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4"), ("J2", "3", "black", "W5"),
-           ("J3", "1", "red", "W6"), ("J3", "2", "orange", "W7"), ("J3", "3", "brown", "W8"),
-           ("J4", "1", "red", "W9"), ("J4", "2", "black", "W10"),
-           ("J6", "1", "blue", "W11"), ("J6", "2", "black", "W12"),
+sources = [("J6", "1", "blue", "W11"), ("J6", "2", "black", "W12"),
+           ("J9", "1", "white", "W15"), ("J9", "2", "black", "W16"),
            ("J7", "1", "green", "W13"), ("J7", "2", "black", "W14"),
-           ("J9", "1", "white", "W15"), ("J9", "2", "black", "W16")]
+           ("USB", "", "usb", "USB"),
+           ("J4", "1", "red", "W9"), ("J4", "2", "black", "W10"),
+           ("J3", "1", "red", "W6"), ("J3", "2", "orange", "W7"), ("J3", "3", "brown", "W8"),
+           ("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4"), ("J2", "3", "black", "W5")]
+WIRE["usb"] = "#7B1FA2"
 edge_y = BY + S * BH
-src = [pad(r, n) for r, n, _, _ in sources]
+src = [(ux, uy) if r == "USB" else pad(r, n) for r, n, _, _ in sources]
 left = [i for i in range(len(sources)) if targets[i][0][0] < src[i][0]]
 right = [i for i in range(len(sources)) if i not in left]
 lane = {}
@@ -248,18 +241,19 @@ for k, i in enumerate(reversed(right)):      # rightmost turns first
     lane[i] = edge_y + 26 + 16 * k
 for i, ((ref, num, col, w), (sx, sy)) in enumerate(zip(sources, src)):
     (tx, ty), opt = targets[i]
-    line([(sx, sy), (sx, lane[i]), (tx, lane[i]), (tx, ty)], WIRE[col], dashed=opt)
+    line([(sx, sy), (sx, lane[i]), (tx, lane[i]), (tx, ty)], WIRE[col],
+         4 if ref == "USB" else 2.5, dashed=opt)
     wid(w, tx, ty - 16, WIRE[col] if col != "white" else "#757575")
 
 # float probe outside the box
-fx, fy = targets[8][0]
+fx, fy = targets[0][0]
 v("<b>Float probe</b><br><font style=\"font-size:11px\">Omega LVN-40, plugs into the float connector</font>",
-  box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), fx - 30, 1300, 200, 60)
-line([(fx + 30, ROW_Y + ROW_H), (fx + 30, 1300)], "#444444", 2)
+  box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), fx - 30, 1150, 200, 60)
+line([(fx + 30, ROW_Y + ROW_H), (fx + 30, 1150)], "#444444", 2)
 
 xml = ('<mxfile host="app.diagrams.net">\n  <diagram id="harness" name="Panel Wiring">\n'
        '    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" '
-       'fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1390" background="#FFFFFF" math="0" shadow="0">\n'
+       'fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1240" background="#FFFFFF" math="0" shadow="0">\n'
        '      <root>\n        <mxCell id="0" />\n        <mxCell id="1" parent="0" />\n'
        + "".join("        " + c + "\n" for c in cells) +
        '      </root>\n    </mxGraphModel>\n  </diagram>\n</mxfile>\n')

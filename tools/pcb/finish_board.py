@@ -15,7 +15,7 @@ board = pcbnew.LoadBoard(path)
 ok = pcbnew.ImportSpecctraSES(board, os.path.join(PRJ, NAME + ".ses"))
 print("SES import:", ok, "tracks:", len(board.GetTracks()))
 
-W, H, OX, OY = 100.0, 85.0, 100.0, 100.0
+W, H, OX, OY = 98.0, 64.0, 100.0, 100.0   # board size and origin, as in gen_board.py
 gnd = board.FindNet("GND")
 
 # The Nano's GND pads sit in a column with signal tracks close beside them on
@@ -24,6 +24,11 @@ gnd = board.FindNet("GND")
 for pad in board.FindFootprintByReference("A1").Pads():
     if pad.GetNetCode() == gnd.GetNetCode():
         pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+# The same goes for two connector pads that tracks hem in.
+for ref, num in (("J2", "3"), ("J8", "2")):
+    pad = board.FindFootprintByReference(ref).FindPadByNumber(num)
+    assert pad.GetNetCode() == gnd.GetNetCode()
+    pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)

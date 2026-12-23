@@ -1,9 +1,9 @@
 """Front panel concept for the Arduino control box, as the brewer sees it.
 
 Usage: python make_front_panel.py <out.drawio>
-Concept only, not to scale: the enclosure has not been chosen. The probe
-connectors, 12 VDC jack, units select button, reset button and USB-C port
-are not on the front panel, so they are not drawn.
+Concept only, not to scale: tools/enclosure has the real dimensions. The
+probe connectors, 12 VDC jack, units select button, reset button and
+USB-C port are not on the front panel, so they are not drawn.
 """
 import html
 import sys
@@ -59,16 +59,15 @@ def toggle(cx, cy, lever_fill, lever_stroke, glow=None):
     circle(cx, cy, 20, "#90A4AE", "#607D8B", 1.5)
     rect(cx - 2, cy - 8, 64, 16, lever_fill, lever_stroke, 1.5, 50)
     circle(cx + 64, cy, 11, lever_fill, lever_stroke, 1.5)
-    v("OFF", txt("center", 11, INK, True), cx - 62, cy - 58, 40, 18)
-    v("ON", txt("center", 11, INK, True), cx + 44, cy - 58, 40, 18)
+    v("OFF", txt("center", 12, INK, True), cx - 62, cy - 62, 40, 18)
+    v("ON", txt("center", 12, INK, True), cx + 34, cy - 62, 40, 18)
 
 
-def siren(cx, cy, r):
+def alarm(cx, cy, r):
+    # flashing buzzer: red lens with a sound opening
     circle(cx, cy, r, "#C62828", "#7F0000", 2, "gradientColor=#EF5350;gradientDirection=north;")
-    circle(cx, cy, r - 12, "#B71C1C", "#7F0000", 1.5)
-    for rr in (r - 24, r - 38):
-        circle(cx, cy, rr, "none", "#E57373", 2)
-    circle(cx, cy, 12, "#D32F2F", "#7F0000", 1.5)
+    circle(cx, cy, r - 12, "#D32F2F", "#7F0000", 1.5)
+    circle(cx, cy, 7, "#4A0000")
 
 
 # 7-segment digits: segment boxes in a cell of width DW, height DH
@@ -89,45 +88,32 @@ def digit(x, y, ch, DW=56, DH=100, t=11, lit="#FF3D2E", off="#3B1210"):
 
 # ---- page --------------------------------------------------------------
 v("<b>Stuck Sparge Detector: front panel concept</b>", txt("left", 20), 60, 15, 900, 36)
-v("Arduino control box, as the brewer sees it. Concept only, not to scale: the enclosure has not been chosen.",
+v("Arduino control box, as the brewer sees it. Concept only, not to scale.",
   txt("left", 13, "#555555"), 60, 48, 1000, 24)
 
-X0, Y0, W, H = 60, 90, 1240, 380
+X0, Y0, W, H = 60, 90, 1040, 350
 # enclosure lip behind the panel, then the panel itself
 rect(X0 - 10, Y0 - 10, W + 20, H + 20, "#90A4AE", "#546E7A", 2, 4)
 rect(X0, Y0, W, H, "#E4E8EB", "#607D8B", 2.5, 3, "gradientColor=#F7F8F9;gradientDirection=north;")
-for sx in (X0 + 22, X0 + W - 22):
-    for sy in (Y0 + 22, Y0 + H - 22):
-        circle(sx, sy, 8, CHROME, CHROME_D, 1.5)
-        rect(sx - 5, sy - 1, 10, 2, CHROME_D)
-v("<b>STUCK SPARGE DETECTOR</b>", txt("left", 20, INK), X0 + 50, Y0 + 22, 500, 30)
 
 # ---- left: controls ------------------------------------------------------
-COLS = [X0 + 160, X0 + 420]
-R1 = Y0 + 225
+COLS = [X0 + 125, X0 + 335]
+AX = X0 + 520
+R1 = Y0 + 185
 
-# group outline, printed on the panel
-rect(X0 + 40, Y0 + 95, 520, 225, "none", "#90A4AE", 1.5, 4)
-rect(X0 + 62, Y0 + 87, 86, 16, "#EEF0F2")       # gap behind the group title
-v("CONTROLS", txt("center", 11, "#607D8B", True), X0 + 60, Y0 + 85, 90, 20)
+alarm(AX, R1 - 8, 48)
+legend(AX, R1 + 62, "ALARM")
+callout(AX - 62, R1 - 70, 3)
+toggle(COLS[0], R1 - 8, "#43A047", "#1B5E20", glow="#B9F6CA")       # lit green while on
+legend(COLS[0], R1 + 62, "POWER")
+callout(COLS[0] - 62, R1 - 98, 1)
 
-toggle(COLS[0] - 20, R1 - 8, "#43A047", "#1B5E20", glow="#B9F6CA")       # lit green while on
-legend(COLS[0], R1 + 48, "POWER")
-callout(COLS[0] - 62, R1 - 95, 1)
-
-toggle(COLS[1] - 20, R1 - 8, "#FFD600", "#B28704", glow="#FFF59D")       # lit yellow: armed, probe in
-legend(COLS[1], R1 + 48, "ARM")
-v("Lit: armed, probe in. Blinking: probe out", txt("center", 11, "#555555"), COLS[1] - 120, R1 + 70, 240, 18)
-callout(COLS[1] - 62, R1 - 95, 2)
-
-# ---- middle: siren ------------------------------------------------------
-SX, SY = X0 + 745, Y0 + 205
-siren(SX, SY, 72)
-legend(SX, SY + 82, "ALARM")
-callout(SX - 78, SY - 78, 3)
+toggle(COLS[1], R1 - 8, "#FFD600", "#B28704", glow="#FFF59D")       # lit yellow: armed, probe in
+legend(COLS[1], R1 + 62, "ARM")
+callout(COLS[1] - 62, R1 - 98, 2)
 
 # ---- right: temperature display ----------------------------------------
-DX, DY, DWIN, DHT = X0 + 880, Y0 + 125, 320, 170
+DX, DY, DWIN, DHT = X0 + 680, Y0 + 95, 320, 170
 v("<b>TEMPERATURE</b>", txt("center", 15, INK), DX, DY - 34, DWIN, 24)
 rect(DX - 12, DY - 12, DWIN + 24, DHT + 24, "#37474F", "#263238", 2, 6)     # gasketed bezel
 rect(DX, DY, DWIN, DHT, "#140606", "#000000", 1.5, 3)                        # clear window
@@ -137,8 +123,8 @@ for ch in "152F":
     digit(x, DY + 35, ch)
     x += DW + GAP
 rect(DX + 8, DY + 8, DWIN - 16, 18, "#FFFFFF", extra="opacity=7;")          # glare on the window
-v("°F or °C: units button on the side", txt("center", 11, "#555555"), DX, DY + DHT + 18, DWIN, 18)
-callout(DX - 30, DY - 30, 4)
+v("°F or °C: units button on the right side", txt("center", 11, "#555555"), DX, DY + DHT + 18, DWIN, 18)
+callout(DX - 34, DY - 22, 4)
 
 # ---- key -----------------------------------------------------------------
 KY = Y0 + H + 40
@@ -147,25 +133,25 @@ key = [
     ("1", "POWER switch (lighted green)", "Turns the box on and off. The lever lights green while the power is on."),
     ("2", "ARM switch (lighted yellow)", "On: the siren can sound. The lamp is steady while the probe is plugged in, and "
      "blinks while it's unplugged. Turn it off to silence an alarm."),
-    ("3", "ALARM siren", "95–105 dB. Sounds when rising wort lifts the float (ARM on)."),
+    ("3", "ALARM", "Beeps and flashes red when rising wort lifts the float (ARM on)."),
     ("4", "TEMPERATURE display (optional)", "Shows 152F or 66.7C, and ---- when the probe is unplugged or faulty."),
 ]
 for i, (n, name, desc) in enumerate(key):
     col, row = divmod(i, 2)
-    kx, ky = X0 + col * 630, KY + 34 + row * 46
+    kx, ky = X0 + col * 530, KY + 34 + row * 46
     callout(kx + 13, ky + 12, n)
-    v(f"<b>{name}</b><br>{desc}", txt("left", 12, "#111111", valign="top"), kx + 34, ky - 4, 580, 44)
+    v(f"<b>{name}</b><br>{desc}", txt("left", 12, "#111111", valign="top"), kx + 34, ky - 4, 480, 44)
 
 NY = KY + 34 + 2 * 46 + 22
 rect(X0, NY, W, 62, "#FFF8E1", "#B28704", 1.5, 8)
-v("<b>Not on the front panel:</b> the float and temperature probe connectors and the 12 VDC jack; and, on the side "
-  "of the box, the units select button (°F / °C), reset button and USB-C programming port.<br>"
+v("<b>Not on the front panel:</b> the probe connectors and 12 VDC jack, on the left side; the units select button "
+  "(°F / °C), on the right side; and the USB-C port and reset button, underneath.<br>"
   "<b>Inside the box:</b> a small buzzer on the circuit board beeps rapidly while the float probe is unplugged.",
   txt("left", 12), X0 + 14, NY + 3, W - 28, 56)
 
 PAGE_H = NY + 82
 xml = ('<mxfile host="app.diagrams.net">\n  <diagram id="front-panel" name="Front Panel Concept">\n'
-       f'    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="{PAGE_H:.0f}" background="#FFFFFF" math="0" shadow="0">\n'
+       f'    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="{PAGE_H:.0f}" background="#FFFFFF" math="0" shadow="0">\n'
        '      <root>\n        <mxCell id="0" />\n        <mxCell id="1" parent="0" />\n'
        + "".join("        " + c + "\n" for c in cells) +
        '      </root>\n    </mxGraphModel>\n  </diagram>\n</mxfile>\n')

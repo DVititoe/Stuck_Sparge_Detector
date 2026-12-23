@@ -209,8 +209,8 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | S2 ARM Switch: SPST lighted toggle, yellow 12 V lamp (3 terminals: supply, load, lamp ground), lamp ≤ 100 mA, ≥ 12 VDC / 1 A | Mouser / DigiKey | 1 | \~\$5–\$10 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
-| Control Box | 12 VDC Piezo Alarm / Siren (95–105 dB, panel mount) | DigiKey / Mouser | 1 | \~\$8–\$15 |
-| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm) | DigiKey / Amazon | 1 | \~\$12–\$20 |
+| Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
+| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that bolts under the Spike Solo panel | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
 **Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$82–\$143 | **Complete Build: \~\$277–\$407**.
@@ -258,3 +258,23 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 3. Confirm the KPSM5501-5V's measurement distance from the manufacturer's datasheet, and compare it with the table above.
 4. If a 5 V siren clears the margin, switch both boxes to 5 V. Otherwise, stay at 12 V.
 
+### 2. Exact Dimensions of the Spike Solo Controller
+
+**Need to find the exact dimensions of the Solo controller so that the new enclosure design can be updated.** The draft [3D-printed enclosure](ENCLOSURE.md) bolts to its underside, and several of its dimensions are estimates.
+
+**To measure, outside:**
+
+* Width of the body at its lower edge, without the mounting flanges (draft: 152 mm, estimated from photos).
+* Depth of the flat underside, front to back (not known; the draft box is 100 mm deep).
+* Angle between the front face and the underside (draft: 15°; the underside is lower toward the back).
+* Space below the panel as mounted, to reach the USB-C port and reset button under the box.
+* Vents on the underside. The box would cover them, and the Solo needs that airflow.
+* Temperature of the underside after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, add spacers to leave an air gap between the two boxes.
+
+**To measure, inside, with the Solo unplugged:**
+
+* Clear areas on the bottom panel for two bolts, away from wiring and components.
+* Height available above the bottom panel for the bolts and nuts.
+* Thickness and material of the bottom panel.
+
+**When these are known:** update the settings at the top of `tools/enclosure/make_enclosure.py`, regenerate the enclosure, and check whether the controller PCB still fits before ordering it.

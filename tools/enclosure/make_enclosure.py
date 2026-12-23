@@ -1,12 +1,12 @@
-"""Generate the 3D-printed control box that hangs under a Spike Solo panel.
+"""Generate the 3D-printed control box that bolts under a Spike Solo panel.
 
 Usage: python make_enclosure.py [output_dir]     (needs: pip install cadquery)
 
 Axes, in mm, with the box as the brewer sees it:
   x = left to right, y = front face (0) to back, z = up.
 The top slopes to match the underside of the Solo panel, so the two front
-faces line up. The box is two parts: a hood (front, sides, sloped top) and a
-tray (floor, back) that unscrews from below while the hood stays attached.
+faces line up. The box is two parts: a hood (front, sides, sloped top) that
+bolts to the panel, and a tray (floor, back) that unscrews from below.
 """
 import math
 import os
@@ -18,33 +18,48 @@ import cadquery as cq
 # ---- Measure these on the Solo panel ---------------------------------------
 WIDTH = 152.0          # panel body width, without the mounting flanges (ESTIMATE)
 SOLO_DEPTH = None      # depth of the panel's underside, front to back (NOT KNOWN)
-ANGLE = 15.0           # degrees the underside is off square to the front face.
+ANGLE = 15.0           # degrees the underside is off square to the front face (ESTIMATE)
                        # + : underside gets lower toward the back; - : higher
+BOLTS = [(14.0, 62.0), (120.0, 62.0)]  # (x, y) of the two M4 bolts into the Solo panel.
+                       # NOT CONFIRMED: check for clear space inside the panel first
 
 # ---- Box -------------------------------------------------------------------
-HEIGHT = 84.0          # front face height; the siren needs this much
-DEPTH = 118.0          # front to back; the 100 mm board needs this much
+HEIGHTS = {False: 51.0, True: 55.0}   # front face height: Arduino box (set by the Nano), relay box (relay)
+HEIGHT = HEIGHTS[False]
+DEPTH = 100.0          # front to back
 WALL = 3.0
+TOP = 4.0              # thicker, because the bolts pull on it
 FIT = 0.3              # gap between hood and tray
 
 # ---- Panel holes: check against the parts you buy --------------------------
-SWITCH_HOLE = 12.2     # lighted toggles
-SIREN_HOLE = 28.5
-SIREN_BODY = 43.0      # siren diameter behind or in front of the panel
+SWITCH_HOLE = 12.2     # lighted toggles; bodies up to 30 wide x 16 tall x 35 deep
+ALARM_HOLE = 16.2      # Auber FLBuz-12 flashing buzzer: 19.2 mm front, 45 mm deep
+ALARM_FRONT, ALARM_BODY, ALARM_DEPTH = 19.2, 16.0, 45.0
 WINDOW = (51.0, 19.6)  # 0.56" 4-digit display
-FRONT_Z = 48.0         # centre line of the front panel parts
-POWER_X, ARM_X, SIREN_X, DISPLAY_X = 17.0, 41.0, 73.0, 121.5
-# name: (y, z, hole diameter)
-RIGHT_HOLES = {"12 VDC": (50, 38, 12.2), "FLOAT": (75, 38, 12.2), "RTD": (98, 38, 12.2)}
-LEFT_HOLES = {"USB-C": (60, 42, 22.2), "RESET": (84, 38, 12.2), "UNITS": (102, 38, 12.2)}
+FRONT_Z = 23.4         # centre line of the front panel parts
+POWER_X, ARM_X, ALARM_X, DISPLAY_X = 18.5, 49.0, 74.0, 122.0
+CLAMP_Z = 16.7         # display clamp posts, above and below the display
+CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
+# name: (position, z, hole diameter)
+LEFT_HOLES = {"12 VDC": (46.0, 12, 12.2), "FLOAT": (61.2, 12, 12.2), "RTD": (76.4, 12, 12.2)}   # position = y
+RIGHT_HOLES = {"UNITS": (51.3, 20.5, 12.2)}                                                    # position = y
+# name: (x, y, hole diameter, space across, depth)
+FLOOR_HOLES = {"USB-C": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15, 22)}
 
-# ---- Controller board (HW/pcb): USB end to the left, terminals to the right -
-BOARD_X, BOARD_Y = 33.0, 6.0
-BOARD_W, BOARD_L = 85.0, 100.0
-STANDOFF = 6.0
+# ---- Controller board (HW/pcb): terminals and USB face the back -------------
+BOARD_X, BOARD_Y = 48.0, 16.0
+BOARD_W, BOARD_D = 98.0, 64.0
+BOARD_HOLES = [(4.0, 4.0), (94.0, 4.0), (4.0, 47.5), (94.0, 47.5)]   # as in gen_board.py
+STANDOFF = 3.0
 INSERT_D, INSERT_DEPTH = 4.0, 6.0   # M3 heat-set inserts
 
 SLOPE = math.tan(math.radians(ANGLE))
+
+
+def configure(relay):
+    """The relay box is a little taller. Call before building a part."""
+    global HEIGHT
+    HEIGHT = HEIGHTS[relay]
 
 
 def top_z(y):
@@ -67,9 +82,22 @@ def rod(axis, d, length, at):
     return cq.Workplane(obj=cq.Solid.makeCylinder(d / 2, length, cq.Vector(*at), cq.Vector(*direction)))
 
 
+def bolt_rod(x, y, d, below, above):
+    """Cylinder square to the sloped top, through its outer surface at (x, y)."""
+    a = math.radians(ANGLE)
+    n = (0, math.sin(a), math.cos(a))
+    at = cq.Vector(x, y - below * n[1], top_z(y) - below * n[2])
+    return cq.Workplane(obj=cq.Solid.makeCylinder(d / 2, below + above, at, cq.Vector(*n)))
+
+
+def on_board(px, py):
+    """Box position of a point on the board: KiCad's x runs right to left here."""
+    return BOARD_X + BOARD_W - px, BOARD_Y + py
+
+
 def corners():
     """Tray screw positions (x, y)."""
-    return [(x, y) for x in (WALL + 5, WIDTH - WALL - 5) for y in (WALL + 5, DEPTH - WALL - 7)]
+    return [(x, y) for x in (WALL + 3.7, WIDTH - WALL - 3.7) for y in (WALL + 3.7, DEPTH - WALL - 4.1)]
 
 
 def engrave(text, size, x, z):
@@ -78,84 +106,102 @@ def engrave(text, size, x, z):
 
 def hood(display=True, extras=True):
     """Front, sides and top. Print with the front face down."""
-    t = WALL / math.cos(math.radians(ANGLE))
+    t = TOP / math.cos(math.radians(ANGLE))
     body = side_profile(0, WIDTH, [(0, 0), (DEPTH, 0), (DEPTH, top_z(DEPTH)), (0, HEIGHT)])
     far = DEPTH + 1
     body = body.cut(side_profile(WALL, WIDTH - WALL,
                                  [(WALL, -1), (far, -1), (far, top_z(far) - t), (WALL, top_z(WALL) - t)]))
 
     # Screw bosses: the rear pair taper toward the front, so they print without support.
-    z0, z1 = WALL + FIT, 13.0
+    z0, z1 = WALL + FIT, 9.9
     for x, y in corners():
-        wall_x, inner_x = (WALL - 1, WALL + 10) if x < WIDTH / 2 else (WIDTH - WALL + 1, WIDTH - WALL - 10)
+        wall_x, inner_x = (WALL - 1, WALL + 7.5) if x < WIDTH / 2 else (WIDTH - WALL + 1, WIDTH - WALL - 7.5)
         front = y < DEPTH / 2
-        y0, y1 = (WALL - 1, y + 5) if front else (y - 5, y + 5)
-        ramp = y0 if front else y0 - 11
+        y0, y1 = (WALL - 1, y + 3.8) if front else (y - 3.8, y + 3.8)
+        ramp = y0 if front else y0 - 5
         boss = (cq.Workplane("XY").polyline([(wall_x, ramp), (inner_x, y0), (inner_x, y1), (wall_x, y1)])
                 .close().extrude(z1 - z0).translate((0, 0, z0)))
         body = body.union(boss).cut(rod("z", INSERT_D, INSERT_DEPTH, (x, y, z0 - 0.01)))
 
     # Front panel
-    for x, d in ((POWER_X, SWITCH_HOLE), (ARM_X, SWITCH_HOLE), (SIREN_X, SIREN_HOLE)):
-        body = body.cut(rod("y", d, WALL + 2, (x, -1, FRONT_Z)))
-    labels = [("STUCK SPARGE DETECTOR", 6, WIDTH / 2, 10), ("POWER", 4.5, POWER_X, 31), ("ARM", 4.5, ARM_X, 31),
-              ("OFF  ON", 3.6, POWER_X, 62), ("OFF  ON", 3.6, ARM_X, 62), ("ALARM", 4.5, SIREN_X, 21)]
+    for x in (POWER_X, ARM_X):
+        body = body.cut(rod("y", SWITCH_HOLE, WALL + 2, (x, -1, FRONT_Z)))
+    body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
+    labels = [("POWER", 4, POWER_X, 9), ("ARM", 4, ARM_X, 9), ("ALARM", 4, ALARM_X, 9),
+              ("OFF     ON", 3.4, POWER_X, 37), ("OFF     ON", 3.4, ARM_X, 37)]
     if display:
         w, h = WINDOW
         body = body.cut(box(DISPLAY_X - w / 2, DISPLAY_X + w / 2, -1, WALL + 1, FRONT_Z - h / 2, FRONT_Z + h / 2))
         # Pocket behind the opening for a 1 mm clear sheet
         body = body.cut(box(DISPLAY_X - w / 2 - 1.8, DISPLAY_X + w / 2 + 1.8, WALL - 1.2, WALL + 1,
-                            FRONT_Z - h / 2 - 2.5, FRONT_Z + h / 2 + 2.5))
-        for z in (FRONT_Z - 20, FRONT_Z + 20):   # posts for the display clamp
-            body = body.union(rod("y", 8, 9, (DISPLAY_X, WALL - 0.5, z)))
-            body = body.cut(rod("y", INSERT_D, INSERT_DEPTH, (DISPLAY_X, WALL + 8.5 - INSERT_DEPTH, z)))
-        labels.append(("TEMPERATURE", 4.5, DISPLAY_X, 21))
+                            FRONT_Z - h / 2 - 2, FRONT_Z + h / 2 + 2))
+        for z in (FRONT_Z - CLAMP_Z, FRONT_Z + CLAMP_Z):   # posts for the display clamp
+            body = body.union(rod("y", 6.5, 9, (DISPLAY_X, WALL - 0.5, z)))
+            body = body.cut(rod("y", CLAMP_INSERT, INSERT_DEPTH, (DISPLAY_X, WALL + 8.5 - INSERT_DEPTH, z)))
+        labels.append(("TEMPERATURE", 4, DISPLAY_X, 39))
     for text, size, x, z in labels:
         body = body.cut(engrave(text, size, x, z))
 
-    # Side panels. The relay box has only the 12 VDC jack and the float connector.
-    for name, (y, z, d) in RIGHT_HOLES.items():
-        if extras or name != "RTD":
-            body = body.cut(rod("x", d, WALL + 2, (WIDTH - WALL - 1, y, z)))
-    if extras:
-        for y, z, d in LEFT_HOLES.values():
+    for name, (y, z, d) in LEFT_HOLES.items():
+        if extras or name != "RTD":   # the relay box has no temperature probe or buttons
             body = body.cut(rod("x", d, WALL + 2, (-1, y, z)))
+    if extras:
+        for y, z, d in RIGHT_HOLES.values():
+            body = body.cut(rod("x", d, WALL + 2, (WIDTH - WALL - 1, y, z)))
+    for x, y in BOLTS:
+        body = body.cut(bolt_rod(x, y, 4.5, TOP + 2, 2))
     return body
 
 
 def tray(relay=False):
     """Floor and back, carrying the electronics. Print floor down."""
-    t = WALL / math.cos(math.radians(ANGLE))
+    t = TOP / math.cos(math.radians(ANGLE))
     x0, x1 = WALL + FIT, WIDTH - WALL - FIT
     yb = DEPTH - WALL
     body = box(x0, x1, WALL + FIT, DEPTH, 0, WALL)
     body = body.union(side_profile(x0, x1, [(yb, 0), (DEPTH, 0), (DEPTH, top_z(DEPTH) - t - FIT),
                                             (yb, top_z(yb) - t - FIT)]))
-    for x in (28.0, WIDTH - 28.0):   # gussets stiffen the back
-        body = body.union(side_profile(x - 1.5, x + 1.5, [(yb - 8, WALL - 1), (yb + 1, WALL - 1), (yb + 1, 30)]))
+    for x in (62.0, 124.0):   # gussets stiffen the back
+        body = body.union(side_profile(x - 1.5, x + 1.5, [(yb - 8, WALL - 1), (yb + 1, WALL - 1), (yb + 1, 15)]))
     for x, y in corners():
         body = body.cut(rod("z", 3.4, WALL + 2, (x, y, -1)))
     body = body.cut(rod("z", 4, WALL + 2, (WIDTH / 2, yb - 3, -1)))   # weep hole
 
     if relay:
         # The relay socket lies on its side against this upright: slots for its screws or cable ties.
-        body = body.union(box(40, 44, 40, 112, WALL - 1, 37))
-        for y in (46, 60, 74, 88, 102):
-            body = body.cut(box(39, 45, y, y + 4, 8, 32))
+        body = body.union(box(146, 148.6, 11.5, 82.8, WALL - 1, 26))
+        for y in (15, 29, 45, 61, 75):
+            body = body.cut(box(145, 149.5, y, y + 4, 7, 22))
     else:
-        for px in (4.0, BOARD_L - 4.0):
-            for py in (4.0, BOARD_W - 4.0):
-                x, y = BOARD_X + py, BOARD_Y + px
-                body = body.union(rod("z", 8, STANDOFF + 1, (x, y, WALL - 1)))
-                body = body.cut(rod("z", INSERT_D, INSERT_DEPTH, (x, y, WALL + STANDOFF - INSERT_DEPTH)))
+        for hole in BOARD_HOLES:
+            x, y = on_board(*hole)
+            body = body.union(rod("z", 7.5, STANDOFF + 1, (x, y, WALL - 1)))
+            body = body.cut(rod("z", INSERT_D, INSERT_DEPTH, (x, y, 1)))
+        for x, y, d, _, _ in FLOOR_HOLES.values():
+            body = body.cut(rod("z", d, WALL + 2, (x, y, -1)))
     return body
+
+
+def drill_template():
+    """Marks the two bolt holes: hook the lip over the panel's front edge and centre it left to right."""
+    a = math.radians(ANGLE)
+    uy, uz = math.cos(a), -math.sin(a)      # along the underside, toward the back
+    ny, nz = -math.sin(a), -math.cos(a)     # away from the panel
+    end = (max(y for _, y in BOLTS) + 12) / uy
+    plate = side_profile(0, WIDTH, [(0, 0), (end * uy, end * uz), (end * uy + 3 * ny, end * uz + 3 * nz),
+                                    (3 * ny, 3 * nz)])
+    part = plate.union(side_profile(0, WIDTH, [(-3, 10), (0, 10), (0, 0), (3 * ny, 3 * nz), (-3, 3 * nz)]))
+    for x, y in BOLTS:
+        part = part.cut(bolt_rod(x, y, 2.5, 6, 6).translate((0, 0, -HEIGHT)))
+    # Turn it so the plate lies flat on the print bed
+    return part.rotate((0, 0, 0), (1, 0, 0), ANGLE)
 
 
 def display_clamp():
     """Bar that holds the display backpack against the window."""
-    bar = box(-5, 5, 0, 4, -25, 25)
-    for z in (-20, 20):
-        bar = bar.cut(rod("y", 3.4, 6, (0, -1, z)))
+    bar = box(-5, 5, 0, 4, -CLAMP_Z - 3.5, CLAMP_Z + 3.5)
+    for z in (-CLAMP_Z, CLAMP_Z):
+        bar = bar.cut(rod("y", 2.9, 6, (0, -1, z)))
     return bar
 
 
@@ -172,35 +218,48 @@ def angle_gauge():
 
 def envelopes(relay=False):
     """Rough space taken by the parts, for the collision check."""
-    f, right, left = FRONT_Z, WIDTH - WALL, WALL
+    f, right, back = FRONT_Z, WIDTH - WALL, DEPTH - WALL
     parts = {
-        "power switch": box(POWER_X - 8, POWER_X + 8, WALL, 38, f - 8, f + 8),
-        "ARM switch": box(ARM_X - 8, ARM_X + 8, WALL, 38, f - 8, f + 8),
-        "siren": rod("y", SIREN_BODY, 38, (SIREN_X, WALL, f)),
-        "12 VDC jack": rod("x", 16, 22, (right - 22, *RIGHT_HOLES["12 VDC"][:2])),
-        "float connector": rod("x", 16, 22, (right - 22, *RIGHT_HOLES["FLOAT"][:2])),
+        "power switch": box(POWER_X - 15, POWER_X + 15, WALL, 38, f - 8, f + 8),
+        "ARM switch": box(ARM_X - 15, ARM_X + 15, WALL, 38, f - 8, f + 8),
+        "alarm": rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)),
     }
+    for i, (x, y) in enumerate(BOLTS):
+        parts[f"bolt head {i + 1}"] = bolt_rod(x, y, 10, TOP + 7, -TOP)
+    for name, (y, z, _) in LEFT_HOLES.items():
+        if not (relay and name == "RTD"):
+            parts[f"{name} connector"] = rod("x", 15, 21, (WALL, y, z))
     if relay:
-        parts["relay and socket"] = box(44, 116, 42, 112, WALL, WALL + 30)
+        parts["relay socket"] = box(114.5, 146, 10.8, 82.8, WALL, 26)
+        parts["relay"] = box(82, 114.5, 33, 61, WALL, 26)
         return parts
     bz = WALL + STANDOFF
 
-    def on_board(px0, px1, py0, py1, z0, z1):
-        return box(BOARD_X + py0, BOARD_X + py1, BOARD_Y + px0, BOARD_Y + px1, bz + z0, bz + z1)
+    def zone(px0, px1, py0, py1, z0, z1):
+        """Space on the board, in KiCad board coordinates."""
+        (x1, y0), (x0, y1) = on_board(px0, py0), on_board(px1, py1)
+        return box(x0, x1, y0, y1, bz + z0, bz + z1)
 
     parts.update({
-        "board": on_board(0, 100, 0, 85, 0.01, 1.6),
-        "low board parts": on_board(2, 98, 9, 84, 1.61, 13.5),
-        "Nano": on_board(43, 61, 0, 46, 1.61, 21),
-        "Nano USB plug": box(BOARD_X - 28, BOARD_X, BOARD_Y + 46, BOARD_Y + 58, bz + 10, bz + 20),
-        "RTD amplifier": on_board(70, 100, 15, 45, 1.61, 24),
-        "RTD wires": on_board(100, 108, 15, 45, 12, 24),
-        "display": box(DISPLAY_X - 25.4, DISPLAY_X + 25.4, WALL, 15, f - 14, f + 14),
-        "RTD connector": rod("x", 16, 22, (right - 22, *RIGHT_HOLES["RTD"][:2])),
-        "USB-C socket": rod("x", 24, 24, (left, *LEFT_HOLES["USB-C"][:2])),
-        "reset button": rod("x", 15, 22, (left, *LEFT_HOLES["RESET"][:2])),
-        "units button": rod("x", 15, 22, (left, *LEFT_HOLES["UNITS"][:2])),
+        "board": zone(0, 98, 0, 64, 0.01, 1.6),
+        "terminals": zone(0.5, 35, 52.6, 63.5, 1.61, 13).union(zone(53, 97.7, 52.6, 63.5, 1.61, 13)),
+        "low parts, left": zone(2.5, 17, 29, 40, 1.61, 6),
+        "Q3": zone(10.5, 18.5, 43.5, 49, 1.61, 11),
+        "board buzzer": zone(22.7, 35.5, 36.2, 49, 1.61, 13),
+        "DISPLAY plug": zone(20, 33.5, 29, 36, 1.61, 16),
+        "DC IN plug": zone(86, 94.5, 24, 31, 1.61, 16),
+        "Q1": zone(56, 67, 34, 39.2, 1.61, 22),
+        "regulator and capacitors": zone(57, 97, 34, 49, 1.61, 15),
+        "low parts, front": zone(57, 98, 0.5, 15, 1.61, 5),
+        "Nano": zone(37, 56, 1.7, 48, 1.61, 21),
+        "Nano USB plug": box(on_board(52, 0)[0], on_board(41, 0)[0], BOARD_Y + 48, BOARD_Y + 60, bz + 12, bz + 20.3),
+        "RTD amplifier": zone(8, 37, 1.4, 27.5, 1.61, 24),
+        "display": box(DISPLAY_X - 25, DISPLAY_X + 25, WALL, 15, f - 13.4, f + 13.4),
     })
+    for name, (y, z, _) in RIGHT_HOLES.items():
+        parts[f"{name} button"] = rod("x", 15, 22, (right - 22, y, z))
+    for name, (x, y, _, size, depth) in FLOOR_HOLES.items():
+        parts[f"{name} (floor)"] = rod("z", size, depth, (x, y, WALL))
     return parts
 
 
@@ -209,11 +268,13 @@ def overlap(a, b):
 
 
 # Stand-ins on the circuit board overlap each other on purpose: KiCad checks those.
-ON_BOARD = {"board", "low board parts", "Nano", "RTD amplifier"}
+ON_BOARD = {"board", "terminals", "low parts, left", "Q3", "board buzzer", "DISPLAY plug", "DC IN plug", "Q1",
+            "regulator and capacitors", "low parts, front", "Nano", "RTD amplifier"}
 
 
 def check(relay):
     """List every pair of printed parts and components that overlap."""
+    configure(relay)
     name = "Relay box" if relay else "Arduino box"
     shell, base, parts = hood(not relay, not relay), tray(relay), envelopes(relay)
     solids = {"hood": shell, "tray": base, **parts}
@@ -242,11 +303,13 @@ PARTS = {
     "relay-tray": lambda: tray(True),
     "display-clamp": display_clamp,
     "angle-gauge": angle_gauge,
+    "drill-template": drill_template,
 }
 
 
 def export(name, out):
     """Build one part, check that it is a single valid solid, and write its STL and STEP."""
+    configure(name.startswith("relay"))
     part = PARTS[name]()
     solids = part.solids().vals()
     # STLs are turned the way they should be printed

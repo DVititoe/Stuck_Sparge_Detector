@@ -580,7 +580,7 @@ lib_syms = "\n".join(dump(s) for s in lib_cache.values())
 sch = f'''(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT_UUID}")
 (paper "A3")
-(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-22") (rev "2")
+(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-23") (rev "3")
   (comment 1 "Hardware: HW/ARDUINO_UPGRADE.md. Firmware: src/.")
   (comment 2 "Panel parts connect to J1-J4 and J6-J9. Modules plug into female headers."))
 (lib_symbols
