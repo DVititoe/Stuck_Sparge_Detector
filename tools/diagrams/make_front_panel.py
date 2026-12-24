@@ -104,11 +104,11 @@ R1 = Y0 + 185
 alarm(AX, R1 - 8, 48)
 legend(AX, R1 + 62, "ALARM")
 callout(AX - 62, R1 - 70, 3)
-toggle(COLS[0], R1 - 8, "#43A047", "#1B5E20", glow="#B9F6CA")       # lit green while on
+toggle(COLS[0], R1 - 8, "#E53935", "#8E0000", glow="#FFCDD2")       # lit red while on
 legend(COLS[0], R1 + 62, "POWER")
 callout(COLS[0] - 62, R1 - 98, 1)
 
-toggle(COLS[1], R1 - 8, "#FFD600", "#B28704", glow="#FFF59D")       # lit yellow: armed, probe in
+toggle(COLS[1], R1 - 8, "#E53935", "#8E0000", glow="#FFCDD2")       # lit red: armed, probe in
 legend(COLS[1], R1 + 62, "ARM")
 callout(COLS[1] - 62, R1 - 98, 2)
 
@@ -130,8 +130,8 @@ callout(DX - 34, DY - 22, 4)
 KY = Y0 + H + 40
 v("<b>Key</b>", txt("left", 15), X0, KY, 200, 24)
 key = [
-    ("1", "POWER switch (lighted green)", "Turns the box on and off. The lever lights green while the power is on."),
-    ("2", "ARM switch (lighted yellow)", "On: the siren can sound. The lamp is steady while the probe is plugged in, and "
+    ("1", "POWER switch (lighted red)", "Turns the box on and off. The lever lights red while the power is on."),
+    ("2", "ARM switch (lighted red)", "On: the siren can sound. The lamp is steady while the probe is plugged in, and "
      "blinks while it's unplugged. Turn it off to silence an alarm."),
     ("3", "ALARM", "Beeps and flashes red when rising wort lifts the float (ARM on)."),
     ("4", "TEMPERATURE display (optional)", "Shows 152F or 66.7C, and ---- when the probe is unplugged or faulty."),

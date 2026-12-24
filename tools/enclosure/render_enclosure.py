@@ -102,7 +102,7 @@ def solo():
 
 
 hood, tray, parts = m.hood(), m.tray(), m.envelopes()
-LOOKS = {"alarm": "c62828", "power switch": "43a047", "ARM switch": "f9c800", "display": "7f1d1d", "board": "2e7d32",
+LOOKS = {"alarm": "c62828", "power switch": "e53935", "ARM switch": "e53935", "display": "7f1d1d", "board": "2e7d32",
          "Nano": "1565c0", "RTD amplifier": "1565c0", "relay": "1565c0", "relay socket": "546e7a"}
 NAMES = {   # inside view: part -> label
     "power switch": "Power switch", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
@@ -145,7 +145,7 @@ def pictures(relay, out):
              actor(m.rod("y", m.ALARM_FRONT, 9, (m.ALARM_X, -9, m.FRONT_Z)), "c62828")]
     if not relay:
         front.append(actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "4a0d0d"))
-    for x, c in ((m.POWER_X, "43a047"), (m.ARM_X, "f9c800")):
+    for x, c in ((m.POWER_X, "e53935"), (m.ARM_X, "e53935")):
         front.append(actor(m.rod("y", 14, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
         front.append(actor(m.rod("y", 6, 18, (x, -20, m.FRONT_Z)), c))
     render(front, (-0.55, -1, 0.22), prefix + "-front.png")

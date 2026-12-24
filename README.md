@@ -16,8 +16,8 @@ If you've stepped away, you may not notice until it's too late.
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
 **The control box:** The float's cable plugs into a small control box, designed to bolt under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
-* a **power switch** that lights green while the box is on.
-* an **ARM switch** that lights yellow while the alarm is armed and the probe is plugged in.
+* a **power switch** that lights red while the box is on.
+* an **ARM switch** that lights red while the alarm is armed and the probe is plugged in.
 * the **alarm**.
 
 The float connector and the 12 VDC jack are on the left side.
@@ -37,7 +37,7 @@ This drawing is a concept, not to scale. It shows the [optional Arduino upgrade]
 * **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay and two lighted switches, wired point to point on screw terminals.
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
 * **Fail-Safe Float Loop:** Current through the float holds the relay in. Wort lifting the float, an unplugged probe or a broken wire all release the relay and sound the siren. A shorted cable reads as dry and is **not** detected, so test the float before each brew day.
-* **Lighted Switches:** The power switch lights green while the box is on. The ARM switch lights yellow while the alarm is armed and the probe is plugged in and dry.
+* **Lighted Switches:** Both lights are red. The power switch is lit while the box is on. The ARM switch is lit while the alarm is armed and the probe is plugged in and dry.
 * **High-dB Alarm & ARM Switch:** 12 V piezo siren (95–105+ dB), enabled and disabled by an ARM toggle switch. Turn ARM off before stirring the mash, and back on afterwards.
 * **Tool-Free Rim Mounting:** Rim clamp with rod mount + horizontal stainless rod + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube.
 

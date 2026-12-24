@@ -112,7 +112,7 @@ v("<b>W1–W14</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22
 jack = part("DC jack", "Panel mount, 2.1 mm", 230, 150, 170, 80, [("Sleeve −", 287), ("Centre +", 343)], "bottom")
 d1 = part("D1 1N5819", "Joined to W1 and W2 with<br>2-way lever connectors", 430, 150, 180, 80,
           [("Anode", 470), ("Stripe", 570)], "bottom", colors=("#E8F5E9", "#2E7D32"))
-s1 = part("S1 power switch", "SPST toggle, lighted green", 640, 150, 190, 80,
+s1 = part("S1 power switch", "SPST toggle, lighted red", 640, 150, 190, 80,
           [("Supply", 670), ("Lamp", 735), ("Load", 800)], "bottom")
 v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>", box(*EXT), 20, 155, 140, 70)
 line([(160, 190), (230, 190)], "#444444", 2)
@@ -153,7 +153,7 @@ line([(160, 810), (230, 810)], "#444444", 2)
 
 # ---- Right: siren and S2 ----------------------------------------------------------------------------
 sir = part("Siren", "12 VDC piezo", 1110, 450, 170, 90, [("+ (red)", 480), ("− (black)", 510)], "left")
-s2 = part("S2 ARM switch", "SPST toggle, lighted yellow", 1110, 646, 170, 108,
+s2 = part("S2 ARM switch", "SPST toggle, lighted red", 1110, 646, 170, 108,
           [("Supply", 673), ("Load", 700), ("Lamp", 727)], "left")
 
 # ---- Ground junction ----------------------------------------------------------------------------------

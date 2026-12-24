@@ -46,7 +46,7 @@ v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry:
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward S1"), BOX_W, 445, 185, 180, 60)
-v("s1", label("S1 Power switch", "SPST toggle, lighted green<br>Lamp terminal to DC GND"), BOX_Y, 665, 180, 180, 70)
+v("s1", label("S1 Power switch", "SPST toggle, lighted red<br>Lamp terminal to DC GND"), BOX_Y, 665, 180, 180, 70)
 v("g_jack", "DC GND", GND, 282, 290, 96, 24)
 v("g_s1", "DC GND", GND, 707, 290, 96, 24)
 e("w_ad", "adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))
@@ -78,7 +78,7 @@ v("g_com2", "DC GND", GND, 430, 473, 96, 24)
 e("w_com2", "g_com2", "k1", "grey", "", (1, .5), (0, fy(485)))
 
 # pole 1: ARM and siren
-v("arm", label("S2 ARM switch", "SPST toggle, lighted yellow<br>Lamp terminal to NO 2:<br>lit while armed and probe OK"), BOX_Y, 900, 420, 200, 80)
+v("arm", label("S2 ARM switch", "SPST toggle, lighted red<br>Lamp terminal to NO 2:<br>lit while armed and probe OK"), BOX_Y, 900, 420, 200, 80)
 v("siren", label("Siren", "12 VDC piezo, 95–105 dB"), BOX_Y, 900, 520, 200, 60)
 v("g_siren", "DC GND", GND, 952, 610, 96, 24)
 e("w_arm", "j2", "arm", "red", "", (.5, 1), (.5, 0))
