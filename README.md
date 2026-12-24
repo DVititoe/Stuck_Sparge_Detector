@@ -20,7 +20,7 @@ If you've stepped away, you may not notice until it's too late.
 * an **ARM switch** that lights red while the alarm is armed and the probe is plugged in.
 * the **alarm**.
 
-The float connector and the 12 VDC jack are on the left side.
+The float connector and the 12 VDC jack are on the bottom.
 
 ![Front panel concept: lighted power and ARM switches, the alarm and an optional temperature display](HW/front-panel.png)
 
@@ -47,7 +47,7 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
 
 ## Enclosures
 
-There is a 3D-printed enclosure for each version of the control box. Both are the same size (152 mm wide, 100 mm deep and 51 mm tall at the front) and bolt to the underside of the Spike Solo controller with two M4 bolts. The top slopes to match the Solo's underside, so the front faces line up.
+There is a 3D-printed enclosure for each version of the control box. Both are the same size (152 mm wide, 100 mm deep and 51 mm tall) and bolt to the underside of the Spike Solo controller with two M4 bolts. The top and bottom both slope to match the Solo's underside, so the front faces line up and the box looks like part of the Solo.
 
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |

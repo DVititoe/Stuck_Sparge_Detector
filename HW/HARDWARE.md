@@ -137,12 +137,12 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 
 ### Enclosure
 
-The draft [3D-printed relay box](ENCLOSURE.md#relay-box) bolts to the underside of the Spike Solo controller. It is 152 mm wide, 100 mm deep and 51 mm tall at the front.
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) bolts to the underside of the Spike Solo controller. It is 152 mm wide, 100 mm deep and 51 mm tall, with a sloped underside that ends 27 mm lower at the back.
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
 * **Front:** S1 power switch, S2 ARM switch and the alarm, evenly spaced.
-* **Left side:** 12 VDC jack and float connector.
+* **Bottom:** 12 VDC jack and float connector, near the left side.
 * **Inside:** K1 and its socket lie on their side at the back, and the lever connectors are at the back left.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, printing, assembly and bolting. Until the Solo has been measured ([open question 2](#2-exact-dimensions-of-the-spike-solo-controller)), or if you don't want to drill it, use an ordinary project box.
@@ -279,7 +279,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 * Width of the body at its lower edge, without the mounting flanges (draft: 152 mm, estimated from photos).
 * Depth of the flat underside, front to back (not known; the draft box is 100 mm deep).
 * Angle between the front face and the underside (draft: 15°; the underside is lower toward the back).
-* Space below the panel as mounted, to reach the USB port and reset button under the box.
+* Space below the panel as mounted. The box reaches about 78 mm below the Solo's lower front edge, and the 12 VDC and probe plugs, USB port and reset button are under it.
 * Vents on the underside. The box would cover them, and the Solo needs that airflow.
 * Temperature of the underside after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, add spacers to leave an air gap between the two boxes.
 

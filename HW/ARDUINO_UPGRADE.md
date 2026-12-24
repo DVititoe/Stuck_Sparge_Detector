@@ -99,7 +99,7 @@ The **units select button**, a momentary push button on the panel, chooses the u
 Firmware can be loaded or updated without opening the enclosure. A **panel-mount USB Mini-B socket** on the outside of the box connects through a short cable to the Nano's own USB port inside. Plugging a computer into the panel socket is the same as plugging it straight into the Nano.
 
 * **Part:** a panel-mount extension cable with a **Mini-B socket** on the panel end and a **right-angle Mini-B plug** on the other end, to match the official Arduino Nano (A000005). The USB cable that fits the Nano then also fits the panel socket. If a Nano-compatible board with a USB-C port is used instead, use a USB-C socket to right-angle USB-C plug cable.
-* **Measure before cutting the hole:** these cables usually mount with two screws, about 28 mm apart, but sizes vary by seller. The draft [3D-printed enclosure](ENCLOSURE.md) still has a 22.2 mm round hole, which won't suit most of them. It has only about 30 mm of height above the floor there, for the back of the socket and the bend in its cable. For the plug at the Nano, see [Controller PCB](#controller-pcb).
+* **Measure before cutting the hole:** these cables usually mount with two screws, about 28 mm apart, but sizes vary by seller. The draft [3D-printed enclosure](ENCLOSURE.md) still has a 22.2 mm round hole, which won't suit most of them. It has about 40 mm of height above the floor there, for the back of the socket and the bend in its cable. For the plug at the Nano, see [Controller PCB](#controller-pcb).
 * **Data lines:** the cable must carry USB data, not just power. Cables sold as charging-only won't work for loading firmware.
 * **Sealing:** these cables aren't normally sealed. Fit a **rubber dust plug or cover** and keep it in place while brewing. A dust plug isn't a rated seal, so a box that must stay IP65 needs a sealed, capped socket instead. Those are deeper and usually have a straight plug, so they suit a roomier box than the 3D-printed one.
 * **Length:** keep the inside cable short (about 15–30 cm) and tie it down so it can't strain the Nano's USB port.
@@ -142,7 +142,7 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The units select button is on the right side, and the probe connectors, 12 VDC jack, USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
@@ -150,7 +150,7 @@ To edit the drawing, change its script in [`tools/diagrams/`](../tools/README.md
 
 ### Enclosure
 
-The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and bolts to the underside of the Spike Solo controller. It is the same size as the relay box: 152 mm wide, 100 mm deep and 51 mm tall at the front.
+The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and bolts to the underside of the Spike Solo controller. It is the same size as the relay box: 152 mm wide, 100 mm deep and 51 mm tall, with a sloped underside that ends 27 mm lower at the back.
 
 ![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
 
@@ -228,7 +228,7 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
 **Board:** 2 layers, 98 × 64 mm, 1.6 mm thick, with four M3 mounting holes. Revision 3 has the same circuit as revision 2, laid out smaller to fit the [3D-printed enclosure](ENCLOSURE.md). All parts are through-hole.
 * **Traces:** power traces (12 V, 5 V, siren and ARM lamp) are 1.0 mm wide; signals are 0.4 mm.
 * **Ground:** fills both copper layers.
-* **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the UNITS SEL and SIREN terminals. The enclosure is low there, so use a cable with a **right-angle** Mini-B plug that reaches no more than 12 mm from the Nano.
+* **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the UNITS SEL and SIREN terminals. There is little room behind it, so use a cable with a **right-angle** Mini-B plug that reaches no more than 12 mm from the Nano.
 * **Terminals:** the screw terminals line the bottom edge, with their wire entries facing out.
 * **Buzzer:** BZ1 sits beside the Nano, above the UNITS SEL terminals.
 * **Low parts:** the panel switches sit above the top right corner in the enclosure, and the units select button above the left edge, so those areas hold only flat parts.
