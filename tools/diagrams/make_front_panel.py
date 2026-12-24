@@ -3,7 +3,7 @@
 Usage: python make_front_panel.py <out.drawio>
 Concept only, not to scale: tools/enclosure has the real dimensions. The
 probe connectors, 12 VDC jack, units select button, reset button and
-USB-C port are not on the front panel, so they are not drawn.
+USB port are not on the front panel, so they are not drawn.
 """
 import html
 import sys
@@ -145,7 +145,7 @@ for i, (n, name, desc) in enumerate(key):
 NY = KY + 34 + 2 * 46 + 22
 rect(X0, NY, W, 62, "#FFF8E1", "#B28704", 1.5, 8)
 v("<b>Not on the front panel:</b> the probe connectors and 12 VDC jack, on the left side; the units select button "
-  "(°F / °C), on the right side; and the USB-C port and reset button, underneath.<br>"
+  "(°F / °C), on the right side; and the USB port and reset button, underneath.<br>"
   "<b>Inside the box:</b> a small buzzer on the circuit board beeps rapidly while the float probe is unplugged.",
   txt("left", 12), X0 + 14, NY + 3, W - 28, 56)
 

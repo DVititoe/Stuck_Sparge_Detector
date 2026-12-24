@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Controller** | Arduino Nano (5 V / ATmega328P) |
 | **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug), with a 5 V step-down regulator for the Nano |
-| **Programming Port** | Panel-mount USB-C socket with sealing cap, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
+| **Programming Port** | Panel-mount USB Mini-B socket with a dust plug or cover, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
 | **Reset Button** | Momentary panel button that restarts the Nano |
 | **Panel Lights** | Lighted toggles: the power switch lights green; the ARM switch lights yellow while the probe is plugged in and blinks while it's unplugged |
 | **Board Buzzer** | Small 5 V buzzer on the circuit board: rapid beeps while the probe is unplugged |
@@ -94,13 +94,14 @@ The reading needs to be visible at a glance from across the brewery, often throu
 
 The **units select button**, a momentary push button on the panel, chooses the units. Each press switches between °F and °C. The new unit shows straight away, and the choice is saved in the Nano's EEPROM, so it survives turning the power off. Later settings, such as display brightness, could be added in firmware with a long press on the same button, with no new parts.
 
-### Programming Port: Panel-Mount USB-C
+### Programming Port: Panel-Mount USB Mini-B
 
-Firmware can be loaded or updated without opening the enclosure. A **panel-mount USB-C socket** on the outside of the box connects through a short cable to the Nano's own USB port inside. Plugging a computer into the panel socket is the same as plugging it straight into the Nano.
+Firmware can be loaded or updated without opening the enclosure. A **panel-mount USB Mini-B socket** on the outside of the box connects through a short cable to the Nano's own USB port inside. Plugging a computer into the panel socket is the same as plugging it straight into the Nano.
 
-* **Part:** a panel-mount extension cable with a USB-C socket on the panel end and a plug on the other end that matches the Nano. The official Arduino Nano (A000005) has a **Mini-B** USB port, so use a **USB-C socket to Mini-B plug** cable. If a Nano-compatible board with a USB-C port is used instead, use a USB-C socket to USB-C plug cable.
+* **Part:** a panel-mount extension cable with a **Mini-B socket** on the panel end and a **right-angle Mini-B plug** on the other end, to match the official Arduino Nano (A000005). The USB cable that fits the Nano then also fits the panel socket. If a Nano-compatible board with a USB-C port is used instead, use a USB-C socket to right-angle USB-C plug cable.
+* **Measure before cutting the hole:** these cables usually mount with two screws, about 28 mm apart, but sizes vary by seller. The draft [3D-printed enclosure](ENCLOSURE.md) still has a 22.2 mm round hole, which won't suit most of them. It has only about 30 mm of height above the floor there, for the back of the socket and the bend in its cable. For the plug at the Nano, see [Controller PCB](#controller-pcb).
 * **Data lines:** the cable must carry USB data, not just power. Cables sold as charging-only won't work for loading firmware.
-* **Sealing:** choose a panel socket with a screw-on or captive **sealing cap** (rated IP67 when capped), and keep the cap on while brewing. An open USB socket would break the enclosure's IP65 rating.
+* **Sealing:** these cables aren't normally sealed. Fit a **rubber dust plug or cover** and keep it in place while brewing. A dust plug isn't a rated seal, so a box that must stay IP65 needs a sealed, capped socket instead. Those are deeper and usually have a straight plug, so they suit a roomier box than the 3D-printed one.
 * **Length:** keep the inside cable short (about 15–30 cm) and tie it down so it can't strain the Nano's USB port.
 * **Power while programming:** unplug the 12 V adapter before connecting a computer. The computer's USB power then runs the Nano (and the temperature parts, if fitted) through the Nano's own USB input; the siren stays silent because it runs from 12 V. The back-feed diode (below) keeps USB power from flowing backwards into the unpowered regulator.
 
@@ -141,7 +142,7 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB-C port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which bolts under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The probe connectors and the 12 VDC jack are on the left side, the units select button is on the right side, and the USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
@@ -186,7 +187,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
   * Two of the probe's wires join at the same end of the sensing element. Find this pair with a multimeter: about 2 Ω between them, and about 110 Ω from either one to the third wire at room temperature. They are usually the same colour, but measure rather than trust the colours.
   * The pair goes to connector pins 1 and 2, then on to the MAX31865's **F+** and **RTD+** terminals (either way round). The single wire goes to pin 3, then to **RTD−**. Pin 4 is spare.
 * **Wire:** about 22 AWG for the 12 V, siren and switch wiring, and 24–26 AWG for the signal wires. Put ferrules on stranded wire that goes into the PCB's screw terminals.
-* **Programming port:** the panel-mount USB-C socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
+* **Programming port:** the panel-mount USB socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
 * **Reset button:** a momentary, normally open panel button from the Nano's `RESET` pin to DC GND. Pressing it restarts the Nano exactly as at power-up; the firmware needs no changes. The Nano's own 10 kΩ pull-up holds `RESET` high the rest of the time.
   * Don't add a capacitor across the button: it would upset the automatic reset the computer uses to start a firmware upload over USB.
   * While the Nano restarts, about a second, the siren, ARM lamp and buzzer are off (the gate pull-downs hold them off). The alarm then sounds again 1.5 s later if the float is still lifted. The °F/°C choice is kept.
@@ -195,7 +196,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 
 | Subsystem | Arduino Nano Pin | Destination / Connection | Passives & Notes |
 | :--- | :--- | :--- | :--- |
-| **Programming** | USB port | Panel-mount USB-C socket, via its extension cable | Mini-B plug for the official Nano |
+| **Programming** | USB port | Panel-mount USB Mini-B socket, via its extension cable | Right-angle Mini-B plug for the official Nano |
 | **Power Input** | `5V` & `GND` | 5 V regulator output, through the 1N5819 back-feed diode, & DC GND | 100 µF + 100 nF across `5V`–`GND`. `VIN` not connected. |
 | **EOL Pull-Up** | `5V` | 10 kΩ resistor → `A0` | Matches probe-side 10 kΩ EOL resistor |
 | **Float Signal** | `A0` (ADC) | Float Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
@@ -286,7 +287,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | W21 | MAX31865 `F+` | RTD connector, pin 1 | Red | 24 AWG | Optional; one of the PT100's joined pair |
 | W22 | MAX31865 `RTD+` | RTD connector, pin 2 | Red | 24 AWG | Optional; the other wire of the pair |
 | W23 | MAX31865 `RTD−` | RTD connector, pin 3 | White | 24 AWG | Optional; the PT100's single wire. Pin 4 is spare |
-| USB | Nano USB port | Panel USB-C socket | — | — | The socket's own cable, Mini-B plug for the official Nano |
+| USB | Nano USB port | Panel USB Mini-B socket | — | — | The socket's own cable, right-angle Mini-B plug for the official Nano |
 
 **Modules:**
 
@@ -351,7 +352,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 * [TaskManagerIO](https://github.com/TcMenu/TaskManagerIO) schedules every job as a task. `loop()` only runs the task manager.
 * Adafruit MAX31865 for the RTD amplifier, and Adafruit LED Backpack for the display.
 
-**To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB-C port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
+**To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
 
 **Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only the temperature simulation switch, `setup()` and `loop()`. The files in `src/tasks/` each provide a TaskManagerIO task, and their names end in `_task`.
 
@@ -410,11 +411,11 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | 1N5819 Schottky diodes: back-feed protection on the regulator output, siren clamp and buzzer clamp | DigiKey / Mouser | 3 | \~\$0.75 |
 | Controller | Board buzzer: 5 V internally driven (active) magnetic buzzer, 12 mm, 7.6 mm pin spacing, 30 mA or less (e.g., PUI Audio AI-1223-TWT-5V-R or Same Sky CMI-1275C-050; check the pin spacing in the data sheet) | DigiKey / Mouser | 1 | \~\$1–\$3 |
 | Controller | Momentary waterproof push button, normally open (reset) | Mouser / DigiKey | 1 | \~\$3–\$6 |
-| Controller | Panel-mount USB-C socket to Mini-B plug extension cable, data-capable, with sealing cap (IP67 capped), \~15–30 cm | Amazon / DigiKey / Adafruit | 1 | \~\$8–\$15 |
+| Controller | Panel-mount USB Mini-B socket to right-angle Mini-B plug extension cable, data-capable, \~15–30 cm, plus a rubber dust plug or cover | Amazon / eBay / Sojeck | 1 | \~\$3–\$10 |
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
 | Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$38–\$67.
+**Required parts:** \~\$33–\$62.
 
 ### Optional: Temperature Readout
 
@@ -444,7 +445,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 **Controller PCB parts:** \~\$14–\$50.
 
-**Estimated upgrade cost:** \~\$38–\$67 without the temperature readout, or \~\$89–\$155 with it, plus \~\$14–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+**Estimated upgrade cost:** \~\$33–\$62 without the temperature readout, or \~\$84–\$150 with it, plus \~\$14–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
@@ -453,7 +454,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected). If fitted, expect about 108 Ω across the PT100's leads at room temperature.
 2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the power switch's load terminal) and DC GND. The switch's green lamp is lit.
 3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure 4.5–4.7 V at the Nano socket's `5V` pin before plugging in the Nano and MAX31865.
-4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB-C socket and upload the firmware. Refit the sealing cap afterwards.
+4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB socket and upload the firmware. Refit the dust plug or cover afterwards.
 5. **ARM Lamp and Buzzer:** With ARM on and the probe unplugged, the yellow ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; the siren stays quiet. Plug the probe in: the lamp is SOLID ON and the buzzer stops. Turn ARM off: the lamp goes dark. Unplug the probe with ARM off: the buzzer beeps again.
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. The ARM lamp stays on. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** Check that `SIMULATE_TEMPERATURE` is `false` in `main.cpp`, so the display shows real readings. With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.

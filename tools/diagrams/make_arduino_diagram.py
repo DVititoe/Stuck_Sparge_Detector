@@ -86,7 +86,7 @@ v("nano", label("Arduino Nano", "5 V, ATmega328P<br><br>Powered on its 5V pin;<b
 e("dbf", "nano", "orange", "", (.5, 1), (.5, 0))
 v("p_5v", "<b>5V</b>", txt("center", 12), NX + 70, NY + 4, 60, 18)
 v("p_gnd", "<b>GND</b>", txt("center", 12), NX + 70, NY + NH - 22, 60, 18)
-v("usb", label("USB-C port", "Panel mount,<br>sealing cap<br><br>For loading<br>firmware"), BOX_Y, 120, 760, 130, 110)
+v("usb", label("USB port", "Panel mount,<br>Mini-B, covered<br><br>For loading<br>firmware"), BOX_Y, 120, 760, 130, 110)
 v("p_usb", "<b>USB</b>", txt("left", 12), NX + 6, 805, 60, 20)
 v("g_nano", "DC GND", GND, NX + NW / 2 - 32, NY + NH + 18, 64, 20)
 e("nano", "g_nano", "grey", "", (.5, 1), (.5, 0))

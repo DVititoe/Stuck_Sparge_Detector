@@ -207,7 +207,7 @@ parts = [  # title, sub, width, terminal names, optional; left to right as on th
     ("Float connector", "Panel socket", 140, ["Pin 1", "Pin 2"], False),
     ("Reset button", "Momentary", 140, ["1", "2"], False),
     ("Units select button", "Momentary (optional)", 150, ["1", "2"], True),
-    ("USB-C port", "Panel mount, sealing cap", 160, ["Cable"], False),
+    ("USB port", "Panel mount, Mini-B", 160, ["Cable"], False),
     ("Alarm (siren)", "12 VDC buzzer", 140, ["+ (red)", "− (black)"], False),
     ("ARM switch", "SPST toggle, lighted yellow", 180, ["Supply", "Load", "Lamp"], False),
     ("Power switch", "SPST toggle, lighted green", 180, ["Supply", "Load", "Lamp"], False),

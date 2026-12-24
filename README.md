@@ -52,7 +52,7 @@ There is a 3D-printed enclosure for each version of the control box. Both are th
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |
 | ![Relay box under a stand-in for the Solo controller](HW/enclosure/relay/relay-front.png) | ![Arduino box under a stand-in for the Solo controller](HW/enclosure/arduino/arduino-front.png) |
-| Power switch, ARM switch and alarm | Adds a temperature display and probe connector, units and reset buttons, and a USB-C port |
+| Power switch, ARM switch and alarm | Adds a temperature display and probe connector, units and reset buttons, and a USB port |
 
 The dark block is a stand-in for the Solo controller.
 

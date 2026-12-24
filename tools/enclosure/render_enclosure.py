@@ -107,7 +107,7 @@ LOOKS = {"alarm": "c62828", "power switch": "43a047", "ARM switch": "f9c800", "d
 NAMES = {   # inside view: part -> label
     "power switch": "Power switch", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
     "display": "Temperature display", "12 VDC connector": "12 VDC jack", "FLOAT connector": "Float connector",
-    "RTD connector": "Temperature probe connector", "UNITS button": "Units button", "USB-C (floor)": "USB-C port",
+    "RTD connector": "Temperature probe connector", "UNITS button": "Units button", "USB (floor)": "USB port",
     "RESET (floor)": "Reset button", "board": "Controller PCB", "Nano": "Arduino Nano",
     "RTD amplifier": "MAX31865 amplifier", "terminals": "Screw terminals", "board buzzer": "Board buzzer",
     "relay": "K1 relay", "relay socket": "Relay socket", "lever connector 1": "+12 V junction",
@@ -161,7 +161,7 @@ def pictures(relay, out):
     under = {}
     if not relay:
         sides["Temperature probe connector"] = "RTD"
-        under = {"USB-C port": m.FLOOR_HOLES["USB-C"], "Reset button": m.FLOOR_HOLES["RESET"]}
+        under = {"USB port": m.FLOOR_HOLES["USB"], "Reset button": m.FLOOR_HOLES["RESET"]}
     render([actor(hood, "cfd8dc"), actor(tray, "78909c")], (-0.8, 1, -0.7), prefix + "-below.png",
            zoom=0.85, labels=[(t, (h[0], h[1], 0)) for t, h in under.items()]
            + [(t, (0, m.LEFT_HOLES[k][0], m.LEFT_HOLES[k][1])) for t, k in sides.items()]

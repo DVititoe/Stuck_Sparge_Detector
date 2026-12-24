@@ -250,7 +250,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 
 * **Power input:** a UL-listed USB-C phone charger and a panel-mount USB-C power socket would replace the 12 V adapter and barrel jack. A USB-C plug can't go in backwards, so the reverse-polarity diode goes too. That matters at 5 V, where its 0.4 V drop would be 8% of the supply. The socket must have 5.1 kΩ resistors on its CC pins, or a USB-C charger won't supply any power. Use a wall charger, not a power bank, since many power banks switch off at light loads.
 * **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The switch lamps become 5 V types.
-* **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a second USB-C socket, separate from the programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
+* **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a USB-C socket, separate from the Mini-B programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
 * **Siren:** a 5 V siren is needed, and most are quieter than the 12 V siren. This is the deciding factor.
 
 **Siren loudness:** the best 5 V candidate found so far is the Kingstate KPSM5501-5V (panel mount, IP67, about 85 mA). Distributors list it at 100 dB, but at an unknown distance. Ratings are measured at 10 cm, 30 cm or 1 m, so they don't compare directly. Estimated sound levels, assuming about 6 dB less for each doubling of distance:
@@ -279,7 +279,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 * Width of the body at its lower edge, without the mounting flanges (draft: 152 mm, estimated from photos).
 * Depth of the flat underside, front to back (not known; the draft box is 100 mm deep).
 * Angle between the front face and the underside (draft: 15°; the underside is lower toward the back).
-* Space below the panel as mounted, to reach the USB-C port and reset button under the box.
+* Space below the panel as mounted, to reach the USB port and reset button under the box.
 * Vents on the underside. The box would cover them, and the Solo needs that airflow.
 * Temperature of the underside after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, add spacers to leave an air gap between the two boxes.
 

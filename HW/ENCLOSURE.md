@@ -11,7 +11,7 @@ There are two boxes with the same outside size: one for the main [relay design](
 | Front | Power switch, ARM switch, alarm | The same, plus the temperature display |
 | Left side | 12 VDC jack, float connector | The same, plus the temperature probe connector |
 | Right side | None | Units select button |
-| Floor | Drain hole | Drain hole, USB-C port and reset button, facing down |
+| Floor | Drain hole | Drain hole, USB port and reset button, facing down |
 
 * **Height:** the Arduino Nano, plugged into its socket, sets the front height, because the top slopes down over it. The relay box uses the same height.
 * **Alarm:** an Auber FLBuz-12 flashing buzzer: 16 mm hole, 19.2 mm front, 45 mm deep behind the panel. It is rated 85 dB at 10 cm, quieter than a siren, but the author has used it before and found it loud enough.
@@ -41,7 +41,7 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 
 * **Controller PCB:** it sits on four standoffs, with its screw terminals and the Nano's USB end facing the back.
 * **Display:** it sits behind a clear window, held by the `display-clamp` bar across its back.
-* **USB-C port and reset button:** they are in the floor, so they hang from the tray, not the hood.
+* **USB port and reset button:** they are in the floor, so they hang from the tray, not the hood.
 
 ## Files
 
@@ -86,7 +86,7 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 2. **Arduino box:** seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and its clamp.
 3. Bolt the empty hood to the Solo, following the steps in the next section. The nuts are hard to reach once the switches are in.
 4. Fit the switches, alarm and side connectors to the hood.
-5. Fit the electronics to the tray. **Relay box:** plug the relay into its socket first, then tie the socket to the upright, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB-C port and reset button.
+5. Fit the electronics to the tray. **Relay box:** plug the relay into its socket first, then tie the socket to the upright, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
 6. Connect the wires, following the wire list for the [relay box](HARDWARE.md#panel-wiring) or the [Arduino box](ARDUINO_UPGRADE.md#panel-wiring). Leave enough slack to lower the tray while the hood stays on the Solo.
 7. Tuck the wires clear of the switches and the relay or PCB, raise the tray into the hood and fit the four screws from below.
 
@@ -106,7 +106,8 @@ The two boxes share only the bolts. No wires pass between them, and the detector
 
 ## Limits
 
-* **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB-C port's cap on, since it faces down toward rising steam.
+* **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB port's dust plug or cover on, since it faces down toward rising steam.
 * **On the Arduino box, the ARM lever is close to the alarm.** There are about 15 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
 * **The Nano's USB cable needs a right-angle plug,** because the box is low behind it.
-* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; the USB-C socket in a 22.2 mm hole.
+* **The USB port hole isn't final.** It's a 22.2 mm round hole, but the Mini-B panel cables now recommended usually need a small opening and two screw holes. Buy the cable, measure it, then change `FLOOR_HOLES` in `make_enclosure.py` before printing the Arduino tray. There is about 30 mm of height above the floor there, for the back of the socket and the bend in its cable.
+* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes.

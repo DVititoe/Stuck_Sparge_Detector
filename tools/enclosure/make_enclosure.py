@@ -49,7 +49,8 @@ CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
 LEFT_HOLES = {"12 VDC": (46.0, 12, 12.2), "FLOAT": (61.2, 12, 12.2), "RTD": (76.4, 12, 12.2)}   # position = y
 RIGHT_HOLES = {"UNITS": (51.3, 20.5, 12.2)}                                                    # position = y
 # name: (x, y, hole diameter, space across, depth)
-FLOOR_HOLES = {"USB-C": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15, 22)}
+# The USB hole is NOT FINAL: measure the Mini-B panel cable, which usually needs a slot and two screw holes
+FLOOR_HOLES = {"USB": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15, 22)}
 
 # ---- Relay box: the socket lies on its side across the back, with the relay pointing forward between
 # the ARM switch and the alarm. A shallow recess in the floor lowers it to clear the sloped top.
