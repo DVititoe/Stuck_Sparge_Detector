@@ -65,6 +65,7 @@ The dark block is a stand-in for the Solo controller.
 * [`HW/HARDWARE.md`](HW/HARDWARE.md) — Main design: the relay control box, float probe, parts list and checklist.
 * [`HW/ARDUINO_UPGRADE.md`](HW/ARDUINO_UPGRADE.md) — Optional Arduino control box: wiring, controller PCB, firmware and parts.
 * [`HW/ENCLOSURE.md`](HW/ENCLOSURE.md) — Draft 3D-printed enclosures for both boxes.
+* [`HW/parts-list.xlsx`](HW/parts-list.xlsx) — Arduino build parts list with buying links, checks and a cost summary, for review.
 * [`tools/README.md`](tools/README.md) — How to regenerate the PCB, diagrams and enclosures.
 
 **Diagrams** (each has an editable `.drawio` file beside it)

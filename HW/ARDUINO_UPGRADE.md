@@ -412,7 +412,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | Momentary waterproof push button, normally open (reset) | Mouser / DigiKey | 1 | \~\$3–\$6 |
 | Controller | Panel-mount USB-C socket to Mini-B plug extension cable, data-capable, with sealing cap (IP67 capped), \~15–30 cm | Amazon / DigiKey / Adafruit | 1 | \~\$8–\$15 |
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
-| Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (3× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+| Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
 **Required parts:** \~\$38–\$67.
 
