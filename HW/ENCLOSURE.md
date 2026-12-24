@@ -28,7 +28,7 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 
 ![The relay box from below and behind](enclosure/relay/relay-below.png)
 
-* **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. A shallow recess in the floor lowers it to clear the sloped top. Hold it with cable ties through the slots in the upright, or screw it on.
+* **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. A shallow recess in the floor lowers it to clear the sloped top. Hold it with cable ties through the middle three slots in the upright (webs behind it block the outer ones), or screw it on.
 * **Lever connectors:** they lie on the floor at the back left. Hold them with double-sided foam tape.
 
 ### Arduino Box
@@ -42,6 +42,50 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 * **Controller PCB:** it sits on four standoffs, with its screw terminals and the Nano's USB end facing the back.
 * **Display:** it sits behind a clear window, held by the `display-clamp` bar across its back.
 * **USB port and reset button:** they are in the floor, so they hang from the tray, not the hood.
+
+## How the Halves Join
+
+The tray lifts into the hood from below. Four M3 × 8 screws go up through its floor into heat-set inserts in the hood's corner bosses. There are no clips or glue, and the hood stays bolted to the Solo.
+
+![Relay box: the tray below the hood, with the four screws in line with their inserts](enclosure/relay/relay-assembly.png)
+
+![Arduino box: the tray below the hood, with the four screws in line with their inserts](enclosure/arduino/arduino-assembly.png)
+
+This slice through the two left screws is the same on both boxes. The 0.3 mm gap under each boss closes as its screw is tightened, so stop when the floor touches the boss.
+
+![Slice through the box at the left screws, with a close-up of the front one](enclosure/joint.png)
+
+## Strength
+
+The printed parts alone:
+
+![Relay box hood and tray, empty, seen from inside](enclosure/relay/relay-structure.png)
+
+![Arduino box hood and tray, empty, seen from inside](enclosure/arduino/arduino-structure.png)
+
+**Both boxes should be strong enough for normal use. The tray floors have the least margin.** This comes from a computer stress analysis (finite element) of the draft, not a test of a printed box. It assumes solid PETG at room temperature and a rigid Solo panel. Printed PETG typically breaks at about 40 MPa, or roughly half that where the pull separates its layers.
+
+| Load | Part | Peak tension | Peak across layers | Movement |
+| :--- | :--- | :---: | :---: | :---: |
+| 10 kg pulling down on the front edge | Relay hood | 11 MPa | 10 MPa | 1.4 mm |
+| | Arduino hood | 15 MPa | 12 MPa | 2.0 mm |
+| 10 kg hanging from the tray screws | Relay hood | 9 MPa | 7 MPa | 1.9 mm |
+| | Arduino hood | 8 MPa | 6 MPa | 0.9 mm |
+| 5 kg pushing on the ARM switch | Both hoods | 7 MPa | 2 MPa | 1.4 mm |
+| 5 kg pushing up or pulling down on the USB port | Arduino tray | 16 MPa | 3 MPa | 1.7 mm |
+| 10 kg pushing up on the middle of the floor | Arduino tray | 23 MPa | 7 MPa | 4.1 mm |
+| | Relay tray | **34 MPa** | 9 MPa | 4.0 mm |
+| 10 kg pushing up under the relay | Relay tray | 24 MPa | 12 MPa | 4.2 mm |
+| 5 kg pushing the relay socket's upright forward or backward | Relay tray | 17 MPa | 9 MPa | 0.9 mm |
+
+![Stress maps of both hoods and both trays under a 10 kg load](enclosure/strength.png)
+
+The colours are averaged over small areas, so the sharpest peaks in the table don't show in full.
+
+* **Relay tray:** the floor is only 1.5 mm thick under the relay and its socket, so ribs on the floor and webs behind the upright stiffen it. The 34 MPa peak is confined to one sharp corner of the recess.
+* **Don't lift either box by its floor,** which is screwed down only at the corners.
+* **Heat:** plastic weakens as it warms, so the margins are smaller near a hot kettle.
+* **The Solo's bottom panel hasn't been checked.** With 10 kg on the front edge, each bolt pulls on it with about 9 to 12 kg.
 
 ## Files
 

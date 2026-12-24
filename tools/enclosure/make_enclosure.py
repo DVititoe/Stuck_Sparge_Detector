@@ -57,6 +57,11 @@ FLOOR_HOLES = {"USB": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15
 SOCKET_X, SOCKET_BACK, SOCKET_Z = 106.0, 81.5, 1.5                # centre, back face, underside
 SOCKET_W, SOCKET_H, SOCKET_D = 72.0, 23.0, 31.5
 RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
+# Stiffening for the relay tray, whose floor is thin in the recess. All 3 mm thick.
+RIB_TOP, WEB_TOP = 10.0, 18.0
+RIBS = [(13.5, 136.0, 11.0, 14.0), (13.5, 16.5, 12.0, 37.0), (80.5, 83.5, 12.0, 49.0),
+        (126.5, 129.5, 12.0, 49.0)]                               # on the floor: x0, x1, y0, y1
+WEBS = [71.5, 88.0, 124.0, 138.5]                                 # x of the webs from the upright to the back
 
 # ---- Controller board (HW/pcb): terminals and USB face the back -------------
 BOARD_X, BOARD_Y = 48.0, 16.0
@@ -191,6 +196,13 @@ def tray(relay=False):
         # The relay socket stands against this upright: slots for its screws or cable ties
         x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, SOCKET_BACK + 0.3
         body = body.union(box(x0, x1, y, y + 2.6, WALL - 1, 23.5))
+        for x in WEBS:
+            web = box(x - 1.5, x + 1.5, y + 1, yb + 1, WALL - 1, WEB_TOP)
+            if WEBS[0] < x < WEBS[-1]:   # notch at the floor, so water can reach the weep hole
+                web = web.cut(box(x - 2, x + 2, y + 5, y + 9, WALL, WALL + 2.5))
+            body = body.union(web)
+        for rib in RIBS:
+            body = body.union(box(*rib, WALL - 1, RIB_TOP))
         for x in (76, 90, 104, 118, 132):
             body = body.cut(box(x, x + 4, y - 1, y + 3.6, 7, 20))
         body = body.cut(box(x0 - 0.5, x1 + 0.5, SOCKET_BACK - SOCKET_D - 0.5, y, SOCKET_Z, WALL + 1))
