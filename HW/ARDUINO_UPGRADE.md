@@ -76,7 +76,7 @@ The optional parts are drawn with dashed borders in the overview, the schematic 
 
 | Option | Readability | Interface | Est. Cost | Decision |
 | :--- | :--- | :--- | :---: | :--- |
-| **4-digit 7-segment LED, 0.56", Adafruit I2C backpack (HT16K33)** | Excellent: bright, readable across the brewery | I2C, 2 pins | \~\$10–\$14 | **Selected** |
+| **White 4-digit 7-segment LED, 0.56", Adafruit I2C backpack (HT16K33)** | Excellent: bright, readable across the brewery | I2C, 2 pins | \~\$10–\$15 | **Selected** |
 | 16×2 character LCD with I2C backpack | Good up close, backlit | I2C, 2 pins | \~\$8–\$12 | Not selected: small text is hard to read from a distance |
 | 0.96" OLED (SSD1306) | Small; hard to read from a distance | I2C, 2 pins | \~\$6–\$10 | Rejected: its 1 KB screen buffer uses half the Nano's memory |
 
@@ -424,11 +424,11 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Temperature | Adafruit PT100 RTD amplifier, MAX31865 (product 3328) | Adafruit / DigiKey | 1 | \~\$15 |
 | Temperature | PT100 RTD probe, 3-wire, Class B or better, 316 SS sheath, PTFE leads, fitting to suit where it's used | Auber / Amazon / DigiKey | 1 | \~\$15–\$40 |
 | Temperature | 4-pin waterproof connector (GX12 or M12) for the RTD | Amazon / DigiKey | 1 | \~\$5–\$8 |
-| Display | 0.56" 4-digit 7-segment display with I2C backpack (HT16K33) | Adafruit / DigiKey | 1 | \~\$10–\$14 |
+| Display | White 0.56" 4-digit 7-segment display with I2C backpack (HT16K33; e.g., Adafruit 5604, assembled) | Adafruit / DigiKey | 1 | \~\$10–\$15 |
 | Display | Momentary waterproof push button (units select) | Mouser / DigiKey | 1 | \~\$3–\$6 |
 | Display | Clear window or gasket for the display cutout | Hardware / Amazon | 1 | \~\$3–\$5 |
 
-**Optional parts:** \~\$51–\$88.
+**Optional parts:** \~\$51–\$89.
 
 ### Optional: Controller PCB
 
@@ -445,7 +445,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 **Controller PCB parts:** \~\$14–\$50.
 
-**Estimated upgrade cost:** \~\$33–\$62 without the temperature readout, or \~\$84–\$150 with it, plus \~\$14–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+**Estimated upgrade cost:** \~\$33–\$62 without the temperature readout, or \~\$84–\$151 with it, plus \~\$14–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 

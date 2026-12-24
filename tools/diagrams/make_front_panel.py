@@ -74,7 +74,7 @@ def alarm(cx, cy, r):
 SEG = {"1": "bc", "2": "abged", "5": "afgcd", "F": "afge"}
 
 
-def digit(x, y, ch, DW=56, DH=100, t=11, lit="#FF3D2E", off="#3B1210"):
+def digit(x, y, ch, DW=56, DH=100, t=11, lit="#FFFFFF", off="#262B2E"):
     h2 = (DH - 3 * t) / 2
     boxes = {
         "a": (t, 0, DW - 2 * t, t), "g": (t, t + h2, DW - 2 * t, t), "d": (t, DH - t, DW - 2 * t, t),
@@ -116,7 +116,7 @@ callout(COLS[1] - 62, R1 - 98, 2)
 DX, DY, DWIN, DHT = X0 + 680, Y0 + 95, 320, 170
 v("<b>TEMPERATURE</b>", txt("center", 15, INK), DX, DY - 34, DWIN, 24)
 rect(DX - 12, DY - 12, DWIN + 24, DHT + 24, "#37474F", "#263238", 2, 6)     # gasketed bezel
-rect(DX, DY, DWIN, DHT, "#140606", "#000000", 1.5, 3)                        # clear window
+rect(DX, DY, DWIN, DHT, "#0B0D0E", "#000000", 1.5, 3)                        # clear window
 DW, GAP = 56, 18
 x = DX + (DWIN - (4 * DW + 3 * GAP)) / 2
 for ch in "152F":
