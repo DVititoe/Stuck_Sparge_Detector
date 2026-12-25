@@ -67,6 +67,7 @@ The dark block is a stand-in for the Solo controller.
 * [`HW/ENCLOSURE.md`](HW/ENCLOSURE.md) — Draft 3D-printed enclosures for both boxes.
 * [`HW/parts-list.xlsx`](HW/parts-list.xlsx) — Arduino build parts list with buying links, checks and a cost summary, for review.
 * [`tools/README.md`](tools/README.md) — How to regenerate the PCB, diagrams and enclosures.
+* [`TODO.md`](TODO.md) — Open work: what to measure, decide and test, and when.
 
 **Diagrams** (each has an editable `.drawio` file beside it)
 
