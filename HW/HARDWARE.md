@@ -42,7 +42,7 @@ The Spike Solo grain basket's 1.5" Tri-Clamp port is already used to return reci
 
 The float is wired in series with the coil of a 12 V relay, K1. While the probe is plugged in and dry, current flows through the float loop and holds the relay in. The siren is wired through K1's **normally closed** contact, so it stays quiet only while the relay is held in.
 
-Anything that breaks the loop releases the relay and sounds the siren: wort lifting the float, the probe being unplugged, or a broken wire. This makes the design **fail-safe**. A loose connection gives a false alarm, never a silent failure.
+Anything that breaks the loop releases the relay and sounds the siren: wort lifting the float, the probe being unplugged, or a broken wire. This makes the **float loop fail-safe**: a loose connection in it gives a false alarm, not a silent failure. The rest of the box is not fail-safe; see [What the box can't detect](#what-the-box-cant-detect).
 
 ### 10 kΩ End-of-Line (EOL) Resistor: Fit It Anyway
 
@@ -111,12 +111,15 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | 5 | NO 1: not used | 8 | NO 2: to the ARM switch lamp |
 | 14 | **Coil +**: from the float loop | 13 | **Coil −**: to ground |
 
-* **Coil polarity matters.** The MY2N-D2 has a diode and an LED across its coil, so terminal 14 must be + and 13 must be −. Wired the other way round, the relay doesn't pull in.
+* **Coil polarity matters.** The MY2N-D2 has a diode and an LED across its coil, so terminal 14 must be + and 13 must be −. **Wired the other way round, that diode is a short circuit** from +12 V to ground through the float switch. It could weld the float's contacts closed, which ruins the sensor and leaves it always reading dry. A separate D2 fitted backwards does the same. Do [checklist step 3](#6-assembly--verification-checklist) before plugging in the probe for the first time.
+* **Don't buy the similar MY2N1-D2:** its coil polarity is the opposite way round.
 * **D2** is needed only with a relay that has no built-in diode. Fit it across 14 and 13, stripe to 14.
 
-**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. Nothing in the box needs soldering, except where a switch or the siren has only solder lugs.
+**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. The DC jack has solder lugs, and so do many float connectors and some sirens. The suggested switches take 1/4" (6.3 mm) push-on crimp terminals.
 
-**Wire list.** All wires are 22 AWG stranded. The colours are a suggestion: any colours work if both ends of each wire are labelled with its number. Put ferrules on wire ends that go into the screw terminals.
+**DC jack lugs.** The Switchcraft 721A has three: center pin (+, W1), sleeve (−, W3) and sleeve shunt (not used). The shunt disconnects when a plug goes in, so W3 on that lug leaves the box dead. Check with a meter and the plug inserted: the sleeve lug connects to the outside of the plug.
+
+**Wire list.** All wires are 22 AWG stranded. The colours are a suggestion: any colours work if both ends of each wire are labelled with its number. Put ferrules on wire ends that go into the screw terminals, then tug each one: a loose wire at socket terminal 1 or 9 silences the siren without any warning.
 
 | Wire | From | To | Colour | Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -143,9 +146,30 @@ The draft [3D-printed relay box](ENCLOSURE.md#relay-box) bolts to the underside 
 
 * **Front:** S1 power switch, S2 ARM switch and the alarm, evenly spaced.
 * **Bottom:** 12 VDC jack and float connector, near the left side.
-* **Inside:** K1 and its socket lie on their side at the back, and the lever connectors are at the back left.
+* **Inside:** K1 and its socket lie on their side at the back. The two junctions are at the back left, and D1 with its connectors is under the switches.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, printing, assembly and bolting. Until the Solo has been measured ([open question 2](#2-exact-dimensions-of-the-spike-solo-controller)), or if you don't want to drill it, use an ordinary project box.
+
+### Building in a Project Box
+
+**Tools:** drill, step bit, soldering iron, multimeter, wire stripper, and crimpers for ferrules and push-on terminals.
+
+**Holes.** Measure your own parts before drilling; sizes vary by maker.
+
+| Part | Hole | Room needed inside |
+| :--- | :---: | :--- |
+| S1 and S2 (Daier ASW-07D-2) | 12.2 mm each | Body 28.3 × 16 mm, about 27 mm deep with terminals |
+| Alarm (Auber FLBuz-12) | 16 mm | 45 mm deep |
+| DC jack (Switchcraft 721A) | 8 mm | About 16 mm deep, plus the wires |
+| Float connector (GX12 or M12) | About 12 mm | About 21 mm deep, plus the wires |
+
+**Layout:** put S1, S2 and the alarm on the front, and the jack and float connector on the bottom so drips fall away from them. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
+
+1. Set every part in place, with the box closed as far as it will go, and check that nothing touches. Then mark and drill the holes. Remove the electronics before drilling.
+2. Fix the socket to the box with screws through its mounting holes, or on a short piece of DIN rail, so the relay can't work loose.
+3. Fit the panel parts, then wire the box from the [wire list](#panel-wiring). Leave enough slack to open it.
+4. Label S1, S2 and the connectors.
+5. Do checklist steps 1–5 with the box still open, then close it and do the rest.
 
 ### Float Switch Rating (Checked)
 
@@ -180,15 +204,31 @@ Neither document gives a separate maximum current for 12 VDC. Using the lower fi
 
 The power switch's red lamp is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
 
-**Brew-day sequence:**
+### What the Box Can't Detect
+
+These faults make no sound:
+
+* **Siren faults:** a dead siren, or a loose wire between the ARM switch, K1 and the siren (W8, W9, W12). The ARM lamp still lights.
+* **K1 stuck in,** or not fully seated in its socket.
+* **The float stuck down,** for example by grain or dried sugar, or its contacts welded closed.
+* **A shorted cable.**
+* **Lost power:** a tripped GFCI, a failed adapter or a pulled plug. Both lamps go dark, with no sound.
+* **ARM left off.**
+
+A lit ARM lamp shows only that the float loop is closed. **It doesn't show that the siren works; only lifting the float does.** If both lamps are dark, you have no protection. The box also never switches off the pump or the heating element: it only sounds an alarm.
+
+### Brew Day
+
+**WARNING — BURNS:** mash wort at 145–160°F, its steam, and the metal tube and clamp can burn you within seconds. Wear heat-resistant gloves, and don't reach into the basket to touch the float.
 
 1. With ARM off, plug in the probe and turn the power on. The power switch lights red.
 2. Turn ARM on. The ARM switch lights red and the siren stays quiet. (If the siren sounds and the lamp stays dark, the probe isn't connected.)
-3. Lift the float by hand. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
-4. Set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
-5. Lift the float by hand again to check that the siren sounds, then let it drop.
+3. Before the probe goes in the kettle, rinse and wipe the float and lift it by hand. It should move freely. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
+4. Wearing gloves, set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
+5. Slide the tube down until the wort lifts the float and check that the siren sounds. Then slide it back up to the height you set: the siren stops and the ARM lamp lights.
 6. **Before stirring the mash, turn ARM off.** Stirring is the one time wort is likely to splash onto the float. Turn ARM back on when you finish.
-7. When the alarm sounds, turn ARM off to silence it, deal with the stuck mash, then turn ARM back on.
+7. When the alarm sounds, turn ARM off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute. Restart the pump, and check that the wort is draining and the element is covered before turning it back on. Then turn ARM back on.
+8. When the mash is finished, turn ARM off, then the power, and unplug and remove the probe before lifting the basket. Rinse and wipe the float so sugar can't dry on it.
 
 **Forgetting to re-arm** after a stir or an alarm is the main risk of this design. The red ARM lamp, and a label such as "ALARM OFF = NO PROTECTION", make the off state hard to miss: a dark lamp means no protection.
 
@@ -205,38 +245,43 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Sensor | Omega LVN-40 (316 SS, 1/8" NPT male, 24" leads, 300°F) | ZOT Supply / DigiKey / Newark | 1 | \~\$114–\$122 |
 | Sensor | Extension cable: 2-conductor, 22 AWG, \~6 ft, rated 105°C (221°F) or higher + adhesive-lined heat-shrink | DigiKey / Amazon | 1 | \~\$5–\$10 |
 | Sensor | 10 kΩ, 1/4 W EOL resistor (inside the probe plug) | DigiKey / Mouser | 1 | \~\$0.10 |
-| Fixture | Right-Angle Bosshead Clamp (fits 3/8"–1/2" rods) | hBARSCI / sciencekitstore | 1 | \~\$10–\$18 |
+| Fixture | Right-Angle Bosshead Clamp, stainless steel (fits 3/8"–1/2" rods). It hangs over the wort, and many cheap ones are painted zinc | hBARSCI / sciencekitstore | 1 | \~\$10–\$18 |
 | Fixture | 316 SS Compression Fitting: 3/8" OD × 1/8" FNPT (SS-7) | Duva Sanitary / ESP Supply | 1 | \~\$14–\$32 |
 | Fixture | Rim clamp with 3/8" rod mount (lab table clamp, stainless preferred) + food-grade silicone jaw pads | Lab supply / Zoro / Fisher Scientific | 1 | \~\$30–\$45 |
 | Fixture | Horizontal rod: 3/8" OD × 6" 316 SS, solid | McMaster-Carr / Online Metals | 1 | \~\$5–\$10 |
 | Fixture | 3/8" OD × 24" 316L SS seamless hollow tube | McMaster-Carr / Online Metals | 1 | \~\$12–\$20 |
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
-| Control Box | K1: 12 VDC double-pole relay, about 75 mA coil (e.g., Omron MY2N-D2-DC12, with built-in diode and LED; check the part number against the datasheet) | DigiKey / Mouser | 1 | \~\$15–\$25 |
+| Control Box | K1: 12 VDC double-pole relay, about 75 mA coil (e.g., Omron MY2N-D2-DC12, with built-in diode and LED). Omron has ended this model in Europe and names MY2N-D2-GS-R DC12 as its replacement. If you buy that one, check its coil polarity and current on the datasheet first | DigiKey / Mouser | 1 | \~\$15–\$25 |
 | Control Box | Relay socket with screw terminals (e.g., Omron PYFZ-08 or PYF08A, terminals numbered like the relay pins; DIN-rail or screw mount) | DigiKey / Mouser | 1 | \~\$8–\$12 |
 | Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 2× 2-way (Wago 221-412) for D1's leads | DigiKey / Amazon / Hardware | 4 | \~\$3–\$6 |
 | Control Box | Hook-up wire, 22 AWG stranded, several colours + ferrules | DigiKey / Amazon | 1 lot | \~\$5–\$10 |
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18U12-P1J, 12 V / 1.5 A, which plugs straight into a US outlet) | DigiKey / Mouser | 1 | \~\$12–\$20 |
-| Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
-| Control Box | S1 Power Switch: SPST lighted toggle, red 12 V lamp (3 terminals: supply, load, lamp ground), ≥ 12 VDC / 2 A, with rubber sealing boot (e.g., Daier ASW-07D-2, red) | Daier / Tayda | 1 | \~\$5–\$10 |
+| Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A, solder lugs, 8 mm hole; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
+| Control Box | S1 Power Switch: SPST lighted toggle, red 12 V lamp (3 terminals: supply, load, lamp ground), ≥ 12 VDC / 2 A (e.g., Daier ASW-07D-2, red, sold in packs of two, so one pack covers S1 and S2). It is rated only IP40 and comes without a sealing boot. If you add one, choose a clear one that lets the lamp show | Daier / Tayda | 1 | \~\$5–\$10 |
 | Control Box | S2 ARM Switch: SPST lighted toggle, red 12 V lamp (3 terminals: supply, load, lamp ground), lamp ≤ 100 mA, ≥ 12 VDC / 1 A (e.g., Daier ASW-07D-2, red, the same as S1) | Daier / Tayda | 1 | \~\$5–\$10 |
+| Control Box | Insulated female push-on crimp terminals, 1/4" (6.3 × 0.8 mm), for 22 AWG wire: three for each switch | DigiKey / Hardware | 6 | \~\$2–\$4 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
 | Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that bolts under the Spike Solo panel (its [inserts, screws and bolts](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$82–\$143 | **Complete Build: \~\$277–\$407**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$84–\$147 | **Complete Build: \~\$279–\$411**.
 
 ---
 
 ## 6. Assembly & Verification Checklist
 
-1. **Probe Multimeter Check:** Before plugging into the control box, measure across the probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted), `OL` (a broken wire or a missing EOL resistor).
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. S1 lights red.
-3. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights red and the siren stays quiet. Turn ARM off again.
-4. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
-5. **ARM Switch:** Lift the float, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
-6. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds and the ARM lamp goes out.
+Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
+
+1. **Probe Multimeter Check:** Before plugging into the control box, measure across the probe plug: `~0 Ω` with the float down and `~10.0 kΩ` with it lifted. `~10.0 kΩ` with the float **down** means a broken wire, a bad splice or a float fitted upside down. `OL` with the float **lifted** means the EOL resistor is missing or badly soldered.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. S1 lights red. Turn S1 off: its lamp goes dark. If it stays lit, its supply and load wires are swapped.
+3. **Coil Polarity (before the probe is ever plugged in):** With the adapter unplugged and the relay out of its socket, use the meter's continuity beep to check that float connector Pin 2 connects to socket terminal 14, and that terminal 13 connects to DC GND. If you fitted D2 yourself, check that its stripe is at 14. Then plug the relay in.
+4. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights red and the siren stays quiet. Turn ARM off again.
+5. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
+6. **ARM Switch:** Lift the float, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
+7. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds and the ARM lamp goes out.
+8. **Loudness:** With the pump running, and the fan if you use one, sound the alarm and listen from everywhere you might be during the mash, with doors closed as usual. If you can't hear it easily, fit a louder siren.
 
 ---
 
@@ -258,6 +303,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Siren | Rated | At 1 m | At 4 m | At 8 m |
 | :--- | :---: | :---: | :---: | :---: |
 | Typical 12 V siren | 105 dB at 30 cm | \~95 dB | \~83 dB | \~77 dB |
+| Auber FLBuz-12 (the suggested 12 V alarm) | 85 dB at 10 cm | \~65 dB | \~53 dB | \~47 dB |
 | Kingstate KPSM5501-5V, if rated at 30 cm | 100 dB at 30 cm | \~90 dB | \~78 dB | \~72 dB |
 | Kingstate KPSM5501-5V, if rated at 10 cm | 100 dB at 10 cm | \~80 dB | \~68 dB | \~62 dB |
 

@@ -79,7 +79,7 @@ e("w_com2", "g_com2", "k1", "grey", "", (1, .5), (0, fy(485)))
 
 # pole 1: ARM and siren
 v("arm", label("S2 ARM switch", "SPST toggle, lighted red<br>Lamp terminal to NO 2:<br>lit while armed and probe OK"), BOX_Y, 900, 420, 200, 80)
-v("siren", label("Siren", "12 VDC piezo, 95–105 dB"), BOX_Y, 900, 520, 200, 60)
+v("siren", label("Siren", "12 VDC alarm"), BOX_Y, 900, 520, 200, 60)
 v("g_siren", "DC GND", GND, 952, 610, 96, 24)
 e("w_arm", "j2", "arm", "red", "", (.5, 1), (.5, 0))
 e("w_com1", "arm", "k1", "orange", "To COM 1", (0, .3125), (1, fy(445)))

@@ -10,17 +10,20 @@ namespace config {
 // Float sensor (A0)
 //
 // A 10 kOhm pull-up to +5 V and a 10 kOhm EOL resistor in the probe plug give
-// three voltages. The pull-up and the ADC reference share the +5 V net, so
-// these thresholds don't depend on the supply voltage. Readings in the gaps
-// between ranges keep the previous state.
-constexpr uint16_t ADC_DRY_MAX = 200;           // ~0 V: float down, switch closed.
-constexpr uint16_t ADC_HIGH_WATER_MIN = 300;    // ~2.5 V: float lifted, EOL resistor only (lower bound).
-constexpr uint16_t ADC_HIGH_WATER_MAX = 720;    // ~2.5 V: float lifted, EOL resistor only (upper bound).
-constexpr uint16_t ADC_DISCONNECTED_MIN = 850;  // ~5 V: probe unplugged.
+// three voltages: ~0 V dry, ~2.5 V high water, ~5 V unplugged. The pull-up and
+// the ADC reference share the +5 V net, so these thresholds don't depend on
+// the supply voltage.
+//
+// Only a closed float switch reads near 0, so everything between the two
+// limits counts as high water. A lifted float with a damp plug leaking across
+// its pins reads low (5 kOhm of leakage gives ~256) and must still sound the
+// alarm.
+constexpr uint16_t ADC_DRY_MAX = 50;            // At or below: float down, switch closed (under ~510 Ohm).
+constexpr uint16_t ADC_DISCONNECTED_MIN = 850;  // At or above: probe unplugged.
 constexpr uint8_t FLOAT_SAMPLES_PER_READ = 4;   // ADC samples averaged on each read.
 
 // Alarm timing
-constexpr uint32_t ALARM_ON_DELAY_MS = 1500;   // High water must last this long to sound the siren.
+constexpr uint16_t ALARM_ON_DELAY_MS = 1500;   // High water, less any time without it, needed to sound the siren.
 constexpr uint32_t ALARM_OFF_DELAY_MS = 1000;  // High water must be gone this long to silence it.
 
 // Task periods

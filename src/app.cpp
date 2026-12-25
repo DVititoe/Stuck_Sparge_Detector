@@ -7,6 +7,7 @@
 #include "temperature_display.h"
 #include "temperature_probe.h"
 #include "unit_setting.h"
+#include "watchdog.h"
 
 #include "tasks/arm_lamp_task.h"
 #include "tasks/button_task.h"
@@ -57,4 +58,7 @@ void app::begin(bool simulateTemperature) {
         taskManager.scheduleFixedRate(config::BUTTON_POLL_PERIOD_MS, &unitsSelectButton);
         taskManager.scheduleFixedRate(config::TEMPERATURE_UPDATE_PERIOD_MS, &temperatureReadout);
     }
+
+    // Last, so that slow setup can't trip it.
+    watchdog::begin();
 }

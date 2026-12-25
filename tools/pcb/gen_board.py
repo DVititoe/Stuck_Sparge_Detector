@@ -4,6 +4,7 @@ Usage: python gen_board.py <scripts_dir> <project_dir>
 Places every footprint, draws the outline, mounting holes and silkscreen, and
 exports a Specctra DSN for Freerouting.
 """
+import math
 import os
 import sys
 
@@ -153,6 +154,31 @@ for i in range(4):
     seg.SetStart(P(*corners[i]))
     seg.SetEnd(P(*corners[(i + 1) % 4]))
     board.Add(seg)
+
+
+# ---- Copper keep-outs under the mounting hardware ------------------------------
+# A metal standoff, washer or heat-set insert at an M3 hole can wear through the
+# solder mask, so keep all tracks, vias and pours clear of it on both layers.
+# 3.5 mm covers a 5.5 mm hex standoff (3.2 mm to its corners) and a 7 mm washer.
+KEEPOUT_R = 3.5
+for ref in ("H1", "H2", "H3", "H4"):
+    x, y, _ = PLACE[ref]
+    area = pcbnew.ZONE(board)
+    area.SetIsRuleArea(True)
+    area.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+    area.SetZoneName(ref + " hardware")
+    area.SetDoNotAllowTracks(True)
+    area.SetDoNotAllowVias(True)
+    area.SetDoNotAllowZoneFills(True)
+    area.SetDoNotAllowPads(False)          # the hole itself is a pad
+    area.SetDoNotAllowFootprints(False)
+    outline = area.Outline()
+    outline.NewOutline()
+    r = KEEPOUT_R / math.cos(math.pi / 32)   # so the polygon's flats are at KEEPOUT_R
+    for i in range(32):
+        a = 2 * math.pi * i / 32
+        outline.Append(P(x + r * math.cos(a), y + r * math.sin(a)))
+    board.Add(area)
 
 
 # ---- Silkscreen -----------------------------------------------------------------

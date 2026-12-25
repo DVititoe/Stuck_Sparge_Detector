@@ -24,10 +24,9 @@ uint16_t FloatSensor::readAverage() const {
 void FloatSensor::classify(uint16_t reading) {
     if (reading <= config::ADC_DRY_MAX) {
         state_ = ProbeState::Dry;
-    } else if (reading >= config::ADC_HIGH_WATER_MIN && reading <= config::ADC_HIGH_WATER_MAX) {
-        state_ = ProbeState::HighWater;
     } else if (reading >= config::ADC_DISCONNECTED_MIN) {
         state_ = ProbeState::Disconnected;
+    } else {
+        state_ = ProbeState::HighWater;
     }
-    // Otherwise the reading is between ranges: keep the previous state.
 }

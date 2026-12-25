@@ -28,8 +28,8 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 
 ![The relay box from below and behind](enclosure/relay/relay-below.png)
 
-* **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. Hold it with cable ties through the middle three slots in the upright (webs behind it block the outer ones), or screw it on.
-* **Lever connectors:** they lie on the floor at the back left. Hold them with double-sided foam tape.
+* **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. Screw it to the upright through the two diagonal holes, which match Omron's PYF08A and PYFZ-08, using M3 screws and nuts long enough for your socket. Or use cable ties: pass each one through a slot in the upright, around the socket, and back through the gap under it.
+* **Lever connectors:** the two 5-way junctions lie on the floor at the back left, and D1's two 2-way connectors under the switches. Hold them with double-sided foam tape.
 
 ### Arduino Box
 
@@ -40,16 +40,16 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 ![The Arduino box from below and behind](enclosure/arduino/arduino-below.png)
 
 * **Controller PCB:** it sits on four standoffs, with its screw terminals and the Nano's USB end facing the back.
-* **Display:** it sits behind a clear window, held by the `display-clamp` bar across its back.
+* **Display:** it sits behind a clear window, held by two `display-clamp` bars. They press on the top and bottom edges of its board, near the corners, and leave its chip and connectors clear. **Measure your display first:** from the front of the LED module to the back of the board. The draft assumes 9.6 mm; if yours differs, change `DISPLAY_STACK` in `make_enclosure.py`.
 * **Connectors, USB port and reset button:** they are in the floor, so they stay with the tray, not the hood.
 
 ## How the Halves Join
 
-The tray lifts into the hood from below. Four M3 × 8 screws go up through its floor, square to its slope, into heat-set inserts in the hood's corner bosses. There are no clips or glue, and the hood stays bolted to the Solo. A lip under the hood's top sits just in front of the tray's back, so a push can't bend the back inward.
+The tray lifts straight up into the hood from below. Then four M3 × 8 screws go up through its floor, square to its slope, into heat-set inserts in the hood's corner bosses. There are no clips or glue, and the hood stays bolted to the Solo. A lip under the hood's top sits just in front of the tray's back, so a push can't bend the back inward.
 
-![Relay box: the tray below the hood, with the four screws in line with their inserts](enclosure/relay/relay-assembly.png)
+![Relay box: the tray straight below the hood, with its four screws](enclosure/relay/relay-assembly.png)
 
-![Arduino box: the tray below the hood, with the four screws in line with their inserts](enclosure/arduino/arduino-assembly.png)
+![Arduino box: the tray straight below the hood, with its four screws](enclosure/arduino/arduino-assembly.png)
 
 This slice through the two left screws is the same on both boxes. The 0.3 mm gap under each boss closes as its screw is tightened, so stop when the floor touches the boss.
 
@@ -64,6 +64,8 @@ The printed parts alone:
 ![Arduino box hood and tray, empty, seen from inside](enclosure/arduino/arduino-structure.png)
 
 **Both boxes should be strong enough for normal use. The tray floors have the least margin.** This comes from a computer stress analysis (finite element) of the draft, not a test of a printed box. It assumes solid PETG at room temperature and a rigid Solo panel. Printed PETG typically breaks at about 40 MPa, or roughly half that where the pull separates its layers.
+
+**These figures are slightly out of date.** They were worked out before small changes to the relay socket's upright, the rear screw bosses, the display posts and the jack hole. No script in this repository reproduces the table or the stress maps below, so repeat the analysis when the final dimensions are known.
 
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
@@ -85,7 +87,7 @@ The colours are averaged over small areas, so the sharpest peaks in the table do
 * **Relay tray:** ribs on the floor and webs behind the upright stiffen it.
 * **Don't lift either box by its floor,** which is screwed down only at the corners.
 * **Heat:** plastic weakens as it warms, so the margins are smaller near a hot kettle.
-* **The Solo's bottom panel hasn't been checked.** With 10 kg on the front edge, each bolt pulls on it with about 9 to 12 kg.
+* **The Solo's bottom panel hasn't been checked.** With 10 kg on the front edge, each bolt pulls on it with about 9 to 10 kg on the relay box, and at least 13 to 14 kg on the Arduino box. The Arduino box's right bolt may carry more, because its bolts are off centre.
 
 ## Files
 
@@ -101,7 +103,7 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 
 The bolt holes differ between the boxes, so use the template from your box's folder. Hook its lip over the Solo's lower front edge and centre it left to right.
 
-The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py), which checks for collisions each time it runs.
+The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py). Each time it runs, it checks for collisions and that the tray can go straight up into the hood.
 
 ## Hardware
 
@@ -112,10 +114,12 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 | M3 heat-set inserts, for 4.0 mm holes, up to 6 mm long (up to 5 mm for the PCB) | 4 | 8 | Hood; PCB standoffs |
 | M3 × 8 screws | 4 | 4 | Tray to hood |
 | M3 × 6 screws | 0 | 4 | PCB to standoffs |
-| M2.5 heat-set inserts, for 3.5 mm holes, and M2.5 × 8 screws | 0 | 2 | Display clamp |
+| M2.5 heat-set inserts, for 3.5 mm holes, and M2.5 × 8 screws | 0 | 4 | Two display clamps |
+| M3 screws and nuts, length to suit the socket | 2 | 0 | Relay socket, unless you use cable ties |
+| Silicone sealant | A little | A little | Around the bolt holes in the Solo; display window |
 | M4 bolts with wide washers and lock nuts | 2 | 2 | Box to Solo |
 | Clear sheet, 1 mm thick, about 54 × 23 mm | 0 | 1 | Display window |
-| Cable ties; double-sided foam tape | A few | 0 | Relay socket; lever connectors |
+| Double-sided foam tape; cable ties | A few | 0 | Lever connectors; relay socket, if not screwed on |
 
 **M4 bolt length:** the nut and the end of the bolt must not reach more than 7 mm below the inside of the hood's top. That is about 14 mm long for a 2 mm thick Solo panel, so measure the panel before buying.
 
@@ -127,12 +131,13 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 ## Assembly
 
 1. Press the heat-set inserts into the hood with a soldering iron and, for the Arduino box, into the PCB standoffs.
-2. **Arduino box:** seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and its clamp.
+2. **Arduino box:** print two display clamps. Seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and both clamps. Tighten the screws gently.
 3. Bolt the empty hood to the Solo, following the steps in the next section. The nuts are hard to reach once the switches are in.
 4. Fit the switches and alarm to the hood and, for the Arduino box, the units select button.
-5. Fit the 12 VDC jack and the probe connectors to the tray's floor, then the electronics. **Relay box:** plug the relay into its socket first, then tie the socket to the upright, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
+5. Fit the 12 VDC jack and the probe connectors to the tray's floor, then the electronics. **Relay box:** screw or tie the socket to the upright, plug in the relay after the coil check in step 7, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
 6. Connect the wires, following the wire list for the [relay box](HARDWARE.md#panel-wiring) or the [Arduino box](ARDUINO_UPGRADE.md#panel-wiring). Leave enough slack to lower the tray while the hood stays on the Solo.
-7. Tuck the wires clear of the switches and the relay or PCB, raise the tray straight up into the hood and fit the four screws from below. They go in square to the sloped floor.
+7. **Test before closing.** Do the electrical checks that need the box open: steps 1–5 of the [relay checklist](HARDWARE.md#6-assembly--verification-checklist), or steps 1–6 of the [Arduino checklist](ARDUINO_UPGRADE.md#5-assembly--verification-checklist). On the Arduino box, the regulator check must come before the Nano is plugged in, or a fault could destroy it.
+8. Tuck the wires clear of the switches and the relay or PCB, raise the tray straight up into the hood and fit the four screws from below. They go in square to the sloped floor.
 
 ## Bolting It to the Solo
 
@@ -142,7 +147,7 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 2. Mark the holes from outside with your box's template. Both holes are in different places on the two boxes, so switching boxes later means drilling two more.
 3. Cover or move aside everything near the holes, and use a drill stop so the bit can't reach the wiring. Drill 4.5 mm holes.
 4. Deburr the holes and remove every metal chip. A loose chip can short the mains wiring.
-5. Fit two M4 bolts with wide washers and lock nuts. Put the bolt heads inside the Solo and the nuts in the box, so the box can come off without opening the Solo. Keep the bolt heads well clear of live parts.
+5. Fit two M4 bolts with wide washers and lock nuts. Put the bolt heads inside the Solo and the nuts in the box. To take the box off later, expect to open the Solo again: a lock nut usually turns its bolt too, and the head must be held. Keep the bolt heads well clear of live parts.
 6. Seal around the holes, so steam and drips can't get into the Solo.
 7. Before closing the Solo, check with a meter that the bolts aren't connected to any live or neutral terminal. If the case is metal, check that it still has continuity to the plug's ground pin.
 
@@ -155,4 +160,4 @@ The two boxes share only the bolts. No wires pass between them, and the detector
 * **The Nano's USB cable needs a right-angle plug,** because there is little room behind it.
 * **Space below:** the plugs hang under the box, so leave room for them and their cables. Nothing below should catch the box's back edge.
 * **The USB port hole isn't final.** It's a 22.2 mm round hole, but the Mini-B panel cables now recommended usually need a small opening and two screw holes. Buy the cable, measure it, then change `FLOOR_HOLES` in `make_enclosure.py` before printing the Arduino tray. There is about 40 mm of height above the floor there, for the back of the socket and the bend in its cable.
-* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes.
+* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; and a Switchcraft 721A jack in an 8.2 mm hole, with a pocket inside for its flange.

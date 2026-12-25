@@ -39,11 +39,11 @@ To change only how the schematic is drawn, without re-routing the board: run `ge
 
 ```sh
 pip install cadquery
-python tools/enclosure/make_enclosure.py      # check for collisions, write STL and STEP files to HW/enclosure/relay and /arduino
-python tools/enclosure/render_enclosure.py    # regenerate the pictures
+python tools/enclosure/make_enclosure.py      # check for collisions and the tray's path, write STL and STEP files to HW/enclosure/relay and /arduino
+python tools/enclosure/render_enclosure.py    # regenerate the pictures, except strength.png
 ```
 
-The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`.
+The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`. The strength table there and `strength.png` came from a separate stress analysis that isn't in this repository.
 
 ## Wiring diagrams (`tools/diagrams/`)
 

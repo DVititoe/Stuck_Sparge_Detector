@@ -184,13 +184,13 @@ v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</
   box(*EXT).replace("verticalAlign=bottom;spacingBottom=6", "verticalAlign=middle"), 1500, 760, 190, 70)
 line([(1440, 795), (1500, 795)], "#444444", 2)
 
-# left side: RTD. The breakout is turned round, so RTD− is at the top
+# left side: RTD. The breakout's Vin end is toward the terminals, so F+ is at the top (then RTD+, RTD−, F−)
 x0, y0, x1, y1 = board["A2"]["bbox"]
 rx = BX + S * x0 + 22
 v("", "rounded=0;fillColor=#2E7D32;strokeColor=#1B5E20;html=1;", rx - 8, BY + S * y0 + 4, 16, 120)
-rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 200, 450, 170, 160, ["4", "3", "2", "1"],
+rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 200, 450, 170, 160, ["1", "2", "3", "4"],
               side="right", opt=True)
-for (name, pin, col, w) in [("RTD−", "3", "white", "W23"), ("RTD+", "2", "red", "W22"), ("F+", "1", "red", "W21")]:
+for (name, pin, col, w) in [("F+", "1", "red", "W21"), ("RTD+", "2", "red", "W22"), ("RTD−", "3", "white", "W23")]:
     tx, ty = rconn[pin]
     line([(rx - 8, ty), (tx, ty)], WIRE[col], dashed=True)
     v(f"<b>{w}</b> {name}", txt("left", 10, WIRE[col] if col != "white" else "#757575"), tx + 10, ty - 17, 70, 16)

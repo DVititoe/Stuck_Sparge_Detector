@@ -47,20 +47,28 @@ ARDUINO_FRONT = (18.5, 49.0, 74.0, 22.9)
 RELAY_FRONT = (23.0, 76.0, 129.0, 25.5)    # evenly spaced about the middle
 POWER_X, ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
 DISPLAY_X = 122.0
-CLAMP_Z = 16.7         # display clamp posts, above and below the display
+# Adafruit 5604 display. MEASURE YOURS: the thicknesses are typical values, from the module's face to the back of its board.
+DISPLAY_W, DISPLAY_H, DISPLAY_STACK = 50.0, 26.8, 9.6
+CLAMP_X, CLAMP_Z = 16.0, 16.7    # display clamp posts, from the display's centre
+POST_END = WALL - 0.2 + DISPLAY_STACK - 0.3   # just short of the back of the board, so the clamps press on it
 CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
 # name: (y, z, hole diameter), in the floor's frame
-RIGHT_HOLES = {"UNITS": (51.3, 20.5, 12.2)}
+RIGHT_HOLES = {"UNITS": (55.0, 25.5, 12.2)}     # clear of the RTD amplifier as the tray goes in
 # Holes in the floor, in its frame. name: (x, y, hole diameter, space across, depth)
-CONNECTORS = {"12 VDC": (13.5, 45.0, 12.2, 15, 21), "FLOAT": (13.5, 60.5, 12.2, 15, 21),
+JACK_SEAT = (12.0, 0.8)   # Switchcraft 721A: pocket for its 11 mm flange. Leaves 2.2 mm of floor for its short thread
+CONNECTORS = {"12 VDC": (13.5, 45.0, 8.2, 15, 21), "FLOAT": (13.5, 60.5, 12.2, 15, 21),
               "RTD": (13.5, 76.0, 12.2, 15, 21)}                  # the relay box has no RTD
 # The USB hole is NOT FINAL: measure the Mini-B panel cable, which usually needs a slot and two screw holes
 FLOOR_HOLES = {"USB": (36.0, 51.0, 22.2, 24, 24), "RESET": (36.0, 70.8, 12.2, 15, 22)}
 
 # ---- Relay box: the socket lies on its side across the back, with the relay pointing forward between
 # the ARM switch and the alarm.
-SOCKET_X, SOCKET_BACK, SOCKET_Z = 106.0, 81.5, WALL               # centre, back face, underside
+# It stands on pads, so cable ties and water can pass under it.
+SOCKET_PAD = 1.5
+SOCKET_X, SOCKET_BACK, SOCKET_Z = 106.0, 81.5, WALL + SOCKET_PAD  # centre, back face, underside
 SOCKET_W, SOCKET_H, SOCKET_D = 72.0, 23.0, 31.5
+SOCKET_HOLES = [(-29.5, -7.5), (29.5, 7.5)]                       # Omron PYF08A and PYFZ-08, from the centre of the face
+PADS = [(71.0, 87.0), (97.0, 101.0), (111.0, 115.0), (125.0, 141.0)]   # x0, x1
 RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
 # Stiffening for the relay tray. All 3 mm thick.
 RIB_TOP, WEB_TOP = 10.0, 18.0
@@ -163,13 +171,13 @@ def hood(display=True, extras=True):
     body = body.union(side_profile(20, WIDTH - 20, [(y0, top_z(y0) - t + 1), (y0, top_z(y0) - t), (y1, top_z(y1) - t - 4.5),
                                                     (y1, top_z(y1) - t + 1)]))
 
-    # Screw bosses: the rear pair taper toward the front, so they print without support.
+    # Screw bosses: the rear pair taper toward the front at 45 degrees or steeper, so they print without support.
     z0, z1 = WALL + FIT, 9.9
     for x, y in corners():
         wall_x, inner_x = (WALL - 1, WALL + 7.5) if x < WIDTH / 2 else (WIDTH - WALL + 1, WIDTH - WALL - 7.5)
         front = y < DEPTH / 2
         y0, y1 = (-1.5, y + 3.8) if front else (y - 3.8, y + 3.8)
-        ramp = y0 if front else y0 - 5
+        ramp = y0 if front else y0 - 8.5
         boss = (cq.Workplane("XY").polyline([(wall_x, ramp), (inner_x, y0), (inner_x, y1), (wall_x, y1)])
                 .close().extrude(z1 - z0).translate((0, 0, z0)))
         body = body.union(tilt(boss).intersect(outside)).cut(tilt(rod("z", INSERT_D, INSERT_DEPTH, (x, y, z0 - 0.01))))
@@ -188,9 +196,10 @@ def hood(display=True, extras=True):
         body = body.cut(box(DISPLAY_X - w / 2 - 1.8, DISPLAY_X + w / 2 + 1.8, WALL - 1.2, WALL + 1,
                             FRONT_Z - h / 2 - 2, FRONT_Z + h / 2 + 2))
         body = body.cut(box(DISPLAY_X - 25.5, DISPLAY_X + 25.5, WALL, 12, FRONT_Z - 13.9, FRONT_Z))   # clear of the boss
-        for z in (FRONT_Z - CLAMP_Z, FRONT_Z + CLAMP_Z):   # posts for the display clamp
-            body = body.union(rod("y", 6.5, 9, (DISPLAY_X, WALL - 0.5, z)))
-            body = body.cut(rod("y", CLAMP_INSERT, INSERT_DEPTH, (DISPLAY_X, WALL + 8.5 - INSERT_DEPTH, z)))
+        for x in (DISPLAY_X - CLAMP_X, DISPLAY_X + CLAMP_X):   # posts for the two display clamps
+            for z in (FRONT_Z - CLAMP_Z, FRONT_Z + CLAMP_Z):
+                body = body.union(rod("y", 6.5, POST_END - WALL + 0.5, (x, WALL - 0.5, z)))
+                body = body.cut(rod("y", CLAMP_INSERT, INSERT_DEPTH, (x, POST_END - INSERT_DEPTH, z)))
         labels.append(("TEMPERATURE", 4, DISPLAY_X, 38.5))
     for text, size, x, z in labels:
         body = body.cut(engrave(text, size, x, z))
@@ -220,11 +229,14 @@ def tray(relay=False):
     for name, (x, y, d, _, _) in CONNECTORS.items():
         if not (relay and name == "RTD"):
             body = body.cut(tilt(rod("z", d, WALL + 2, (x, y, -1))))
+    x, y = CONNECTORS["12 VDC"][:2]
+    body = body.cut(tilt(rod("z", JACK_SEAT[0], 5, (x, y, WALL - JACK_SEAT[1]))))
 
     if relay:
-        # The relay socket stands against this upright: slots for its screws or cable ties
-        x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, SOCKET_BACK + 0.3
-        body = body.union(tilt(box(x0, x1, y, y + 2.6, WALL - 1, 23.5)))
+        # The relay socket stands against this upright: two screw holes, or slots for cable ties
+        # Its right end stops short of the socket's, to pass the rear screw boss as the tray goes in
+        x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2 - 1.5, SOCKET_BACK + 0.3
+        body = body.union(tilt(box(x0, x1, y, y + 2.6, WALL - 1, 27.5)))
         for x in WEBS:
             web = side_profile(x - 1.5, x + 1.5, [(y + 1, WALL - 1), (back_y(WALL) + 1, WALL - 1),
                                                   (back_y(WEB_TOP) + 1, WEB_TOP), (y + 1, WEB_TOP)])
@@ -233,8 +245,13 @@ def tray(relay=False):
             body = body.union(tilt(web))
         for rib in RIBS:
             body = body.union(tilt(box(*rib, WALL - 1, RIB_TOP)))
-        for x in (76, 90, 104, 118, 132):
-            body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, 7, 20)))
+        for x in PADS:
+            body = body.union(tilt(box(*x, SOCKET_BACK - SOCKET_D, y + 1, WALL - 1, SOCKET_Z)))
+        for x in (90, 104, 118):
+            body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, 8.5, 20)))
+            body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, WALL, WALL + 2.5)))   # drain, and the way out for a tie
+        for dx, dz in SOCKET_HOLES:
+            body = body.cut(tilt(rod("y", 4.5, 5, (SOCKET_X + dx, y - 1, SOCKET_Z + SOCKET_H / 2 + dz))))
     else:
         for hole in BOARD_HOLES:
             x, y = on_board(*hole)
@@ -261,10 +278,15 @@ def drill_template():
 
 
 def display_clamp():
-    """Bar that holds the display backpack against the window."""
-    bar = box(-5, 5, 0, 4, -CLAMP_Z - 2.8, CLAMP_Z + 2.8)
-    for z in (-CLAMP_Z, CLAMP_Z):
-        bar = bar.cut(rod("y", 2.9, 6, (0, -1, z)))
+    """Bar that holds the display's top or bottom edge against the window. Print two.
+
+    It touches only the outer 2.5 mm of the board near its corners. The middle is
+    cut back to clear the wires, and the chip and connectors stay uncovered.
+    """
+    bar = box(-CLAMP_X - 5, CLAMP_X + 5, 0, 3, DISPLAY_H / 2 - 2.5, CLAMP_Z + 2.5)
+    bar = bar.cut(box(-12, 12, -1, 4, 0, DISPLAY_H / 2 + 1))
+    for x in (-CLAMP_X, CLAMP_X):
+        bar = bar.cut(rod("y", 2.9, 6, (x, -1, CLAMP_Z)))
     return bar
 
 
@@ -299,7 +321,7 @@ def envelopes(relay=False):
         on_tray["relay"] = box(SOCKET_X - RELAY_W / 2, SOCKET_X + RELAY_W / 2, front - RELAY_D, front, SOCKET_Z, top)
         for i in range(2):   # 5-way for +12 V and ground, each with a 2-way beside it for D1
             on_tray[f"lever connector {i + 1}"] = box(25, 55, 50 + 19.5 * i, 69 + 19.5 * i, WALL, 12)
-            on_tray[f"small lever connector {i + 1}"] = box(56, 69, 50 + 19.5 * i, 69 + 19.5 * i, WALL, 12)
+            on_tray[f"small lever connector {i + 1}"] = box(28 + 18 * i, 41 + 18 * i, 18, 37, WALL, 12)   # under the switches
         return {**parts, **{n: tilt(p) for n, p in on_tray.items()}}
     bz = WALL + STANDOFF
 
@@ -323,8 +345,15 @@ def envelopes(relay=False):
         "Nano USB plug": box(on_board(52, 0)[0], on_board(41, 0)[0], BOARD_Y + 48, BOARD_Y + 60, bz + 12, bz + 20.3),
         "RTD amplifier": zone(8, 37, 1.4, 27.5, 1.61, 24),
     })
-    parts["display"] = box(DISPLAY_X - 25, DISPLAY_X + 25, WALL, WALL + 8.5, f - 13.4, f + 13.4)
-    parts["display clamp"] = display_clamp().translate((DISPLAY_X, WALL + 8.5, f))
+    # The LED module is in front of its board; the chip and the two STEMMA connectors are behind it
+    face, back, w, h = WALL - 0.2, WALL - 0.2 + DISPLAY_STACK, DISPLAY_W / 2, DISPLAY_H / 2
+    parts["display"] = (box(-w, w, WALL, back - 1.6, -9.6, 9.6).union(box(-w, w, back - 1.6, back, -h, h))
+                        .union(box(-9.5, 9.5, back, back + 2.7, -5.5, 5.5))
+                        .union(box(-w, -w + 5.5, back, back + 3.2, -3.5, 3.5))
+                        .union(box(w - 5.5, w, back, back + 3.2, -3.5, 3.5)).translate((DISPLAY_X, 0, f)))
+    # Drawn where the screws pull them: on the back of the board
+    top = display_clamp()
+    parts["display clamp"] = top.union(top.rotate((0, 0, 0), (0, 1, 0), 180)).translate((DISPLAY_X, back, f))
     for name, (y, z, _) in RIGHT_HOLES.items():
         on_tray[f"{name} button"] = rod("x", 15, 22, (right - 22, y, z))
     for name, (x, y, _, size, depth) in FLOOR_HOLES.items():
@@ -363,6 +392,31 @@ def check(relay):
                 if v > 0.5:
                     bad.append(f"{a} / {b}: {v:.0f} mm3")
     return not bad, f"{name}: {len(names)} parts, " + ("COLLISIONS: " + "; ".join(bad) if bad else "no collisions")
+
+
+def in_hood(name):
+    """True for the parts fitted to the hood. The rest go in with the tray."""
+    return (name in ("hood", "power switch", "ARM switch", "alarm", "display", "display clamp")
+            or name.endswith("button") or name.startswith("bolt"))
+
+
+def check_path(relay):
+    """Lower the tray straight down in steps and list anything it catches on."""
+    configure(relay)
+    solids = {"hood": hood(not relay, not relay), "tray": tray(relay), **envelopes(relay)}
+    boxes = {n: s.val().BoundingBox() for n, s in solids.items()}
+    bad = set()
+    for a in (n for n in solids if not in_hood(n)):
+        for b in (n for n in solids if in_hood(n)):
+            p, q = boxes[a], boxes[b]
+            if p.xmin >= q.xmax or q.xmin >= p.xmax or p.ymin >= q.ymax or q.ymin >= p.ymax:
+                continue
+            for d in (1, 3, 6, 9, 12, 16, 20, 26, 32, 40):
+                if p.zmin - d < q.zmax and q.zmin < p.zmax - d and overlap(solids[a].translate((0, 0, -d)), solids[b]) > 0.5:
+                    bad.add(f"{a} / {b} at {d} mm")
+                    break
+    name = "Relay box" if relay else "Arduino box"
+    return not bad, f"{name}: tray path " + ("BLOCKED: " + "; ".join(sorted(bad)) if bad else "clear")
 
 
 PARTS = {
@@ -407,7 +461,7 @@ def export(name, out):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
     with ProcessPoolExecutor(max_workers=4) as pool:
-        jobs = [pool.submit(check, r) for r in (False, True)] + [pool.submit(export, n, out) for n in PARTS]
+        jobs = [pool.submit(f, r) for f in (check, check_path) for r in (False, True)] + [pool.submit(export, n, out) for n in PARTS]
         results = [j.result() for j in jobs]
     for _, line in results:
         print(line)

@@ -26,19 +26,19 @@ The float connector and the 12 VDC jack are on the bottom.
 
 This drawing is a concept, not to scale. It shows the [optional Arduino upgrade](#optional-arduino-upgrade), which adds the temperature display; see [Enclosures](#enclosures) for both boxes.
 
-**When the alarm sounds:** Turn the ARM switch off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute to clear the screen. Restart the pump, and check that the wort is draining and the kettle has refilled enough to cover the element before turning it back on. Then turn ARM back on.
+**When the alarm sounds:** Turn the ARM switch off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute to clear the screen. Restart the pump, and check that the wort is draining and the kettle has refilled enough to cover the element before turning it back on. Then turn ARM back on. The wort, steam and metal parts are hot enough to burn, so wear heat-resistant gloves and don't reach in to touch the float.
 
 ## Safety Disclaimer
 
-**WARNING — POWER, HEAT & LIQUIDS:** The control box runs on 12 VDC from a UL-listed plug-in adapter, so there is no 120 VAC wiring inside it. Use a center-positive adapter rated 12 VDC and at least 1 A, keep the adapter and its outlet away from wort and water, and plug it into a GFCI-protected outlet. Unplug the adapter before opening the enclosure. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
+**WARNING — POWER, HEAT & LIQUIDS:** The control box runs on 12 VDC from a UL-listed plug-in adapter, so there is no 120 VAC wiring inside it. Use a center-positive adapter rated 12 VDC and at least 1 A, keep the adapter and its outlet away from wort and water, and plug it into a GFCI-protected outlet. Unplug the adapter before opening the enclosure. Mash wort at 145–160°F and its steam can burn you within seconds. This alarm is an aid, not a safety cutoff: it never turns off the pump or the heating element, so don't rely on it as your only check. This is a DIY hobby project provided **AS IS** with no warranty of any kind—you are responsible for safe assembly and compliance with local electrical codes.
 
 ## Features
 
 * **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay and two lighted switches, wired point to point on screw terminals.
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
-* **Fail-Safe Float Loop:** Current through the float holds the relay in. Wort lifting the float, an unplugged probe or a broken wire all release the relay and sound the siren. A shorted cable reads as dry and is **not** detected, so test the float before each brew day.
+* **Fail-Safe Float Loop:** Current through the float holds the relay in. Wort lifting the float, an unplugged probe or a broken wire all release the relay and sound the siren. The box does **not** detect a shorted cable, a stuck float, a siren fault or lost power, so test the float before each brew day (see [what it can't detect](HW/HARDWARE.md#what-the-box-cant-detect)).
 * **Lighted Switches:** Both lights are red. The power switch is lit while the box is on. The ARM switch is lit while the alarm is armed and the probe is plugged in and dry.
-* **High-dB Alarm & ARM Switch:** 12 V piezo siren (95–105+ dB), enabled and disabled by an ARM toggle switch. Turn ARM off before stirring the mash, and back on afterwards.
+* **Alarm & ARM Switch:** 12 V panel alarm, enabled and disabled by an ARM toggle switch. Turn ARM off before stirring the mash, and back on afterwards. The suggested alarm is rated 85 dB at 10 cm; for a noisy brewery, or to hear it from another room, fit a 95–105 dB siren.
 * **Tool-Free Rim Mounting:** Rim clamp with rod mount + horizontal stainless rod + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube.
 
 ### Optional Arduino Upgrade
@@ -87,7 +87,7 @@ The dark block is a stand-in for the Solo controller.
 1. Assemble the rim-clamp bosshead fixture and route the Omega LVN-40 leads up through the hollow 3/8" 316L tube (see [HARDWARE.md](HW/HARDWARE.md)).
 2. Solder a **10 kΩ, 1/4 W EOL resistor** across the two pins *inside the probe-side plug* (in parallel with the NC float switch). The relay box doesn't need it, but it makes the probe ready for the Arduino upgrade.
 3. Build the relay control box in a project box or the draft [3D-printed enclosure](HW/ENCLOSURE.md), powered by a **12 VDC plug-in adapter** through a panel jack, reverse-polarity diode and power switch.
-4. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HW/HARDWARE.md) before your first brew. Remove the probe before lifting out the grain basket, and keep it out for the boil; its wires have PVC insulation.
+4. Run the **Assembly & Verification Checklist** in [HARDWARE.md](HW/HARDWARE.md#6-assembly--verification-checklist), starting with the box open, before your first brew. Remove the probe before lifting out the grain basket, and keep it out for the boil; its wires have PVC insulation.
 
 ## License
 

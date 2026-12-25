@@ -137,7 +137,7 @@ The Arduino version is described by four drawings, each for a different job:
 | :--- | :--- |
 | [Front panel concept](front-panel.png) (below) | What the brewer sees on the box, and where each control goes |
 | [Overview](arduino-wiring.png) (below) | How the parts fit together and what each one does |
-| [Schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf) | Every component value and pin. Use it to build on perfboard or to troubleshoot with a meter |
+| [Schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf) | Every component value and pin. Use it to build on [perfboard](#building-on-perfboard) or to troubleshoot with a meter |
 | [Panel wiring](arduino-harness.png) (under [Controller PCB](#controller-pcb)) | Wiring the panel parts to the controller PCB, with a numbered wire list |
 
 ### Front Panel Concept
@@ -190,6 +190,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 * **Programming port:** the panel-mount USB socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
 * **Reset button:** a momentary, normally open panel button from the Nano's `RESET` pin to DC GND. Pressing it restarts the Nano exactly as at power-up; the firmware needs no changes. The Nano's own 10 kΩ pull-up holds `RESET` high the rest of the time.
   * Don't add a capacitor across the button: it would upset the automatic reset the computer uses to start a firmware upload over USB.
+  * The firmware also restarts the Nano by itself, through its watchdog timer, if it ever locks up for about 2 seconds.
   * While the Nano restarts, about a second, the siren, ARM lamp and buzzer are off (the gate pull-downs hold them off). The alarm then sounds again 1.5 s later if the float is still lifted. The °F/°C choice is kept.
 
 ### Pin-by-Pin Wiring Table (Arduino Nano)
@@ -202,8 +203,8 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 | **Float Signal** | `A0` (ADC) | Float Connector Pin 1 | 100 nF ceramic cap `A0`-to-`GND` (60 Hz filter) |
 | **Float Ground** | `GND` | Float Connector Pin 2 | 10 kΩ EOL across Pin 1–Pin 2 inside plug |
 | **Siren Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
-| **ARM Lamp Driver (Q2)** | `D5` | 220 Ω → Q2 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; switches the ARM lamp's ground: 2 Hz blink or solid ON |
-| **Board Buzzer Driver (Q3)** | `D6` | 220 Ω → Q3 Gate (`2N7000` / `AO3400A`) | 10 kΩ gate-to-GND; 5 V active buzzer from +5 V, 1N5819 across it |
+| **ARM Lamp Driver (Q2)** | `D5` | 220 Ω → Q2 Gate (`2N7000`) | 10 kΩ gate-to-GND; switches the ARM lamp's ground: 2 Hz blink or solid ON |
+| **Board Buzzer Driver (Q3)** | `D6` | 220 Ω → Q3 Gate (`2N7000`) | 10 kΩ gate-to-GND; 5 V active buzzer from +5 V, 1N5819 across it |
 | **Units Select Button** (optional) | `D4` | Momentary NO button → `GND` | 10 kΩ pull-up to +5 V (R8), backed by `INPUT_PULLUP`; debounced in firmware |
 | **Reset Button** | `RESET` | Momentary NO button → `GND` | The Nano's own 10 kΩ pull-up; no capacitor, no firmware |
 | **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
@@ -312,22 +313,43 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 * The board passes the design rules check with no violations or unconnected pads, and it matches the schematic.
 * The board hasn't been made or tested yet.
 
-**Ordering:** upload [`stuck_sparge_controller-gerbers.zip`](pcb/fabrication/stuck_sparge_controller-gerbers.zip) to a PCB maker such as JLCPCB, PCBWay or OSH Park. Choose 2 layers, 1.6 mm thick and HASL finish; the defaults are fine for everything else. The low-cost makers charge a few dollars for five boards, plus shipping. The parts list is in [`stuck_sparge_controller-bom.csv`](pcb/fabrication/stuck_sparge_controller-bom.csv).
+**Assembly:** solder the lowest parts first, and check each value against the names printed on the board and the [parts list](pcb/fabrication/stuck_sparge_controller-bom.csv).
+
+1. **Resistors and diodes.** Match each diode's stripe to the stripe printed on the board. Resistors fit either way round.
+2. **Capacitors and transistors.** C1 and C2 have polarity: the longer lead is +. Match the flat side of Q2 and Q3 to the outline.
+3. **Female headers, terminals, JST connectors, the buzzer and Q1.** Put the modules in the headers while soldering to keep them straight, with no power connected. The buzzer's + lead goes to the pad marked +.
+4. **Module pins.** The Pololu regulator and the MAX31865 come with loose header pins. Solder them so the pins point down when the components face up. Set the MAX31865's jumpers for 3-wire.
+5. Take the modules out again. Check with a meter that +12 V and +5 V aren't shorted to GND, then do step 3 of the [checklist](#5-assembly--verification-checklist) before plugging in the Nano.
+
+**Mounting hardware:** no copper lies within 3.5 mm of the centre of the four M3 holes. Use standoffs and washers no more than 7 mm across.
+
+**Ordering: don't order the board yet.** Its size may change once the Solo has been measured ([open question 2](HARDWARE.md#2-exact-dimensions-of-the-spike-solo-controller)). When it is final, upload [`stuck_sparge_controller-gerbers.zip`](pcb/fabrication/stuck_sparge_controller-gerbers.zip) to a PCB maker such as JLCPCB, PCBWay or OSH Park. Choose 2 layers, 1.6 mm thick and HASL finish; the defaults are fine for everything else. The low-cost makers charge a few dollars for five boards, plus shipping. The parts list is in [`stuck_sparge_controller-bom.csv`](pcb/fabrication/stuck_sparge_controller-bom.csv).
 
 **After editing the design in KiCad,** run the design rules check, then plot the Gerbers and drill files to `pcb/fabrication/gerbers/` and rebuild the zip.
 
 **The board was generated by scripts** in [`tools/pcb/`](../tools/README.md#controller-pcb-toolspcb). They rebuild it from scratch, route it with Freerouting, check it and regenerate every output. A script run overwrites hand edits made in KiCad, so use one method or the other.
+
+### Building on Perfboard
+
+Until the PCB can be ordered, the same circuit can be built on perfboard. Follow the [schematic](pcb/stuck_sparge_controller-schematic.pdf), and use the wire list above for the panel wiring: each `J` number is a connector on the schematic.
+
+* Use a board of about 100 × 70 mm, with the same female headers, screw terminals and other parts as the PCB.
+* Use at least 22 AWG wire for the 12 V, siren, 5 V and ground connections.
+* Keep C1 next to the regulator, and C3 and C4 next to the Nano.
+* Do the same meter checks as for the PCB before plugging in the modules.
 
 ### 3-State EOL ADC Thresholds & Functional Logic
 
 | State | `A0` Voltage | `analogRead(A0)` | ARM Lamp (ARM on) | Board Buzzer | High-dB Alarm (ARM on) |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **Power OFF** | N/A | N/A | OFF | OFF | OFF (power switch off) |
-| **ON — Disconnected** | \~5.0 V | `> 850` | **BLINKING (2 Hz)** | **RAPID BEEPS** | OFF (won't false-alarm) |
-| **ON — Connected & Dry** | \~0.0 V | `< 200` | **SOLID ON** | OFF | OFF |
-| **ON — High Water** | \~2.5 V | `300 – 720` | **SOLID ON** | OFF | **ON** (after 1–2 s debounce) |
+| **ON — Disconnected** | \~5.0 V | `≥ 850` | **BLINKING (2 Hz)** | **RAPID BEEPS** | OFF (won't false-alarm) |
+| **ON — Connected & Dry** | \~0.0 V | `≤ 50` | **SOLID ON** | OFF | OFF |
+| **ON — High Water** | \~2.5 V | `51 – 849` | **SOLID ON** | OFF | **ON** (after 1–2 s debounce) |
 
 The power switch's red lamp is lit in every state except Power OFF. With ARM off, the ARM lamp is dark whatever the probe state, but the buzzer still beeps for an unplugged probe.
+
+**Why the high-water range is so wide:** only a closed float switch reads near 0. If wort or condensation gets into the plug, it leaks across the pins and pulls the reading of a lifted float down, for example to about 256 with 5 kΩ of leakage. Counting every in-between reading as high water means the siren still sounds. Leakage below about 500 Ω still reads as dry.
 
 **Cable fault behavior:** "Disconnected" means the plug is out or the wiring is open on the control-box side of the EOL resistor. A break between the plug and the float leaves only the 10 kΩ resistor in circuit, so it reads as **High Water** and sounds the alarm. A **shorted** cable reads as **Connected & Dry**, so the alarm will not sound; check the float before each brew day (see the checklist below).
 
@@ -336,7 +358,8 @@ The power switch's red lamp is lit in every state except Power OFF. With ARM off
 The firmware must implement:
 
 * `A0` 3-state reading with the thresholds above.
-* A 1–2 s debounce before the siren sounds (the firmware uses 1.5 s on and 1 s off).
+* A 1–2 s debounce before the siren sounds (the firmware uses 1.5 s on and 1 s off). Time without high water must count back down rather than restart the delay, so a flickering float or loose connector can't hold off the alarm.
+* A watchdog that restarts the Nano if the alarm task stops running.
 * A 2 Hz ARM lamp blink while the probe is disconnected, and solid on while it's connected.
 * Rapid buzzer beeps (100 ms on, 100 ms off) while the probe is disconnected, and silence otherwise.
 * Running with or without the optional temperature parts: at power-up, check for the display on the I2C bus (address `0x70`), and skip all temperature code if it isn't found. If the display is fitted but the RTD amplifier isn't, the amplifier reports a fault and the display shows `----`.
@@ -347,12 +370,16 @@ The firmware must implement:
 
 ### Firmware
 
-The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) at the top of the repository and the sources in [`src/`](../src/). It targets the Arduino Nano (`nanoatmega328new`, the current bootloader; use `nanoatmega328` for an older Nano or a clone with the old bootloader). Libraries, pinned to exact versions in `platformio.ini`:
+The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) at the top of the repository and the sources in [`src/`](../src/). It targets the Arduino Nano (`nanoatmega328new`, the current bootloader; use `nanoatmega328` for an older Nano or a clone with the old bootloader). The platform and all libraries are pinned to exact versions in `platformio.ini`. The main libraries are:
 
 * [TaskManagerIO](https://github.com/TcMenu/TaskManagerIO) schedules every job as a task. `loop()` only runs the task manager.
 * Adafruit MAX31865 for the RTD amplifier, and Adafruit LED Backpack for the display.
 
-**To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`.
+**To build and load it:** open the repository folder in VS Code with the PlatformIO extension, connect a computer to the panel USB port (with the 12 V adapter unplugged), and click **Upload**. From a terminal, run `pio run -t upload`. If the upload fails with a sync error, try `board = nanoatmega328` in `platformio.ini`.
+
+**The displayed temperatures are made up until you turn simulation off.** `SIMULATE_TEMPERATURE` in `src/main.cpp` is currently `true`. Set it to `false` and upload again before relying on the temperature display. The alarm works the same either way.
+
+**Watchdog on an older Nano:** some old bootloaders (`nanoatmega328`) may restart over and over after a watchdog reset. The ARM lamp then stays dark until the power is turned off and on. This hasn't been tested on hardware.
 
 **Source files:** each module is a C++ class in its own `.h`/`.cpp` pair. `main.cpp` contains only the temperature simulation switch, `setup()` and `loop()`. The files in `src/tasks/` each provide a TaskManagerIO task, and their names end in `_task`.
 
@@ -362,8 +389,9 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | `pins.h` | All pin assignments, matching the pin table above |
 | `config.h` | ADC thresholds, alarm delays, task periods and other constants |
 | `app.h/.cpp` | Creates the modules and schedules their tasks |
+| `watchdog.h/.cpp` | Restarts the Nano if the alarm task stops running for about 2 s |
 | `tasks/float_sensor_task.h/.cpp` | Reads `A0` and classifies it as dry, high water or disconnected |
-| `tasks/siren_alarm_task.h/.cpp` | Sounds the siren after 1.5 s of high water; silences it after 1 s without |
+| `tasks/siren_alarm_task.h/.cpp` | Sounds the siren once high water adds up to 1.5 s, less any time without it; silences it after 1 s without. Feeds the watchdog |
 | `tasks/arm_lamp_task.h/.cpp` | ARM lamp: solid while the probe is connected, 2 Hz blink while it's unplugged |
 | `tasks/probe_buzzer_task.h/.cpp` | Board buzzer: rapid beeps while the probe is unplugged |
 | `tasks/button_task.h/.cpp` | Debounced push button that calls a handler on each press |
@@ -387,14 +415,14 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 
 **Temperature simulation:** to test the software without the RTD connected, set `SIMULATE_TEMPERATURE` to `true` at the top of `main.cpp`. The display then shows made-up temperatures that ramp between 20 and 105 °C, by 0.5 °C a second, and the MAX31865 is never accessed. The display must still be fitted, and the alarm is unaffected. The range and step are in `config.h`. Simulation is **currently on**: set it to `false` and upload again before using a real probe.
 
-**Memory use:** about 435 bytes of RAM (21%) and 12 KB of flash (40%).
+**Memory use:** about 440 bytes of RAM (22%) and 12 KB of flash (39%).
 
 ### Component Sizing Summary
 
 * **5 V Load:** Arduino Nano (\~20–50 mA) and the board buzzer (up to \~30 mA while beeping), plus, if fitted, MAX31865 board (\~3–5 mA) and display (\~40–150 mA, dimmed to full brightness) = \~20–80 mA without the temperature parts, \~65–235 mA with them. Well within the regulator's 500 mA.
 * **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + two switch lamps (\~10–30 mA each) + 5 V regulator input (\~10–120 mA) = \~180–480 mA typical (\~780 mA worst case, with the temperature parts). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse. The 1N5819 diode protects against a reverse-polarity adapter.
-* **MOSFETs:** **Q1 (Siren):** `IRLZ44N` or `FQP30N06L`, protected by the 1N5819 clamp diode across the siren. **Q2 (ARM lamp)** and **Q3 (board buzzer):** `2N7000` (TO-92) or `AO3400A`; Q3 is protected by the 1N5819 across the buzzer.
+* **MOSFETs:** **Q1 (Siren):** `IRLZ44N` or `FQP30N06L`, protected by the 1N5819 clamp diode across the siren. **Q2 (ARM lamp)** and **Q3 (board buzzer):** `2N7000` (TO-92); Q3 is protected by the 1N5819 across the buzzer.
 
 ---
 
@@ -415,7 +443,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
 | Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$33–\$62.
+**Required parts:** \~\$32–\$62.
 
 ### Optional: Temperature Readout
 
@@ -443,18 +471,20 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 | PCB | JST-XH headers: 1× 2-pin (B2B-XH-A) and 1× 4-pin (B4B-XH-A), with mating housings and crimped leads | DigiKey / Mouser / Amazon | 1 set | \~\$3–\$6 |
 | PCB | Standoffs and screws: 4× M3 for the board, 2× M2.5 about 11 mm for the MAX31865 | Hardware / Amazon | 1 set | \~\$2–\$4 |
 
-**Controller PCB parts:** \~\$14–\$50.
+**Controller PCB parts:** \~\$16–\$50.
 
-**Estimated upgrade cost:** \~\$33–\$62 without the temperature readout, or \~\$84–\$151 with it, plus \~\$14–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70 mm instead of the PCB, plus the same headers, terminals, JST parts and standoffs.
+
+**Estimated upgrade cost:** \~\$32–\$62 without the temperature readout, or \~\$83–\$151 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
 ## 5. Assembly & Verification Checklist
 
-1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` (float down/dry), `~10.0 kΩ` (float lifted/high), `OL` (disconnected). If fitted, expect about 108 Ω across the PT100's leads at room temperature.
+1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` with the float down and `~10.0 kΩ` with it lifted. `~10.0 kΩ` with the float **down** means a broken wire, a bad splice or a float fitted upside down. `OL` with the float **lifted** means the EOL resistor is missing or badly soldered. If fitted, expect about 108 Ω across the PT100's leads at room temperature.
 2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the power switch's load terminal) and DC GND. The switch's red lamp is lit.
-3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output and about 4.5–4.7 V after the back-feed diode. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure 4.5–4.7 V at the Nano socket's `5V` pin before plugging in the Nano and MAX31865.
-4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB socket and upload the firmware. Refit the dust plug or cover afterwards.
+3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output. After the back-feed diode, expect slightly less: about 4.7–5.0 V while nothing is drawing current, falling to about 4.5–4.7 V once the Nano is running. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure about 4.7–5.0 V at the Nano socket's `5V` pin, then turn the power off before plugging in the Nano and MAX31865.
+4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB socket and upload the firmware. The display shows made-up temperatures until `SIMULATE_TEMPERATURE` in `src/main.cpp` is set to `false`. Refit the dust plug or cover afterwards.
 5. **ARM Lamp and Buzzer:** With ARM on and the probe unplugged, the red ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; the siren stays quiet. Plug the probe in: the lamp is SOLID ON and the buzzer stops. Turn ARM off: the lamp goes dark. Unplug the probe with ARM off: the buzzer beeps again.
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. The ARM lamp stays on. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** Check that `SIMULATE_TEMPERATURE` is `false` in `main.cpp`, so the display shows real readings. With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
