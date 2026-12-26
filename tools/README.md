@@ -45,6 +45,8 @@ python tools/enclosure/render_enclosure.py    # regenerate the pictures
 
 The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`. The Solo's measurements are also in `tools/diagrams/make_solo_drawing.py`; change both together.
 
+`print_front_panels.py` draws both front panels at full size on one page, `HW/enclosure/front-panels.pdf`, to print on paper. It also needs `pip install reportlab`.
+
 `stress_enclosure.py` works out the strength table in that guide. It also needs `pip install gmsh scikit-fem pypardiso`, and takes under a minute.
 
 ## Wiring diagrams (`tools/diagrams/`)

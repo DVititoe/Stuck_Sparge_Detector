@@ -68,16 +68,16 @@ The printed parts alone:
 
 ![Arduino box hood and tray, empty, seen from inside](enclosure/arduino/arduino-structure.png)
 
-**Both boxes should be strong enough for normal use.** This comes from a computer stress analysis (finite element), not a test of a printed box. It assumes solid PETG at room temperature. Printed PETG typically breaks at about 40 MPa, or roughly half that where the pull separates its layers. [`stress_enclosure.py`](../tools/enclosure/stress_enclosure.py) reproduces the table. On a finer mesh, the highest stress moved by about 2 MPa or less.
+**Both boxes should be strong enough for normal use.** This comes from a computer stress analysis (finite element), not a test of a printed box. It assumes solid PETG at room temperature. Printed PETG typically breaks at about 40 MPa, or roughly half that where the pull separates its layers. [`stress_enclosure.py`](../tools/enclosure/stress_enclosure.py) reproduces the table. On a finer mesh, the highest stress moved by less than 3 MPa.
 
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
 | 10 kg pulling down on the front edge | Relay hood | 9 MPa | 5 MPa | 3.4 mm |
-| | Arduino hood | 10 MPa | 7 MPa | 3.6 mm |
+| | Arduino hood | 12 MPa | 9 MPa | 3.7 mm |
 | 10 kg hanging from the tray screws | Both hoods | 3 MPa | 2 MPa | 0.8 mm |
 | 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.4 mm |
-| | Arduino hood | 8 MPa | 5 MPa | 1.6 mm |
-| 10 kg pushing on one side | Both hoods | 6 MPa | 4 MPa | 1.9 mm |
+| | Arduino hood | 7 MPa | 5 MPa | 1.5 mm |
+| 10 kg pushing on one side | Both hoods | 6 MPa | 4 MPa | 2.0 mm |
 | 10 kg pushing up on the middle of the floor | Relay tray | 12 MPa | 7 MPa | 1.4 mm |
 | | Arduino tray | 11 MPa | 6 MPa | 2.2 mm |
 | 5 kg pushing up on the front edge of the floor | Relay tray | 11 MPa | 4 MPa | 1.5 mm |
@@ -125,7 +125,7 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 | Aluminum brackets, 1/8" 6061-T6, 10" long. One 1/8 × 2 × 24" bar makes both | 2 | 2 | See [Brackets](#brackets) |
 | M4 × 16 flat-head screws, with ordinary 9 mm washers and lock nuts | 4 | 4 | Hood to brackets |
 | Foam mounting tape, about 1 mm thick, rated for at least 90°C (194°F), such as 3M VHB 5952 | A strip or two | A strip or two | Between the hood and the Solo |
-| Clear sheet, 1 mm thick, about 54 × 23 mm | 0 | 1 | Display window |
+| Clear sheet, 1 mm thick, about 52 × 23 mm | 0 | 1 | Display window |
 | Double-sided foam tape; cable ties | A few | 0 | Lever connectors; relay socket, if not screwed on |
 
 Use ordinary washers on the M4 screws: wide ones hit the side of the hood.

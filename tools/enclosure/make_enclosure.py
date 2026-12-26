@@ -47,10 +47,16 @@ ALARM_HOLE = 16.2      # Auber FLBuz-12 flashing buzzer: 19.2 mm front, 45 mm de
 ALARM_FRONT, ALARM_BODY, ALARM_DEPTH = 19.2, 16.0, 45.0
 WINDOW = (51.0, 19.6)  # 0.56" 4-digit display
 # Front panel positions: power switch, ARM switch and alarm (x), and the height of their centre line (z)
-ARDUINO_FRONT = (42.5, 73.0, 98.0, 23.9)
 RELAY_FRONT = (47.0, 100.0, 153.0, 26.5)    # evenly spaced about the middle
+SWITCH_NUT = 14.0      # across the switch's round nut (typical)
+DISPLAY_X = 148.0
+# Arduino box: the gaps from nut to nut, nut to alarm, and alarm to display opening are equal
+ARDUINO_POWER_X = 37.8
+FRONT_GAP = (DISPLAY_X - WINDOW[0] / 2 - ARDUINO_POWER_X - 1.5 * SWITCH_NUT - ALARM_FRONT) / 3
+_arm = ARDUINO_POWER_X + SWITCH_NUT + FRONT_GAP
+ARDUINO_FRONT = (ARDUINO_POWER_X, _arm, _arm + SWITCH_NUT / 2 + FRONT_GAP + ALARM_FRONT / 2, 23.9)
+SWITCH_W = {False: 28.3, True: 30.0}   # widest switch body: Arduino box (the Daier ASW-07D-2 exactly), relay box
 POWER_X, ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
-DISPLAY_X = 146.0
 # Adafruit 5604 display. MEASURE YOURS: the thicknesses are typical values, from the module's face to the back of its board.
 DISPLAY_W, DISPLAY_H, DISPLAY_STACK = 50.0, 26.8, 9.6
 CLAMP_X, CLAMP_Z = 16.0, 16.7    # display clamp posts, from the display's centre
@@ -216,6 +222,16 @@ def engrave(text, size, x, z):
     return (cq.Workplane("XZ").center(x, z).text(text, size, -0.6, kind="bold", combine=False))
 
 
+def front_labels(display):
+    """Engraved front panel lettering: (text, size, x, z)."""
+    up = FRONT_Z - ARDUINO_FRONT[3]   # the labels move with the parts
+    labels = [("POWER", 4, POWER_X, 10 + up), ("ARM", 4, ARM_X, 10 + up), ("ALARM", 4, ALARM_X, 10 + up),
+              ("OFF     ON", 3.4, POWER_X, 38 + up), ("OFF     ON", 3.4, ARM_X, 38 + up)]
+    if display:
+        labels.append(("TEMPERATURE", 4, DISPLAY_X, 39.5))
+    return labels
+
+
 def hood(display=True, extras=True):
     """Front, sides, back and top. Print with the sloped top down."""
     far, drop = DEPTH + 10, SLOPE * (DEPTH + 10)
@@ -250,21 +266,20 @@ def hood(display=True, extras=True):
     # Front panel
     for x in (POWER_X, ARM_X):
         body = body.cut(rod("y", SWITCH_HOLE, WALL + 2, (x, -1, FRONT_Z)))
+    if display:       # room for the corner of the POWER switch's body in the angled wall beside it
+        body = body.cut(box(POWER_X - SWITCH_W[False] / 2 - 0.4, POWER_X, WALL, 12, FRONT_Z - 8.5, FRONT_Z + 8.5))
     body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
-    up = FRONT_Z - ARDUINO_FRONT[3]   # the labels move with the parts
-    labels = [("POWER", 4, POWER_X, 10 + up), ("ARM", 4, ARM_X, 10 + up), ("ALARM", 4, ALARM_X, 10 + up),
-              ("OFF     ON", 3.4, POWER_X, 38 + up), ("OFF     ON", 3.4, ARM_X, 38 + up)]
+    labels = front_labels(display)
     if display:
         w, h = WINDOW
         body = body.cut(box(DISPLAY_X - w / 2, DISPLAY_X + w / 2, -1, WALL + 1, FRONT_Z - h / 2, FRONT_Z + h / 2))
         # Pocket behind the opening for a 1 mm clear sheet
-        body = body.cut(box(DISPLAY_X - w / 2 - 1.8, DISPLAY_X + w / 2 + 1.8, WALL - 1.2, WALL + 1,
+        body = body.cut(box(DISPLAY_X - w / 2 - 0.7, DISPLAY_X + w / 2 + 0.7, WALL - 1.2, WALL + 1,
                             FRONT_Z - h / 2 - 2, FRONT_Z + h / 2 + 2))
         for x in (DISPLAY_X - CLAMP_X, DISPLAY_X + CLAMP_X):   # posts for the two display clamps
             for z in (FRONT_Z - CLAMP_Z, FRONT_Z + CLAMP_Z):
                 body = body.union(rod("y", 6.5, POST_END - WALL + 0.5, (x, WALL - 0.5, z)))
                 body = body.cut(rod("y", CLAMP_INSERT, INSERT_DEPTH, (x, POST_END - INSERT_DEPTH, z)))
-        labels.append(("TEMPERATURE", 4, DISPLAY_X, 39.5))
     for text, size, x, z in labels:
         body = body.cut(engrave(text, size, x, z))
 
@@ -364,10 +379,10 @@ def angle_gauge():
 
 def envelopes(relay=False):
     """Rough space taken by the parts, for the collision check."""
-    f, right = FRONT_Z, WIDTH - WALL
+    f, right, w = FRONT_Z, WIDTH - WALL, SWITCH_W[relay] / 2
     parts = {
-        "power switch": box(POWER_X - 15, POWER_X + 15, WALL, 38, f - 8, f + 8),
-        "ARM switch": box(ARM_X - 15, ARM_X + 15, WALL, 38, f - 8, f + 8),
+        "power switch": box(POWER_X - w, POWER_X + w, WALL, 38, f - 8, f + 8),
+        "ARM switch": box(ARM_X - w, ARM_X + w, WALL, 38, f - 8, f + 8),
         "alarm": rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)),
     }
     for i, (x, z) in enumerate(bolts()):      # washer, lock nut and the end of the screw
