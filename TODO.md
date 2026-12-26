@@ -5,7 +5,8 @@ Open work on the Stuck Sparge Detector, grouped by what it holds up. The linked 
 ## Before Printing a Box or Cutting the Brackets
 
 - [x] **Measure the Solo controller's underside.** Done: see the [drawing](HW/enclosure/solo-mounting.drawio).
-- [ ] **Check the fit on the Solo.** Print the two gauges and work through the checklist in [HARDWARE.md, open question 2](HW/HARDWARE.md#2-fit-under-the-spike-solo-controller).
+- [ ] **Print the two gauges and hold them against the Solo:** [`outline-gauge`](HW/enclosure/outline-gauge.stl) and [`angle-gauge`](HW/enclosure/angle-gauge.stl). The outline gauge's edges should line up with the Solo's sloped underside all round. The angle gauge should touch the Solo's front face and underside with no gap.
+- [ ] **Check the rest of the fit on the Solo.** Work through the checklist in [HARDWARE.md, open question 2](HW/HARDWARE.md#2-fit-under-the-spike-solo-controller).
 - [ ] **Buy longer plate bolts.** The brackets add 1/8" between the Solo and its mounting plate.
 - [ ] **Arduino box: measure the display,** from the front of the LED module to the back of its board. If it isn't 9.6 mm, change `DISPLAY_STACK` in `make_enclosure.py`. See [ENCLOSURE.md](HW/ENCLOSURE.md#arduino-box).
 - [ ] **Arduino box: buy the USB panel cable** (Adafruit 3318) and try it in the tray. The opening is cut from its maker's drawing. See [ENCLOSURE.md](HW/ENCLOSURE.md#limits).
