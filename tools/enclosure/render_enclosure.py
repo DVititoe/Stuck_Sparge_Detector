@@ -322,9 +322,42 @@ def joint_picture(out):
     stack(p, os.path.join(out, "joint.png"))
 
 
+def gauge_picture(out):
+    """The three gauges on their own, and held against the Solo."""
+    z, gold, size = m.solo_z(0), "f9a825", (900, 640)
+    outline, mount, angle = m.outline_gauge(), m.mount_gauge(), m.angle_gauge()
+    against = [outline.translate((0, 0, -1.6)).rotate((0, 0, 0), (1, 0, 0), -m.ANGLE).translate((0, 0, z)),
+               mount.translate((0, m.FACE_D, m.solo_z(m.DEPTH) - 1.6)),
+               angle.rotate((0, 0, 0), (1, 1, 1), 120).translate((m.WIDTH / 2 - 2, 0, z))]
+    text = [("outline-gauge", "Flat frame, 200 × 93.5 mm, 1.6 mm thick", "Seen from below. The edges should line up with the Solo's."),
+            ("mount-gauge", "Flat frame, 168.4 × 39.6 mm, 1.6 mm thick", "Seen from below. The wider edge goes at the back."),
+            ("angle-gauge", "Bent strip, 4 mm thick, with the 12° slope", "It should touch the front and underside, with no gap.")]
+    font = lambda s, bold=False: ImageFont.truetype("arialbd.ttf" if bold else "arial.ttf", s)
+    sheet = Image.new("RGB", (2700, 1520), "white")
+    draw = ImageDraw.Draw(sheet)
+    body, back = solo()
+    path = os.path.join(out, "gauge-part.png")
+    for i, (part, placed, words) in enumerate(zip((outline, mount, angle), against, text)):
+        for y, s, f, c in ((25, words[0], font(38, True), "#111111"), (75, words[1], font(26), "#555555"),
+                           (745, "Held against the Solo", font(30, True), "#111111"), (785, words[2], font(26), "#555555")):
+            draw.text((900 * i + 40, y), s, fill=c, font=f)
+        b = part.val().BoundingBox()
+        # The two frames are to the same scale
+        render([actor(part, gold)], (0, -0.001, 1), path, size=(580, 860),
+               view=(((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, 0), 215 if i < 2 else 130))
+        sheet.paste(Image.open(path).convert("RGB").rotate(90, expand=True), (900 * i + 20, 125))
+        render([actor(body, "5a6168"), actor(back, "33383c"), actor(placed, gold)],
+               (-1, -0.55, -0.12) if i == 2 else (-0.5, -0.75, -0.85), path, size=(860, 640))
+        sheet.paste(Image.open(path).convert("RGB"), (900 * i + 20, 850))
+    for x in (900, 1800):
+        draw.line([(x, 30), (x, 1490)], fill="#cfd8dc", width=2)
+    sheet.save(os.path.join(out, "gauges.png"))
+    os.remove(path)
+
+
 if __name__ == "__main__":
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
     with ProcessPoolExecutor(max_workers=5) as pool:
         for job in ([pool.submit(f, relay, folder) for f in (pictures, structure_pictures) for relay in (False, True)]
-                    + [pool.submit(joint_picture, folder)]):
+                    + [pool.submit(joint_picture, folder), pool.submit(gauge_picture, folder)]):
             job.result()

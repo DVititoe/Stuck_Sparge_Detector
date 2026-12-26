@@ -330,6 +330,14 @@ def outline_gauge():
     return plate.cut(cq.Workplane("XY").polyline(pts).close().offset2D(-14).extrude(1.6))
 
 
+def mount_gauge():
+    """Flat frame the shape of the underside of the Solo's plastic mount. The wider edge goes at the back."""
+    left = left_side()[3:]
+    pts = [(x, y - FACE_D) for x, y in left + [(WIDTH - x, y) for x, y in reversed(left)]]
+    plate = cq.Workplane("XY").polyline(pts).close()
+    return plate.extrude(1.6).cut(cq.Workplane("XY").polyline(pts).close().offset2D(-10).extrude(1.6))
+
+
 def display_clamp():
     """Bar that holds the display's top or bottom edge against the window. Print two.
 
@@ -484,6 +492,7 @@ PARTS = {
     "display-clamp": display_clamp,
     "angle-gauge": angle_gauge,
     "outline-gauge": outline_gauge,
+    "mount-gauge": mount_gauge,
 }
 
 

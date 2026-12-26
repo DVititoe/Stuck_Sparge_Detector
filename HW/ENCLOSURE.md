@@ -100,10 +100,13 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 | [`enclosure/relay/`](enclosure/relay/) | `relay-hood`, `relay-tray` | Relay box |
 | [`enclosure/arduino/`](enclosure/arduino/) | `arduino-hood`, `arduino-tray`, `display-clamp` | Arduino box, for the 98 × 64 mm controller PCB (revision 3) |
 | [`enclosure/`](enclosure/) | `outline-gauge` | For both boxes. A thin frame the shape of the Solo's sloped underside: its edges should line up with the Solo's all round |
+| | `mount-gauge` | For both boxes. The same for the plastic mount behind the controller, with its wider edge at the back |
 | | `angle-gauge` | For both boxes. Checks the angle: it should touch the Solo's front face and underside with no gap |
 | | [`solo-mounting.drawio`](enclosure/solo-mounting.drawio) | Drawing of the Solo's underside and the brackets, with dimensions |
 
-**Print the two gauges first.** They are small, and they show whether the box will fit your Solo.
+**Print the three gauges first.** They are quick to print, and they show whether the box will fit your Solo.
+
+![The three gauges, alone and held against the Solo](enclosure/gauges.png)
 
 The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py). Each time it runs, it checks for collisions and that the tray can go straight up into the hood.
 
