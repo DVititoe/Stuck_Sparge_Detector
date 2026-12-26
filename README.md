@@ -15,7 +15,7 @@ If you've stepped away, you may not notice until it's too late.
 
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
-**The control box:** The float's cable plugs into a small control box, designed to bolt under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
+**The control box:** The float's cable plugs into a small control box, designed to hang under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
 * a **power switch** that lights red while the box is on.
 * an **ARM switch** that lights red while the alarm is armed and the probe is plugged in.
 * the **alarm**.
@@ -47,16 +47,16 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
 
 ## Enclosures
 
-There is a 3D-printed enclosure for each version of the control box. Both are the same size (152 mm wide, 100 mm deep and 51 mm tall) and bolt to the underside of the Spike Solo controller with two M4 bolts. The top and bottom both slope to match the Solo's underside, so the front faces line up and the box looks like part of the Solo.
+There is a 3D-printed enclosure for each version of the control box. Both have the same outside shape (200 mm wide, 131 mm deep and 52 mm tall at the front) and hang under the Spike Solo controller on two aluminum brackets, so the Solo isn't drilled. They follow the outline and slope of the Solo's underside, so the box looks like part of the Solo.
 
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |
 | ![Relay box under a stand-in for the Solo controller](HW/enclosure/relay/relay-front.png) | ![Arduino box under a stand-in for the Solo controller](HW/enclosure/arduino/arduino-front.png) |
 | Power switch, ARM switch and alarm | Adds a temperature display and probe connector, units and reset buttons, and a USB port |
 
-The dark block is a stand-in for the Solo controller.
+The dark block is a stand-in for the Solo controller, and the gray plates behind it are the brackets.
 
-**These are drafts.** Nothing has been printed, and the Solo's exact dimensions are still needed. Don't print a box or drill the Solo yet. [ENCLOSURE.md](HW/ENCLOSURE.md) has labelled pictures of the insides, the files, the hardware you need, and the printing, assembly and bolting steps.
+**These are drafts.** Nothing has been printed yet. [ENCLOSURE.md](HW/ENCLOSURE.md) has labelled pictures of the insides, the files, the hardware you need, and the bracket, printing, assembly and mounting steps.
 
 ## Repository Structure
 
@@ -79,7 +79,7 @@ The dark block is a stand-in for the Solo controller.
 **Folders**
 
 * [`HW/pcb/`](HW/pcb/) — KiCad project for the optional controller PCB, with board pictures and fabrication files.
-* [`HW/enclosure/`](HW/enclosure/) — Enclosure STL and STEP files and pictures, in `relay/` and `arduino/`.
+* [`HW/enclosure/`](HW/enclosure/) — Enclosure STL and STEP files and pictures, in `relay/` and `arduino/`, and the bracket drawing.
 * [`src/`](src/) — Arduino firmware, built with PlatformIO.
 * [`tools/`](tools/) — Scripts that generate the PCB, diagrams and enclosures.
 

@@ -140,15 +140,15 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 
 ### Enclosure
 
-The draft [3D-printed relay box](ENCLOSURE.md#relay-box) bolts to the underside of the Spike Solo controller. It is 152 mm wide, 100 mm deep and 51 mm tall, with a sloped underside that ends 27 mm lower at the back.
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. It is 200 mm wide, 131 mm deep and 52 mm tall at the front, with a floor that slopes down 12° toward the back.
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
 * **Front:** S1 power switch, S2 ARM switch and the alarm, evenly spaced.
-* **Bottom:** 12 VDC jack and float connector, near the left side.
-* **Inside:** K1 and its socket lie on their side at the back. The two junctions are at the back left, and D1 with its connectors is under the switches.
+* **Bottom:** 12 VDC jack and float connector, on the left.
+* **Inside:** K1 and its socket lie on their side at the back right. The two junctions are behind the power switch, and D1 with its connectors is under the switches.
 
-[ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, printing, assembly and bolting. Until the Solo has been measured ([open question 2](#2-exact-dimensions-of-the-spike-solo-controller)), or if you don't want to drill it, use an ordinary project box.
+[ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, brackets, printing, assembly and mounting. If you would rather not make the brackets, use an ordinary project box.
 
 ### Building in a Project Box
 
@@ -263,7 +263,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
-| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that bolts under the Spike Solo panel (its [inserts, screws and bolts](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
+| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that hangs under the Spike Solo controller (its [brackets, inserts and screws](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
 **Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$84–\$147 | **Complete Build: \~\$279–\$411**.
@@ -316,23 +316,16 @@ Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
 3. Confirm the KPSM5501-5V's measurement distance from the manufacturer's datasheet, and compare it with the table above.
 4. If a 5 V siren clears the margin, switch both boxes to 5 V. Otherwise, stay at 12 V.
 
-### 2. Exact Dimensions of the Spike Solo Controller
+### 2. Fit Under the Spike Solo Controller
 
-**Need to find the exact dimensions of the Solo controller so that the new enclosure design can be updated.** The draft [3D-printed enclosure](ENCLOSURE.md) bolts to its underside, and several of its dimensions are estimates.
+The Solo's underside has been measured, and the draft [3D-printed enclosure](ENCLOSURE.md) now follows it. The [drawing](enclosure/solo-mounting.drawio) has the dimensions. They were taken by hand on one controller, so check yours.
 
-**To measure, outside:**
+**Still to check:**
 
-* Width of the body at its lower edge, without the mounting flanges (draft: 152 mm, estimated from photos).
-* Depth of the flat underside, front to back (not known; the draft box is 100 mm deep).
-* Angle between the front face and the underside (draft: 15°; the underside is lower toward the back).
-* Space below the panel as mounted. The box reaches about 78 mm below the Solo's lower front edge, and the 12 VDC and probe plugs, USB port and reset button are under it.
-* Vents on the underside. The box would cover them, and the Solo needs that airflow.
-* Temperature of the underside after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, add spacers to leave an air gap between the two boxes.
+* **Shape:** print `outline-gauge` and `angle-gauge` and hold them against the Solo.
+* **Space below the controller as mounted.** The box reaches about 81 mm below the Solo's lower front edge, and the plugs and cables hang under it.
+* **Space behind the box.** Its back lines up with the rear face of the Solo's plastic mount. The brackets and screw heads sit behind it, and the arm must clear them.
+* **Temperature of the underside** after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, use a thicker gap instead of adhesive.
+* **Mounting bolts:** the plate bolts must be longer by the bracket's thickness, 1/8".
 
-**To measure, inside, with the Solo unplugged:**
-
-* Clear areas on the bottom panel for two bolts, away from wiring and components.
-* Height available above the bottom panel for the bolts and nuts.
-* Thickness and material of the bottom panel.
-
-**When these are known:** update the settings at the top of `tools/enclosure/make_enclosure.py`, regenerate the enclosure, and check whether the controller PCB still fits before ordering it.
+If anything differs, change the settings at the top of `tools/enclosure/make_enclosure.py` and `tools/diagrams/make_solo_drawing.py`, then regenerate both.

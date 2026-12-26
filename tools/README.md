@@ -40,15 +40,17 @@ To change only how the schematic is drawn, without re-routing the board: run `ge
 ```sh
 pip install cadquery
 python tools/enclosure/make_enclosure.py      # check for collisions and the tray's path, write STL and STEP files to HW/enclosure/relay and /arduino
-python tools/enclosure/render_enclosure.py    # regenerate the pictures, except strength.png
+python tools/enclosure/render_enclosure.py    # regenerate the pictures
 ```
 
-The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`. The strength table there and `strength.png` came from a separate stress analysis that isn't in this repository.
+The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE.md`. The Solo's measurements are also in `tools/diagrams/make_solo_drawing.py`; change both together.
+
+`stress_enclosure.py` works out the strength table in that guide. It also needs `pip install gmsh scikit-fem pypardiso`, and takes under a minute.
 
 ## Wiring diagrams (`tools/diagrams/`)
 
 ```sh
-sh tools/diagrams/build_diagrams.sh    # regenerate all five diagrams in HW/ (draw.io and PNG)
+sh tools/diagrams/build_diagrams.sh    # regenerate all the diagrams below (draw.io and PNG)
 ```
 
 | Script | Diagram |
@@ -58,6 +60,7 @@ sh tools/diagrams/build_diagrams.sh    # regenerate all five diagrams in HW/ (dr
 | `make_arduino_diagram.py` | `HW/arduino-wiring`: Arduino box overview |
 | `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W23. Reads connector positions from `HW/pcb` |
 | `make_front_panel.py` | `HW/front-panel`: front panel concept for the Arduino box, not to scale |
+| `make_solo_drawing.py` | `HW/enclosure/solo-mounting`: the Solo controller's underside and the enclosure brackets, to scale with dimensions. The measurements are at the top of the script. Pages 1 and 2 are also exported as `solo-controller.png` and `solo-brackets.png` |
 
 Wire numbers in the panel wiring diagrams match the wire lists in `HW/HARDWARE.md` and `HW/ARDUINO_UPGRADE.md`. Change both together.
 

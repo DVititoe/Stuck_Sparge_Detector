@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regenerate the wiring diagrams and the front panel concept in HW/ (draw.io source and PNG).
+# Regenerate the wiring diagrams, the front panel concept and the Solo mounting drawing in HW/ (draw.io source and PNG).
 # The Arduino panel wiring diagram reads connector positions from HW/pcb.
 #
 # Needs Python 3, KiCad 10 (for its Python) and draw.io desktop.
@@ -15,7 +15,14 @@ python -I "$T/make_relay_harness.py" "$HW/relay-harness.drawio"
 python -I "$T/make_arduino_diagram.py" "$HW/arduino-wiring.drawio"
 python -I "$T/make_arduino_harness.py" "$B/board.json" "$HW/arduino-harness.drawio"
 python -I "$T/make_front_panel.py" "$HW/front-panel.drawio"
+python -I "$T/make_solo_drawing.py" "$HW/enclosure/solo-mounting.drawio" \
+    "$HW/enclosure/Spike Controller.jpeg" "$HW/enclosure/Spike Controller Mount.jpeg"
 for d in relay-wiring relay-harness arduino-wiring arduino-harness front-panel; do
     "$DRAWIO" -x -f png -s 1.5 -b 10 -o "$HW/$d.png" "$HW/$d.drawio" >/dev/null 2>&1
+done
+page=1
+for d in solo-controller solo-brackets; do    # pages 1 and 2; page 3 is photos
+    "$DRAWIO" -x -f png -s 1.5 -b 10 -p $page -o "$HW/enclosure/$d.png" "$HW/enclosure/solo-mounting.drawio" >/dev/null 2>&1
+    page=$((page + 1))
 done
 echo "diagrams written to HW/"
