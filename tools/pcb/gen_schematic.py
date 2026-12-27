@@ -321,10 +321,11 @@ def no_connect(x, y):
     items.append(f'(no_connect (at {x:.2f} {y:.2f}) (uuid "{uid()}"))')
 
 
-def text(t, x, y, size=1.27, bold=False):
+def text(t, x, y, size=1.27, bold=False, centered=False):
     b = " (bold yes)" if bold else ""
+    j = "" if centered else " (justify left bottom)"
     items.append(f'(text "{t}" (exclude_from_sim no) (at {x} {y} 0) '
-                 f'(effects (font (size {size} {size}){b}) (justify left bottom)) (uuid "{uid()}"))')
+                 f'(effects (font (size {size} {size}){b}){j}) (uuid "{uid()}"))')
 
 
 STUB = 2.54
@@ -411,6 +412,7 @@ J2 = put("Connector:Screw_Terminal_01x03", "J2", "POWER SW", FP_SCREW3, 35.56, 7
          desc="Screw terminal: lighted panel power switch (1 = supply, 2 = load, 3 = lamp ground)",
          **conn_left(35.56, 71.12, 3))
 path(J1["2"], (45.72, 58.42)); gnd((45.72, 58.42))
+text("12 VDC \\nPower In", 34.036, 51.054, centered=True)
 # The diode comes before the switch, so the switch's lamp never sees a reversed adapter.
 D1 = put("Diode:1N5819", "D1", "1N5819", FP_DIODE, 60.96, 55.88, 180,
          desc="Reverse-polarity protection", **two_pin_h(60.96, 55.88, 180))
@@ -484,22 +486,22 @@ path(Q2["3"], (73.66, 157.48)); label("LAMP_N", 73.66, 157.48, "R")
 text("Q2 switches the ARM\\nlamp's ground (J3-3).\\nThe lamp lights only\\nwhile ARM is on.", 25.4, 160.02)
 
 # ---- Board buzzer driver ---------------------------------------------------------------
-BX = 50.8
-text("BUZZER DRIVER", 25.4 + BX + 15.24, 147.32, 2, True)
+BX = 55.88
+text("BUZZER DRIVER", 25.4 + BX + 15.24, 149.86, 2, True)
 Q3 = driver("Transistor_FET:2N7000", "Q3", "2N7000", "Package_TO_SOT_THT:TO-92_Inline_Wide",
-            "R6", "R7", "BUZZ_CTL", "Q3_GATE", 167.64, dx=BX)
+            "R6", "R7", "BUZZ_CTL", "Q3_GATE", 170.18, dx=BX)
 gnd(Q3["1"])
-BZ1 = put("Device:Buzzer", "BZ1", "5V active buzzer", "Buzzer_Beeper:Buzzer_12x9.5RM7.6", 127.0, 154.94,
+BZ1 = put("Device:Buzzer", "BZ1", "5V active buzzer", "Buzzer_Beeper:Buzzer_12x9.5RM7.6", 132.08, 157.48,
           desc="5 V internally driven (active) buzzer, 12 mm, 7.6 mm pin spacing, 30 mA or less",
-          ref_at=(129.54, 153.67), val_at=(129.54, 156.21))
-D4 = put("Diode:1N5819", "D4", "1N5819", FP_DIODE, 116.84, 154.94, 270,
-         desc="Clamp diode across the buzzer", ref_at=(111.76, 152.4), val_at=(111.76, 154.94), ref_just="",
+          ref_at=(134.62, 156.21), val_at=(134.62, 158.75))
+D4 = put("Diode:1N5819", "D4", "1N5819", FP_DIODE, 121.92, 157.48, 270,
+         desc="Clamp diode across the buzzer", ref_at=(116.84, 154.94), val_at=(116.84, 157.48), ref_just="",
          val_just="", ref_rot=90, val_rot=90)
-path(Q3["3"], (124.46, 160.02), BZ1["2"])
-path(D4["2"], (116.84, 160.02), (124.46, 160.02))
-path(BZ1["1"], (124.46, 149.86))
-path(D4["1"], (116.84, 149.86), (124.46, 149.86)); rail("+5V", (124.46, 149.86))
-text("Rapid beeps while the float\\nprobe is unplugged.", 134.62, 162.56)
+path(Q3["3"], (129.54, 162.56), BZ1["2"])
+path(D4["2"], (121.92, 162.56), (129.54, 162.56))
+path(BZ1["1"], (129.54, 152.4))
+path(D4["1"], (121.92, 152.4), (129.54, 152.4)); rail("+5V", (129.54, 152.4))
+text("Rapid beeps while the float\\nprobe is unplugged.", 139.7, 165.1)
 
 # ---- Float sensor input ------------------------------------------------------------------
 text("FLOAT SENSOR INPUT", 25.4, 190.5, 2, True)
@@ -515,9 +517,9 @@ path(J6["2"], (101.6, 208.28)); gnd((101.6, 208.28))
 text("The 10k end-of-line resistor is inside the probe plug:\\nabout 0 V dry, about 2.5 V wet, 5 V unplugged.", 25.4, 223.52)
 
 # ---- Arduino Nano ------------------------------------------------------------------------------
-text("ARDUINO NANO  (socketed on two 1x15 female headers)", 157.48, 93.98, 2, True)
-A1 = put("MCU_Module:Arduino_Nano_v3.x", "A1", "Arduino Nano", "Module:Arduino_Nano", 190.5, 127.0,
-         desc="Arduino Nano (A000005), socketed", ref_at=(205.74, 101.6), val_at=(205.74, 104.14))
+text("ARDUINO NANO  (socketed on two 1x15 female headers)", 157.226, 93.218, 2, True)
+A1 = put("MCU_Module:Arduino_Nano_v3.x", "A1", "Arduino Nano", "Module:Arduino_Nano", 193.04, 127.0,
+         desc="Arduino Nano (A000005), socketed", ref_at=(208.28, 101.6), val_at=(208.28, 104.14))
 for num, net in (("6", "SIREN_CTL"), ("7", "UNITS_SEL"), ("8", "LAMP_CTL"), ("9", "BUZZ_CTL"),
                  ("13", "RTD_CS"), ("14", "MOSI"), ("15", "MISO"), ("16", "SCK")):
     x, y = A1[num]
@@ -531,14 +533,14 @@ x, y = A1["27"]; path((x, y), (x, y - 2.54)); rail("+5V", (x, y - 2.54))
 g1, g2 = A1["4"], A1["29"]
 path(g1, (g1[0], g1[1] + 2.54), (g2[0], g2[1] + 2.54), g2)
 gnd((g1[0], g1[1] + 2.54))
-text("VIN is not used: the Nano runs from +5V on its 5V pin.", 157.48, 170.18)
+text("VIN is not used: the Nano runs from +5V on its 5V pin.", 170.942, 163.83)
 
 # ---- Reset button: drawn straight from the Nano's RESET pin ----------------------
-J9 = put("Connector:Screw_Terminal_01x02", "J9", "RESET", FP_SCREW, 231.14, 111.76,
-         desc="Screw terminal: momentary panel reset button", **conn_right(231.14, 111.76, 2))
-path(A1["28"], (213.36, 111.76), J9["1"]); label("RESET", 213.36, 111.76, "R")
-path(J9["2"], (220.98, 114.3)); gnd((220.98, 114.3))
-text("Panel reset button on J9.\\nThe Nano has its own 10k pull-up.", 215.9, 127.0)
+J9 = put("Connector:Screw_Terminal_01x02", "J9", "RESET", FP_SCREW, 233.68, 111.76,
+         desc="Screw terminal: momentary panel reset button", **conn_right(233.68, 111.76, 2))
+path(A1["28"], (215.9, 111.76), J9["1"]); label("RESET", 215.9, 111.76, "R")
+path(J9["2"], (223.52, 114.3)); gnd((223.52, 114.3))
+text("Panel reset button on J9.\\nThe Nano has its own 10k pull-up.", 218.44, 127.0)
 
 # ---- Optional temperature readout and display ---------------------------------------
 items.append(f'(rectangle (start 254 86.36) (end 400.05 200.66) (stroke (width 0.25) (type dash)) '
@@ -557,9 +559,9 @@ text("HT16K33 backpack: + - D C", 312.42, 160.02)
 part("Connector:Screw_Terminal_01x02", "J7", "UNITS SELECT", FP_SCREW, 297.18, 182.88,
      {"1": "UNITS_SEL", "2": "GND"}, "Screw terminal: momentary units select button (degF / degC)",
      ref_at=(299.72, 182.88), val_at=(299.72, 185.42))
-part("Device:R", "R8", "10k", FP_R, 274.32, 179.07, {"1": "+5V", "2": "UNITS_SEL"},
+part("Device:R", "R8", "10k", FP_R, 266.7, 179.07, {"1": "+5V", "2": "UNITS_SEL"},
      "Units select button pull-up (backs up the Nano's internal pull-up)",
-     ref_at=(276.86, 177.8), val_at=(276.86, 180.34))
+     ref_at=(269.24, 177.8), val_at=(269.24, 180.34))
 
 # ---- Mounting holes -------------------------------------------------------------------------------
 text("MOUNTING", 259.08, 218.44, 2, True)
