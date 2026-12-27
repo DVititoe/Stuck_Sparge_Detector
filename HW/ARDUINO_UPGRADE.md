@@ -434,7 +434,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 
 | Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
 | :--- | :--- | :--- | :---: | :---: |
-| Controller | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$15–\$25 |
+| Controller | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$24–\$28 |
 | Controller | 5 V step-down regulator module (Pololu D24V5F5, 5 V / 500 mA) | Pololu / DigiKey | 1 | \~\$5–\$7 |
 | Controller | 1N5819 Schottky diodes: back-feed protection on the regulator output, siren clamp and buzzer clamp | DigiKey / Mouser | 3 | \~\$0.75 |
 | Controller | Board buzzer: 5 V internally driven (active) magnetic buzzer, 12 mm, 7.6 mm pin spacing, 30 mA or less (e.g., PUI Audio AI-1223-TWT-5V-R or Same Sky CMI-1275C-050; check the pin spacing in the data sheet) | DigiKey / Mouser | 1 | \~\$1–\$3 |
@@ -443,7 +443,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
 | Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$32–\$62.
+**Required parts:** \~\$43–\$63.
 
 ### Optional: Temperature Readout
 
@@ -475,7 +475,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70 mm instead of the PCB, plus the same headers, terminals, JST parts and standoffs.
 
-**Estimated upgrade cost:** \~\$32–\$62 without the temperature readout, or \~\$83–\$151 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+**Estimated upgrade cost:** \~\$43–\$63 without the temperature readout, or \~\$94–\$152 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
