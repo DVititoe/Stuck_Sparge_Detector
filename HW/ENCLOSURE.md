@@ -123,12 +123,12 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 | M3 screws and nuts, length to suit the socket | 2 | 0 | Relay socket, unless you use cable ties |
 | Silicone sealant | 0 | A little | Display window |
 | Aluminum brackets, 1/8" 6061-T6, 10" long. One 1/8 × 2 × 24" bar makes both | 2 | 2 | See [Brackets](#brackets) |
-| M4 × 16 flat-head screws, with ordinary 9 mm washers and lock nuts | 4 | 4 | Hood to brackets |
+| M4 × 8 flanged button-head screws (ISO 7380-2, head about 9.4 mm wide), and medium threadlocker | 4 | 4 | Hood to the threaded brackets |
 | Foam mounting tape, about 1 mm thick, rated for at least 90°C (194°F), such as 3M VHB 5952 | A strip or two | A strip or two | Between the hood and the Solo |
 | Clear sheet, 1 mm thick, about 52 × 23 mm | 0 | 1 | Display window |
 | Double-sided foam tape; cable ties | A few | 0 | Lever connectors; relay socket, if not screwed on |
 
-Use ordinary washers on the M4 screws: wide ones hit the side of the hood.
+**Don't use longer M4 screws.** Longer ones would press against the mounting plate. You also need an M4 × 0.7 tap, a 3.3 mm drill bit and a 2.5 mm ball-end hex key with a long arm (about 55 mm or more).
 
 ## Printing
 
@@ -141,12 +141,15 @@ Use ordinary washers on the M4 screws: wide ones hit the side of the hood.
 
 ![The two brackets, with dimensions](enclosure/solo-brackets.png)
 
-Each bracket fits between the Solo's own bracket and the mounting plate on the arm. It has the same holes as the Solo's bracket, and extends 2" below it to hold the box.
+Each bracket fits between the Solo's own bracket and the mounting plate on the arm. It has the same holes as the Solo's bracket, and extends 2" below it to hold the box. The mounting plate reaches about 0.8" below the Solo's plastic mount, so it covers the back of the upper box holes. That's why the holes are threaded: the screws go in from inside the box, and **the plate isn't drilled**.
+
+The picture above is not full size. To check the holes on paper first, print [`brackets-full-size.pdf`](enclosure/brackets-full-size.pdf) at 100%: page 1 shows both brackets in position, and page 2 has a copy of each to cut out.
 
 1. Cut the two brackets as mirror images. Mark the keyholes and plate holes directly from the Solo's bracket.
-2. Print the hood, then mark the four box holes through the holes in its back. Its top should sit 1 mm below the mount, to leave room for the adhesive.
-3. Drill the box holes 3/16" and countersink them on the side that faces the plate, until the screw heads sit flush.
+2. Print the hood, then mark the four box holes at the middle of the slots in its back. Its top should sit 1 mm below the mount, to leave room for the adhesive.
+3. Drill the box holes 3.3 mm and tap them M4 × 0.7, square to the bracket.
 4. Deburr every edge and hole.
+5. Screw the empty hood to the brackets on the bench. No screw should stick out of the back of a bracket. If one does, file its end flush.
 
 The plate bolts must be longer by the thickness of the bracket.
 
@@ -154,7 +157,7 @@ The plate bolts must be longer by the thickness of the bracket.
 
 1. Press the heat-set inserts into the hood with a soldering iron and, for the Arduino box, into the PCB standoffs.
 2. **Arduino box:** print two display clamps. Seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and both clamps. Tighten the screws gently.
-3. Fix the empty hood to the brackets and the Solo, following the steps in the next section. The nuts are hard to reach once the switches are in.
+3. Fix the empty hood to the brackets and the Solo, following the steps in the next section. The screws are easiest to reach while it is empty.
 4. Fit the switches and alarm to the hood and, for the Arduino box, the units select button.
 5. Fit the 12 VDC jack and the probe connectors to the tray's floor, then the electronics. **Relay box:** screw or tie the socket to the upright, plug in the relay after the coil check in step 7, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
 6. Connect the wires, following the wire list for the [relay box](HARDWARE.md#panel-wiring) or the [Arduino box](ARDUINO_UPGRADE.md#panel-wiring). Leave enough slack to lower the tray while the hood stays on the Solo.
@@ -165,20 +168,20 @@ The plate bolts must be longer by the thickness of the bracket.
 
 **Unplug the Solo first.** You don't need to open it.
 
-1. Take the controller off the mounting plate and lay it on its back.
-2. Screw the empty hood to the two brackets: flat-head screws from behind, washers and lock nuts inside. Leave them slightly loose.
-3. **Try the fit without adhesive.** Slide the brackets under the Solo's bracket and line up the plate holes. The hood should follow the Solo's outline with an even gap of about 1 mm. Then tighten the screws.
-4. Clean both surfaces, put the foam tape on the hood's sloped top, and press the hood and the Solo together with the plate holes lined up.
-5. Hang the controller, brackets and hood on the plate together, and tighten the plate bolts. The plate covers the upper box screws, so the hood can't be unscrewed while it is hanging.
+1. Take the controller off the mounting plate. Put the brackets between the Solo's bracket and the plate, hang the controller again and tighten the plate bolts.
+2. **Try the fit without adhesive.** Hold the empty hood under the Solo and start the two lower M4 screws from inside, then the two upper ones. Push the hood up: it should follow the Solo's outline with an even gap of about 1 mm. The slots in its back let it move about 1 mm up or down. Take it off again.
+3. Clean both surfaces and put the foam tape on the hood's sloped top. Leave the tape's liner on for now.
+4. Put threadlocker on the four screws. Peel off the liner, and hold the hood **about 1 mm low** so the tape doesn't touch the Solo. Start all four screws, but leave them loose.
+5. Push the hood up firmly onto the Solo, then tighten the screws gently. The hood is plastic, so stop when they are snug.
 
-To take the box off later, take everything down from the plate, undo the four screws and cut the tape. To open it, just remove the tray.
+To take the box off later, remove the tray, undo the four screws from inside and cut the tape. The controller can stay on the plate. To open it, just remove the tray.
 
 The two boxes use the same brackets and holes. No wires pass between the box and the Solo, and the detector keeps its own 12 VDC adapter.
 
 ## Limits
 
 * **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB port's dust plug or cover on, since it faces down toward rising steam.
-* **On the Arduino box, the ARM lever is close to the alarm.** There are about 15 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
+* **On the Arduino box, the ARM lever is close to the alarm.** There are about 22 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
 * **Warmth:** the box covers the Solo's whole underside. There are no openings there, but check that the underside stays below about 50°C (122°F) after an hour of heating.
 * **Space below:** the plugs hang under the box, so leave room for them and their cables. Nothing below should catch the box's back edge.
 * **The USB opening fits one cable:** the [Adafruit 3318](https://www.adafruit.com/product/3318). For another, change the `USB` settings in `make_enclosure.py` before printing the Arduino tray.

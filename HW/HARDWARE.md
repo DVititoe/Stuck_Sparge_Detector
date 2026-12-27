@@ -324,7 +324,7 @@ The Solo's underside has been measured, and the draft [3D-printed enclosure](ENC
 
 * **Shape:** print `outline-gauge`, `mount-gauge` and `angle-gauge` and hold them against the Solo.
 * **Space below the controller as mounted.** The box reaches about 81 mm below the Solo's lower front edge, and the plugs and cables hang under it.
-* **Space behind the box.** Its back lines up with the rear face of the Solo's plastic mount. The brackets and screw heads sit behind it, and the arm must clear them.
+* **Space behind the box.** Its back lines up with the rear face of the Solo's plastic mount. The brackets and the mounting plate sit behind it. No screw heads stick out there.
 * **Temperature of the underside** after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, use a thicker gap instead of adhesive.
 * **Mounting bolts:** the plate bolts must be longer by the bracket's thickness, 1/8".
 

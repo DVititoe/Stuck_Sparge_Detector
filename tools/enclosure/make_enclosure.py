@@ -30,6 +30,11 @@ ANGLE = 12.0                                 # the underside gets lower toward t
 BOLT_SPREAD = 5.7 * IN                       # between the left and right box holes
 BOLT_DROP = (0.5 * IN, 1.5 * IN)             # box holes, below the underside of the mount
 BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
+# M4 x 8 flanged button-head screws, from inside the box into threads in the brackets. The mounting plate is
+# behind the brackets, so the screws must not be longer. The slots let the hood hang 1 mm low, clear of the
+# Solo, until the screws are started; then it is pushed up onto the adhesive.
+BOLT_SLOT, BOLT_TRAVEL = 4.5, 1.0            # width, and movement up and down from the middle
+BOLT_HEAD, BOLT_HEAD_H, BOLT_L = 9.4, 2.2, 8.0
 
 # ---- Box -------------------------------------------------------------------
 HEIGHT = 52.0          # front face height, both boxes; the display and its clamp set this
@@ -287,7 +292,9 @@ def hood(display=True, extras=True):
         for y, z, d in RIGHT_HOLES.values():
             body = body.cut(tilt(rod("x", d, WALL + 2, (WIDTH - WALL - 1, y, z))))
     for x, z in bolts():
-        body = body.cut(rod("y", 4.5, BACK + 2, (x, DEPTH - BACK - 1, z)))
+        for dz in (-BOLT_TRAVEL, BOLT_TRAVEL):
+            body = body.cut(rod("y", BOLT_SLOT, BACK + 2, (x, DEPTH - BACK - 1, z + dz)))
+        body = body.cut(box(x - BOLT_SLOT / 2, x + BOLT_SLOT / 2, DEPTH - BACK - 1, DEPTH + 1, z - BOLT_TRAVEL, z + BOLT_TRAVEL))
     return body
 
 
@@ -385,8 +392,8 @@ def envelopes(relay=False):
         "ARM switch": box(ARM_X - w, ARM_X + w, WALL, 38, f - 8, f + 8),
         "alarm": rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)),
     }
-    for i, (x, z) in enumerate(bolts()):      # washer, lock nut and the end of the screw
-        parts[f"bracket nut {i + 1}"] = rod("y", 11, 10, (x, DEPTH - BACK - 10, z))
+    for i, (x, z) in enumerate(bolts()):
+        parts[f"bracket screw head {i + 1}"] = rod("y", BOLT_HEAD, BOLT_HEAD_H, (x, DEPTH - BACK - BOLT_HEAD_H, z))
     on_tray = {}      # drawn in the floor's frame
     for name, (x, y, _, size, depth) in CONNECTORS.items():
         if not (relay and name == "RTD"):

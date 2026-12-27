@@ -126,7 +126,7 @@ def brackets():
         part = (m.box(*at(inner, inner + 2 * m.IN), y, y + m.BRACKET_T, z, m.HEIGHT + m.GAP + UP)
                 .union(m.box(*at(inner, inner + 1.2 * m.IN), y, y + m.BRACKET_T, z - m.BRACKET_L, z + 1)))
         for x, bz in m.bolts():
-            part = part.cut(m.rod("y", 3 / 16 * m.IN, 10, (x, y - 1, bz)))
+            part = part.cut(m.rod("y", 4, 10, (x, y - 1, bz)))
         out = part if out is None else out.add(part)
     return out.combine()
 
@@ -213,7 +213,7 @@ def pictures(relay, out):
            zoom=0.85, labels=[(t, m.tilted(h[0], h[1], 0)) for t, h in under.items()]
            + [("Tray screws (6)", m.tilted(*m.corners()[3], 0)), ("Drain hole", m.tilted(m.WIDTH / 2, m.back_y() - 5, 0)),
               ("Bracket (2)", (m.WIDTH / 2 + 80, m.DEPTH + m.BRACKET_T, 70)),
-              ("Bracket screw hole (4)", (m.bolts()[1][0], m.DEPTH + m.BRACKET_T, m.bolts()[1][1]))])
+              ("Threaded bracket hole (4)", (m.bolts()[1][0], m.DEPTH + m.BRACKET_T, m.bolts()[1][1]))])
 
 
 HOOD, TRAY, SCREW, INSERT = "cfd8dc", "78909c", "f9a825", "b8860b"
@@ -253,7 +253,7 @@ def structure_pictures(relay, out):
     bx, bz = m.bolts()[2]
     labels = [("Top, 4 mm", (100, 60, m.top_z(60) - m.TOP)), ("Front, 3 mm", (62, m.WALL, 12)), ("Back, 5 mm", (60, m.DEPTH - m.BACK, 0)),
               ("Ledge above the floor (2)", m.tilted(100, m.WALL + 1.5, m.FLOOR + m.FIT)),
-              ("Gusset (4)", (m.GUSSETS[1], 112, 8)), ("Bracket screw hole (4)", (bx, m.DEPTH - m.BACK, bz)),
+              ("Gusset (4)", (m.GUSSETS[1], 112, 8)), ("Slot for a bracket screw (4)", (bx, m.DEPTH - m.BACK, bz)),
               ("Screw boss (6)", m.tilted(*corners[0], m.FLOOR + m.FIT))]
     if not relay:
         labels.append(("Display clamp post (4)", (m.DISPLAY_X - m.CLAMP_X, m.POST_END, m.FRONT_Z + m.CLAMP_Z)))
@@ -299,19 +299,22 @@ def joint_picture(out):
     p = [os.path.join(out, f"joint-{i}.png") for i in range(2)]
     x, z = m.bolts()[1]
     screws = None
-    for bx, bz in m.bolts()[:2]:       # M4 flat head from behind, washer and lock nut inside
-        head = cq.Workplane(obj=cq.Solid.makeCone(4.2, 2, 2.2, cq.Vector(bx, m.DEPTH + m.BRACKET_T, bz), cq.Vector(0, -1, 0)))
-        one = head.union(m.rod("y", 4, 16, (bx, m.DEPTH + m.BRACKET_T - 16, bz))).union(m.rod("y", 9, 0.8, (bx, m.DEPTH - m.BACK - 0.8, bz)))
-        one = one.union(m.rod("y", 7.6, 5, (bx, m.DEPTH - m.BACK - 5.8, bz)))
+    inside = m.DEPTH - m.BACK
+    for bx, bz in m.bolts()[:2]:       # flanged button head inside, threaded into the bracket
+        one = m.rod("y", 4, m.BOLT_L, (bx, inside, bz)).union(m.rod("y", m.BOLT_HEAD, 0.9, (bx, inside - 0.9, bz)))
+        one = one.union(m.rod("y", 7.2, m.BOLT_HEAD_H, (bx, inside - m.BOLT_HEAD_H, bz)))
         screws = one if screws is None else screws.add(one)
     screws = screws.combine()
     bars = bars.cut(screws)
+    # The mounting plate reaches about 0.8" below the plastic mount (from a photo)
+    y = m.DEPTH + m.BRACKET_T
+    plate = m.box(-5, m.WIDTH + 5, y, y + 0.125 * m.IN, m.solo_z(m.DEPTH) - 0.8 * m.IN, 150)
     render(slices(x, [(hood, "eceff1", "64b5f6"), (tray, "cfd8dc", "546e7a"), (body, None, "3a3f44"), (mount, None, "26292c"),
-                      (bars, None, "90a4ae"), (screws, None, SCREW)]),
+                      (bars, None, "90a4ae"), (plate, None, "455a64"), (screws, None, SCREW)]),
            (1, 0, 0), p[0], size=(1700, 1000), view=((x, 72, 22), 106),
            labels=[("Solo controller", (x, 45, 62)), ("Plastic mount", (x, 110, 50)), ("Aluminum bracket", (x, m.DEPTH + 1.6, 45)),
                    ("1 mm gap for the adhesive", (x, 60, m.top_z(60) + 0.5)), ("Hood", (x, 40, m.top_z(40) - 2)),
-                   ("M4 screw, washer and lock nut (4)", (x, m.DEPTH - 8, z)), ("Tray", m.tilted(x, 60, 2))])
+                   ("Mounting plate", (x, m.DEPTH + 4.8, 30)), ("M4 x 8 screw (4)", (x, m.DEPTH - m.BACK - 1, z)), ("Tray", m.tilted(x, 60, 2))])
     x, y = m.corners()[2]
     c = m.tilted(x, y, 4)
     render(slices(x, [(hood, "eceff1", "64b5f6"), (tray, "cfd8dc", "546e7a"), (insert(x, y), None, INSERT), (screw(x, y), None, SCREW)]),

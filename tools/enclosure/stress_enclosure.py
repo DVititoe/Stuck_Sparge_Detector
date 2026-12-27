@@ -65,7 +65,7 @@ def cases(name):
     a = math.radians(m.ANGLE)
     if name.endswith("hood"):
         m.engrave = lambda *_: m.box(-50, -49, 0, 1, 0, 1)       # leave the lettering out
-        held = lambda p: np.any([(p[1] > m.DEPTH - m.BACK - 0.01) & (np.hypot(p[0] - x, p[2] - z) < 4.6)
+        held = lambda p: np.any([(p[1] > m.DEPTH - m.BACK - 0.01) & (np.hypot(p[0] - x, p[2] - z) < m.BOLT_HEAD / 2)
                                  for x, z in m.bolts()], axis=0)
         z0 = m.FLOOR + m.FIT
         boss = lambda p: (lambda q: np.any([(abs(q[2] - z0) < 0.05) & (np.hypot(q[0] - x, q[1] - y) < 4.5)

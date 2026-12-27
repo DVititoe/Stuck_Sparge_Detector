@@ -21,12 +21,13 @@ MOUNT_D, MOUNT_W = 1.56, 6.63   # plastic mount at the back: depth, and width at
 # ---- Brackets --------------------------------------------------------------
 BAR_W, BAR_L, BAR_CC = 2.0, 8.0, 6.5
 PLATE_HOLE_X = 0.5      # from the bracket's outer edge
-KEY_Y, HOLE_Y = 1.69, 6.69                    # narrow end of the keyhole, and lower hole (scaled from the first drawing)
+KEY_Y, HOLE_Y = 1.69, 6.69                    # narrow end of the keyhole, and lower hole (checked with a paper template)
 HOLE_D, KEY_D, KEY_DROP = 0.38, 0.58, 0.42
 CORNER = 0.3
 EXT_W = 1.2
-BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1875   # from tools/enclosure
+BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1575   # from tools/enclosure; M4 thread
 BOX_BACK = 2.38         # bottom of the enclosure's back, below the mount
+PLATE_LOW = 0.8         # bottom of the mounting plate, below the mount (from a photo)
 
 corner_y = (FACE_D - SIDE_FLAT) / 2
 corner_angle = math.degrees(math.atan((WIDEST - FRONT_W) / 2 / corner_y))
@@ -232,6 +233,8 @@ for side in (-1, 1):
 poly([(bx(x), by(y)) for x, y in [(-k, 0), (k, 0), (k, BAR_L), (-k, BAR_L)]], "none", MOUNT_L, 1.2, "7 5")
 poly([(bx(x), by(y)) for x, y in [(-k, BAR_L), (k, BAR_L), (k, BAR_L + BOX_BACK), (-k, BAR_L + BOX_BACK)]], "none", GHOST, 1.2, "7 5")
 text('<b>Plastic mount</b><br>8" long, 6.63" wide at the back', bx(-1.7), by(2.0), 3.4 * S, 44, "center", 13, "#2F5D22")
+line([(bx(-inner), by(BAR_L + PLATE_LOW)), (bx(inner), by(BAR_L + PLATE_LOW))], "#6D4C41", 1.2, "3 4")
+text('Bottom of the mounting plate, ≈ 0.8" below the mount', bx(-2.2), by(BAR_L + PLATE_LOW) + 2, 4.4 * S, 20, "center", 12, "#6D4C41")
 text("<b>Back of the enclosure</b>", bx(-1.7), by(8.25), 3.4 * S, 24, "center", 13, METAL_L)
 
 dim_h(bx(-outer), bx(outer), by(0) - 70, size_label(2 * outer), CALC, ext=(by(0.3), by(0.3)))
@@ -249,8 +252,8 @@ dim_h(bx(-outer), bx(-hole_x), by(7.35), "", ext=(None, by(HOLE_Y) + HOLE_D * S 
 cells.pop()
 text(size_label(PLATE_HOLE_X).replace(" (", "<br>("), x - 72, by(7.35) - 20, 68, 40, "center", 13, MEASURED, "#FFFFFF")
 x = bx(outer)
-dim_v(by(0), by(KEY_Y), x + 30, size_label(KEY_Y, approx=True), ext=(x - 20, bx(hole_x) + HOLE_D * S / 2), side=True, w=140)
-dim_v(by(KEY_Y), by(HOLE_Y), x + 30, size_label(HOLE_Y - KEY_Y, "5.0", True), ext=(None, bx(hole_x) + HOLE_D * S / 2), side=True, w=140)
+dim_v(by(0), by(KEY_Y), x + 30, size_label(KEY_Y), ext=(x - 20, bx(hole_x) + HOLE_D * S / 2), side=True, w=140)
+dim_v(by(KEY_Y), by(HOLE_Y), x + 30, size_label(HOLE_Y - KEY_Y, "5.0"), ext=(None, bx(hole_x) + HOLE_D * S / 2), side=True, w=140)
 e = bx(box_x) + BOX_D * S / 2
 dim_v(by(BAR_L), by(BAR_L + BOX_HOLES[0]), x + 30, size_label(BOX_HOLES[0]), PROPOSED, ext=(x - 20, e), side=True)
 dim_v(by(BAR_L), by(BAR_L + BOX_HOLES[1]), x + 175, size_label(BOX_HOLES[1]), PROPOSED, ext=(x + 36, e), side=True)
@@ -262,32 +265,32 @@ text("Enlarged", cx - 190, 176, 380, 20, "center", 12, "#555555")
 v("Back of the enclosure", f"html=1;fillColor=#F3F5F6;strokeColor={GHOST};dashed=1;fontSize=13;fontColor={METAL_L};",
   cx - 190, top - 50, 380, 50)
 v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1.5;", cx - 190, top, 380, th)
-d, D = BOX_D * 25.4 * mm / 2, 8.96 * mm / 2
-poly([(cx - d, top), (cx + d, top), (cx + d, top + th - (D - d)), (cx + D, top + th), (cx - D, top + th),
-      (cx - d, top + th - (D - d))], "#FFFFFF", PROPOSED)
+d, n = BOX_D * 25.4 * mm / 2, 8                       # threads, drawn as a zigzag
+teeth = [(0.65 * mm / 2 if i % 2 else 0, th * i / n) for i in range(n + 1)]
+poly([(cx - d + a, top + b) for a, b in teeth] + [(cx + d - a, top + b) for a, b in reversed(teeth)], "#FFFFFF", PROPOSED)
 v("Mounting plate", f"html=1;fillColor=#E3E6E8;strokeColor={GHOST};dashed=1;fontSize=13;fontColor={METAL_L};", cx - 190, top + th, 380, 40)
 text("Bracket", cx - 182, top + 18, 70, 22, "left", 13, "#37474F")
-text('<b>3/16"</b>', cx - 30, top + 10, 60, 20, "center", 13, PROPOSED)
+text("<b>M4</b>", cx - 30, top + 18, 60, 20, "center", 13, PROPOSED)
 dim_v(top, top + th, cx + 205, '<b>1/8"</b> (3.2 mm)', PROPOSED, ext=(cx + 190, cx + 190), side=True, w=100)
-text("Countersink the side facing the plate, until an M4 flat-head screw sits flush. The two brackets are mirror images.",
+text("Drill 3.3 mm and tap M4. An M4 × 8 screw goes in from inside the enclosure and must not stick out toward the plate.",
      cx - 190, top + th + 50, 400, 40, "left", 13, PROPOSED)
 
 y = 480
 text("<b>Holes in each bracket</b>", cx - 190, y, 380, 28, size=18)
 rows = [("Keyhole", "1", "Copy from the Spike bracket"), ("Lower plate hole", "1", "Copy from the Spike bracket"),
-        ("Box hole", "2", '3/16", countersunk')]
+        ("Box hole", "2", "Drill 3.3 mm, tap M4")]
 for i, row in enumerate([("<b>Hole</b>", "<b>Qty</b>", "<b>Size</b>")] + rows):
     yy = y + 34 + 28 * i
     for s, dx, w in zip(row, (0, 135, 180), (130, 40, 230)):
         text(s, cx - 190 + dx, yy, w, 26, color=PROPOSED if i == 3 else MEASURED)
     line([(cx - 190, yy + 27), (cx + 215, yy + 27)], GHOST, 0.8)
 note("<b>Before cutting</b><br>"
-     "• Mark the keyholes and plate holes directly from the Spike bracket. The sizes and positions marked ≈ are scaled from "
-     "the first drawing, not measured.<br>"
-     "• Best: print the hood first, and mark the box holes through the holes in its back. Its top sits 1 mm below the mount.<br>"
+     "• Mark the keyholes and plate holes directly from the Spike bracket. Their positions "
+     "were checked with a paper template, but their sizes are approximate.<br>"
+     "• Best: print the hood first, and mark the box holes at the middle of the slots in its back. Its top sits 1 mm below the mount.<br>"
      '• Suggested material: 1/8" 6061-T6 aluminum. The controller mounting bolts will need to be longer by its thickness.<br>'
-     "• Assemble in this order: screw the enclosure to the brackets, then hang everything on the plate. "
-     "The plate covers the upper box holes.",
+     "• Hang the brackets and controller on the plate first, then screw the enclosure on from inside. "
+     "The plate covers the upper box holes, so nothing goes in from behind.",
      cx - 190, 660, 420, 235)
 page("Brackets", 1640, 1090)
 
