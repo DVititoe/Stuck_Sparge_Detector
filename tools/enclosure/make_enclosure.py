@@ -47,20 +47,22 @@ FIT = 0.3              # gap between hood and tray
 GAP = 1.0              # between the box and the Solo, for the adhesive
 
 # ---- Panel holes: check against the parts you buy --------------------------
-SWITCH_HOLE = 12.2     # lighted toggles; bodies up to 30 wide x 16 tall x 35 deep
+SWITCH_HOLE = 16.2     # Daier 16 mm RGB toggle, pre-wired
+SWITCH_BODY, SWITCH_DEPTH = 16.0, 29.7   # round body; depth includes the nut (1.17 in)
+SWITCH_WIRES = 10.0    # room for the leads to bend behind it
 ALARM_HOLE = 16.2      # Auber FLBuz-12 flashing buzzer: 19.2 mm front, 45 mm deep
 ALARM_FRONT, ALARM_BODY, ALARM_DEPTH = 19.2, 16.0, 45.0
 WINDOW = (51.0, 19.6)  # 0.56" 4-digit display
 # Front panel positions: power switch, ARM switch and alarm (x), and the height of their centre line (z)
 RELAY_FRONT = (47.0, 100.0, 153.0, 26.5)    # evenly spaced about the middle
-SWITCH_NUT = 14.0      # across the switch's round nut (typical)
+SWITCH_NUT = 22.0      # across the switch's nut. ASSUMED: MEASURE YOURS before printing a hood
+SWITCH_NUT_T = 4.0     # thickness of a nut behind the panel (assumed)
 DISPLAY_X = 148.0
 # Arduino box: the gaps from nut to nut, nut to alarm, and alarm to display opening are equal
 ARDUINO_POWER_X = 37.8
 FRONT_GAP = (DISPLAY_X - WINDOW[0] / 2 - ARDUINO_POWER_X - 1.5 * SWITCH_NUT - ALARM_FRONT) / 3
 _arm = ARDUINO_POWER_X + SWITCH_NUT + FRONT_GAP
 ARDUINO_FRONT = (ARDUINO_POWER_X, _arm, _arm + SWITCH_NUT / 2 + FRONT_GAP + ALARM_FRONT / 2, 23.9)
-SWITCH_W = {False: 28.3, True: 30.0}   # widest switch body: Arduino box (the Daier ASW-07D-2 exactly), relay box
 POWER_X, ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
 # Adafruit 5604 display. MEASURE YOURS: the thicknesses are typical values, from the module's face to the back of its board.
 DISPLAY_W, DISPLAY_H, DISPLAY_STACK = 50.0, 26.8, 9.6
@@ -271,8 +273,6 @@ def hood(display=True, extras=True):
     # Front panel
     for x in (POWER_X, ARM_X):
         body = body.cut(rod("y", SWITCH_HOLE, WALL + 2, (x, -1, FRONT_Z)))
-    if display:       # room for the corner of the POWER switch's body in the angled wall beside it
-        body = body.cut(box(POWER_X - SWITCH_W[False] / 2 - 0.4, POWER_X, WALL, 12, FRONT_Z - 8.5, FRONT_Z + 8.5))
     body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
     labels = front_labels(display)
     if display:
@@ -386,10 +386,15 @@ def angle_gauge():
 
 def envelopes(relay=False):
     """Rough space taken by the parts, for the collision check."""
-    f, right, w = FRONT_Z, WIDTH - WALL, SWITCH_W[relay] / 2
+    f, right = FRONT_Z, WIDTH - WALL
+
+    def switch(x):
+        return (rod("y", SWITCH_BODY, SWITCH_DEPTH + SWITCH_WIRES, (x, WALL, f))
+                .union(rod("y", SWITCH_NUT, SWITCH_NUT_T, (x, WALL, f))))
+
     parts = {
-        "power switch": box(POWER_X - w, POWER_X + w, WALL, 38, f - 8, f + 8),
-        "ARM switch": box(ARM_X - w, ARM_X + w, WALL, 38, f - 8, f + 8),
+        "power switch": switch(POWER_X),
+        "ARM switch": switch(ARM_X),
         "alarm": rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)),
     }
     for i, (x, z) in enumerate(bolts()):

@@ -70,7 +70,7 @@ def cases(name):
         z0 = m.FLOOR + m.FIT
         boss = lambda p: (lambda q: np.any([(abs(q[2] - z0) < 0.05) & (np.hypot(q[0] - x, q[1] - y) < 4.5)
                                             for x, y in m.corners()], axis=0))(untilt(p))
-        arm = lambda p: (p[1] < 0.01) & (np.hypot(p[0] - m.ARM_X, p[2] - m.FRONT_Z) < 9)
+        arm = lambda p: (p[1] < 0.01) & (np.hypot(p[0] - m.ARM_X, p[2] - m.FRONT_Z) < m.SWITCH_NUT / 2)
         side = lambda p: (p[0] < 0.01)
         return m.hood(not relay, not relay), held, [
             ("pulling down on the front edge", 10, (0, 0, -1), lambda p: (p[1] < 0.01) & (p[2] < 6)),

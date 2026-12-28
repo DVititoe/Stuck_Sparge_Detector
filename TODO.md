@@ -10,7 +10,7 @@ Open work on the Stuck Sparge Detector, grouped by what it holds up. The linked 
 - [x] **Check the bracket holes on paper.** Done with [`brackets-full-size.pdf`](HW/enclosure/brackets-full-size.pdf): the plate holes line up. The mounting plate covers the upper enclosure holes, so all four are now threaded and the screws go in from inside.
 - [ ] **Buy an M4 × 0.7 tap, a 3.3 mm drill bit and a long 2.5 mm ball-end hex key,** if you don't have them. Practice tapping on a scrap of the aluminum bar first.
 - [ ] **Buy longer plate bolts.** The brackets add 1/8" between the Solo and its mounting plate.
-- [ ] **Arduino box: measure the switches.** Their bodies must be no wider than 28.3 mm (Daier ASW-07D-2), because there's only about 0.5 mm between them. The front panel spacing assumes 14 mm nuts; if yours differ, change `SWITCH_NUT` in `make_enclosure.py`.
+- [ ] **Both boxes: measure the switch nuts** (Daier 16 mm RGB toggle), and the front bezel if it's wider. The front panels assume 22 mm across, and leave only about 1 mm to the engraved labels. If yours differ, change `SWITCH_NUT` in `make_enclosure.py`, then regenerate.
 - [ ] **Arduino box: measure the display,** from the front of the LED module to the back of its board. If it isn't 9.6 mm, change `DISPLAY_STACK` in `make_enclosure.py`. See [ENCLOSURE.md](HW/ENCLOSURE.md#arduino-box).
 - [ ] **Arduino box: buy the USB panel cable** (Adafruit 3318) and try it in the tray. The opening is cut from its maker's drawing. See [ENCLOSURE.md](HW/ENCLOSURE.md#limits).
 
@@ -18,7 +18,8 @@ Open work on the Stuck Sparge Detector, grouped by what it holds up. The linked 
 
 - [ ] **Decide between 5 V and 12 V.** It depends on how loud the alarm must be over the pump. See [HARDWARE.md, open question 1](HW/HARDWARE.md#1-run-both-boxes-from-5-v-instead-of-12-v).
 - [x] **Controller PCB: check that it still fits** the box. It does, unchanged. Decide between 5 V and 12 V before ordering it.
-- [ ] **Decide on the push-on crimp terminals** for the switches. They are marked "Needs a decision" in [parts-list.xlsx](HW/parts-list.xlsx).
+- [x] **Decide on the push-on crimp terminals** for the switches. Not needed: the Daier 16 mm toggles come with leads.
+- [ ] **Check the switches' leads and price.** Confirm the pack size and price, and [identify the leads](HW/HARDWARE.md#switch-leads) when they arrive. For the Arduino box, check that the red LED draws 100 mA or less.
 - [ ] **Relay: check the coil polarity** if you buy the MY2N-D2-GS-R DC12 replacement instead of the MY2N-D2 DC12. Wired backwards, the diode inside the relay is a short circuit. See the [relay box BOM](HW/HARDWARE.md#5-complete-bill-of-materials-bom).
 
 ## Before Brewing with the Arduino Box

@@ -14,7 +14,7 @@ from reportlab.pdfgen import canvas
 import make_enclosure as m
 
 INK, GREY, RED, METAL = HexColor("#111111"), HexColor("#78909c"), HexColor("#c62828"), HexColor("#cfd8dc")
-NUT, LEVER, SWING = m.SWITCH_NUT, 6.0, 9.0       # lighted toggle: typical nut and lever, and how far the tip leans (approximate)
+NUT, LEVER, SWING = m.SWITCH_NUT, 6.0, 9.0       # lighted toggle: assumed nut, typical lever, and how far the tip leans (approximate)
 SEGMENTS = {"1": "bc", "2": "abged", "5": "afgcd", "F": "afge"}
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure", "front-panels.pdf")

@@ -58,9 +58,9 @@ sh tools/diagrams/build_diagrams.sh    # regenerate all the diagrams below (draw
 | Script | Diagram |
 | :--- | :--- |
 | `make_relay_diagram.py` | `HW/relay-wiring`: relay box, how it works |
-| `make_relay_harness.py` | `HW/relay-harness`: relay box panel wiring, W1–W14 |
+| `make_relay_harness.py` | `HW/relay-harness`: relay box panel wiring, W1–W16 |
 | `make_arduino_diagram.py` | `HW/arduino-wiring`: Arduino box overview |
-| `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W23. Reads connector positions from `HW/pcb` |
+| `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W25. Reads connector positions from `HW/pcb` |
 | `make_front_panel.py` | `HW/front-panel`: front panel concept for the Arduino box, not to scale |
 | `make_solo_drawing.py` | `HW/enclosure/solo-mounting`: the Solo controller's underside and the enclosure brackets, to scale with dimensions. The measurements are at the top of the script. Pages 1 and 2 are also exported as `solo-controller.png` and `solo-brackets.png` |
 | `print_brackets.py` | `HW/enclosure/brackets-full-size.pdf`: the brackets at full size, to print on paper. Run it by hand after changing `make_solo_drawing.py`, whose dimensions it reads. Needs `pip install reportlab` |

@@ -95,7 +95,7 @@ v("<b>Control box (plastic enclosure)</b>",
   "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;"
   "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1330, 1030)
 LX, LY = 1170, 110
-v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", LX, LY, 320, 250)
+v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", LX, LY, 320, 255)
 v("<b>Legend</b>", txt("left", 13), LX + 12, LY + 6, 200, 22)
 for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched by ARM or K1"),
                             ("blue", "Blue: float loop to the relay coil"), ("black", "Black: ground")]):
@@ -103,17 +103,18 @@ for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched 
     cells.append(f'<mxCell id="lg{i}" value="" style="line;strokeWidth=4;strokeColor={WIRE[c]};html=1;" vertex="1" '
                  f'parent="1"><mxGeometry x="{LX + 12}" y="{y}" width="36" height="10" as="geometry" /></mxCell>')
     v(t, txt("left", 11), LX + 56, y - 6, 260, 22)
-v("<b>W1–W14</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
+v("<b>W1–W16</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
   "Colours are a suggestion; label both ends.<br>Wires cross without connecting (arcs).<br>"
-  "Shown: Omron MY2N-D2 relay in a PYFZ-08<br>or PYF08A socket, socket top view.",
-  txt("left", 11, valign="top"), LX + 12, LY + 128, 300, 120)
+  "Shown: Omron MY2N-D2 relay in a PYFZ-08<br>or PYF08A socket, socket top view.<br>"
+  "S1, S2: cap each green and blue LED lead.<br>Never ground them: they would light.",
+  txt("left", 11, valign="top"), LX + 12, LY + 128, 300, 122)
 
 # ---- Top row: DC jack, D1, S1, +12 V junction ---------------------------------------------------
 jack = part("DC jack", "Panel mount, 2.1 mm", 230, 150, 170, 80, [("Sleeve −", 287), ("Centre +", 343)], "bottom")
 d1 = part("D1 1N5819", "Joined to W1 and W2 with<br>2-way lever connectors", 430, 150, 180, 80,
           [("Anode", 470), ("Stripe", 570)], "bottom", colors=("#E8F5E9", "#2E7D32"))
 s1 = part("S1 power switch", "SPST toggle, lighted red", 640, 150, 190, 80,
-          [("Supply", 670), ("Lamp", 735), ("Load", 800)], "bottom")
+          [("Supply", 665), ("Red −", 711), ("LED +", 756), ("Load", 800)], "bottom")
 v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>", box(*EXT), 20, 155, 140, 70)
 line([(160, 190), (230, 190)], "#444444", 2)
 v("<b>+12 V junction</b><br><font style=\"font-size:11px\">5-way lever connector</font>",
@@ -122,8 +123,7 @@ bus12 = {}
 for i, x in enumerate([890, 935, 980, 1025, 1070]):
     term(x, 210)
     bus12[i] = (x, 210)
-for x in (980, 1070):
-    v("spare", txt("center", 9, "#757575"), x - 20, 182, 40, 14)
+v("spare", txt("center", 9, "#757575"), 1050, 182, 40, 14)
 
 # ---- Relay socket (top view) ---------------------------------------------------------------------
 SX0, SX1 = 700, 900
@@ -153,8 +153,8 @@ line([(160, 810), (230, 810)], "#444444", 2)
 
 # ---- Right: siren and S2 ----------------------------------------------------------------------------
 sir = part("Siren", "12 VDC piezo", 1110, 450, 170, 90, [("+ (red)", 480), ("− (black)", 510)], "left")
-s2 = part("S2 ARM switch", "SPST toggle, lighted red", 1110, 646, 170, 108,
-          [("Supply", 673), ("Load", 700), ("Lamp", 727)], "left")
+s2 = part("S2 ARM switch", "SPST toggle, lighted red", 1110, 646, 170, 136,
+          [("Supply", 673), ("Load", 700), ("LED +", 728), ("Red −", 756)], "left")
 
 # ---- Ground junction ----------------------------------------------------------------------------------
 v("<b>Ground junction</b><br><font style=\"font-size:11px\">5-way lever connector</font>",
@@ -169,13 +169,13 @@ R, O, B, Bk = WIRE["red"], WIRE["orange"], WIRE["blue"], WIRE["black"]
 # W1 jack centre -> D1 anode
 line([jack["Centre +"], (343, 262), (470, 262), d1["Anode"]], R); wid("W1", 347, 250, R)
 # W2 D1 cathode -> S1 supply
-line([d1["Stripe"], (570, 262), (670, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
+line([d1["Stripe"], (570, 262), (665, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
 # W3 jack sleeve -> ground
 line([jack["Sleeve −"], (287, 250), (210, 250), (210, 945), (800, 945), gnd[2]], Bk); wid("W3", 214, 400, Bk)
 # W4 S1 load -> +12 V junction
-line([s1["Load"], (800, 252), (890, 252), bus12[0]], R); wid("W4", 845, 264, R)
-# W5 S1 lamp -> ground (lane x 560)
-line([s1["Lamp"], (735, 280), (560, 280), (560, 960), (720, 960), gnd[1]], Bk); wid("W5", 564, 400, Bk)
+line([s1["Load"], (800, 252), (890, 252), bus12[0]], R); wid("W4", 845, 243, R)
+# W5 S1 red LED lead -> ground (lane x 560)
+line([s1["Red −"], (711, 280), (560, 280), (560, 960), (720, 960), gnd[1]], Bk); wid("W5", 564, 400, Bk)
 # W6 +12 V -> S2 supply
 line([bus12[3], (1025, 673), s2["Supply"]], R); wid("W6", 1029, 420, R)
 # W7 +12 V -> sensor pin 1 (lane 300)
@@ -192,8 +192,12 @@ line([K["13"], (930, 810), (930, 940), (880, 940), gnd[3]], Bk); wid("W11", 934,
 line([sir["− (black)"], (1060, 510), (1060, 975), (960, 975), gnd[4]], Bk); wid("W12", 1064, 600, Bk)
 # W13 ground -> COM 2 (pole 2 switches the ARM lamp's ground)
 line([gnd[0], (640, 700), K["12"]], Bk); wid("W13", 644, 660, Bk)
-# W14 NO 2 -> S2 lamp
-line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 727), s2["Lamp"]], O); wid("W14", 636, 600, O)
+# W14 NO 2 -> S2 red LED lead
+line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 756), s2["Red −"]], O); wid("W14", 636, 600, O)
+# W15 S1 LED + -> +12 V junction, so the lamp lights only while S1 is on
+line([s1["LED +"], (756, 272), (980, 272), bus12[2]], R); wid("W15", 984, 240, R)
+# W16 S2 LED + -> COM 1, sharing the socket terminal with W8
+line([s2["LED +"], (918, 728), (918, 700), K["9"]], O); wid("W16", 990, 718, O)
 
 xml = ('<mxfile host="app.diagrams.net">\n  <diagram id="relay-harness" name="Relay Panel Wiring">\n'
        '    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" '

@@ -73,10 +73,10 @@ The printed parts alone:
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
 | 10 kg pulling down on the front edge | Relay hood | 9 MPa | 5 MPa | 3.4 mm |
-| | Arduino hood | 12 MPa | 9 MPa | 3.7 mm |
+| | Arduino hood | 12 MPa | 8 MPa | 3.7 mm |
 | 10 kg hanging from the tray screws | Both hoods | 3 MPa | 2 MPa | 0.8 mm |
-| 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.4 mm |
-| | Arduino hood | 7 MPa | 5 MPa | 1.5 mm |
+| 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.3 mm |
+| | Arduino hood | 8 MPa | 5 MPa | 1.6 mm |
 | 10 kg pushing on one side | Both hoods | 6 MPa | 4 MPa | 2.0 mm |
 | 10 kg pushing up on the middle of the floor | Relay tray | 12 MPa | 7 MPa | 1.4 mm |
 | | Arduino tray | 11 MPa | 6 MPa | 2.2 mm |
@@ -181,8 +181,9 @@ The two boxes use the same brackets and holes. No wires pass between the box and
 ## Limits
 
 * **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB port's dust plug or cover on, since it faces down toward rising steam.
-* **On the Arduino box, the ARM lever is close to the alarm.** There are about 22 mm from the switch's centre to the alarm's edge, so choose a lever that swings less than that.
+* **On the Arduino box, the ARM lever is close to the alarm.** There are about 22 mm from the switch's centre to the alarm's edge, so check that the lever swings less than that.
 * **Warmth:** the box covers the Solo's whole underside. There are no openings there, but check that the underside stays below about 50°C (122°F) after an hour of heating.
 * **Space below:** the plugs hang under the box, so leave room for them and their cables. Nothing below should catch the box's back edge.
 * **The USB opening fits one cable:** the [Adafruit 3318](https://www.adafruit.com/product/3318). For another, change the `USB` settings in `make_enclosure.py` before printing the Arduino tray.
-* **Part sizes are typical values.** Check the parts you buy: switches with bodies up to 30 mm wide, 16 mm tall and 35 mm deep; a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; and a Switchcraft 721A jack in an 8.2 mm hole, with a pocket inside for its flange.
+* **Measure the switch nuts before printing a hood.** The front panels are cut for the Daier 16 mm RGB toggle: 16.2 mm holes, a round 16 mm body, and 29.7 mm of depth plus 10 mm for its leads. Its nut size isn't published, so 22 mm across is assumed. A wider nut or bezel would cover the engraved labels; change `SWITCH_NUT` in `make_enclosure.py` to suit.
+* **Part sizes are typical values.** Check the parts you buy: a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; and a Switchcraft 721A jack in an 8.2 mm hole, with a pocket inside for its flange.

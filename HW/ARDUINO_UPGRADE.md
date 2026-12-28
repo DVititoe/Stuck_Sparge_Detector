@@ -171,14 +171,14 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of a **1N5819** Schottky diode, and the diode's cathode (striped end) goes to the power switch's supply terminal. The switch's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **Power switch:** a lighted toggle with a red lamp. Its lamp terminal goes to DC GND, so the lamp lights whenever the power is on. The diode comes before the switch so that a reversed adapter can never put reverse voltage on the lamp, which is often an LED.
+* **Power switch:** a lighted toggle, used with its red lamp only, as in the relay box. Its LED + shares the load terminal (J2-2) and its red lead goes to DC GND, so the lamp lights whenever the power is on. **Cap the green and blue leads separately, on both switches. Don't ground them:** each color lights when its lead is grounded. The diode comes before the switch so that a reversed adapter can never put reverse voltage on the lamp, which is often an LED.
 * **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
 * **+12 V:** feeds the 5 V regulator, and the alarm (+) and ARM lamp through the ARM switch.
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up and the board buzzer, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
 * **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the power switch's lamp, the sensor input filter, float connector Pin 2, and, if fitted, the units select button, the MAX31865 board and the display.
 * **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
-* **ARM lamp:** the ARM switch is a lighted toggle with a red lamp, the same as the power switch, so label both. Its lamp terminal goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load terminal, so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. Terminal names vary between makers (often power or `+` for the supply, `ACC` or load for the switched side, and a ground symbol or `−` for the lamp), so check the switch's data sheet. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
+* **ARM lamp:** the ARM switch is the same lighted toggle as the power switch, so label both. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](HARDWARE.md#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
 * **Board buzzer:** a small 5 V internally driven (active) buzzer on the circuit board, switched on its − side by Q3, a 2N7000 MOSFET driven from `D6`. A 1N5819 across it, stripe to its + lead, clamps the spike from a magnetic buzzer. It beeps rapidly (100 ms on, 100 ms off) while the float probe is unplugged, whether ARM is on or off, since the siren stays quiet then.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
@@ -251,7 +251,7 @@ There is no J5: it was the status light's connector, which the lighted ARM switc
 
 #### Panel Wiring
 
-The panel wiring diagram shows every wire from a panel part to its connector on the board. Each wire has a number (W1–W23) that matches the wire list below.
+The panel wiring diagram shows every wire from a panel part to its connector on the board. Each wire has a number (W1–W25) that matches the wire list below.
 
 ![Arduino controller panel wiring](arduino-harness.png)
 
@@ -267,12 +267,12 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | W1 | J1-1 | DC jack, centre (+) | Red | 22 AWG | JST-XH plug |
 | W2 | J1-2 | DC jack, sleeve (−) | Black | 22 AWG | JST-XH plug |
-| W3 | J2-1 (IN) | Power switch, supply terminal | Red | 22 AWG | From D1. Terminal names vary: check the switch's data sheet |
-| W4 | J2-2 (+12V) | Power switch, load terminal | Orange | 22 AWG | |
-| W5 | J2-3 (GND) | Power switch, lamp terminal | Black | 22 AWG | Lamp ground |
-| W6 | J3-1 (+12V) | ARM switch, supply terminal | Red | 22 AWG | Terminal names vary: check the switch's data sheet |
-| W7 | J3-2 (SIREN+) | ARM switch, load terminal | Orange | 22 AWG | |
-| W8 | J3-3 (LAMP−) | ARM switch, lamp terminal | Brown | 22 AWG | Goes to Q2, not to ground |
+| W3 | J2-1 (IN) | Power switch, supply contact | Red | 22 AWG | From D1. Either contact lead: see [switch leads](HARDWARE.md#switch-leads) |
+| W4 | J2-2 (+12V) | Power switch, load contact | Orange | 22 AWG | Shares the terminal with W24 |
+| W5 | J2-3 (GND) | Power switch, red LED lead (−) | Black | 22 AWG | Lamp ground |
+| W6 | J3-1 (+12V) | ARM switch, supply contact | Red | 22 AWG | Either contact lead |
+| W7 | J3-2 (SIREN+) | ARM switch, load contact | Orange | 22 AWG | Shares the terminal with W25 |
+| W8 | J3-3 (LAMP−) | ARM switch, red LED lead (−) | Brown | 22 AWG | Goes to Q2, not to ground |
 | W9 | J4-1 (+) | Siren, red lead | Red | 22 AWG | Or the siren's own lead |
 | W10 | J4-2 (−) | Siren, black lead | Black | 22 AWG | Goes to Q1, not to ground |
 | W11 | J6-1 (PIN1) | Float connector, Pin 1 | Blue | 24 AWG | Signal |
@@ -288,6 +288,8 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | W21 | MAX31865 `F+` | RTD connector, pin 1 | Red | 24 AWG | Optional; one of the PT100's joined pair |
 | W22 | MAX31865 `RTD+` | RTD connector, pin 2 | Red | 24 AWG | Optional; the other wire of the pair |
 | W23 | MAX31865 `RTD−` | RTD connector, pin 3 | White | 24 AWG | Optional; the PT100's single wire. Pin 4 is spare |
+| W24 | J2-2 (+12V) | Power switch, LED + | Orange | 22 AWG | Shares the terminal with W4: use a twin ferrule |
+| W25 | J3-2 (SIREN+) | ARM switch, LED + | Orange | 22 AWG | Shares the terminal with W7: use a twin ferrule |
 | USB | Nano USB port | Panel USB Mini-B socket | — | — | The socket's own cable, Mini-B plug for the official Nano |
 
 **Modules:**

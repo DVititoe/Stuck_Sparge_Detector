@@ -52,7 +52,7 @@ v("lg_n", "All <b>DC GND</b> tags connect together, and<br>all <b>+5 V</b> tags 
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("Reverse-polarity diode", "1N5819, stripe toward switch"), BOX_W, 445, 185, 180, 60)
-v("s1", label("Power switch", "SPST toggle, lighted red<br>Lamp to DC GND"), BOX_Y, 670, 180, 175, 70)
+v("s1", label("Power switch", "SPST toggle, lighted red<br>Red LED lead to DC GND"), BOX_Y, 670, 180, 175, 70)
 v("g_jack", "DC GND", GND, 298, 268, 64, 20)
 v("g_s1", "DC GND", GND, 725, 275, 64, 20)
 e("adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))

@@ -59,8 +59,9 @@ def annotate(path, labels):
     img.save(path)
 
 
-def render(actors, camera, path, zoom=1.25, size=(1400, 1000), labels=(), view=None):
-    """view: ((x, y, z) at the centre, height shown in mm), to frame a detail instead of the whole model."""
+def render(actors, camera, path, zoom=1.25, size=(1400, 1000), labels=(), view=None, sun=None):
+    """view: ((x, y, z) at the centre, height shown in mm), to frame a detail instead of the whole model.
+    sun: direction the main light comes from. Without it the light is at the camera, which can give two faces the same shade."""
     ren = vtk.vtkRenderer()
     ren.SetBackground(1, 1, 1)
     for a in actors:
@@ -87,6 +88,15 @@ def render(actors, camera, path, zoom=1.25, size=(1400, 1000), labels=(), view=N
         cam.SetPosition(*[c + 500 * d for c, d in zip(centre, camera)])
         cam.SetParallelScale(height / 2)
         ren.ResetCameraClippingRange()
+    if sun:
+        for position, strength in ((sun, 0.85), (camera, 0.25)):
+            light = vtk.vtkLight()
+            light.SetLightTypeToSceneLight()
+            light.SetPositional(False)
+            light.SetFocalPoint(0, 0, 0)
+            light.SetPosition(*position)
+            light.SetIntensity(strength)
+            ren.AddLight(light)
     win.Render()
     grab = vtk.vtkWindowToImageFilter()
     grab.SetInput(win)
@@ -192,9 +202,9 @@ def pictures(relay, out):
         front.append(actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "111111"))
         front.append(actor(digits(1), "ffffff"))
     for x, c in ((m.POWER_X, "e53935"), (m.ARM_X, "e53935")):
-        front.append(actor(m.rod("y", 14, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
+        front.append(actor(m.rod("y", m.SWITCH_NUT, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
         front.append(actor(m.rod("y", 6, 18, (x, -20, m.FRONT_Z)), c))
-    render(front, (-0.55, -1, 0.22), prefix + "-front.png")
+    render(front, (-0.55, -1, 0.22), prefix + "-front.png", sun=(0.35, -1, 0.6))
     render(front, (-1, 0, 0), prefix + "-side.png")
 
     shown = [n for n in parts if not n.startswith("bracket")]
