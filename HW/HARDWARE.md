@@ -87,12 +87,13 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of D1, a **1N5819** Schottky diode. D1's cathode (striped end) goes to the supply terminal of S1, the power switch, and S1's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on S1's lamp, which is often an LED.
-* **S1 power switch:** a lighted toggle, used with its red lamp only. The suggested switch, a [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), has six leads: two for the switch contacts, one LED + shared by all three colors, and one − for each color. Its LED + goes to the +12 V junction, on the load side of the switch, and its red lead to DC GND, so the lamp lights whenever the power is on. **Cap the green and blue leads separately, on both switches. Don't ground them:** each color lights when its lead is grounded.
+* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on the power light or the ARM lamp.
+* **S1 power switch:** a sealed rocker with no lamp, under the box and away from the ARM switch. That way nobody turns the box off by mistake while reaching to silence an alarm.
+* **LED1 power light:** a red 12 V panel LED on the front, lit whenever the power is on. Its + goes to the +12 V junction, on the load side of S1, and its − to DC GND. Choose one with a built-in resistor, rated for 12 V: a bare LED would burn out.
 * **K1 relay:** a 12 VDC double-pole relay in a socket with screw terminals, so no soldering to a board is needed. The diagram shows it held in, as it is while the probe is dry.
 * **Float loop:** +12 V runs to sensor connector Pin 1, through the float, and back on Pin 2 to the + end of K1's coil. The coil's − end goes to DC GND.
 * **D2 flyback diode:** across the relay coil, cathode to the + side. When the float opens, the coil's stored energy would otherwise arc across the float's reed contacts and wear them out. Not needed if K1 has a diode built in.
-* **S2 ARM switch:** in series with the siren. OFF disables the alarm. It is the same lighted toggle as S1, so label both switches. The lamp gets its supply from the switch's own load side: its LED + shares socket terminal 9 with the load wire. Its red lead goes to K1's NO 2 contact, whose COM 2 is grounded. So the lamp is lit only while ARM is on **and** the relay is held in: armed, probe plugged in and dry. When the float lifts or the probe is unplugged, the lamp goes out and the siren sounds. Lead colors vary, so [identify the leads](#switch-leads) before wiring.
+* **S2 ARM switch:** in series with the siren. OFF disables the alarm. It is a lighted toggle, used with its red lamp only. The suggested switch, a [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), has six leads: two for the switch contacts, one LED + shared by all three colors, and one − for each color. **Cap the green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. The lamp gets its supply from the switch's own load side: its LED + shares socket terminal 9 with the load wire. Its red lead goes to K1's NO 2 contact, whose COM 2 is grounded. So the lamp is lit only while ARM is on **and** the relay is held in: armed, probe plugged in and dry. When the float lifts or the probe is unplugged, the lamp goes out and the siren sounds. Lead colors vary, so [identify the leads](#switch-leads) before wiring.
 
 ### Panel Wiring
 
@@ -115,13 +116,13 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 * **Don't buy the similar MY2N1-D2:** its coil polarity is the opposite way round.
 * **D2** is needed only with a relay that has no built-in diode. Fit it across 14 and 13, stripe to 14.
 
-**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. The DC jack has solder lugs, and so do many float connectors and some sirens. The suggested switches come with leads about 158 mm long. Extend any that don't reach, with solder and heat-shrink.
+**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. The DC jack has solder lugs, and so do many float connectors and some sirens. The suggested ARM switch comes with leads about 158 mm long. Extend any that don't reach, with solder and heat-shrink. The suggested power switch has 0.187" (4.8 mm) tabs: use insulated push-on terminals.
 
-<a id="switch-leads"></a>**Switch leads.** Identify them with a meter and the 12 V adapter before wiring, because makers' diagrams can be wrong:
+<a id="switch-leads"></a>**ARM switch leads.** Identify them with a meter and the 12 V adapter before wiring, because makers' diagrams can be wrong:
 
 1. The two contact leads read about 0 Ω together with the lever ON, and open with it OFF. Either one can be the supply.
 2. Put +12 V on the LED + lead, then touch the red lead to ground through a 1 kΩ resistor. It should light red, perhaps dimly. The LED is listed for 12–24 V, so it shouldn't need a resistor in the finished box.
-3. Check that the LED + lead isn't joined to either contact inside the switch. If it is joined to one, use that contact as the load and leave out W15 or W16.
+3. Check that the LED + lead isn't joined to either contact inside the switch. If it is joined to one, use that contact as the load and leave out W16.
 4. Cap the green and blue leads separately.
 
 **DC jack lugs.** The Switchcraft 721A has three: center pin (+, W1), sleeve (−, W3) and sleeve shunt (not used). The shunt disconnects when a plug goes in, so W3 on that lug leaves the box dead. Check with a meter and the plug inserted: the sleeve lug connects to the outside of the plug.
@@ -131,10 +132,10 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | Wire | From | To | Colour | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | W1 | DC jack, centre (+) | D1 anode | Red | Joined with a 2-way lever connector |
-| W2 | D1 cathode (stripe) | S1 power switch, supply contact | Red | Joined with a 2-way lever connector. Either contact lead |
+| W2 | D1 cathode (stripe) | S1 power switch, supply contact | Red | Joined with a 2-way lever connector. Either terminal |
 | W3 | DC jack, sleeve (−) | Ground junction | Black | |
 | W4 | S1 power switch, load contact | +12 V junction | Red | |
-| W5 | S1 power switch, red LED lead (−) | Ground junction | Black | Lamp ground |
+| W5 | LED1 power light, − | Ground junction | Black | |
 | W6 | +12 V junction | S2 ARM switch, supply contact | Red | Either contact lead |
 | W7 | +12 V junction | Sensor connector, Pin 1 | Red | |
 | W8 | S2 ARM switch, load contact | K1 socket 9 (COM 1) | Orange | Shares the terminal with W16 |
@@ -144,7 +145,7 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | W12 | Siren − (black lead) | Ground junction | Black | |
 | W13 | Ground junction | K1 socket 12 (COM 2) | Black | |
 | W14 | K1 socket 8 (NO 2) | S2 ARM switch, red LED lead (−) | Orange | Lamp ground, switched by K1. Not to the ground junction |
-| W15 | S1 power switch, LED + | +12 V junction | Red | On the load side, so the lamp goes out with the power |
+| W15 | LED1 power light, + | +12 V junction | Red | On the load side of S1, so the light goes out with the power |
 | W16 | S2 ARM switch, LED + | K1 socket 9 (COM 1) | Orange | Shares the terminal with W8: use a twin ferrule |
 
 ### Enclosure
@@ -153,9 +154,9 @@ The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike S
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
-* **Front:** S1 power switch, S2 ARM switch and the alarm, evenly spaced.
-* **Bottom:** 12 VDC jack and float connector, on the left.
-* **Inside:** K1 and its socket lie on their side at the back right. The two junctions are behind the power switch, and D1 with its connectors is under the switches.
+* **Front:** LED1 power light, S2 ARM switch and the alarm, evenly spaced.
+* **Bottom:** 12 VDC jack and float connector, on the left, with the S1 power switch behind them.
+* **Inside:** K1 and its socket lie on their side at the back right. The two junctions are behind the power light, and D1 with its connectors is under it.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, brackets, printing, assembly and mounting. If you would rather not make the brackets, use an ordinary project box.
 
@@ -167,17 +168,19 @@ The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike S
 
 | Part | Hole | Room needed inside |
 | :--- | :---: | :--- |
-| S1 and S2 (Daier 16 mm RGB toggle) | 16 mm each | Body 16 mm across, 29.7 mm (1.17") deep including the nut, plus about 10 mm for the leads |
+| S1 (E-Switch RCA1913 rocker) | 19.2 × 13 mm, rectangular | Allow about 32 mm deep, with its terminals and wires (assumed) |
+| LED1 (8 mm panel LED) | 8 mm | Allow about 28 mm deep, with its leads (assumed) |
+| S2 (Daier 16 mm RGB toggle) | 16 mm | Body 16 mm across, 29.7 mm (1.17") deep including the nut, plus about 10 mm for the leads |
 | Alarm (Auber FLBuz-12) | 16 mm | 45 mm deep |
 | DC jack (Switchcraft 721A) | 8 mm | About 16 mm deep, plus the wires |
 | Float connector (GX12 or M12) | About 12 mm | About 21 mm deep, plus the wires |
 
-**Layout:** put S1, S2 and the alarm on the front, and the jack and float connector on the bottom so drips fall away from them. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
+**Layout:** put LED1, S2 and the alarm on the front, and S1, the jack and the float connector on the bottom, so drips fall away from them. Keep S1 away from S2. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
 
 1. Set every part in place, with the box closed as far as it will go, and check that nothing touches. Then mark and drill the holes. Remove the electronics before drilling.
 2. Fix the socket to the box with screws through its mounting holes, or on a short piece of DIN rail, so the relay can't work loose.
 3. Fit the panel parts, then wire the box from the [wire list](#panel-wiring). Leave enough slack to open it.
-4. Label S1, S2 and the connectors.
+4. Label S1, LED1, S2 and the connectors.
 5. Do checklist steps 1–5 with the box still open, then close it and do the rest.
 
 ### Float Switch Rating (Checked)
@@ -196,7 +199,7 @@ Neither document gives a separate maximum current for 12 VDC. Using the lower fi
 
 ### Component Sizing Summary
 
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + relay coil (\~75 mA) + two switch lamps (\~10–30 mA each) = \~245–435 mA typical (\~735 mA worst case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + relay coil (\~75 mA) + power light and ARM lamp (\~10–30 mA each) = \~245–435 mA typical (\~735 mA worst case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse.
 
 ---
@@ -211,7 +214,7 @@ Neither document gives a separate maximum current for 12 VDC. Using the lower fi
 | Probe unplugged, or cable broken | OFF | **ON** | Lamp and siren OFF |
 | Cable shorted | ON | OFF (**not detected**) | Lamp and siren OFF |
 
-The power switch's red lamp is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
+The red power light is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
 
 ### What the Box Can't Detect
 
@@ -221,16 +224,16 @@ These faults make no sound:
 * **K1 stuck in,** or not fully seated in its socket.
 * **The float stuck down,** for example by grain or dried sugar, or its contacts welded closed.
 * **A shorted cable.**
-* **Lost power:** a tripped GFCI, a failed adapter or a pulled plug. Both lamps go dark, with no sound.
+* **Lost power:** a tripped GFCI, a failed adapter or a pulled plug. The power light and ARM lamp both go dark, with no sound.
 * **ARM left off.**
 
-A lit ARM lamp shows only that the float loop is closed. **It doesn't show that the siren works; only lifting the float does.** If both lamps are dark, you have no protection. The box also never switches off the pump or the heating element: it only sounds an alarm.
+A lit ARM lamp shows only that the float loop is closed. **It doesn't show that the siren works; only lifting the float does.** If both lights are dark, you have no protection. The box also never switches off the pump or the heating element: it only sounds an alarm.
 
 ### Brew Day
 
 **WARNING — BURNS:** mash wort at 145–160°F, its steam, and the metal tube and clamp can burn you within seconds. Wear heat-resistant gloves, and don't reach into the basket to touch the float.
 
-1. With ARM off, plug in the probe and turn the power on. The power switch lights red.
+1. With ARM off, plug in the probe and turn the power on, with the switch under the box. The power light comes on.
 2. Turn ARM on. The ARM switch lights red and the siren stays quiet. (If the siren sounds and the lamp stays dark, the probe isn't connected.)
 3. Before the probe goes in the kettle, rinse and wipe the float and lift it by hand. It should move freely. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
 4. Wearing gloves, set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
@@ -266,15 +269,17 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | Hook-up wire, 22 AWG stranded, several colours + ferrules | DigiKey / Amazon | 1 lot | \~\$5–\$10 |
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18U12-P1J, 12 V / 1.5 A, which plugs straight into a US outlet) | DigiKey / Mouser | 1 | \~\$12–\$20 |
 | Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A, solder lugs, 8 mm hole; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
-| Control Box | S1 Power Switch: SPST lighted toggle, on-off, 12 V LED with a separate + lead, ≥ 12 VDC / 2 A (e.g., [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), 6 leads, pre-wired, listed as 20 A and IP67). Only its red LED is used. Price not checked; it may be sold in packs | Daier / Motorobit | 1 | \~\$5–\$10 |
-| Control Box | S2 ARM Switch: the same as S1. For the Arduino box, its lamp must draw ≤ 100 mA | Daier / Motorobit | 1 | \~\$5–\$10 |
+| Control Box | S1 Power Switch: sealed SPST rocker, on-off, no lamp, ≥ 12 VDC / 2 A, snap-in, 19.2 × 13 mm cutout (e.g., [E-Switch RCA1913F1ABLKBLKWHT3](https://www.e-switch.com/product/rca1913-series-sealed-power-rocker-switch/), listed as IP68 and 16 A at 30 VDC). Price not checked | DigiKey / Mouser | 1 | \~\$3–\$8 |
+| Control Box | Push-on terminals for S1: insulated female, 0.187" (4.8 mm), for 22 AWG | DigiKey / Hardware | 2 | \~\$2–\$4 |
+| Control Box | LED1 Power Light: red panel LED, 12 VDC with a built-in resistor, 8 mm hole, sealed (e.g., [APEM Q8P1CXXR12E](https://uk.rs-online.com/web/p/panel-mount-indicators/2873763), listed as IP67 and 20 mA). Not used in the Arduino box. Price not checked | RS / DigiKey / Mouser | 1 | \~\$5–\$12 |
+| Control Box | S2 ARM Switch: SPST lighted toggle, on-off, 12 V LED with a separate + lead, ≥ 12 VDC / 2 A (e.g., [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), 6 leads, pre-wired, listed as 20 A and IP67). Only its red LED is used. For the Arduino box, its lamp must draw ≤ 100 mA. Price not checked; it may be sold in packs | Daier / Motorobit | 1 | \~\$5–\$10 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
 | Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that hangs under the Spike Solo controller (its [brackets, inserts and screws](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$82–\$143 | **Complete Build: \~\$277–\$407**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$87–\$157 | **Complete Build: \~\$282–\$421**.
 
 ---
 
@@ -283,9 +288,9 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
 
 1. **Probe Multimeter Check:** Before plugging into the control box, measure across the probe plug: `~0 Ω` with the float down and `~10.0 kΩ` with it lifted. `~10.0 kΩ` with the float **down** means a broken wire, a bad splice or a float fitted upside down. `OL` with the float **lifted** means the EOL resistor is missing or badly soldered.
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. S1 lights red. Turn S1 off: its lamp goes dark. If it stays lit, its LED + lead (W15) is on the supply side. If it lights any color but red, the wrong LED lead is grounded.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. The power light is on. Turn S1 off: it goes dark. If it stays lit, W15 is on the supply side of S1. If it never lights, its leads may be swapped.
 3. **Coil Polarity (before the probe is ever plugged in):** With the adapter unplugged and the relay out of its socket, use the meter's continuity beep to check that float connector Pin 2 connects to socket terminal 14, and that terminal 13 connects to DC GND. If you fitted D2 yourself, check that its stripe is at 14. Then plug the relay in.
-4. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights red and the siren stays quiet. Turn ARM off again.
+4. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights red and the siren stays quiet. If it lights any color but red, the wrong LED lead is connected to W14. Turn ARM off again.
 5. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
 6. **ARM Switch:** Lift the float, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
 7. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds and the ARM lamp goes out.
@@ -302,7 +307,7 @@ Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
 **What 5 V would change:**
 
 * **Power input:** a UL-listed USB-C phone charger and a panel-mount USB-C power socket would replace the 12 V adapter and barrel jack. A USB-C plug can't go in backwards, so the reverse-polarity diode goes too. That matters at 5 V, where its 0.4 V drop would be 8% of the supply. The socket must have 5.1 kΩ resistors on its CC pins, or a USB-C charger won't supply any power. Use a wall charger, not a power bank, since many power banks switch off at light loads.
-* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The switch lamps become 5 V types.
+* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The power light and ARM lamp become 5 V types.
 * **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a USB-C socket, separate from the Mini-B programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
 * **Siren:** a 5 V siren is needed, and most are quieter than the 12 V siren. This is the deciding factor.
 

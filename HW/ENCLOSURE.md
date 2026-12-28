@@ -12,10 +12,11 @@ The box follows the outline of the Solo's underside and the plastic mount behind
 
 | Face | Relay box | Arduino box |
 | :--- | :--- | :--- |
-| Front | Power switch, ARM switch, alarm | The same, plus the temperature display |
+| Front | Power light, ARM switch, alarm | ARM switch, alarm, temperature display |
 | Right side | None | Units select button |
-| Floor | 12 VDC jack, float connector, drain hole | The same, plus the temperature probe connector, USB port and reset button |
+| Floor | 12 VDC jack, float connector, power switch, drain hole | The same, plus the temperature probe connector, USB port and reset button |
 
+* **Power switch:** a sealed snap-in rocker with no lamp, near the back of the floor. It is well away from the ARM switch, so nobody turns the box off by mistake while reaching to silence an alarm.
 * **Height:** the temperature display and its clamp set the height. The relay box uses the same height.
 * **Bottom connectors:** they are on the left, facing down and slightly forward, so drips run off the cables. The drain hole is at the back, where the floor is lowest.
 * **Alarm:** an Auber FLBuz-12 flashing buzzer: 16 mm hole, 19.2 mm front, 45 mm deep behind the panel. It is rated 85 dB at 10 cm, quieter than a siren, but the author has used it before and found it loud enough.
@@ -33,9 +34,11 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 ![The relay box from below and behind](enclosure/relay/relay-below.png)
 
 * **Relay:** the socket lies on its side against an upright near the back, with the relay pointing forward between the ARM switch and the alarm. Screw it to the upright through the two diagonal holes, which match Omron's PYF08A and PYFZ-08, using M3 screws and nuts long enough for your socket. Or use cable ties: pass each one through a slot in the upright, around the socket, and back through the gap under it.
-* **Lever connectors:** the two 5-way junctions lie on the floor behind the power switch, and D1's two 2-way connectors under the switches. Hold them with double-sided foam tape.
+* **Lever connectors:** the two 5-way junctions lie on the floor behind the power light, and D1's two 2-way connectors under it. Hold them with double-sided foam tape.
 
 ### Arduino Box
+
+**Try it on paper first.** [`arduino-paper-model.pdf`](enclosure/arduino/arduino-paper-model.pdf) is a full-size model of this box to cut out, fold and glue, with stand-ins for the parts inside and lines showing where the brackets go. Print it at 100% on US Letter paper. Its last page has larger lettering and a wider connector spacing to compare.
 
 ![Arduino box under a stand-in for the Solo controller](enclosure/arduino/arduino-front.png)
 
@@ -45,7 +48,8 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 
 * **Controller PCB:** it sits on four standoffs, with its screw terminals and the Nano's USB end facing the back.
 * **Display:** it sits behind a clear window, held by two `display-clamp` bars. They press on the top and bottom edges of its board, near the corners, and leave its chip and connectors clear. **Measure your display first:** from the front of the LED module to the back of the board. The draft assumes 9.6 mm; if yours differs, change `DISPLAY_STACK` in `make_enclosure.py`.
-* **Connectors, USB port and reset button:** they are in the floor, so they stay with the tray, not the hood.
+* **Front panel:** the gaps between the ARM switch, the alarm and the display, and to the ends of the front, are all 15.4 mm.
+* **Connectors, USB port, reset button and power switch:** they are in the floor, so they stay with the tray, not the hood.
 * **Room behind the PCB:** there are about 45 mm between the board and the back of the box, for the terminal wires and the Nano's USB plug.
 
 ## How the Halves Join
@@ -73,18 +77,20 @@ The printed parts alone:
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
 | 10 kg pulling down on the front edge | Relay hood | 9 MPa | 5 MPa | 3.4 mm |
-| | Arduino hood | 12 MPa | 8 MPa | 3.7 mm |
+| | Arduino hood | 9 MPa | 5 MPa | 3.6 mm |
 | 10 kg hanging from the tray screws | Both hoods | 3 MPa | 2 MPa | 0.8 mm |
 | 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.3 mm |
-| | Arduino hood | 8 MPa | 5 MPa | 1.6 mm |
+| | Arduino hood | 6 MPa | 4 MPa | 1.2 mm |
 | 10 kg pushing on one side | Both hoods | 6 MPa | 4 MPa | 2.0 mm |
 | 10 kg pushing up on the middle of the floor | Relay tray | 12 MPa | 7 MPa | 1.4 mm |
-| | Arduino tray | 11 MPa | 6 MPa | 2.2 mm |
+| | Arduino tray | 10 MPa | 6 MPa | 2.2 mm |
 | 5 kg pushing up on the front edge of the floor | Relay tray | 11 MPa | 4 MPa | 1.5 mm |
 | | Arduino tray | 12 MPa | 6 MPa | 3.2 mm |
 | 5 kg pulling down on the float connector | Both trays | 7 MPa | 2 MPa | 0.3 mm |
+| 5 kg pushing up on the power switch | Relay tray | 8 MPa | 5 MPa | 0.8 mm |
+| | Arduino tray | 9 MPa | 4 MPa | 0.8 mm |
 | 5 kg pulling down on the USB port | Arduino tray | 10 MPa | 2 MPa | 0.9 mm |
-| 5 kg pushing the relay socket's upright backward | Relay tray | 6 MPa | 5 MPa | 0.5 mm |
+| 5 kg pushing the relay socket's upright backward | Relay tray | 6 MPa | 5 MPa | 0.6 mm |
 
 * **The hood is worked out without help from the adhesive or the Solo.** It hangs only from its four bracket screws, so it should hold even if the adhesive lets go.
 * **Brackets:** by hand calculation, 10 kg on the front edge takes 1/8" 6061-T6 aluminum to a bit over half the stress that would bend it for good. Don't use thinner bar or a softer alloy.
@@ -158,8 +164,8 @@ The plate bolts must be longer by the thickness of the bracket.
 1. Press the heat-set inserts into the hood with a soldering iron and, for the Arduino box, into the PCB standoffs.
 2. **Arduino box:** print two display clamps. Seal the clear sheet into the pocket behind the display opening with silicone. When it has cured, fit the display and both clamps. Tighten the screws gently.
 3. Fix the empty hood to the brackets and the Solo, following the steps in the next section. The screws are easiest to reach while it is empty.
-4. Fit the switches and alarm to the hood and, for the Arduino box, the units select button.
-5. Fit the 12 VDC jack and the probe connectors to the tray's floor, then the electronics. **Relay box:** screw or tie the socket to the upright, plug in the relay after the coil check in step 7, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
+4. Fit the ARM switch and the alarm to the hood, then the power light (relay box) or the units select button (Arduino box).
+5. Fit the 12 VDC jack, the probe connectors and the power switch to the tray's floor, then the electronics. **Relay box:** screw or tie the socket to the upright, plug in the relay after the coil check in step 7, and tape down the lever connectors. **Arduino box:** screw down the PCB, then fit the USB port and reset button.
 6. Connect the wires, following the wire list for the [relay box](HARDWARE.md#panel-wiring) or the [Arduino box](ARDUINO_UPGRADE.md#panel-wiring). Leave enough slack to lower the tray while the hood stays on the Solo.
 7. **Test before closing.** Do the electrical checks that need the box open: steps 1–5 of the [relay checklist](HARDWARE.md#6-assembly--verification-checklist), or steps 1–6 of the [Arduino checklist](ARDUINO_UPGRADE.md#5-assembly--verification-checklist). On the Arduino box, the regulator check must come before the Nano is plugged in, or a fault could destroy it.
 8. Tuck the wires clear of the switches and the relay or PCB, raise the tray straight up into the hood and fit the six screws from below. They go in square to the sloped floor.
@@ -181,9 +187,11 @@ The two boxes use the same brackets and holes. No wires pass between the box and
 ## Limits
 
 * **Not IP65.** The hood overhangs the tray and the floor has a drain hole, but a printed box isn't sealed against spray. On the Arduino box, keep the USB port's dust plug or cover on, since it faces down toward rising steam.
-* **On the Arduino box, the ARM lever is close to the alarm.** There are about 22 mm from the switch's centre to the alarm's edge, so check that the lever swings less than that.
+* **On the Arduino box, the ARM lever is close to the alarm.** There are about 26 mm from the switch's centre to the alarm's edge, so check that the lever swings less than that.
 * **Warmth:** the box covers the Solo's whole underside. There are no openings there, but check that the underside stays below about 50°C (122°F) after an hour of heating.
 * **Space below:** the plugs hang under the box, so leave room for them and their cables. Nothing below should catch the box's back edge.
 * **The USB opening fits one cable:** the [Adafruit 3318](https://www.adafruit.com/product/3318). For another, change the `USB` settings in `make_enclosure.py` before printing the Arduino tray.
 * **Measure the switch nuts before printing a hood.** The front panels are cut for the Daier 16 mm RGB toggle: 16.2 mm holes, a round 16 mm body, and 29.7 mm of depth plus 10 mm for its leads. Its nut size isn't published, so 22 mm across is assumed. A wider nut or bezel would cover the engraved labels; change `SWITCH_NUT` in `make_enclosure.py` to suit.
+* **Measure the power switch before printing a tray.** Its opening is 13.2 × 19.4 mm, for a rocker with a 13 × 19.2 mm cutout, in floor thinned to 2 mm so the clips can catch. The suggested [E-Switch RCA1913F1ABLKBLKWHT3](https://www.e-switch.com/product/rca1913-series-sealed-power-rocker-switch/) is sealed (IP68), which matters because it faces rising steam; the joint around it may need a little silicone. Its depth, 32 mm with wires, is assumed. For another switch, change the `ROCKER` settings in `make_enclosure.py`.
+* **Measure the power light before printing the relay hood.** Its hole is 8.2 mm, for a sealed 8 mm panel LED such as the [APEM Q8P1CXXR12E](https://uk.rs-online.com/web/p/panel-mount-indicators/2873763). The depth behind the panel, 28 mm with its leads, is assumed.
 * **Part sizes are typical values.** Check the parts you buy: a relay socket up to 72 mm long, 23 mm wide and 31.5 mm deep, standing no more than 64 mm from the upright with its relay fitted; buttons and round connectors in 12.2 mm holes; and a Switchcraft 721A jack in an 8.2 mm hole, with a pocket inside for its flange.

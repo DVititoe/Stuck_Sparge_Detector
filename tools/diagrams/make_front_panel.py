@@ -2,7 +2,7 @@
 
 Usage: python make_front_panel.py <out.drawio>
 Concept only, not to scale: tools/enclosure has the real dimensions. The
-probe connectors, 12 VDC jack, units select button, reset button and
+power switch, probe connectors, 12 VDC jack, units select button, reset button and
 USB port are not on the front panel, so they are not drawn.
 """
 import html
@@ -97,23 +97,18 @@ rect(X0 - 10, Y0 - 10, W + 20, H + 20, "#90A4AE", "#546E7A", 2, 4)
 rect(X0, Y0, W, H, "#E4E8EB", "#607D8B", 2.5, 3, "gradientColor=#F7F8F9;gradientDirection=north;")
 
 # ---- left: controls ------------------------------------------------------
-COLS = [X0 + 125, X0 + 335]
-AX = X0 + 520
+ARM_CX, AX = X0 + 167, X0 + 382      # equal gaps between the ARM switch, alarm and display
 R1 = Y0 + 185
 
 alarm(AX, R1 - 8, 48)
 legend(AX, R1 + 62, "ALARM")
-callout(AX - 62, R1 - 70, 3)
-toggle(COLS[0], R1 - 8, "#E53935", "#8E0000", glow="#FFCDD2")       # lit red while on
-legend(COLS[0], R1 + 62, "POWER")
-callout(COLS[0] - 62, R1 - 98, 1)
-
-toggle(COLS[1], R1 - 8, "#E53935", "#8E0000", glow="#FFCDD2")       # lit red: armed, probe in
-legend(COLS[1], R1 + 62, "ARM")
-callout(COLS[1] - 62, R1 - 98, 2)
+callout(AX - 62, R1 - 70, 2)
+toggle(ARM_CX, R1 - 8, "#E53935", "#8E0000", glow="#FFCDD2")       # lit red: armed, probe in
+legend(ARM_CX, R1 + 62, "ARM")
+callout(ARM_CX - 62, R1 - 98, 1)
 
 # ---- right: temperature display ----------------------------------------
-DX, DY, DWIN, DHT = X0 + 680, Y0 + 95, 320, 170
+DX, DY, DWIN, DHT = X0 + 575, Y0 + 95, 320, 170
 v("<b>TEMPERATURE</b>", txt("center", 15, INK), DX, DY - 34, DWIN, 24)
 rect(DX - 12, DY - 12, DWIN + 24, DHT + 24, "#37474F", "#263238", 2, 6)     # gasketed bezel
 rect(DX, DY, DWIN, DHT, "#0B0D0E", "#000000", 1.5, 3)                        # clear window
@@ -124,17 +119,16 @@ for ch in "152F":
     x += DW + GAP
 rect(DX + 8, DY + 8, DWIN - 16, 18, "#FFFFFF", extra="opacity=7;")          # glare on the window
 v("°F or °C: units button on the right side", txt("center", 11, "#555555"), DX, DY + DHT + 18, DWIN, 18)
-callout(DX - 34, DY - 22, 4)
+callout(DX - 34, DY - 22, 3)
 
 # ---- key -----------------------------------------------------------------
 KY = Y0 + H + 40
 v("<b>Key</b>", txt("left", 15), X0, KY, 200, 24)
 key = [
-    ("1", "POWER switch (lighted red)", "Turns the box on and off. The lever lights red while the power is on."),
-    ("2", "ARM switch (lighted red)", "On: the siren can sound. The lamp is steady while the probe is plugged in, and "
+    ("1", "ARM switch (lighted red)", "On: the siren can sound. The lamp is steady while the probe is plugged in, and "
      "blinks while it's unplugged. Turn it off to silence an alarm."),
-    ("3", "ALARM", "Beeps and flashes red when rising wort lifts the float (ARM on)."),
-    ("4", "TEMPERATURE display (optional)", "Shows 152F or 66.7C, and ---- when the probe is unplugged or faulty."),
+    ("2", "ALARM", "Beeps and flashes red when rising wort lifts the float (ARM on)."),
+    ("3", "TEMPERATURE display (optional)", "Shows 152F or 66.7C, and ---- when the probe is unplugged or faulty."),
 ]
 for i, (n, name, desc) in enumerate(key):
     col, row = divmod(i, 2)
@@ -144,8 +138,8 @@ for i, (n, name, desc) in enumerate(key):
 
 NY = KY + 34 + 2 * 46 + 22
 rect(X0, NY, W, 62, "#FFF8E1", "#B28704", 1.5, 8)
-v("<b>Not on the front panel:</b> the units select button (°F / °C), on the right side; and the probe connectors, "
-  "12 VDC jack, USB port and reset button, underneath.<br>"
+v("<b>Not on the front panel:</b> the units select button (°F / °C), on the right side; and the power switch, probe "
+  "connectors, 12 VDC jack, USB port and reset button, underneath.<br>"
   "<b>Inside the box:</b> a small buzzer on the circuit board beeps rapidly while the float probe is unplugged.",
   txt("left", 12), X0 + 14, NY + 3, W - 28, 56)
 

@@ -83,7 +83,8 @@ def cases(name):
     spot = lambda x, y, r: (lambda p: (lambda q: (q[2] < 0.01) & (np.hypot(q[0] - x, q[1] - y) < r))(untilt(p)))
     loads = [("pushing up on the middle of the floor", 10, up, spot(m.WIDTH / 2, 62, 15)),
              ("pushing up on the front edge", 5, up, spot(m.WIDTH / 2, 8, 12)),
-             ("pulling down on the float connector", 5, down, spot(*m.CONNECTORS["FLOAT"][:2], 9))]
+             ("pulling down on the float connector", 5, down, spot(*m.CONNECTORS["FLOAT"][:2], 9)),
+             ("pushing up on the power switch", 5, up, spot(*m.ROCKER, 14))]
     if relay:
         loads.append(("pushing the relay socket's upright back", 5, (0, math.cos(a), -math.sin(a)),
                       lambda p: (lambda q: (abs(q[1] - m.SOCKET_BACK - 0.3) < 0.05) & (q[2] > 18))(untilt(p))))

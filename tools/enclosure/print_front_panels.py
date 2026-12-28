@@ -88,13 +88,16 @@ def panel(relay, y0):
     text("cut along the solid line", X(right) - 33, Y(m.HEIGHT) + 2.5, 3, colour=GREY)
 
     f = m.FRONT_Z
-    for x in (m.POWER_X, m.ARM_X):
-        circle(X(x), Y(f), NUT, METAL)
-        c.setFillColor(RED)
-        c.setStrokeColor(INK)
-        c.roundRect(X(x) - LEVER / 2, Y(f) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
-        circle(X(x) - SWING, Y(f), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
-        cross(X(x), Y(f), 2)
+    x = m.ARM_X
+    circle(X(x), Y(f), NUT, METAL)
+    c.setFillColor(RED)
+    c.setStrokeColor(INK)
+    c.roundRect(X(x) - LEVER / 2, Y(f) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
+    circle(X(x) - SWING, Y(f), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
+    cross(X(x), Y(f), 2)
+    if m.LED_X is not None:
+        circle(X(m.LED_X), Y(f), m.LED_FRONT, METAL)
+        circle(X(m.LED_X), Y(f), m.LED_FRONT - 3, RED)
     circle(X(m.ALARM_X), Y(f), m.ALARM_FRONT, RED)
     cross(X(m.ALARM_X), Y(f), 2)
     if not relay:
@@ -136,6 +139,6 @@ for i in range(49):
         text(f'{i // 8}"', x0 + k, y - 7, 2.6, centre=True)
 text("mm", x0 - 8, y + 1, 3)
 text("inches", x0 - 12, y - 4, 3)
-text("Hole positions, the alarm and the display are exact. The switch nuts and levers are typical sizes. Red levers are ON; dashed circles are OFF.",
+text("Hole positions, the alarm and the display are exact. The switch nut, lever and power light are typical sizes. Red lever: ON. Dashed circle: OFF.",
      W / 2, 32, 3, colour=GREY, centre=True)
 c.save()

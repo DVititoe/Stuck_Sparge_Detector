@@ -106,15 +106,15 @@ for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched 
 v("<b>W1–W16</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
   "Colours are a suggestion; label both ends.<br>Wires cross without connecting (arcs).<br>"
   "Shown: Omron MY2N-D2 relay in a PYFZ-08<br>or PYF08A socket, socket top view.<br>"
-  "S1, S2: cap each green and blue LED lead.<br>Never ground them: they would light.",
+  "S2: cap its green and blue LED leads.<br>Never ground them: they would light.",
   txt("left", 11, valign="top"), LX + 12, LY + 128, 300, 122)
 
 # ---- Top row: DC jack, D1, S1, +12 V junction ---------------------------------------------------
 jack = part("DC jack", "Panel mount, 2.1 mm", 230, 150, 170, 80, [("Sleeve −", 287), ("Centre +", 343)], "bottom")
 d1 = part("D1 1N5819", "Joined to W1 and W2 with<br>2-way lever connectors", 430, 150, 180, 80,
           [("Anode", 470), ("Stripe", 570)], "bottom", colors=("#E8F5E9", "#2E7D32"))
-s1 = part("S1 power switch", "SPST toggle, lighted red", 640, 150, 190, 80,
-          [("Supply", 665), ("Red −", 711), ("LED +", 756), ("Load", 800)], "bottom")
+s1 = part("S1 power switch", "SPST rocker, no lamp", 640, 150, 190, 80, [("Supply", 690), ("Load", 780)], "bottom")
+led = part("LED1 power light", "Red 12 V panel LED", 290, 380, 190, 90, [("LED +", 410), ("LED −", 440)], "right")
 v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>", box(*EXT), 20, 155, 140, 70)
 line([(160, 190), (230, 190)], "#444444", 2)
 v("<b>+12 V junction</b><br><font style=\"font-size:11px\">5-way lever connector</font>",
@@ -169,13 +169,13 @@ R, O, B, Bk = WIRE["red"], WIRE["orange"], WIRE["blue"], WIRE["black"]
 # W1 jack centre -> D1 anode
 line([jack["Centre +"], (343, 262), (470, 262), d1["Anode"]], R); wid("W1", 347, 250, R)
 # W2 D1 cathode -> S1 supply
-line([d1["Stripe"], (570, 262), (665, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
+line([d1["Stripe"], (570, 262), (690, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
 # W3 jack sleeve -> ground
 line([jack["Sleeve −"], (287, 250), (210, 250), (210, 945), (800, 945), gnd[2]], Bk); wid("W3", 214, 400, Bk)
 # W4 S1 load -> +12 V junction
-line([s1["Load"], (800, 252), (890, 252), bus12[0]], R); wid("W4", 845, 243, R)
-# W5 S1 red LED lead -> ground (lane x 560)
-line([s1["Red −"], (711, 280), (560, 280), (560, 960), (720, 960), gnd[1]], Bk); wid("W5", 564, 400, Bk)
+line([s1["Load"], (780, 252), (890, 252), bus12[0]], R); wid("W4", 845, 243, R)
+# W5 power light - -> ground (lane x 560)
+line([led["LED −"], (560, 440), (560, 960), (720, 960), gnd[1]], Bk); wid("W5", 564, 520, Bk)
 # W6 +12 V -> S2 supply
 line([bus12[3], (1025, 673), s2["Supply"]], R); wid("W6", 1029, 420, R)
 # W7 +12 V -> sensor pin 1 (lane 300)
@@ -194,8 +194,8 @@ line([sir["− (black)"], (1060, 510), (1060, 975), (960, 975), gnd[4]], Bk); wi
 line([gnd[0], (640, 700), K["12"]], Bk); wid("W13", 644, 660, Bk)
 # W14 NO 2 -> S2 red LED lead
 line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 756), s2["Red −"]], O); wid("W14", 636, 600, O)
-# W15 S1 LED + -> +12 V junction, so the lamp lights only while S1 is on
-line([s1["LED +"], (756, 272), (980, 272), bus12[2]], R); wid("W15", 984, 240, R)
+# W15 +12 V junction -> power light +, on the load side of S1, so it lights only while S1 is on
+line([bus12[2], (980, 325), (530, 325), (530, 410), led["LED +"]], R); wid("W15", 984, 260, R)
 # W16 S2 LED + -> COM 1, sharing the socket terminal with W8
 line([s2["LED +"], (918, 728), (918, 700), K["9"]], O); wid("W16", 990, 718, O)
 

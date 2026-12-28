@@ -8,7 +8,7 @@
 | **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug), with a 5 V step-down regulator for the Nano |
 | **Programming Port** | Panel-mount USB Mini-B socket with a dust plug or cover, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
 | **Reset Button** | Momentary panel button that restarts the Nano |
-| **Panel Lights** | Lighted toggles, both red: the power switch is lit while the box is on; the ARM switch is lit while the probe is plugged in and blinks while it's unplugged |
+| **Panel Lights** | The ARM switch's red lamp is lit while the probe is plugged in and blinks while it's unplugged. There is no separate power light: the temperature display shows that the box is on |
 | **Board Buzzer** | Small 5 V buzzer on the circuit board: rapid beeps while the probe is unplugged |
 | **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
 | **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
@@ -31,7 +31,7 @@
 
 The upgrade removes one manual step of the relay box: turning ARM off to stir. In exchange, it needs firmware, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
 
-**Reused from the relay box:** adapter, DC jack, lighted power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket and the flyback diode. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. Both boxes use the same brackets.
+**Reused from the relay box:** adapter, DC jack, power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket, the flyback diode and the power light. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. Both boxes use the same brackets.
 
 ---
 
@@ -117,7 +117,7 @@ Instead, a small **5 V step-down regulator module** (Pololu D24V5F5, 5 V / 500 m
 
 * Per the [D24V5Fx schematic](https://www.pololu.com/file/0J792/d24v5x-schematic.pdf), the output connects through the board's inductor straight to the switching (PHASE) pin of its ISL85415 regulator chip, and the chip's internal high-side transistor sits between PHASE and VIN.
 * With VIN unpowered, USB power would flow from PHASE to VIN through that transistor's built-in body diode. The [ISL85415 datasheet](https://www.pololu.com/file/0J795/isl85415-datasheet.pdf) limits PHASE to no more than 0.3 V above VIN (DC), and a conducting body diode holds it about 0.7 V above, which exceeds that absolute maximum rating.
-* The same path would carry the computer's USB power onto the box's 12 V wiring, at about 4 V, where it could dimly light the panel lamps. The reverse-polarity diode stops it from going any further back toward the jack.
+* The same path would carry the computer's USB power onto the box's 12 V wiring, at about 4 V, where it could dimly light the ARM lamp. The reverse-polarity diode stops it from going any further back toward the jack.
 * Pololu's product page says nothing about voltage applied to the output, and notes only that the board has no reverse-voltage protection on its input (which the 1N5819 at the jack already provides). The diode costs about 0.3–0.45 V, so the +5 V net runs at about 4.6 V. That is fine for everything on it:
 
 * The ATmega328P needs only about 3.8 V to run reliably at 16 MHz.
@@ -142,7 +142,7 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which hangs under the Spike Solo control panel. From left to right are the two lighted switches, the alarm and the temperature display. The units select button is on the right side, and the probe connectors, 12 VDC jack, USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which hangs under the Spike Solo control panel. From left to right are the lighted ARM switch, the alarm and the temperature display. The units select button is on the right side, and the power switch, probe connectors, 12 VDC jack, USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
@@ -171,14 +171,14 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of a **1N5819** Schottky diode, and the diode's cathode (striped end) goes to the power switch's supply terminal. The switch's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **Power switch:** a lighted toggle, used with its red lamp only, as in the relay box. Its LED + shares the load terminal (J2-2) and its red lead goes to DC GND, so the lamp lights whenever the power is on. **Cap the green and blue leads separately, on both switches. Don't ground them:** each color lights when its lead is grounded. The diode comes before the switch so that a reversed adapter can never put reverse voltage on the lamp, which is often an LED.
+* **Power switch:** a sealed rocker with no lamp, under the box as in the relay box, so it can't be turned off by mistake while reaching for the ARM switch. J2-3, the board's lamp ground, isn't used. Without the temperature display, and with ARM off, nothing on the front shows that the box is on. If you want a light, connect a red 12 V panel LED between J2-2 (+) and J2-3 (−), like the [relay box's power light](HARDWARE.md#3-control-box-wiring).
 * **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
 * **+12 V:** feeds the 5 V regulator, and the alarm (+) and ARM lamp through the ARM switch.
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up and the board buzzer, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
-* **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the power switch's lamp, the sensor input filter, float connector Pin 2, and, if fitted, the units select button, the MAX31865 board and the display.
+* **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the sensor input filter, float connector Pin 2, and, if fitted, the units select button, the MAX31865 board and the display.
 * **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
-* **ARM lamp:** the ARM switch is the same lighted toggle as the power switch, so label both. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](HARDWARE.md#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
+* **ARM lamp:** the ARM switch is the same lighted toggle as in the relay box. **Cap its green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](HARDWARE.md#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
 * **Board buzzer:** a small 5 V internally driven (active) buzzer on the circuit board, switched on its − side by Q3, a 2N7000 MOSFET driven from `D6`. A 1N5819 across it, stripe to its + lead, clamps the spike from a magnetic buzzer. It beeps rapidly (100 ms on, 100 ms off) while the float probe is unplugged, whether ARM is on or off, since the siren stays quiet then.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
@@ -232,14 +232,14 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
 * **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the UNITS SEL and SIREN terminals. The 3D-printed box has about 60 mm of space behind the Nano, so the recommended cable's straight plug fits. In a tighter box, use a right-angle Mini-B plug.
 * **Terminals:** the screw terminals line the bottom edge, with their wire entries facing out.
 * **Buzzer:** BZ1 sits beside the Nano, above the UNITS SEL terminals.
-* **Low parts:** the panel switches sit above the top right corner in the enclosure, and the units select button above the left edge, so those areas hold only flat parts.
+* **Low parts:** the ARM switch and alarm sit above the top right corner in the enclosure, and the units select button above the left edge, so those areas hold only flat parts.
 
 **Connectors:** each panel part has its own connector. The name and pin labels are printed on the board.
 
 | Ref | Connector | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Connects to |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | J1 | JST-XH, 2-pin | + (jack centre) | − (jack sleeve) | | | DC jack |
-| J2 | Screw terminal, 3-pin | IN (from D1) | +12V | GND | | Power switch: supply, load, lamp ground |
+| J2 | Screw terminal, 3-pin | IN (from D1) | +12V | GND | | Power switch: supply, load. Terminal 3 is not used |
 | J3 | Screw terminal, 3-pin | +12V | SIREN+ | LAMP− (Q2) | | ARM switch: supply, load, lamp ground |
 | J4 | Screw terminal | + | − | | | Siren |
 | J6 | Screw terminal | PIN1 | PIN2 | | | Float connector Pin 1 and Pin 2 |
@@ -267,9 +267,9 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | W1 | J1-1 | DC jack, centre (+) | Red | 22 AWG | JST-XH plug |
 | W2 | J1-2 | DC jack, sleeve (−) | Black | 22 AWG | JST-XH plug |
-| W3 | J2-1 (IN) | Power switch, supply contact | Red | 22 AWG | From D1. Either contact lead: see [switch leads](HARDWARE.md#switch-leads) |
-| W4 | J2-2 (+12V) | Power switch, load contact | Orange | 22 AWG | Shares the terminal with W24 |
-| W5 | J2-3 (GND) | Power switch, red LED lead (−) | Black | 22 AWG | Lamp ground |
+| W3 | J2-1 (IN) | Power switch, supply contact | Red | 22 AWG | From D1. Either terminal, with a push-on terminal |
+| W4 | J2-2 (+12V) | Power switch, load contact | Orange | 22 AWG | |
+| W5 | | | | | Not used: the power switch has no lamp |
 | W6 | J3-1 (+12V) | ARM switch, supply contact | Red | 22 AWG | Either contact lead |
 | W7 | J3-2 (SIREN+) | ARM switch, load contact | Orange | 22 AWG | Shares the terminal with W25 |
 | W8 | J3-3 (LAMP−) | ARM switch, red LED lead (−) | Brown | 22 AWG | Goes to Q2, not to ground |
@@ -288,7 +288,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | W21 | MAX31865 `F+` | RTD connector, pin 1 | Red | 24 AWG | Optional; one of the PT100's joined pair |
 | W22 | MAX31865 `RTD+` | RTD connector, pin 2 | Red | 24 AWG | Optional; the other wire of the pair |
 | W23 | MAX31865 `RTD−` | RTD connector, pin 3 | White | 24 AWG | Optional; the PT100's single wire. Pin 4 is spare |
-| W24 | J2-2 (+12V) | Power switch, LED + | Orange | 22 AWG | Shares the terminal with W4: use a twin ferrule |
+| W24 | | | | | Not used |
 | W25 | J3-2 (SIREN+) | ARM switch, LED + | Orange | 22 AWG | Shares the terminal with W7: use a twin ferrule |
 | USB | Nano USB port | Panel USB Mini-B socket | — | — | The socket's own cable, Mini-B plug for the official Nano |
 
@@ -349,7 +349,7 @@ Until the PCB can be ordered, the same circuit can be built on perfboard. Follow
 | **ON — Connected & Dry** | \~0.0 V | `≤ 50` | **SOLID ON** | OFF | OFF |
 | **ON — High Water** | \~2.5 V | `51 – 849` | **SOLID ON** | OFF | **ON** (after 1–2 s debounce) |
 
-The power switch's red lamp is lit in every state except Power OFF. With ARM off, the ARM lamp is dark whatever the probe state, but the buzzer still beeps for an unplugged probe.
+There is no power light: the temperature display, if fitted, is lit whenever the box is on. With ARM off, the ARM lamp is dark whatever the probe state, but the buzzer still beeps for an unplugged probe.
 
 **Why the high-water range is so wide:** only a closed float switch reads near 0. If wort or condensation gets into the plug, it leaks across the pins and pulls the reading of a lifted float down, for example to about 256 with 5 kΩ of leakage. Counting every in-between reading as high water means the siren still sounds. Leakage below about 500 Ω still reads as dry.
 
@@ -422,7 +422,7 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 ### Component Sizing Summary
 
 * **5 V Load:** Arduino Nano (\~20–50 mA) and the board buzzer (up to \~30 mA while beeping), plus, if fitted, MAX31865 board (\~3–5 mA) and display (\~40–150 mA, dimmed to full brightness) = \~20–80 mA without the temperature parts, \~65–235 mA with them. Well within the regulator's 500 mA.
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + two switch lamps (\~10–30 mA each) + 5 V regulator input (\~10–120 mA) = \~180–480 mA typical (\~780 mA worst case, with the temperature parts). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + ARM lamp (\~10–30 mA) + 5 V regulator input (\~10–120 mA) = \~170–450 mA typical (\~750 mA worst case, with the temperature parts). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse. The 1N5819 diode protects against a reverse-polarity adapter.
 * **MOSFETs:** **Q1 (Siren):** `IRLZ44N` or `FQP30N06L`, protected by the 1N5819 clamp diode across the siren. **Q2 (ARM lamp)** and **Q3 (board buzzer):** `2N7000` (TO-92); Q3 is protected by the 1N5819 across the buzzer.
 
@@ -484,7 +484,7 @@ A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70
 ## 5. Assembly & Verification Checklist
 
 1. **Probe Multimeter Check:** Before plugging into the control box, verify resistance across the float probe plug: `~0 Ω` with the float down and `~10.0 kΩ` with it lifted. `~10.0 kΩ` with the float **down** means a broken wire, a bad splice or a float fitted upside down. `OL` with the float **lifted** means the EOL resistor is missing or badly soldered. If fitted, expect about 108 Ω across the PT100's leads at room temperature.
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the power switch's load terminal) and DC GND. The switch's red lamp is lit.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With the switch on, verify about 11.6 V between +12 V (the power switch's load terminal) and DC GND.
 3. **5 V Regulator:** Before connecting the Nano, verify 4.9–5.1 V at the regulator's output. After the back-feed diode, expect slightly less: about 4.7–5.0 V while nothing is drawing current, falling to about 4.5–4.7 V once the Nano is running. On the controller PCB, plug in only the regulator for this step, after checking that its pin names match the `SHDN VIN GND VOUT` labels on the board. Measure about 4.7–5.0 V at the Nano socket's `5V` pin, then turn the power off before plugging in the Nano and MAX31865.
 4. **Programming Port:** With the 12 V adapter unplugged, connect a computer to the panel USB socket and upload the firmware. The display shows made-up temperatures until `SIMULATE_TEMPERATURE` in `src/main.cpp` is set to `false`. Refit the dust plug or cover afterwards.
 5. **ARM Lamp and Buzzer:** With ARM on and the probe unplugged, the red ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; the siren stays quiet. Plug the probe in: the lamp is SOLID ON and the buzzer stops. Turn ARM off: the lamp goes dark. Unplug the probe with ARM off: the buzzer beeps again.

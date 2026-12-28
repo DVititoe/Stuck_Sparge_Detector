@@ -129,25 +129,25 @@ def solo():
 
 def brackets():
     """The two aluminum brackets, cut off level with the top of the drawn part of the Solo."""
-    z, y, inner = m.solo_z(m.DEPTH), m.DEPTH, 2.25 * m.IN
+    z, y, inner = m.solo_z(m.DEPTH), m.DEPTH, m.BRACKET_IN
     out = None
     for s in (-1, 1):
         at = lambda a, b: sorted((m.WIDTH / 2 + s * a, m.WIDTH / 2 + s * b))
         part = (m.box(*at(inner, inner + 2 * m.IN), y, y + m.BRACKET_T, z, m.HEIGHT + m.GAP + UP)
-                .union(m.box(*at(inner, inner + 1.2 * m.IN), y, y + m.BRACKET_T, z - m.BRACKET_L, z + 1)))
+                .union(m.box(*at(inner, inner + m.BRACKET_W), y, y + m.BRACKET_T, z - m.BRACKET_L, z + 1)))
         for x, bz in m.bolts():
             part = part.cut(m.rod("y", 4, 10, (x, y - 1, bz)))
         out = part if out is None else out.add(part)
     return out.combine()
 
 
-LOOKS = {"alarm": "c62828", "power switch": "e53935", "ARM switch": "e53935", "display": "111111", "board": "2e7d32",
+LOOKS = {"alarm": "c62828", "power light": "e53935", "ARM switch": "e53935", "display": "111111", "board": "2e7d32",
          "Nano": "1565c0", "RTD amplifier": "1565c0", "relay": "1565c0", "relay socket": "546e7a"}
 NAMES = {   # inside view: part -> label
-    "power switch": "Power switch", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
+    "power light": "Power light", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
     "display": "Temperature display", "12 VDC connector": "12 VDC jack", "FLOAT connector": "Float connector",
     "RTD connector": "Temperature probe connector", "UNITS button": "Units button", "USB (floor)": "USB port",
-    "RESET (floor)": "Reset button", "board": "Controller PCB", "Nano": "Arduino Nano",
+    "RESET (floor)": "Reset button", "power rocker (floor)": "Power switch", "board": "Controller PCB", "Nano": "Arduino Nano",
     "RTD amplifier": "MAX31865 amplifier", "terminals": "Screw terminals", "board buzzer": "Board buzzer",
     "relay": "K1 relay", "relay socket": "Relay socket", "lever connector 1": "+12 V junction",
     "lever connector 2": "Ground junction", "small lever connector 1": "D1 connectors",
@@ -201,9 +201,11 @@ def pictures(relay, out):
     if not relay:
         front.append(actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "111111"))
         front.append(actor(digits(1), "ffffff"))
-    for x, c in ((m.POWER_X, "e53935"), (m.ARM_X, "e53935")):
-        front.append(actor(m.rod("y", m.SWITCH_NUT, 3, (x, -3, m.FRONT_Z)), "b0bec5"))
-        front.append(actor(m.rod("y", 6, 18, (x, -20, m.FRONT_Z)), c))
+    front.append(actor(m.rod("y", m.SWITCH_NUT, 3, (m.ARM_X, -3, m.FRONT_Z)), "b0bec5"))
+    front.append(actor(m.rod("y", 6, 18, (m.ARM_X, -20, m.FRONT_Z)), "e53935"))
+    if m.LED_X is not None:
+        front.append(actor(m.rod("y", m.LED_FRONT, 2, (m.LED_X, -2, m.FRONT_Z)), "b0bec5"))
+        front.append(actor(m.rod("y", m.LED_FRONT - 3, 1.5, (m.LED_X, -3.5, m.FRONT_Z)), "ff1744"))
     render(front, (-0.55, -1, 0.22), prefix + "-front.png", sun=(0.35, -1, 0.6))
     render(front, (-1, 0, 0), prefix + "-side.png")
 
@@ -214,11 +216,12 @@ def pictures(relay, out):
            (-0.45, -1, 1.0), prefix + "-inside.png", zoom=0.95, size=(1700, 1300),
            labels=[(NAMES[n], spot(n, parts[n])) for n in shown if n in NAMES])
 
-    under = {"12 VDC jack": m.CONNECTORS["12 VDC"], "Float connector": m.CONNECTORS["FLOAT"]}
+    under = {"12 VDC jack": m.CONNECTORS["12 VDC"], "Float connector": m.CONNECTORS["FLOAT"], "Power switch": m.ROCKER}
     if not relay:
         under.update({"Temperature probe connector": m.CONNECTORS["RTD"], "USB port": m.USB,
                       "Reset button": m.FLOOR_HOLES["RESET"]})
-    render([actor(hood, "cfd8dc"), actor(tray, "78909c"), actor(brackets(), "b8c4cc"), actor(solo()[0], "3a3f44"),
+    rocker = [actor(m.tilt(m.box(m.ROCKER[0] - 7.5, m.ROCKER[0] + 7.5, m.ROCKER[1] - 10.5, m.ROCKER[1] + 10.5, -3, 0)), "111111")]
+    render(rocker + [actor(hood, "cfd8dc"), actor(tray, "78909c"), actor(brackets(), "b8c4cc"), actor(solo()[0], "3a3f44"),
             actor(solo()[1], "26292c")], (-0.5, 1, -0.75), prefix + "-below.png",
            zoom=0.85, labels=[(t, m.tilted(h[0], h[1], 0)) for t, h in under.items()]
            + [("Tray screws (6)", m.tilted(*m.corners()[3], 0)), ("Drain hole", m.tilted(m.WIDTH / 2, m.back_y() - 5, 0)),
@@ -265,13 +268,20 @@ def structure_pictures(relay, out):
               ("Ledge above the floor (2)", m.tilted(100, m.WALL + 1.5, m.FLOOR + m.FIT)),
               ("Gusset (4)", (m.GUSSETS[1], 112, 8)), ("Slot for a bracket screw (4)", (bx, m.DEPTH - m.BACK, bz)),
               ("Screw boss (6)", m.tilted(*corners[0], m.FLOOR + m.FIT))]
-    if not relay:
-        labels.append(("Display clamp post (4)", (m.DISPLAY_X - m.CLAMP_X, m.POST_END, m.FRONT_Z + m.CLAMP_Z)))
+    labels += [("ARM switch hole", (m.ARM_X, m.WALL, m.FRONT_Z)), ("Alarm hole", (m.ALARM_X, m.WALL, m.FRONT_Z))]
+    if relay:
+        labels.append(("Power light hole", (m.LED_X, m.WALL, m.FRONT_Z)))
+    else:
+        y, z, _ = m.RIGHT_HOLES["UNITS"]
+        labels += [("Display clamp post (4)", (m.DISPLAY_X - m.CLAMP_X, m.POST_END, m.FRONT_Z + m.CLAMP_Z)),
+                   ("Display opening", (m.DISPLAY_X, m.WALL, m.FRONT_Z)), ("Units button hole", m.tilted(m.WIDTH - m.WALL, y, z))]
     render([actor(hood, HOOD)], (-0.3, -0.62, -1.0), prefix + "-s1.png", zoom=1.2, size=size, labels=labels)
 
     labels = [("Floor, 4 mm", m.tilted(30, 100, m.FLOOR)), ("Tray screw hole (6)", m.tilted(*corners[0], m.FLOOR)),
               ("Drain hole", m.tilted(m.WIDTH / 2, m.back_y() - 5, m.FLOOR)),
-              ("Connector holes", m.tilted(*m.CONNECTORS["12 VDC"][:2], m.FLOOR))]
+              ("12 VDC jack hole", m.tilted(*m.CONNECTORS["12 VDC"][:2], m.FLOOR)),
+              ("Float connector hole", m.tilted(*m.CONNECTORS["FLOAT"][:2], m.FLOOR)),
+              ("Power switch opening", m.tilted(*m.ROCKER, m.ROCKER_PANEL))]
     if relay:
         labels += [("Upright for the relay socket, 2.6 mm", m.tilted(149, m.SOCKET_BACK + 0.3, 25)),
                    ("Relay socket screw hole (2)", m.tilted(m.SOCKET_X + m.SOCKET_HOLES[1][0], m.SOCKET_BACK + 0.3, m.SOCKET_Z + m.SOCKET_H / 2 + 7.5)),
@@ -279,7 +289,9 @@ def structure_pictures(relay, out):
                    ("Web behind the upright (4)", m.tilted(m.WEBS[0], m.SOCKET_BACK + 14, 12))]
     else:
         labels += [("Standoff for the PCB (4)", m.tilted(*m.on_board(*m.BOARD_HOLES[0]), m.FLOOR + m.STANDOFF)),
-                   ("USB port hole", m.tilted(*m.USB, m.USB_PROUD))]
+                   ("USB port hole", m.tilted(*m.USB, m.USB_PROUD)),
+                   ("Temperature probe connector hole", m.tilted(*m.CONNECTORS["RTD"][:2], m.FLOOR)),
+                   ("Reset button hole", m.tilted(*m.FLOOR_HOLES["RESET"][:2], m.FLOOR))]
     render([actor(tray, TRAY)], (-0.45, -0.8, 0.89), prefix + "-s2.png", zoom=1.2, size=size, labels=labels)
     stack([prefix + "-s1.png", prefix + "-s2.png"], prefix + "-structure.png")
 

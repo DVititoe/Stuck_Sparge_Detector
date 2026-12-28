@@ -16,15 +16,15 @@ If you've stepped away, you may not notice until it's too late.
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
 **The control box:** The float's cable plugs into a small control box, designed to hang under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
-* a **power switch** that lights red while the box is on.
+* a red **power light** that is lit while the box is on.
 * an **ARM switch** that lights red while the alarm is armed and the probe is plugged in.
 * the **alarm**.
 
-The float connector and the 12 VDC jack are on the bottom.
+The float connector, the 12 VDC jack and the power switch are on the bottom. The power switch is there so that nobody turns the box off by mistake when the alarm sounds.
 
-![Front panel concept: lighted power and ARM switches, the alarm and an optional temperature display](HW/front-panel.png)
+![Front panel concept: the lighted ARM switch, the alarm and an optional temperature display](HW/front-panel.png)
 
-This drawing is a concept, not to scale. It shows the [optional Arduino upgrade](#optional-arduino-upgrade), which adds the temperature display; see [Enclosures](#enclosures) for both boxes.
+This drawing is a concept, not to scale. It shows the [optional Arduino upgrade](#optional-arduino-upgrade), which has a temperature display instead of the power light; see [Enclosures](#enclosures) for both boxes.
 
 **When the alarm sounds:** Turn the ARM switch off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute to clear the screen. Restart the pump, and check that the wort is draining and the kettle has refilled enough to cover the element before turning it back on. Then turn ARM back on. The wort, steam and metal parts are hot enough to burn, so wear heat-resistant gloves and don't reach in to touch the float.
 
@@ -34,10 +34,10 @@ This drawing is a concept, not to scale. It shows the [optional Arduino upgrade]
 
 ## Features
 
-* **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay and two lighted switches, wired point to point on screw terminals.
+* **No PCB, no microcontroller, no firmware:** The control box is a 12 V relay, two switches and a power light, wired point to point on screw terminals.
 * **Food-Safe, Steam-Immune Sensing:** Uses an **Omega LVN-40** (316 SS, 300°F rated) vertical float switch configured as Normally Closed (NC) when dry.
 * **Fail-Safe Float Loop:** Current through the float holds the relay in. Wort lifting the float, an unplugged probe or a broken wire all release the relay and sound the siren. The box does **not** detect a shorted cable, a stuck float, a siren fault or lost power, so test the float before each brew day (see [what it can't detect](HW/HARDWARE.md#what-the-box-cant-detect)).
-* **Lighted Switches:** Both lights are red. The power switch is lit while the box is on. The ARM switch is lit while the alarm is armed and the probe is plugged in and dry.
+* **Lights:** Both are red. The power light is lit while the box is on. The ARM switch is lit while the alarm is armed and the probe is plugged in and dry.
 * **Alarm & ARM Switch:** 12 V panel alarm, enabled and disabled by an ARM toggle switch. Turn ARM off before stirring the mash, and back on afterwards. The suggested alarm is rated 85 dB at 10 cm; for a noisy brewery, or to hear it from another room, fit a 95–105 dB siren.
 * **Tool-Free Rim Mounting:** Rim clamp with rod mount + horizontal stainless rod + right-angle laboratory bosshead clamp + 3/8" OD hollow 316L stainless tube.
 
@@ -52,7 +52,7 @@ There is a 3D-printed enclosure for each version of the control box. Both have t
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |
 | ![Relay box under a stand-in for the Solo controller](HW/enclosure/relay/relay-front.png) | ![Arduino box under a stand-in for the Solo controller](HW/enclosure/arduino/arduino-front.png) |
-| Power switch, ARM switch and alarm | Adds a temperature display and probe connector, units and reset buttons, and a USB port |
+| Power light, ARM switch and alarm in front; power switch underneath | A temperature display instead of the power light. Adds a temperature probe connector, units and reset buttons, and a USB port |
 
 The dark block is a stand-in for the Solo controller, and the gray plates behind it are the brackets.
 

@@ -96,8 +96,8 @@ for i, (c, t) in enumerate([("red", "Red: +12 V supply"), ("orange", "Orange: sw
 v("", "rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#444444;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;",
   1122, 328, 36, 14)
 v("Optional: temperature readout", txt("left", 11), 1166, 324, 280, 22)
-v("<b>W1–W25</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md), with gauge and notes.<br>"
-  "Colours are a suggestion; any colour works<br>if each wire is labelled. <b>Cap</b> each switch's<br>green and blue LED leads; never ground them.",
+v("<b>W1–W25</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md). W5 and W24 aren't used.<br>"
+  "Colours are a suggestion; any colour works<br>if each wire is labelled. <b>Cap</b> the ARM<br>switch's green and blue leads; never ground them.",
   txt("left", 11, valign="top"), 1122, 352, 320, 90)
 
 # ---- The PCB -----------------------------------------------------------------------------
@@ -210,7 +210,7 @@ parts = [  # title, sub, width, terminal names, optional; left to right as on th
     ("USB port", "Panel mount, Mini-B", 160, ["Cable"], False),
     ("Alarm (siren)", "12 VDC buzzer", 140, ["+ (red)", "− (black)"], False),
     ("ARM switch", "SPST toggle, lighted red", 190, ["Supply", "Load", "LED +", "Red −"], False),
-    ("Power switch", "SPST toggle, lighted red", 190, ["Supply", "Load", "LED +", "Red −"], False),
+    ("Power switch", "SPST rocker, no lamp", 160, ["Supply", "Load"], False),
 ]
 gap = 20
 total = sum(p[2] for p in parts) + gap * (len(parts) - 1)
@@ -228,12 +228,12 @@ sources = [("J6", "1", "blue", "W11"), ("J6", "2", "black", "W12"),
            ("USB", "", "usb", "USB"),
            ("J4", "1", "red", "W9"), ("J4", "2", "black", "W10"),
            ("J3", "1", "red", "W6"), ("J3", "2", "orange", "W7"), ("J3", "2", "orange", "W25"), ("J3", "3", "brown", "W8"),
-           ("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4"), ("J2", "2", "orange", "W24"), ("J2", "3", "black", "W5")]
+           ("J2", "1", "red", "W3"), ("J2", "2", "orange", "W4")]
 WIRE["usb"] = "#7B1FA2"
 edge_y = BY + S * BH
 src = [(ux, uy) if r == "USB" else pad(r, n) for r, n, _, _ in sources]
 for i, s in enumerate(sources):              # two wires in one terminal: draw them side by side
-    if s[3] in ("W7", "W4"):
+    if s[3] == "W7":
         (ax, ay), (bx, by) = src[i], src[i + 1]
         src[i], src[i + 1] = (ax - 4, ay), (bx + 4, by)
 left = [i for i in range(len(sources)) if targets[i][0][0] < src[i][0]]
