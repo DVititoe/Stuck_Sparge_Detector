@@ -90,21 +90,21 @@ The printed parts alone:
 
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
-| 10 kg pulling down on the front edge | Relay hood | 13 MPa | 7 MPa | 3.6 mm |
-| | Arduino hood | 13 MPa | 8 MPa | 4.0 mm |
-| 10 kg hanging from the tray screws | Both hoods | 7 MPa | 4 MPa | 1.2 mm |
+| 10 kg pulling down on the front edge | Relay hood | 12 MPa | 6 MPa | 3.4 mm |
+| | Arduino hood | 13 MPa | 7 MPa | 3.7 mm |
+| 10 kg hanging from the tray screws | Both hoods | 7 MPa | 3 MPa | 1.1 mm |
 | 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.3 mm |
 | | Arduino hood | 6 MPa | 4 MPa | 1.2 mm |
-| 10 kg pushing on one side | Both hoods | 4 MPa | 2 MPa | 0.7 mm |
+| 10 kg pushing on one side | Both hoods | 3 MPa | 1 MPa | 0.5 mm |
 | 5 kg pushing on the power switch | Both hoods | 4 MPa | 3 MPa | 0.5 mm |
 | 5 kg pulling down on the float cable | Both hoods | 3 MPa | 2 MPa | 0.2 mm |
 | 5 kg pushing up under one leg | Both hoods | 1 MPa | 1 MPa | 0.1 mm |
 | 10 kg pushing up on the middle of the floor | Relay tray | 13 MPa | 8 MPa | 1.8 mm |
 | | Arduino tray | 14 MPa | 7 MPa | 1.8 mm |
 | 5 kg pushing up on the front edge of the floor | Relay tray | 11 MPa | 4 MPa | 1.5 mm |
-| | Arduino tray | 12 MPa | 5 MPa | 3.1 mm |
+| | Arduino tray | 12 MPa | 6 MPa | 3.1 mm |
 | 5 kg pushing up on the back edge of the floor | Relay tray | 9 MPa | 5 MPa | 1.2 mm |
-| | Arduino tray | 10 MPa | 4 MPa | 1.2 mm |
+| | Arduino tray | 10 MPa | 5 MPa | 1.2 mm |
 | 5 kg pushing the relay socket's upright backward | Relay tray | 9 MPa | 7 MPa | 0.8 mm |
 
 * **The hood is worked out without help from the adhesive or the Solo.** It hangs only from its four bracket screws, so it should hold even if the adhesive lets go.
@@ -124,6 +124,8 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 | | `mount-gauge` | For both boxes. The same for the plastic mount behind the controller, with its wider edge at the back |
 | | `angle-gauge` | For both boxes. Checks the angle: it should touch the Solo's front face and underside with no gap |
 | | [`solo-mounting.drawio`](enclosure/solo-mounting.drawio) | Drawing of the Solo's underside, the enclosure and the brackets, with dimensions |
+
+**Try the gauges on paper first:** [`gauges-full-size.pdf`](enclosure/gauges-full-size.pdf) has all three at full size to cut out.
 
 **Print the three gauges first.** They are quick to print, and they show whether the box will fit your Solo.
 

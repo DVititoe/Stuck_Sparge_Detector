@@ -244,7 +244,8 @@ def side_page():
     for x, s in ((left[0] + side[1][0] / 2, "LEFT REAR CORNER"), (right[1] + side[1][0] / 2, "RIGHT REAR CORNER")):
         text(s, x, y0 - 9, 2.6, colour=GREY, centre=True)
     for x, s in ((left[1] + side[0][0] / 2, "LEFT SIDE"), (right[0] + side[0][0] / 2, "RIGHT SIDE")):
-        text(s, x, y0 - 6, 2.4, True, centre=True)
+        for i, word in enumerate(s.split()):              # the panel is narrow
+            text(word, x, y0 - 4 - 3 * i, 2.2, True, centre=True)
     text("glue tab: behind BACK", xl - 9, y0 - 28, 2.8, colour=GREY)
     text("glue tab: behind BACK", end - 20, y0 - 28, 2.8, colour=GREY)
     text("The front's tabs go behind the free edges of LEFT SIDE and RIGHT SIDE.", W / 2, 60, 3, centre=True)

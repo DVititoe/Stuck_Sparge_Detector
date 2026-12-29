@@ -26,7 +26,7 @@ import cadquery as cq
 IN = 25.4
 # ---- Measured on the Solo (also in tools/diagrams/make_solo_drawing.py) -----
 FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo's underside; its widest point
-FACE_D, SIDE_FLAT = 3.6 * IN, 0.69 * IN      # the underside, front to back; the flat at each side
+FACE_D, SIDE_FLAT = 3.6 * IN, 0.375 * IN      # the underside, front to back; the flat at each side
 MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
 ANGLE = 12.0                                 # the underside gets lower toward the back
 # ---- Brackets --------------------------------------------------------------

@@ -15,7 +15,7 @@ out, photo_controller, photo_plate = sys.argv[1:4]
 FRONT_W = 6.06          # front and back edges of the underside
 WIDEST = 7.875
 FACE_D = 3.6            # sloped face, straight front to back (3 11/16 along the slope)
-SIDE_FLAT = 0.69
+SIDE_FLAT = 0.375
 TILT = 12.0             # degrees
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
 # The mount is open in the middle: a strip along the controller, two sides and two feet. These sizes are estimated from a photo.
@@ -183,7 +183,7 @@ dim_h(ex(-f), ex(f), ey(0) - 30, size_label(FRONT_W), ext=(ey(0), ey(0)))
 dim_h(ex(-m), ex(m), ey(0) - 70, size_label(WIDEST, "7 7/8"), ext=(ey(corner_y), ey(corner_y)), w=136)
 dim_h(ex(-k), ex(k), ey(total) + 48, size_label(MOUNT_W), ext=(ey(total + BAR_T), ey(total + BAR_T)))
 right = ex(m)
-dim_v(ey(corner_y), ey(corner_y + SIDE_FLAT), right + 28, size_label(SIDE_FLAT), ext=(right, right), side=True)
+dim_v(ey(corner_y), ey(corner_y + SIDE_FLAT), right + 28, size_label(SIDE_FLAT, "3/8"), ext=(right, right), side=True)
 dim_v(ey(0), ey(FACE_D), right + 215, size_label(FACE_D), ext=(ex(f), ex(f)))
 dim_v(ey(FACE_D), ey(total), right + 215, size_label(MOUNT_D), ext=(None, ex(k)), side=True)
 dim_v(ey(0), ey(total), right + 345, size_label(total, f"{total:.2f}"), CALC, ext=(right + 215, right + 335))
