@@ -122,10 +122,12 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 | [`enclosure/arduino/`](enclosure/arduino/) | `arduino-hood`, `arduino-tray`, `display-clamp` | Arduino box, for the 98 × 64 mm controller PCB (revision 4) |
 | [`enclosure/`](enclosure/) | `outline-gauge` | For both boxes. A thin frame the shape of the Solo's sloped underside: its edges should line up with the Solo's all round. Its shorter angled edges go at the front |
 | | `mount-gauge` | For both boxes. The same for the plastic mount behind the controller, with its wider edge at the back |
-| | `angle-gauge` | For both boxes. Checks the angle: it should touch the Solo's front face and underside with no gap |
+| | `angle-gauge` | For both boxes. Checks the angle between the Solo's front face and underside: it should touch both with no gap |
 | | [`solo-mounting.drawio`](enclosure/solo-mounting.drawio) | Drawing of the Solo's underside, the enclosure and the brackets, with dimensions |
 
-**Try the gauges on paper first:** [`gauges-full-size.pdf`](enclosure/gauges-full-size.pdf) has all three at full size to cut out.
+**Try the gauges on paper first:** [`gauges-full-size.pdf`](enclosure/gauges-full-size.pdf) has all three at full size to cut out. It also has a side gauge, which rests against the mounting plate and checks the 12° slope.
+
+The Solo's front face leans forward about 6.5° at the top, so it and the sloped underside open 18.5° past square. The box's own front is upright, so it doesn't follow this lean.
 
 **Print the three gauges first.** They are quick to print, and they show whether the box will fit your Solo.
 

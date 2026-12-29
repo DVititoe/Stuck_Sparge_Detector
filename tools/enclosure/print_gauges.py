@@ -1,8 +1,9 @@
-"""Full-size paper copies of the three gauges, to check the Solo's shape before 3D printing anything.
+"""Full-size paper copies of the three gauges, and a side gauge, to check the Solo's shape before 3D printing anything.
 
 Usage: python print_gauges.py [out.pdf]     (needs: pip install cadquery reportlab)
 US Letter, landscape. The shapes come from make_enclosure.py.
 """
+import math
 import os
 import sys
 
@@ -104,7 +105,35 @@ text("Angle gauge", x, y + 60, 4.4, True)
 for i, s in enumerate(("Glue it to thick card first, so that it can't bend, then cut it out.",
                        "Hold it on edge at the middle of the controller's front edge, with the",
                        "long inside edges against the front face and the sloped underside.",
-                       "Both should touch along their whole length, with no gap.")):
+                       "Both should touch along their whole length, with no gap.",
+                       f"It opens {m.ANGLE + m.FACE_TILT:.1f}° past square, the angle that fitted best.")):
     text(s, x, y + 54 - 5.5 * i, 3.4)
+c.showPage()
+
+# The angle gauge gives the total. This one checks the slope from the mounting plate
+for slope, lean in ((m.ANGLE, m.FACE_TILT),):
+    page("Side gauge, full size", PRINT)
+    x, y = 40, 86
+    gauge = m.side_gauge(slope, lean)
+    draw(gauge, x, y)
+    b = gauge.val().BoundingBox()
+    at = lambda px, py: (x + px - b.xmin, y + py - b.ymin)
+    along = m.FACE_D / math.cos(math.radians(m.ANGLE))
+    deep, drop = along * math.cos(math.radians(slope)), along * math.sin(math.radians(slope))
+    back = at(b.xmax, 0)[0] + 3
+    text("BACK EDGE", back, at(0, -drop - 6)[1], 3, True)
+    text("against the", back, at(0, -drop - 10)[1], 2.8)
+    text("mounting plate", back, at(0, -drop - 14)[1], 2.8)
+    text(f"sloped face, {slope:g}°", *at(48, 0), 3, True)
+    text("plastic mount", *at(deep + 8, -drop + 3), 3, True)
+    text(f"front face, leans {lean:.1f}°", *at(4, 40), 3, True)
+    for i, (s, bold) in enumerate((
+            ("How to use it", True),
+            ("1. Glue it to thick card, let it dry flat, then cut it out carefully.", False),
+            ("2. Leave the controller on its mount. Put the gauge under it, standing on edge, near the middle.", False),
+            ("3. Hold the short BACK EDGE flat against the mounting plate, below the mount, and slide the gauge up until it touches.", False),
+            ("4. Look along the sloped face and the front face. It should touch both with no gap.", False),
+            ("If there is a gap on the sloped face, note where it is (front or back end) and how wide it is.", False))):
+        text(s, 14, 68 - 6.5 * i, 3.4, bold)
 c.save()
 print("wrote", os.path.normpath(out))

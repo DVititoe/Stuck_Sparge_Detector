@@ -49,7 +49,7 @@ The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE
 
 `print_paper_model.py` draws the outside of the Arduino box as a full-size paper model to cut out and fold, `HW/enclosure/arduino/arduino-paper-model.pdf`. It needs the same packages. Run it again after changing `make_enclosure.py`.
 
-`print_gauges.py` draws the three gauges at full size to cut out of paper, `HW/enclosure/gauges-full-size.pdf`. It needs the same packages. Run it again after changing the Solo's measurements.
+`print_gauges.py` draws the three gauges and a side gauge at full size to cut out of paper, `HW/enclosure/gauges-full-size.pdf`. It needs the same packages. Run it again after changing the Solo's measurements.
 
 `stress_enclosure.py` works out the strength table in that guide. It also needs `pip install gmsh scikit-fem pypardiso`, and takes under a minute.
 

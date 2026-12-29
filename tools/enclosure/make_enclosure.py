@@ -29,7 +29,8 @@ FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo'
 FACE_D, SIDE_FLAT = 3.6 * IN, 0.375 * IN      # the underside, front to back; the flat at each side
 SIDE_UP = 0.1875 * IN                        # the flats are this much nearer the front than the middle
 MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
-ANGLE = 12.0                                 # the underside gets lower toward the back
+ANGLE = 12.0                                 # the underside gets lower toward the back, measured from square to the mounting plate
+FACE_TILT = 6.5                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
 # ---- Brackets --------------------------------------------------------------
 BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
 BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width
@@ -487,14 +488,27 @@ def display_clamp():
 
 
 def angle_gauge():
-    """Template: lay it on the Solo's front face and underside to check ANGLE."""
-    a = math.radians(ANGLE)
+    """Template: lay it on the Solo's front face and underside to check ANGLE and FACE_TILT together."""
+    a = math.radians(ANGLE + FACE_TILT)
     ux, uz = math.cos(a), -math.sin(a)      # along the underside, toward the back
     nx, nz = -math.sin(a), -math.cos(a)     # away from the panel
     w = 10
     c = (-w, nz * w + (-w - nx * w) * uz / ux)  # outer corner
     pts = [(0, 0), (0, 60), (-w, 60), c, (70 * ux + nx * w, 70 * uz + nz * w), (70 * ux, 70 * uz)]
     return cq.Workplane("XY").polyline(pts).close().extrude(4)
+
+
+def side_gauge(slope=ANGLE, tilt=FACE_TILT):
+    """Paper template of the Solo's underside seen from its left side: front face, sloped underside, mount and mounting plate.
+    With its back edge on the plate, it checks ANGLE and FACE_TILT separately.
+    The length along the sloped face stays the same whatever the slope."""
+    t, a, w = math.radians(tilt), math.radians(slope), 14
+    along = FACE_D / math.cos(math.radians(ANGLE))
+    deep, drop = along * math.cos(a), along * math.sin(a)
+    back = deep + DEPTH - FACE_D
+    x, y = -60 * math.sin(t), 60 * math.cos(t)
+    pts = [(x, y), (0, 0), (deep, -drop), (back, -drop), (back, -drop - w), (-w, -drop - w), (-w, 0), (x - w, y)]
+    return cq.Workplane("XY").polyline(pts).close().extrude(1)
 
 
 def envelopes(relay=False):

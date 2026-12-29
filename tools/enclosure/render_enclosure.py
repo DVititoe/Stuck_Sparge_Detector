@@ -117,12 +117,15 @@ def render(actors, camera, path, zoom=1.25, size=(1400, 1000), labels=(), view=N
 UP = 75      # how much of the Solo is drawn
 
 
-def solo():
-    """Lower part of the Solo: the controller, and the plastic mount behind it. Only the underside was measured."""
+def solo(tilt=m.FACE_TILT):
+    """Lower part of the Solo: the controller, and the plastic mount behind it. Only the underside was measured.
+    tilt: how far the front face leans forward at the top, in degrees."""
     left, top = m.left_side(), m.HEIGHT + m.GAP + UP
     mirror = [(m.WIDTH - x, y) for x, y in reversed(left)]
-    body = m.prism(left[:4] + mirror[1:]).intersect(m.side_profile(-5, m.WIDTH + 5, [
-        (0, m.solo_z(0)), (m.FACE_D, m.solo_z(m.FACE_D)), (m.FACE_D, top), (0, top)]))
+    lean = math.tan(math.radians(tilt)) * (top - m.solo_z(0))
+    ahead = [(m.WIDTH - left[0][0], -lean), (left[0][0], -lean)] if tilt else []
+    body = m.prism(left[:4] + mirror[1:] + ahead).intersect(m.side_profile(-5, m.WIDTH + 5, [
+        (0, m.solo_z(0)), (m.FACE_D, m.solo_z(m.FACE_D)), (m.FACE_D, top), (-lean, top)]))
     mount = m.prism(left[3:] + mirror[:2]).intersect(m.box(-5, m.WIDTH + 5, m.FACE_D, m.DEPTH, m.solo_z(m.DEPTH), top))
     return body, mount
 
@@ -395,10 +398,10 @@ def gauge_picture(out):
     outline, mount, angle = m.outline_gauge(), m.mount_gauge(), m.angle_gauge()
     against = [outline.translate((0, 0, -1.6)).rotate((0, 0, 0), (1, 0, 0), -m.ANGLE).translate((0, 0, z)),
                mount.translate((0, m.FACE_D, m.solo_z(m.DEPTH) - 1.6)),
-               angle.rotate((0, 0, 0), (1, 1, 1), 120).translate((m.WIDTH / 2 - 2, 0, z))]
+               angle.rotate((0, 0, 0), (0, 0, 1), m.FACE_TILT).rotate((0, 0, 0), (1, 1, 1), 120).translate((m.WIDTH / 2 - 2, 0, z))]
     text = [("outline-gauge", "Flat frame, 200 × 93.5 mm, 1.6 mm thick", "Seen from below. The shorter angled edges go at the front."),
             ("mount-gauge", "Flat frame, 168.4 × 40.4 mm, 1.6 mm thick", "Seen from below. The wider edge goes at the back."),
-            ("angle-gauge", "Bent strip, 4 mm thick, with the 12° slope", "It should touch the front and underside, with no gap.")]
+            ("angle-gauge", "Bent strip, 4 mm thick, opens 18.5° past square", "It should touch the front and underside, with no gap.")]
     font = lambda s, bold=False: ImageFont.truetype("arialbd.ttf" if bold else "arial.ttf", s)
     sheet = Image.new("RGB", (2700, 1520), "white")
     draw = ImageDraw.Draw(sheet)
@@ -411,7 +414,7 @@ def gauge_picture(out):
         b = part.val().BoundingBox()
         # The two frames are to the same scale
         render([actor(part, gold)], (0, -0.001, 1), path, size=(580, 860),
-               view=(((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, 0), 215 if i < 2 else 130))
+               view=(((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, 0), 215 if i < 2 else 145))
         sheet.paste(Image.open(path).convert("RGB").rotate(90, expand=True), (900 * i + 20, 125))
         render([actor(body, "5a6168"), actor(back, "33383c"), actor(placed, gold)],
                (-1, -0.55, -0.12) if i == 2 else (-0.5, -0.75, -0.85), path, size=(860, 640))

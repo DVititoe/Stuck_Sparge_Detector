@@ -16,6 +16,7 @@ FRONT_W = 6.06          # front and back edges of the underside
 WIDEST = 7.875
 FACE_D = 3.6            # sloped face, straight front to back (3 11/16 along the slope)
 SIDE_FLAT = 0.375
+LEAN = 6.5              # the front face leans forward at the top, in degrees from the mounting plate
 SIDE_UP = 0.1875        # the side flats are this much nearer the front than the middle
 TILT = 12.0             # degrees
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
@@ -204,11 +205,12 @@ sx = lambda x: 1500 + S * x
 left = -2.75
 text("<b>Side</b>", sx(-1.5), 130, 3 * S, 28, "center", 18)
 zig = [(left + (0.1 if i % 2 else -0.1), FACE_D - i * FACE_D / 9) for i in range(1, 9)]
-poly([(sx(x), ey(y)) for x, y in [(left, 0), (-rise, 0), (0, FACE_D), (left, FACE_D)] + zig], BODY, BODY_L)
+poly([(sx(x), ey(y)) for x, y in [(left, (left + rise) * math.tan(math.radians(LEAN))), (-rise, 0), (0, FACE_D), (left, FACE_D)] + zig], BODY, BODY_L)
 poly([(sx(x), ey(y)) for x, y in [(left, FACE_D), (0, FACE_D), (0, total), (left, total)]], MOUNT, MOUNT_L)
 line([(sx(left), ey(total - MOUNT_T)), (sx(0), ey(total - MOUNT_T))], MOUNT_L, 1)       # front of the foot
 v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_L - left) * S, BAR_T * S)
 text("Controller", sx(left) + 14, ey(0.3), 90, 22, "left", 14, "#1F4E6B")
+text(f"Front leans <b>{LEAN:g}°</b>", sx(left), ey((left + rise) * math.tan(math.radians(LEAN))) - 26, 140, 20, "left", 13)
 text("<b>Plastic mount</b>", sx(left) + 14, ey(FACE_D + MOUNT_D / 2) - 11, 130, 22, "left", 13, "#2F5D22")
 text("Bracket", sx(left), ey(total + BAR_T) + 3, 80, 20, "left", 12, METAL_L)
 text("Space for the<br>enclosure", sx(0.45), ey(2.2), 130, 44, "center", 14, "#78909C")
@@ -229,6 +231,7 @@ text(size_label(3.6875, "3 11/16"), sx((p[0] + q[0]) / 2) - 148, ey((p[1] + q[1]
 dim_h(sx(0), sx(EXT_L), ey(total) + 48, size_label(EXT_L), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
 note("<b>Notes</b><br>"
      f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.1f}° at the front and {rear_angle:.1f}° at the back, and the drawing uses the lengths.<br>"
+     f"• The front face and the underside open {TILT + LEAN:g}° past square: the 12° slope plus the front's {LEAN:g}° lean. Found with paper gauges.<br>"
      f"• The two depth measurements agree: 3.6\" at a 12° slope is {FACE_D / math.cos(t):.2f}\" along the face, and 3 11/16\" is 3.69\".<br>"
      "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.<br>"
      "• The mount is open in the middle. The width of its feet, the depth of its strip and its thickness are estimated from a photo.",
@@ -298,7 +301,7 @@ dim_h(ex(-hand), ex(hand), ey(FACE_D) - 24, size_label(2 * hand, f"{2 * hand:.1f
 sx = lambda x: 1420 + S * x
 left = -2.0
 text("<b>Side</b>", sx(-0.6), 130, 2.4 * S, 28, "center", 18)
-poly([(sx(x), ey(y)) for x, y in [(left, 0), (-rise, 0), (0, FACE_D), (left, FACE_D)]], BODY, BODY_L)
+poly([(sx(x), ey(y)) for x, y in [(left, (left + rise) * math.tan(math.radians(LEAN))), (-rise, 0), (0, FACE_D), (left, FACE_D)]], BODY, BODY_L)
 poly([(sx(x), ey(y)) for x, y in [(left, FACE_D), (0, FACE_D), (0, total), (left, total)]], MOUNT, MOUNT_L)
 v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_L - left) * S, BAR_T * S)
 g, h = BOX_GAP, BOX_GAP + BOX_H
