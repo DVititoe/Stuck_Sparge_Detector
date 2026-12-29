@@ -31,7 +31,8 @@ MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, a
 ANGLE = 12.0                                 # the underside gets lower toward the back
 # ---- Brackets --------------------------------------------------------------
 BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
-BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width. Plain rectangles
+BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width
+BRACKET_R = 0.375 * IN                       # rounded corners, to match the Solo's feet (estimated from a photo)
 BOLT_SPREAD = 7.5 * IN                       # between the left and right box holes: in line with the plate holes above them
 BOLT_DROP = (0.5 * IN, 1.5 * IN)             # box holes, below the underside of the mount
 # M4 x 8 flanged button-head screws, from the front of the flanges into threads in the brackets. The mounting plate is
@@ -305,6 +306,21 @@ def corner_labels(relay):
     return labels
 
 
+def back_labels(relay):
+    """Engraved lettering on the back, between the legs: (text, size, x, z)."""
+    above = GLAND_W / 2 + 4.0         # clear of the glands' nuts
+    (jx, jz, _), (fx, fz, _), (tx, tz, _) = (REAR_HOLES[n] for n in ("12 VDC", "FLOAT", "RTD"))
+    labels = [("12 VDC", 3.4, jx + 17.5, jz), ("FLOAT", 3.4, fx, fz + above)]      # the jack's is beside it, where a plug won't hide it
+    if not relay:
+        labels.append(("TEMP", 3.4, tx, tz + above))
+    return labels
+
+
+def back_engraving(text, size, x, z):
+    """Lettering on the back, turned round to read correctly from behind."""
+    return engrave(text, size, 0, z).rotate((0, 0, 0), (0, 0, 1), 180).translate((x, FACE_D, 0))
+
+
 def front_labels(display):
     """Engraved front panel lettering: (text, size, x, z)."""
     up = FRONT_Z - ARDUINO_FRONT[2]   # the labels move with the parts
@@ -336,7 +352,8 @@ def hood(display=True, extras=True):
     solid = plan([(xf - k, yf - 1), (xb, yb), (xi, yb), (xj - k, yf - 1)], z0, z1)
     y0, y1 = yf - 0.01, yb - BACK
     cavity = plan([(xf + side, y0), (xf + k * (y1 - yf) + side, y1), (xj + k * (y1 - yf) - side, y1), (xj - side, y0)], z0 + WALL, z1 - TOP)
-    solid = solid.union(box(WIDTH / 2 - BRACKET_IN - BRACKET_W, xi, y1, yb, z0, z1)).cut(cavity)
+    flange = box(WIDTH / 2 - BRACKET_IN - BRACKET_W, xi, y1, yb, z0, z1).edges("|Y").edges("<X").edges("<Z").fillet(BRACKET_R)
+    solid = solid.union(flange).cut(cavity)
     solid = solid.cut(rod("z", 4, WALL + 2, ((xf + xj) / 2 - 3, yf + 12, z0 - 1)))      # weep hole
     window = box(xf + side + 1.5, xj - side - 1.5, yf - WALL - 1, yf + 1, -6, 24)
     body = body.union(both(solid.intersect(cq.Workplane("XY").box(400, 400, 400).translate((0, yf - 1 + 200, 0))))).cut(both(window))
@@ -393,6 +410,8 @@ def hood(display=True, extras=True):
             cuts.append(corner_frame()(rod("y", USB_SCREW_HOLE, WALL + 2, (USB_AT[0], -1, USB_AT[1] + s * USB_SCREWS / 2))))
     for text, size, u, z, right in corner_labels(not extras):
         cuts.append(corner_engraving(text, size, u, z, right))
+    for text, size, x, z in back_labels(not extras):
+        cuts.append(back_engraving(text, size, x, z))
     for c in cuts:
         body = body.cut(c)
     for x, z in bolts():

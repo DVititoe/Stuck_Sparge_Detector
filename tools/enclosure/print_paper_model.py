@@ -264,15 +264,12 @@ def back_page():
     for x in (xj, m.WIDTH - xj):
         line((X(x), z0), (X(x), z0 + high - low), "thin")
     rect(x0, z0, BACK_LEN, high - low, width=0.35)
-    names = {"12 VDC": "12 VDC", "FLOAT": "FLOAT CABLE", "RTD": "TEMP CABLE"}
     for name, (x, z, d) in m.REAR_HOLES.items():
         circle(X(x), Z(z), m.GLAND_W if name != "12 VDC" else 12, METAL)
         circle(X(x), Z(z), 6 if name == "12 VDC" else 5, INK)
         cross(X(x), Z(z), 1.5)
-        if name == "12 VDC":
-            text(names[name], X(x) - 18, Z(z) - 1, 2.6, True)
-        else:
-            text(names[name], X(x), Z(z) + 10.5, 2.2, True, centre=True)
+    for s, size, x, z in m.back_labels(False):
+        text(s, X(x), Z(z) - size * 0.35, size / 0.74 * 0.72, True, centre=True)
     text("BACK, seen from behind", X(118), z0 + 28, 3.4, True, centre=True)
     text("keep this part clear for your hand", X(118), z0 + 22, 2.8, colour=GREY, centre=True)
     # Flanges
@@ -280,12 +277,15 @@ def back_page():
     zb = 28
     for s, name in ((-1, "RIGHT"), (1, "LEFT")):
         fx = W / 2 + s * 40 - w / 2
-        rect(fx, zb, w, h, width=0.35)
         inner = fx + w if s < 0 else fx            # the edge nearest the opening
         lw = m.leg()[2][0] - m.leg()[1][0]
         a, b = sorted((inner, inner + s * lw))
         fill([(a, zb), (b, zb), (b, zb + h), (a, zb + h)], TAB)
-        rect(fx, zb, w, h, width=0.35)
+        r, o = m.BRACKET_R, fx if s < 0 else fx + w            # o: the outer edge, rounded at the bottom
+        arc = [(o - s * r * (1 - math.sin(t)), zb + r * (1 - math.cos(t))) for t in (math.pi / 2 * i / 12 for i in range(13))]
+        outline = [(inner, zb)] + arc + [(o, zb + h), (inner, zb + h)]
+        for p, q in zip(outline, outline[1:] + outline[:1]):
+            line(p, q)
         text("glue the leg here", (a + b) / 2, zb + h / 2, 2.4, colour=GREY, centre=True)
         for x, z in m.bolts()[:2]:
             px = inner + s * (m.WIDTH / 2 - x - m.BRACKET_IN)

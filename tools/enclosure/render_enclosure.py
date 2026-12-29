@@ -128,12 +128,12 @@ def solo():
 
 
 def brackets():
-    """The two rectangular aluminum brackets, cut off level with the top of the drawn part of the Solo."""
+    """The two aluminum brackets, cut off level with the top of the drawn part of the Solo."""
     z, y, inner = m.solo_z(m.DEPTH), m.DEPTH, m.BRACKET_IN
     out = None
     for s in (-1, 1):
         at = lambda a, b: sorted((m.WIDTH / 2 + s * a, m.WIDTH / 2 + s * b))
-        part = m.box(*at(inner, inner + m.BRACKET_W), y, y + m.BRACKET_T, z - m.BRACKET_L, m.HEIGHT + m.GAP + UP)
+        part = m.box(*at(inner, inner + m.BRACKET_W), y, y + m.BRACKET_T, z - m.BRACKET_L, m.HEIGHT + m.GAP + UP).edges("|Y").edges("<Z").fillet(m.BRACKET_R)
         for x, bz in m.bolts():
             part = part.cut(m.rod("y", 4, 10, (x, y - 1, bz)))
         out = part if out is None else out.add(part)

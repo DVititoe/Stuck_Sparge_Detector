@@ -61,7 +61,9 @@ def text(s, x, y, size=9, colour=INK, bold=False, centre=False):
 
 def bracket(at):
     """One bracket. at() turns inches (from the centre line, and down from the top) into page points."""
-    path([at(*p) for p in [(INNER, 0), (OUTER, 0), (OUTER, L), (INNER, L)]])
+    r = d["CORNER_R"]
+    path([at(*p) for p in arc(INNER + r, r, r, 180, 270) + arc(OUTER - r, r, r, 270, 360) + arc(OUTER - r, L - r, r, 0, 90)
+          + arc(INNER + r, L - r, r, 90, 180)])
     big, small = d["KEY_D"] / 2, d["HOLE_D"] / 2
     a = math.degrees(math.asin(small / big))
     path([at(*p) for p in arc(HOLE_X, d["KEY_Y"], small, 180, 360) + arc(HOLE_X, d["KEY_Y"] + d["KEY_DROP"], big, 270 + a, 630 - a, 48)], BLUE)

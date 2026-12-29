@@ -18,11 +18,14 @@ FACE_D = 3.6            # sloped face, straight front to back (3 11/16 along the
 SIDE_FLAT = 0.69
 TILT = 12.0             # degrees
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
+# The mount is open in the middle: a strip along the controller, two sides and two feet. These sizes are estimated from a photo.
+MOUNT_T, MOUNT_STRIP, FOOT_W = 0.1, 0.4, 1.0
 # ---- Brackets --------------------------------------------------------------
 BAR_W, BAR_L, BAR_CC = 2.0, 8.0, 6.5
 PLATE_HOLE_X = 0.5      # from the bracket's outer edge
 KEY_Y, HOLE_Y = 1.69, 6.69                    # narrow end of the keyhole, and lower hole (checked with a paper template)
 HOLE_D, KEY_D, KEY_DROP = 0.38, 0.58, 0.42
+CORNER_R = 0.375        # to match the feet of the mount (estimated from a photo)
 BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1575   # from tools/enclosure; M4 thread
 # ---- Enclosure, from tools/enclosure ----------------------------------------
 BOX_H, BOX_GAP = 2.047, 0.04          # height, and gap below the controller (52 mm and 1 mm)
@@ -90,6 +93,14 @@ def arc(cx, cy, r, a0, a1, n=8):
              cy + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
 
+def rounded(x0, y0, x1, y1, r, corners=(1, 1, 1, 1)):
+    """A rectangle with rounded corners: top left, top right, bottom right, bottom left."""
+    pts = []
+    for on, x, y, sx, sy, a in zip(corners, (x0, x1, x1, x0), (y0, y0, y1, y1), (1, -1, -1, 1), (1, 1, -1, -1), (180, 270, 0, 90)):
+        pts += arc(x + sx * r, y + sy * r, r, a, a + 90) if on else [(x, y)]
+    return pts
+
+
 def size_label(inches, shown=None, approx=False):
     return f'<b>{"≈ " if approx else ""}{shown or format(inches, "g")}"</b> ({inches * 25.4:.1f} mm)'
 
@@ -152,12 +163,19 @@ text("<b>Underside</b>", ex(-1.5), 130, 3 * S, 28, "center", 18)
 for side in (-1, 1):       # ends of the brackets, behind the mount
     c = side * BAR_CC / 2
     v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", ex(c - BAR_W / 2), ey(total), BAR_W * S, BAR_T * S)
-poly([(ex(x), ey(y)) for x, y in [(-f, FACE_D), (f, FACE_D), (k, total), (-k, total)]], MOUNT, MOUNT_L)
+lean = (k - f) / MOUNT_D                    # the sides lean outward
+side_x = lambda y: f + lean * (y - FACE_D)
+half = [(side_x(FACE_D), FACE_D), (side_x(total - MOUNT_T), total - MOUNT_T), (k + FOOT_W, total - MOUNT_T), (k + FOOT_W, total),
+        (k - MOUNT_T, total), (side_x(FACE_D + MOUNT_STRIP) - MOUNT_T, FACE_D + MOUNT_STRIP)]
+poly([(ex(x), ey(y)) for x, y in half + [(-x, y) for x, y in reversed(half)]], MOUNT, MOUNT_L)
 poly([(ex(x), ey(y)) for x, y in [(-f, 0), (f, 0), (m, corner_y), (m, corner_y + SIDE_FLAT), (f, FACE_D), (-f, FACE_D),
                                   (-m, corner_y + SIDE_FLAT), (-m, corner_y)]], BODY, BODY_L)
 text("<b>Front</b> (display and switches)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13, "#1F4E6B")
 text("<b>Controller</b><br>flat, no openings, slopes 12°", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14, "#1F4E6B")
-text("<b>Plastic mount</b>", ex(-1.5), ey(FACE_D + MOUNT_D / 2) - 11, 3 * S, 22, "center", 13, "#2F5D22")
+text("<b>Plastic mount</b>", ex(-1.5), ey(FACE_D + MOUNT_STRIP / 2) - 11, 3 * S, 22, "center", 13, "#2F5D22")
+text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-1.5), ey(FACE_D + 0.98) - 20, 3 * S, 40, "center", 13, "#C62828")
+text("Side", ex(-3.15) - 60, ey(FACE_D + 0.75) - 11, 50, 22, "right", 12, "#2F5D22")
+text("Foot", ex(-3.85) - 25, ey(total - MOUNT_T) - 23, 50, 20, "center", 12, "#2F5D22")
 text("Bracket", ex(-4.25), ey(total + BAR_T) + 3, 70, 20, "left", 12, METAL_L)
 text("Bracket", ex(4.25) - 70, ey(total + BAR_T) + 3, 70, 20, "right", 12, METAL_L)
 
@@ -181,6 +199,7 @@ text("<b>Side</b>", sx(-1.5), 130, 3 * S, 28, "center", 18)
 zig = [(left + (0.1 if i % 2 else -0.1), FACE_D - i * FACE_D / 9) for i in range(1, 9)]
 poly([(sx(x), ey(y)) for x, y in [(left, 0), (-rise, 0), (0, FACE_D), (left, FACE_D)] + zig], BODY, BODY_L)
 poly([(sx(x), ey(y)) for x, y in [(left, FACE_D), (0, FACE_D), (0, total), (left, total)]], MOUNT, MOUNT_L)
+line([(sx(left), ey(total - MOUNT_T)), (sx(0), ey(total - MOUNT_T))], MOUNT_L, 1)       # front of the foot
 v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_L - left) * S, BAR_T * S)
 text("Controller", sx(left) + 14, ey(0.3), 90, 22, "left", 14, "#1F4E6B")
 text("<b>Plastic mount</b>", sx(left) + 14, ey(FACE_D + MOUNT_D / 2) - 11, 130, 22, "left", 13, "#2F5D22")
@@ -204,9 +223,10 @@ dim_h(sx(0), sx(EXT_L), ey(total) + 48, size_label(EXT_L), PROPOSED, ext=(ey(tot
 note("<b>Notes</b><br>"
      f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.0f}°, and the drawing uses the lengths.<br>"
      f"• The two depth measurements agree: 3.6\" at a 12° slope is {FACE_D / math.cos(t):.2f}\" along the face, and 3 11/16\" is 3.69\".<br>"
-     "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.",
-     50, ey(total) + 95, 1010, 92)
-page("Controller", 1740, 940)
+     "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.<br>"
+     "• The mount is open in the middle. The width of its feet, the depth of its strip and its thickness are estimated from a photo.",
+     50, ey(total) + 95, 1010, 110)
+page("Controller", 1740, 960)
 
 # ==== Page 2: enclosure =======================================================
 LEG, LEG_L = "#CDE7C1", "#4E8A3A"
@@ -294,7 +314,7 @@ page("Enclosure", 1740, 960)
 
 # ==== Page 3: brackets =======================================================
 S = 74
-heading("Enclosure brackets", "Two plain aluminum rectangles, mirror images, seen from the front. They fit between the controller's "
+heading("Enclosure brackets", "Two aluminum bars with rounded corners, mirror images, seen from the front. They fit between the controller's "
         "plastic mount and the mounting plate. To scale.")
 bx, by = lambda x: 520 + S * x, lambda y: 220 + S * y
 L = BAR_L + EXT_L
@@ -302,7 +322,7 @@ outer, inner = BAR_CC / 2 + BAR_W / 2, BAR_CC / 2 - BAR_W / 2
 hole_x = box_x = outer - PLATE_HOLE_X      # the enclosure's holes are in line with the plate's
 for side in (-1, 1):
     X = lambda x: bx(side * x)
-    poly([(X(x), by(y)) for x, y in [(inner, 0), (outer, 0), (outer, L), (inner, L)]], METAL, METAL_L)
+    poly([(X(x), by(y)) for x, y in rounded(inner, 0, outer, L, CORNER_R)], METAL, METAL_L)
     # Keyhole: a slot running down into a larger circle
     big, small = KEY_D / 2, HOLE_D / 2
     a = math.degrees(math.asin(small / big))
@@ -314,7 +334,7 @@ for side in (-1, 1):
     line([(X(BAR_CC / 2), by(0) - 28), (X(BAR_CC / 2), by(1.1))], MEASURED, 0.6, "12 3 3 3")
 poly([(bx(x), by(y)) for x, y in [(-k, 0), (k, 0), (k, BAR_L), (-k, BAR_L)]], "none", MOUNT_L, 1.2, "7 5")
 for side in (-1, 1):       # flanges of the enclosure
-    poly([(bx(side * x), by(BAR_L + y)) for x, y in [(inner, BOX_GAP), (outer, BOX_GAP), (outer, BOX_GAP + BOX_H), (inner, BOX_GAP + BOX_H)]],
+    poly([(bx(side * x), by(BAR_L + y)) for x, y in rounded(inner, BOX_GAP, outer, BOX_GAP + BOX_H, CORNER_R, (0, 0, 1, 0))],
          "none", LEG_L, 1.4, "7 5")
 text('<b>Plastic mount</b><br>8" long, 6.63" wide at the back', bx(-1.7), by(2.0), 3.4 * S, 44, "center", 13, "#2F5D22")
 line([(bx(-inner), by(BAR_L + PLATE_LOW)), (bx(inner), by(BAR_L + PLATE_LOW))], "#6D4C41", 1.2, "3 4")
@@ -341,6 +361,9 @@ dim_v(by(KEY_Y), by(HOLE_Y), x + 30, size_label(HOLE_Y - KEY_Y, "5.0"), ext=(Non
 e = bx(box_x) + BOX_D * S / 2
 dim_v(by(BAR_L), by(BAR_L + BOX_HOLES[0]), x + 30, size_label(BOX_HOLES[0]), PROPOSED, ext=(x - 20, e), side=True)
 dim_v(by(BAR_L), by(BAR_L + BOX_HOLES[1]), x + 175, size_label(BOX_HOLES[1]), PROPOSED, ext=(x + 36, e), side=True)
+
+text('<b>All corners</b><br>3/8" radius', bx(outer) + 38, by(0) - 52, 110, 40, "left", 13, PROPOSED)
+line([(bx(outer) + 34, by(0) - 32), (bx(outer - 0.29 * CORNER_R) + 1, by(0.29 * CORNER_R) - 1)], PROPOSED, 0.8)
 
 # Section through a box hole, much enlarged
 cx, top, th, mm = 1370, 285, 58, 58 / 3.175
@@ -372,7 +395,7 @@ note("<b>Before cutting</b><br>"
      "• Mark the keyholes and plate holes directly from the Spike bracket. Their positions "
      "were checked with a paper template, but their sizes are approximate.<br>"
      "• Best: print the hood first, and mark the box holes at the middle of the slots in its flanges. Its top sits 1 mm below the mount.<br>"
-     '• Suggested material: 2" × 1/8" 6061-T6 aluminum bar, cut to two 10" lengths. Round the sharp corners with a file. The controller mounting bolts will need to be longer by its thickness.<br>'
+     '• Suggested material: 2" × 1/8" 6061-T6 aluminum bar, cut to two 10" lengths. Round all four corners to 3/8\" (or trace a corner of the controller\'s foot) with a file. The controller mounting bolts will need to be longer by its thickness.<br>'
      "• Hang the brackets and controller on the plate first, then screw the enclosure on from the front. "
      "The plate covers the upper box holes, so nothing goes in from behind.",
      cx - 190, 660, 420, 255)

@@ -33,6 +33,7 @@ The **body** of the box follows the Solo's sloped underside, so it looks like pa
 * **Drips:** let each cable hang in a loop below its gland. The drain hole is at the back, where the floor is lowest, and each hollow leg has a small one too.
 * **Alarm:** an Auber FLBuz-12 flashing buzzer: 16 mm hole, 19.2 mm front, 45 mm deep behind the panel. It is rated 85 dB at 10 cm, quieter than a siren, but the author has used it before and found it loud enough.
 * **Hood:** front, sides, back, top and legs, in one piece. It holds every switch, light and cable. Its flanges screw to the brackets from the front.
+* **Labels:** every switch, light, port and cable is named in lettering cut 0.6 mm into the hood. To make the lettering stand out on a black box, fill it with thinned white paint and wipe the surface clean. Try this on a scrap print first: layer lines can carry thin paint past the edges of the letters.
 * **Tray:** the floor of the body, carrying the electronics. Nothing is mounted through it. Six M3 screws from below release it, so the box opens while it stays on the Solo.
 
 In the pictures of the insides, the blocks and cylinders show the space each part needs, not its real shape.
@@ -162,14 +163,14 @@ The electrical parts are in the [main parts list](HARDWARE.md#5-complete-bill-of
 
 ![The two brackets, with dimensions](enclosure/solo-brackets.png)
 
-Each bracket is a plain rectangle, 2" × 10" × 1/8". It fits between the Solo's own bracket and the mounting plate on the arm. It has the same holes as the Solo's bracket, and extends 2" below it to hold the box. The mounting plate reaches about 0.8" below the Solo's plastic mount, so it covers the back of the upper box holes. That's why the holes are threaded: the screws go in from the front, through the flanges, and **the plate isn't drilled**.
+Each bracket is a flat bar, 2" × 10" × 1/8", with its corners rounded to match the feet of the Solo's own bracket. It fits between the Solo's own bracket and the mounting plate on the arm. It has the same holes as the Solo's bracket, and extends 2" below it to hold the box. The mounting plate reaches about 0.8" below the Solo's plastic mount, so it covers the back of the upper box holes. That's why the holes are threaded: the screws go in from the front, through the flanges, and **the plate isn't drilled**.
 
 The picture above is not full size. To check the holes on paper first, print [`brackets-full-size.pdf`](enclosure/brackets-full-size.pdf) at 100%: page 1 shows both brackets in position, and page 2 has a copy of each to cut out.
 
 1. Cut the bar into two 10" lengths. Drill the brackets as mirror images: mark the keyholes and plate holes directly from the Solo's bracket.
 2. Print the hood, then mark the four box holes at the middle of the slots in its flanges. Its top should sit 1 mm below the mount, to leave room for the adhesive.
 3. Drill the box holes 3.3 mm and tap them M4 × 0.7, square to the bracket.
-4. Deburr every edge and hole, and round the corners a little.
+4. Round all four corners with a file, to about a 3/8" radius. That was estimated from a photo, so it's best to trace a corner of the Solo's own foot. The outer lower corner of each printed flange is rounded to match. Deburr every edge and hole.
 5. Screw the empty hood to the brackets on the bench. No screw should stick out of the back of a bracket. If one does, file its end flush.
 
 The plate bolts must be longer by the thickness of the bracket.
