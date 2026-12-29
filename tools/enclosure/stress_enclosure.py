@@ -72,24 +72,30 @@ def cases(name):
                                             for x, y in m.corners()], axis=0))(untilt(p))
         arm = lambda p: (p[1] < 0.01) & (np.hypot(p[0] - m.ARM_X, p[2] - m.FRONT_Z) < m.SWITCH_NUT / 2)
         side = lambda p: (p[0] < 0.01)
+        ring = lambda n: (lambda p: (p[1] > m.FACE_D - 0.01) & (p[1] < m.FACE_D + 0.01)
+                          & (np.hypot(p[0] - m.REAR_HOLES[n][0], p[2] - m.REAR_HOLES[n][1]) < 8.7))
+        foot = lambda p: (p[2] < m.bottom_z(m.DEPTH) + 0.01) & (p[1] > m.FACE_D + 2) & (p[0] < 50) & (p[0] > 16)
+        at, tip = (np.array(m.on_corner(m.POWER_AT[0], d, m.POWER_AT[1])) for d in (0, 1))
+        inward = tip - at
+        power = lambda p: (abs((p.T - at) @ inward).reshape(p.shape[1:]) < 0.05) & (np.linalg.norm(p - at[:, None], axis=0) < 14)
         return m.hood(not relay, not relay), held, [
             ("pulling down on the front edge", 10, (0, 0, -1), lambda p: (p[1] < 0.01) & (p[2] < 6)),
             ("hanging from the tray screws", 10, (0, 0, -1), boss),
             ("pushing on the ARM switch", 5, (0, 1, 0), arm),
-            ("pushing on one side", 10, (1, 0, 0), side)]
+            ("pushing on one side", 10, (1, 0, 0), side),
+            ("pulling down on the float cable", 5, (0, 0, -1), ring("FLOAT")),
+            ("pushing up under one leg", 5, (0, 0, 1), foot),
+            ("pushing on the power switch", 5, tuple(inward), power)]
     held = lambda p: (lambda q: np.any([(q[2] < 0.01) & (np.hypot(q[0] - x, q[1] - y) < 2.9)
                                         for x, y in m.corners()], axis=0))(untilt(p))
-    up, down = (0, math.sin(a), math.cos(a)), (0, -math.sin(a), -math.cos(a))
+    up = (0, math.sin(a), math.cos(a))
     spot = lambda x, y, r: (lambda p: (lambda q: (q[2] < 0.01) & (np.hypot(q[0] - x, q[1] - y) < r))(untilt(p)))
     loads = [("pushing up on the middle of the floor", 10, up, spot(m.WIDTH / 2, 62, 15)),
              ("pushing up on the front edge", 5, up, spot(m.WIDTH / 2, 8, 12)),
-             ("pulling down on the float connector", 5, down, spot(*m.CONNECTORS["FLOAT"][:2], 9)),
-             ("pushing up on the power switch", 5, up, spot(*m.ROCKER, 14))]
+             ("pushing up on the back edge", 5, up, spot(m.WIDTH / 2, m.back_y() - 14, 10))]
     if relay:
         loads.append(("pushing the relay socket's upright back", 5, (0, math.cos(a), -math.sin(a)),
                       lambda p: (lambda q: (abs(q[1] - m.SOCKET_BACK - 0.3) < 0.05) & (q[2] > 18))(untilt(p))))
-    else:
-        loads.append(("pulling down on the USB port", 5, down, spot(*m.USB, 14)))
     return m.tray(relay), held, loads
 
 

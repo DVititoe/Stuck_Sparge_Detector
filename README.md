@@ -15,12 +15,12 @@ If you've stepped away, you may not notice until it's too late.
 
 **How it works:** A stainless float sensor hangs inside the grain basket from a clamp on the basket rim. Once the pump is running and the wort level is steady, slide the tube until the sensor sits about 1" above the wort. If the mash sticks, the rising wort lifts the float and sets off the alarm. Leave the kettle lid off during the mash, because the sensor tube stands above the rim.
 
-**The control box:** The float's cable plugs into a small control box, designed to hang under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
+**The control box:** The float's cable plugs into a short cable from a small control box, designed to hang under the Spike Solo controller. Its front panel has only what you watch and use while brewing:
 * a red **power light** that is lit while the box is on.
 * an **ARM switch** that lights red while the alarm is armed and the probe is plugged in.
 * the **alarm**.
 
-The float connector, the 12 VDC jack and the power switch are on the bottom. The power switch is there so that nobody turns the box off by mistake when the alarm sounds.
+The power switch is at the left rear corner, and the 12 VDC jack and the float's cable are at the back. The power switch is there so that nobody turns the box off by mistake when the alarm sounds.
 
 ![Front panel concept: the lighted ARM switch, the alarm and an optional temperature display](HW/front-panel.png)
 
@@ -43,16 +43,16 @@ This drawing is a concept, not to scale. It shows the [optional Arduino upgrade]
 
 ### Optional Arduino Upgrade
 
-For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and, for an unplugged probe, a blinking ARM lamp and rapid beeps from a small buzzer on the circuit board. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C. Firmware is loaded through a covered USB Mini-B port on the outside of the box, so it never needs opening, and a panel reset button restarts the Nano. It uses the same float probe and fixture, and has its own [enclosure](#enclosures). An optional [controller PCB](HW/ARDUINO_UPGRADE.md#controller-pcb) replaces the point-to-point wiring: the Nano, temperature amplifier and regulator plug into sockets, and every panel part connects to a screw terminal or plug.
+For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDUINO_UPGRADE.md) can replace the relay. It adds a 1–2 s alarm delay that rides through splashes from stirring, so ARM can stay on while you stir, and, for an unplugged probe, a blinking ARM lamp and rapid beeps from a small buzzer on the circuit board. It can also add an optional temperature readout, separate from the alarm: a PT100 probe that can go wherever the brewer likes (on a wort chiller, for example) and a 4-digit display, with a push button to switch between °F and °C and a rocker switch to adjust a temperature offset. Firmware is loaded through a covered USB Mini-B port on the outside of the box, so it never needs opening. It uses the same float probe and fixture, and has its own [enclosure](#enclosures). An optional [controller PCB](HW/ARDUINO_UPGRADE.md#controller-pcb) replaces the point-to-point wiring: the Nano, temperature amplifier and regulator plug into sockets, and every panel part connects to a screw terminal or plug.
 
 ## Enclosures
 
-There is a 3D-printed enclosure for each version of the control box. Both have the same outside shape (200 mm wide, 131 mm deep and 52 mm tall at the front) and hang under the Spike Solo controller on two aluminum brackets, so the Solo isn't drilled. They follow the outline and slope of the Solo's underside, so the box looks like part of the Solo.
+There is a 3D-printed enclosure for each version of the control box. Both have the same outside shape and hang under the Spike Solo controller on two aluminum brackets, so the Solo isn't drilled. The body is 200 mm wide, 91 mm deep and 52 mm tall, and follows the slope of the Solo's underside. Two legs reach back to the brackets, and the opening between them leaves room to reach the Solo's own on/off switch.
 
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |
 | ![Relay box under a stand-in for the Solo controller](HW/enclosure/relay/relay-front.png) | ![Arduino box under a stand-in for the Solo controller](HW/enclosure/arduino/arduino-front.png) |
-| Power light, ARM switch and alarm in front; power switch underneath | A temperature display instead of the power light. Adds a temperature probe connector, units and reset buttons, and a USB port |
+| Power light, ARM switch and alarm in front; power switch at the left rear corner | A temperature display instead of the power light. Adds a temperature probe cable, an offset rocker and a USB port |
 
 The dark block is a stand-in for the Solo controller, and the gray plates behind it are the brackets.
 
@@ -79,7 +79,7 @@ The dark block is a stand-in for the Solo controller, and the gray plates behind
 **Folders**
 
 * [`HW/pcb/`](HW/pcb/) — KiCad project for the optional controller PCB, with board pictures and fabrication files.
-* [`HW/enclosure/`](HW/enclosure/) — Enclosure STL and STEP files and pictures, in `relay/` and `arduino/`, and the bracket drawing.
+* [`HW/enclosure/`](HW/enclosure/) — Enclosure STL and STEP files and pictures, in `relay/` and `arduino/`, and the drawing of the Solo, the enclosure and the brackets.
 * [`src/`](src/) — Arduino firmware, built with PlatformIO.
 * [`tools/`](tools/) — Scripts that generate the PCB, diagrams and enclosures.
 

@@ -5,12 +5,14 @@
 //   degC, one decimal place:  "66.7C", " 0.0C", "-5.3C"
 //   degC, whole if too wide:  "100C", "-12C"
 //   Fault or out of range:    "----"
+//
+// The temperature offset uses the same layout: "  2F", " -2F", " 1.5C", "-0.3C".
 #pragma once
 
 #include <Adafruit_LEDBackpack.h>
 #include <Arduino.h>
 
-#include "unit_setting.h"
+#include "unit_jumper.h"
 
 class TemperatureDisplay {
 public:
@@ -23,6 +25,10 @@ public:
 
     // Shows a temperature, given in degC, converted to the chosen unit.
     void showTemperature(float temperatureC, TempUnit unit);
+
+    // Shows the temperature offset, given in steps of the last digit shown:
+    // whole degF or tenths of a degC.
+    void showOffset(int steps, TempUnit unit);
 
     // Shows "----" (no probe, probe fault or out of range).
     void showFault();

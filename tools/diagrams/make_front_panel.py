@@ -2,8 +2,7 @@
 
 Usage: python make_front_panel.py <out.drawio>
 Concept only, not to scale: tools/enclosure has the real dimensions. The
-power switch, probe connectors, 12 VDC jack, units select button, reset button and
-USB port are not on the front panel, so they are not drawn.
+power switch, probe cables, 12 VDC jack, offset rocker and USB port are not on the front panel, so they are not drawn.
 """
 import html
 import sys
@@ -118,7 +117,7 @@ for ch in "152F":
     digit(x, DY + 35, ch)
     x += DW + GAP
 rect(DX + 8, DY + 8, DWIN - 16, 18, "#FFFFFF", extra="opacity=7;")          # glare on the window
-v("°F or °C: units button on the right side", txt("center", 11, "#555555"), DX, DY + DHT + 18, DWIN, 18)
+v("°F or °C: set with a jumper inside the box", txt("center", 11, "#555555"), DX, DY + DHT + 18, DWIN, 18)
 callout(DX - 34, DY - 22, 3)
 
 # ---- key -----------------------------------------------------------------
@@ -138,9 +137,9 @@ for i, (n, name, desc) in enumerate(key):
 
 NY = KY + 34 + 2 * 46 + 22
 rect(X0, NY, W, 62, "#FFF8E1", "#B28704", 1.5, 8)
-v("<b>Not on the front panel:</b> the units select button (°F / °C), on the right side; and the power switch, probe "
-  "connectors, 12 VDC jack, USB port and reset button, underneath.<br>"
-  "<b>Inside the box:</b> a small buzzer on the circuit board beeps rapidly while the float probe is unplugged.",
+v("<b>Not on the front panel:</b> the temperature offset rocker, on the right; the power switch and "
+  "USB port, on the left; and the 12 VDC jack and probe cables, at the back.<br>"
+  "<b>Inside the box:</b> a small buzzer on the circuit board beeps rapidly while the float probe is unplugged, and a jumper sets °F or °C.",
   txt("left", 12), X0 + 14, NY + 3, W - 28, 56)
 
 PAGE_H = NY + 82

@@ -47,7 +47,7 @@ The dimensions are settings at the top of `make_enclosure.py`. See `HW/ENCLOSURE
 
 `print_front_panels.py` draws both front panels at full size on one page, `HW/enclosure/front-panels.pdf`, to print on paper. It also needs `pip install reportlab`.
 
-`print_paper_model.py` draws the Arduino box as a full-size paper model to cut out and fold, `HW/enclosure/arduino/arduino-paper-model.pdf`. It needs the same packages. Run it again after changing `make_enclosure.py`.
+`print_paper_model.py` draws the outside of the Arduino box as a full-size paper model to cut out and fold, `HW/enclosure/arduino/arduino-paper-model.pdf`. It needs the same packages. Run it again after changing `make_enclosure.py`.
 
 `stress_enclosure.py` works out the strength table in that guide. It also needs `pip install gmsh scikit-fem pypardiso`, and takes under a minute.
 
@@ -64,7 +64,7 @@ sh tools/diagrams/build_diagrams.sh    # regenerate all the diagrams below (draw
 | `make_arduino_diagram.py` | `HW/arduino-wiring`: Arduino box overview |
 | `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W25. Reads connector positions from `HW/pcb` |
 | `make_front_panel.py` | `HW/front-panel`: front panel concept for the Arduino box, not to scale |
-| `make_solo_drawing.py` | `HW/enclosure/solo-mounting`: the Solo controller's underside and the enclosure brackets, to scale with dimensions. The measurements are at the top of the script. Pages 1 and 2 are also exported as `solo-controller.png` and `solo-brackets.png` |
+| `make_solo_drawing.py` | `HW/enclosure/solo-mounting`: the Solo controller's underside, the enclosure and its brackets, to scale with dimensions. The measurements are at the top of the script. Pages 1 to 3 are also exported as `solo-controller.png`, `solo-enclosure.png` and `solo-brackets.png` |
 | `print_brackets.py` | `HW/enclosure/brackets-full-size.pdf`: the brackets at full size, to print on paper. Run it by hand after changing `make_solo_drawing.py`, whose dimensions it reads. Needs `pip install reportlab` |
 
 Wire numbers in the panel wiring diagrams match the wire lists in `HW/HARDWARE.md` and `HW/ARDUINO_UPGRADE.md`. Change both together.

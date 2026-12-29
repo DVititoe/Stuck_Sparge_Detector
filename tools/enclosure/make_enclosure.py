@@ -4,11 +4,14 @@ Usage: python make_enclosure.py [output_dir]     (needs: pip install cadquery)
 
 Axes, in mm, with the box as the brewer sees it:
   x = left to right, y = front face (0) to back, z = up.
-Seen from above, the box has the same outline as the underside of the Solo and
-its plastic mount. Its top follows them too: sloped under the Solo, then level
-under the mount. The box is two parts: a hood (front, sides, back and top),
-whose back screws to two aluminum brackets, and a tray (the floor), which
-carries the electronics and unscrews from below. See HW/enclosure/solo-mounting.drawio.
+The box follows the underside of the Solo. Its body is under the sloped face and
+slopes with it. Behind the body, two level legs run back under the Solo's plastic
+mount to the aluminum brackets. The space between the legs is open, so that a hand
+can reach the Solo's own on/off switch. Each leg ends in a flange that covers its
+bracket and screws to it from the front.
+The box is two printed parts: a hood (front, sides, back, top and legs), and a tray
+(the floor of the body), which carries the electronics and unscrews from below.
+See HW/enclosure/solo-mounting.drawio.
 
 Everything on the tray is drawn in the floor's own frame, where the underside
 of the floor is z = 0 and y runs back along it. tilt() then slopes it.
@@ -24,14 +27,14 @@ IN = 25.4
 # ---- Measured on the Solo (also in tools/diagrams/make_solo_drawing.py) -----
 FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo's underside; its widest point
 FACE_D, SIDE_FLAT = 3.6 * IN, 0.69 * IN      # the underside, front to back; the flat at each side
-MOUNT_D, MOUNT_W = 1.56 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
+MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
 ANGLE = 12.0                                 # the underside gets lower toward the back
 # ---- Brackets --------------------------------------------------------------
-BOLT_SPREAD = 5.7 * IN                       # between the left and right box holes
-BOLT_DROP = (0.5 * IN, 1.5 * IN)             # box holes, below the underside of the mount
 BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
-BRACKET_IN, BRACKET_W = 2.25 * IN, 1.2 * IN    # from the middle of the box to the inner edge; width behind the box
-# M4 x 8 flanged button-head screws, from inside the box into threads in the brackets. The mounting plate is
+BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width. Plain rectangles
+BOLT_SPREAD = 7.5 * IN                       # between the left and right box holes: in line with the plate holes above them
+BOLT_DROP = (0.5 * IN, 1.5 * IN)             # box holes, below the underside of the mount
+# M4 x 8 flanged button-head screws, from the front of the flanges into threads in the brackets. The mounting plate is
 # behind the brackets, so the screws must not be longer. The slots let the hood hang 1 mm low, clear of the
 # Solo, until the screws are started; then it is pushed up onto the adhesive.
 BOLT_SLOT, BOLT_TRAVEL = 4.5, 1.0            # width, and movement up and down from the middle
@@ -41,7 +44,7 @@ BOLT_HEAD, BOLT_HEAD_H, BOLT_L = 9.4, 2.2, 8.0
 HEIGHT = 52.0          # front face height, both boxes; the display and its clamp set this
 DEPTH = FACE_D + MOUNT_D
 WALL = 3.0
-BACK = 5.0             # thicker, because the brackets hold the box by it
+BACK = 5.0             # the flanges, thicker because the brackets hold the box by them
 TOP = 4.0
 FLOOR = 4.0
 FIT = 0.3              # gap between hood and tray
@@ -75,60 +78,60 @@ DISPLAY_W, DISPLAY_H, DISPLAY_STACK = 50.0, 26.8, 9.6
 CLAMP_X, CLAMP_Z = 16.0, 16.7    # display clamp posts, from the display's centre
 POST_END = WALL - 0.2 + DISPLAY_STACK - 0.3   # just short of the back of the board, so the clamps press on it
 CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
-# name: (y, z, hole diameter), in the floor's frame
-RIGHT_HOLES = {"UNITS": (41.3, 25.5, 12.2)}     # in the middle of the flat at the side
-# Holes in the floor, in its frame. name: (x, y, hole diameter, space across, depth)
-JACK_SEAT = (12.0, FLOOR - 2.2)   # Switchcraft 721A: pocket for its 11 mm flange. Its thread is short
-CONNECTORS = {"12 VDC": (34.0, 47.0, 8.2, 15, 21), "FLOAT": (34.0, 63.0, 12.2, 15, 21),
-              "RTD": (34.0, 79.0, 12.2, 15, 21)}                  # the relay box has no RTD
-FLOOR_HOLES = {"RESET": (60.0, 73.0, 12.2, 15, 22)}
-# USB port: Adafruit 3318 panel cable, from its maker's drawing. Its ears lie in a pocket inside the floor, so that
-# the socket, which stands 2 mm proud of them, ends flush with the underside.
-USB = (60.0, 51.0)
-USB_OPENING, USB_EARS = (9.6, 6.9), (25.6, 10.6)   # the socket is 9 x 6.3, the ears 25 x 10
+# ---- Rear corner and back openings ----
+# In the back of the body, between the legs and close to the left one, so that the middle stays clear for a hand.
+# name: (x, z, hole diameter)
+JACK_PANEL, JACK_FLANGE = 2.2, 12.0          # Switchcraft 721A: its thread is short, so the wall is thinner inside, for its 11 mm flange
+REAR_HOLES = {"12 VDC": (58.0, -3.5, 8.2), "FLOAT": (60.0, 13.5, 12.7), "RTD": (78.5, 13.5, 12.7)}   # the relay box has no RTD
+# FLOAT and RTD are PG7 cable glands (3 to 6.5 mm cable); the connectors are at the far ends of their cables.
+GLAND_W, GLAND_IN, GLAND_OUT = 17.4, 9.0, 22.0    # across the corners; depth inside with its nut; length outside (typical sizes)
+# In the angled walls at the rear corners: (distance along the wall from its rear end, height of the centre).
+POWER_AT, USB_AT = (31.0, 18.0), (11.5, 8.0)      # left corner
+OFFSET_AT = (23.5, 18.0)                          # right corner, Arduino box only
+# USB port: Adafruit 3318 panel cable, from its maker's drawing, on its end. Its ears lie in a pocket inside the wall.
+USB_OPENING, USB_EARS = (6.9, 9.6), (10.6, 25.6)  # the socket is 6.3 x 9, the ears 10 x 25
 USB_SCREWS, USB_SCREW_HOLE, USB_PROUD = 17.0, 3.5, 2.0
-# Power switch, at the back of the floor in both boxes, away from the ARM switch: sealed snap-in rocker, E-Switch RCA1913
-# or similar with a 19.2 x 13 mm cutout, its long side front to back. The floor is thinner around it so that its clips can
-# catch. MEASURE YOURS: these switches vary by a few tenths of a millimetre.
-ROCKER = (60.0, 101.0)
+# Power switch: sealed snap-in rocker, E-Switch RCA1913 or similar with a 19.2 x 13 mm cutout, upright. The offset rocker,
+# a momentary (ON)-OFF-(ON) type, has the same cutout. The wall is thinner around each so that its clips can catch.
+# MEASURE YOURS: these switches vary by a few tenths of a millimetre.
 ROCKER_HOLE = (13.2, 19.4)
 ROCKER_POCKET, ROCKER_PANEL = (19.0, 25.0), 2.0    # the thinner area inside, and the thickness left there
-ROCKER_BODY, ROCKER_DEPTH = (13.0, 19.2), 32.0     # depth from the underside of the floor, with room for terminals and wires
+ROCKER_BODY, ROCKER_DEPTH = (13.0, 19.2), 32.0     # depth from the outside of the wall, with room for terminals and wires
 
 # ---- Relay box: the socket lies on its side across the back, with the relay pointing forward between
 # the ARM switch and the alarm.
 # It stands on pads, so cable ties and water can pass under it.
 SOCKET_PAD = 1.5
-SOCKET_X, SOCKET_BACK, SOCKET_Z = 130.0, 100.0, FLOOR + SOCKET_PAD  # centre, back face, underside
+SOCKET_X, SOCKET_BACK, SOCKET_Z = 130.0, 80.6, FLOOR + SOCKET_PAD  # centre, back face, underside
 SOCKET_W, SOCKET_H, SOCKET_D = 72.0, 23.0, 31.5
 SOCKET_HOLES = [(-29.5, -7.5), (29.5, 7.5)]                       # Omron PYF08A and PYFZ-08, from the centre of the face
 PADS = [(95.0, 111.0), (121.0, 125.0), (135.0, 139.0), (149.0, 165.0)]   # x0, x1
 RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
 # Stiffening for the trays. All 3 mm thick.
 RIB_TOP, WEB_TOP = 11.0, 19.0
-RELAY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 67.0),
-              (150.5, 153.5, 12.0, 67.0)]                         # on the floor: x0, x1, y0, y1
-ARDUINO_RIBS = []
-WEBS = [95.5, 112.0, 148.0, 162.5]                                # x of the webs behind the upright
-WEB_D = 22.0
+RELAY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 48.0),
+              (150.5, 153.5, 12.0, 48.0)]                         # on the floor: x0, x1, y0, y1
+ARDUINO_RIBS = [(67.0, 150.0, 80.0, 83.0)]                         # stiffens the back edge, behind the board
+ARDUINO_RIB_TOP = 9.5                                             # below the wires from the terminals
+WEBS = [95.5, 112.0, 148.0, 162.5]                                # x of the small webs behind the upright
+WEB_D = 6.0
+SIDE_WEB = (90.5, 93.5, 56.0)                                     # brace beside the socket: x0, x1, front end
 
 # ---- Controller board (HW/pcb): terminals and USB face the back -------------
-BOARD_X, BOARD_Y = 76.0, 16.0
+BOARD_X, BOARD_Y = 76.0, 14.2
 BOARD_W, BOARD_D = 98.0, 64.0
 BOARD_HOLES = [(4.0, 4.0), (94.0, 4.0), (4.0, 47.5), (94.0, 47.5)]   # as in gen_board.py
 STANDOFF = 3.0
 INSERT_D, INSERT_DEPTH = 4.0, 6.0   # M3 heat-set inserts
 
-# ---- Gussets between the hood's top and back, mirrored left to right --------
-GUSSETS = [38.5, 78.0]  # x
-GUSSET_D, GUSSET_H = 34.0, 28.0
-
 SLOPE = math.tan(math.radians(ANGLE))
+DRAIN = (42.0, 84.5)   # in the floor's frame: near a screw, because a hole in the middle of the back edge would weaken it
 
 
 RELAY = False
 # Tray screws: (side of the outline, position along it from 0 to 1). The right side mirrors the left.
-SCREWS = [("front corner", 0.5), ("rear corner", 0.45), ("mount", 0.36)]
+SCREWS = [("front corner", 0.5), ("rear corner", 0.45)]
+REAR_SCREW = 28.0      # x of the left one at the back
 SCREW_IN = 4.4         # from the inside of the wall
 
 
@@ -145,20 +148,25 @@ def solo_z(y):
     return HEIGHT + GAP - SLOPE * min(y, FACE_D)
 
 
+def bottom_z(y):
+    """Height of the underside of the box at depth y. The legs are level."""
+    return -SLOPE * min(y, FACE_D)
+
+
 def top_z(y):
-    """Height of the outside of the box's top at depth y."""
+    """Height of the outside of the box's top at depth y. The legs are level."""
     return solo_z(y) - GAP
 
 
 def left_side():
-    """The left half of the outline seen from above, front to back."""
+    """The left half of the outline of the Solo and its mount seen from above, front to back. The body of the box is the first four points."""
     c, side = WIDTH / 2, (FACE_D - SIDE_FLAT) / 2
     return [(c - FRONT_W / 2, 0), (0, side), (0, side + SIDE_FLAT), (c - FRONT_W / 2, FACE_D), (c - MOUNT_W / 2, DEPTH)]
 
 
 def outline(wall=0.0, back=0.0):
-    """The outline seen from above, moved in by `wall` at the front and sides and `back` at the back."""
-    left = left_side()
+    """The outline of the body seen from above, moved in by `wall` at the front and sides and `back` at the back."""
+    left = left_side()[:4]
     pts = left + [(WIDTH - x, y) for x, y in reversed(left)]       # front left, round the back, to front right
     lines = []
     for i, (p, q) in enumerate(zip(pts, pts[1:] + pts[:1])):
@@ -171,6 +179,40 @@ def outline(wall=0.0, back=0.0):
         t = ((x2 - x1) * b2 - (y2 - y1) * a2) / (a1 * b2 - b1 * a2)
         moved.append((x1 + t * a1, y1 + t * b1))
     return moved
+
+
+def leg():
+    """The left leg seen from above: outer front, outer back, inner back, inner front."""
+    (xf, yf), (xb, yb) = left_side()[3:]
+    w = WIDTH / 2 - BRACKET_IN - xb
+    return [(xf, yf), (xb, yb), (xb + w, yb), (xf + w, yf)]
+
+
+def both(shape):
+    """A shape on the left, and its mirror image on the right."""
+    return shape.union(mirrored(shape))
+
+
+def mirrored(shape):
+    return shape.mirror("YZ", (WIDTH / 2, 0, 0))
+
+
+def corner_frame(right=False):
+    """Place a shape on the angled wall at a rear corner. The shape's x runs along the outside of the wall from its rear end
+    toward the front, y runs into the box and z is up. On the right, everything is mirrored."""
+    (x1, y1), (x0, y0) = left_side()[2:4]
+    a = math.degrees(math.atan2(y1 - y0, x1 - x0))
+
+    def place(shape):
+        s = shape.rotate((0, 0, 0), (0, 0, 1), a).translate((x0, y0, 0))
+        return mirrored(s) if right else s
+    return place
+
+
+def on_corner(u, inward, z, right=False):
+    """Box position of a point on the angled wall."""
+    c = corner_frame(right)(box(u - 0.01, u + 0.01, inward - 0.01, inward + 0.01, z - 0.01, z + 0.01)).val().Center()
+    return c.x, c.y, c.z
 
 
 def prism(points):
@@ -196,7 +238,7 @@ def tilted(x, y, z):
 
 def back_y():
     """Inside of the back at floor level, in the floor's frame."""
-    return (DEPTH - BACK) / math.cos(math.radians(ANGLE))
+    return (FACE_D - WALL) / math.cos(math.radians(ANGLE))
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -222,7 +264,7 @@ def on_board(px, py):
 def screw_spots():
     """Tray screws in the floor's frame: (x, y, inward direction from the nearest wall). Left three, then right three."""
     left, c = left_side(), math.cos(math.radians(ANGLE))
-    sides = {"front corner": 0, "rear corner": 2, "mount": 3}
+    sides = {"front corner": 0, "rear corner": 2}
     spots = []
     for name, t in SCREWS:
         p, q = left[sides[name]], left[sides[name] + 1]
@@ -231,6 +273,7 @@ def screw_spots():
         nx, ny = dy / n, -dx / n
         d = WALL + SCREW_IN
         spots.append((p[0] + t * dx + d * nx, (p[1] + t * dy + d * ny) / c, (nx, ny)))
+    spots.append((REAR_SCREW, back_y() - SCREW_IN, (0, -1)))
     return spots + [(WIDTH - x, y, (-nx, ny)) for x, y, (nx, ny) in spots]
 
 
@@ -241,6 +284,25 @@ def corners():
 
 def engrave(text, size, x, z):
     return (cq.Workplane("XZ").center(x, z).text(text, size, -0.6, kind="bold", combine=False))
+
+
+def corner_engraving(text, size, u, z, right):
+    """Lettering on a rear corner. On the right the wall is mirrored, so the lettering is mirrored first to read correctly.
+    Seen from outside, the front of the box is to the right on the left side, and to the left on the right side."""
+    s = engrave(text, size, 0, z)
+    if right:
+        s = s.mirror("YZ", (0, 0, 0))
+    return corner_frame(right)(s.translate((u, 0, 0)))
+
+
+def corner_labels(relay):
+    """Engraved lettering on the rear corners: (text, size, distance along the wall, height, on the right)."""
+    labels = [("POWER", 3.4, POWER_AT[0], 1.5, False)]
+    if not relay:
+        u, z = OFFSET_AT
+        labels += [("USB", 3.4, USB_AT[0], -5.5, False), ("OFFSET", 3.4, u, 1.5, True),
+                   ("+", 5, u + 11.5, z + 6, True), ("–", 5, u + 11.5, z - 6, True)]
+    return labels
 
 
 def front_labels(display):
@@ -256,21 +318,28 @@ def front_labels(display):
 
 def hood(display=True, extras=True):
     """Front, sides, back and top. Print with the sloped top down."""
-    far, drop = DEPTH + 10, SLOPE * (DEPTH + 10)
+    far, drop = FACE_D + 10, SLOPE * (FACE_D + 10)
+    slope_top = lambda y: HEIGHT - SLOPE * y
     t = TOP / math.cos(math.radians(ANGLE))
     outside = prism(outline()).intersect(side_profile(-5, WIDTH + 5, [
-        (-5, 5 * SLOPE), (far, -drop), (far, top_z(far)), (FACE_D, top_z(FACE_D)), (-5, top_z(-5))]))
-    crease = FACE_D - TOP * math.tan(math.radians(ANGLE / 2))       # keeps the top's thickness even
-    inside = prism(outline(WALL, BACK)).intersect(side_profile(-5, WIDTH + 5, [
-        (-5, -60), (far, -60), (far, top_z(far) - TOP), (crease, top_z(FACE_D) - TOP), (-5, top_z(-5) - t)]))
+        (-5, 5 * SLOPE), (far, -drop), (far, slope_top(far)), (-5, slope_top(-5))]))
+    inside = prism(outline(WALL, WALL)).intersect(side_profile(-5, WIDTH + 5, [
+        (-5, -60), (far, -60), (far, slope_top(far) - t), (-5, slope_top(-5) - t)]))
     body = outside.cut(inside)
 
-    # Gussets between the top and the back, beside the bracket screws
-    under, yb = top_z(DEPTH) - TOP, DEPTH - BACK
-    for x in GUSSETS:
-        for gx in (x, WIDTH - x):
-            body = body.union(side_profile(gx - 2, gx + 2, [(yb - GUSSET_D, under + 1), (yb + 1, under + 1), (yb + 1, under - GUSSET_H),
-                                                            (yb - 2, under - GUSSET_H), (yb - GUSSET_D, under - 2)]))
+    # Legs: hollow, and open to the body through a window in its back. Each has a flange that covers its bracket.
+    z0, z1 = bottom_z(DEPTH), top_z(DEPTH)
+    (xf, yf), (xb, yb), (xi, _), (xj, _) = leg()
+    k = (xb - xf) / (yb - yf)                       # the legs lean outward
+    side = WALL * math.hypot(1, k)
+    plan = lambda pts, lo, hi: cq.Workplane("XY").polyline(pts).close().extrude(hi - lo).translate((0, 0, lo))
+    solid = plan([(xf - k, yf - 1), (xb, yb), (xi, yb), (xj - k, yf - 1)], z0, z1)
+    y0, y1 = yf - 0.01, yb - BACK
+    cavity = plan([(xf + side, y0), (xf + k * (y1 - yf) + side, y1), (xj + k * (y1 - yf) - side, y1), (xj - side, y0)], z0 + WALL, z1 - TOP)
+    solid = solid.union(box(WIDTH / 2 - BRACKET_IN - BRACKET_W, xi, y1, yb, z0, z1)).cut(cavity)
+    solid = solid.cut(rod("z", 4, WALL + 2, ((xf + xj) / 2 - 3, yf + 12, z0 - 1)))      # weep hole
+    window = box(xf + side + 1.5, xj - side - 1.5, yf - WALL - 1, yf + 1, -6, 24)
+    body = body.union(both(solid.intersect(cq.Workplane("XY").box(400, 400, 400).translate((0, yf - 1 + 200, 0))))).cut(both(window))
 
     # Ledges along the front and back stop the floor being pushed in
     z0 = FLOOR + FIT
@@ -304,9 +373,28 @@ def hood(display=True, extras=True):
     for text, size, x, z in labels:
         body = body.cut(engrave(text, size, x, z))
 
+    # Back: 12 VDC jack and cable glands
+    for name, (x, z, d) in REAR_HOLES.items():
+        if extras or name != "RTD":
+            body = body.cut(rod("y", d, WALL + 2, (x, FACE_D - WALL - 1, z)))
+    x, z, _ = REAR_HOLES["12 VDC"]
+    body = body.cut(rod("y", JACK_FLANGE, 6, (x, FACE_D - JACK_PANEL - 6, z)))
+
+    # Rear corners: power switch, USB port and offset rocker
+    def opening(at, hole, pocket, left, right=False):
+        u, z = at
+        for (w, h), y0 in ((hole, -1), (pocket, left)):
+            yield corner_frame(right)(box(u - w / 2, u + w / 2, y0, WALL + 1, z - h / 2, z + h / 2))
+    cuts = list(opening(POWER_AT, ROCKER_HOLE, ROCKER_POCKET, ROCKER_PANEL))
     if extras:
-        for y, z, d in RIGHT_HOLES.values():
-            body = body.cut(tilt(rod("x", d, WALL + 2, (WIDTH - WALL - 1, y, z))))
+        cuts += opening(OFFSET_AT, ROCKER_HOLE, ROCKER_POCKET, ROCKER_PANEL, True)
+        cuts += opening(USB_AT, USB_OPENING, USB_EARS, USB_PROUD)
+        for s in (-1, 1):
+            cuts.append(corner_frame()(rod("y", USB_SCREW_HOLE, WALL + 2, (USB_AT[0], -1, USB_AT[1] + s * USB_SCREWS / 2))))
+    for text, size, u, z, right in corner_labels(not extras):
+        cuts.append(corner_engraving(text, size, u, z, right))
+    for c in cuts:
+        body = body.cut(c)
     for x, z in bolts():
         for dz in (-BOLT_TRAVEL, BOLT_TRAVEL):
             body = body.cut(rod("y", BOLT_SLOT, BACK + 2, (x, DEPTH - BACK - 1, z + dz)))
@@ -316,30 +404,23 @@ def hood(display=True, extras=True):
 
 def tray(relay=False):
     """The floor, carrying the electronics. Print it flat."""
-    body = prism(outline(WALL + FIT, BACK + FIT)).intersect(tilt(box(-20, WIDTH + 20, -20, DEPTH + 40, 0, FLOOR)))
+    body = prism(outline(WALL + FIT, WALL + FIT)).intersect(tilt(box(-20, WIDTH + 20, -20, DEPTH + 40, 0, FLOOR)))
     for x, y in corners():
         body = body.cut(tilt(rod("z", 3.4, FLOOR + 2, (x, y, -1))))
-    body = body.cut(tilt(rod("z", 4, FLOOR + 2, (WIDTH / 2, back_y() - 5, -1))))   # weep hole, at the lowest point
+    body = body.cut(tilt(rod("z", 4, FLOOR + 2, (*DRAIN, -1))))   # weep hole, at the lowest edge
     for rib in (RELAY_RIBS if relay else ARDUINO_RIBS):
-        body = body.union(tilt(box(*rib, FLOOR - 1, RIB_TOP)))
-    for name, (x, y, d, _, _) in CONNECTORS.items():
-        if not (relay and name == "RTD"):
-            body = body.cut(tilt(rod("z", d, FLOOR + 2, (x, y, -1))))
-    x, y = CONNECTORS["12 VDC"][:2]
-    body = body.cut(tilt(rod("z", JACK_SEAT[0], 5, (x, y, FLOOR - JACK_SEAT[1]))))
-    x, y = ROCKER
-    for (w, h), z in ((ROCKER_HOLE, -1), (ROCKER_POCKET, ROCKER_PANEL)):
-        body = body.cut(tilt(box(x - w / 2, x + w / 2, y - h / 2, y + h / 2, z, FLOOR + 1)))
-
+        body = body.union(tilt(box(*rib, FLOOR - 1, RIB_TOP if relay else ARDUINO_RIB_TOP)))
     if relay:
         # The relay socket stands against this upright: two screw holes, or slots for cable ties
         # Its right end stops short of the socket's, to pass the rear screw boss as the tray goes in
         x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2 - 1.5, SOCKET_BACK + 0.3
         body = body.union(tilt(box(x0, x1, y, y + 2.6, FLOOR - 1, 28.5)))
         for x in WEBS:
-            web = side_profile(x - 1.5, x + 1.5, [(y + 1, FLOOR - 1), (y + WEB_D, FLOOR - 1), (y + WEB_D, FLOOR + 2),
-                                                  (y + 5, WEB_TOP), (y + 1, WEB_TOP)])
+            web = side_profile(x - 1.5, x + 1.5, [(y + 1, FLOOR - 1), (y + WEB_D, FLOOR - 1), (y + WEB_D, FLOOR + 2), (y + 2.6, WEB_TOP), (y + 1, WEB_TOP)])
             body = body.union(tilt(web))
+        a, b, front = SIDE_WEB
+        body = body.union(tilt(box(a, x0 + 1, y, y + 2.6, FLOOR - 1, 28.5)))
+        body = body.union(tilt(side_profile(a, b, [(front, FLOOR - 1), (y + 1, FLOOR - 1), (y + 1, 28.5), (y - 4, 28.5), (front, FLOOR + 4)])))
         for x in PADS:
             body = body.union(tilt(box(*x, SOCKET_BACK - SOCKET_D, y + 1, FLOOR - 1, SOCKET_Z)))
         for x in (114, 128, 142):
@@ -352,13 +433,6 @@ def tray(relay=False):
             x, y = on_board(*hole)
             body = body.union(tilt(rod("z", 7.5, STANDOFF + 1, (x, y, FLOOR - 1))))
             body = body.cut(tilt(rod("z", INSERT_D, INSERT_DEPTH, (x, y, FLOOR + STANDOFF - INSERT_DEPTH + 0.01))))
-        for x, y, d, _, _ in FLOOR_HOLES.values():
-            body = body.cut(tilt(rod("z", d, FLOOR + 2, (x, y, -1))))
-        x, y = USB
-        for (w, h), z in ((USB_OPENING, -1), (USB_EARS, USB_PROUD)):
-            body = body.cut(tilt(box(x - w / 2, x + w / 2, y - h / 2, y + h / 2, z, FLOOR + 1)))
-        for s in (-1, 1):
-            body = body.cut(tilt(rod("z", USB_SCREW_HOLE, FLOOR + 2, (x + s * USB_SCREWS / 2, y, -1))))
     return body
 
 
@@ -405,7 +479,7 @@ def angle_gauge():
 
 def envelopes(relay=False):
     """Rough space taken by the parts, for the collision check."""
-    f, right = FRONT_Z, WIDTH - WALL
+    f = FRONT_Z
 
     def switch(x):
         return (rod("y", SWITCH_BODY, SWITCH_DEPTH + SWITCH_WIRES, (x, WALL, f))
@@ -419,20 +493,28 @@ def envelopes(relay=False):
         parts["power light"] = rod("y", LED_NUT, LED_DEPTH, (LED_X, WALL, f))
     for i, (x, z) in enumerate(bolts()):
         parts[f"bracket screw head {i + 1}"] = rod("y", BOLT_HEAD, BOLT_HEAD_H, (x, DEPTH - BACK - BOLT_HEAD_H, z))
+    inner = FACE_D - WALL
+    x, z, _ = REAR_HOLES["12 VDC"]
+    parts["12 VDC jack"] = rod("y", 11.8, 21, (x, inner + WALL - JACK_PANEL - 21, z))
+    parts["12 VDC plug, outside"] = rod("y", 12, 36, (x, FACE_D, z))
+    for name, (x, z, _) in REAR_HOLES.items():
+        if name == "FLOAT" or (name == "RTD" and not relay):      # the gland and its cable, bending sideways inside
+            parts[f"{name} cable"] = rod("y", GLAND_W, GLAND_IN, (x, inner - GLAND_IN, z)).union(rod("y", 7, 22, (x, inner - 22, z)))
+            parts[f"{name} cable, outside"] = rod("y", GLAND_W, GLAND_OUT, (x, FACE_D, z))
+
+    def rocker(at, right=False):
+        (u, z), (w, h) = at, ROCKER_BODY
+        return corner_frame(right)(box(u - w / 2, u + w / 2, 0, ROCKER_DEPTH, z - h / 2, z + h / 2))
+    parts["power rocker"] = rocker(POWER_AT)
     on_tray = {}      # drawn in the floor's frame
-    for name, (x, y, _, size, depth) in CONNECTORS.items():
-        if not (relay and name == "RTD"):
-            on_tray[f"{name} connector"] = rod("z", size, depth, (x, y, FLOOR))
-    x, y = ROCKER
-    w, h = ROCKER_BODY
-    on_tray["power rocker (floor)"] = box(x - w / 2, x + w / 2, y - h / 2, y + h / 2, 0, ROCKER_DEPTH)
     if relay:
         front, top = SOCKET_BACK - SOCKET_D, SOCKET_Z + SOCKET_H
         on_tray["relay socket"] = box(SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, front, SOCKET_BACK, SOCKET_Z, top)
         on_tray["relay"] = box(SOCKET_X - RELAY_W / 2, SOCKET_X + RELAY_W / 2, front - RELAY_D, front, SOCKET_Z, top)
         for i in range(2):   # 5-way for +12 V and ground, each with a 2-way beside it for D1
-            on_tray[f"lever connector {i + 1}"] = box(50, 80, 50 + 19.5 * i, 69 + 19.5 * i, FLOOR, 13)
-            on_tray[f"small lever connector {i + 1}"] = box(53 + 18 * i, 66 + 18 * i, 18, 37, FLOOR, 13)   # under the switches
+            x0, y0 = ((73, 20), (42, 40))[i]
+            on_tray[f"lever connector {i + 1}"] = box(x0, x0 + 30, y0, y0 + 19, FLOOR, 13)
+            on_tray[f"small lever connector {i + 1}"] = box(44 + 14 * i, 57 + 14 * i, 20, 39, FLOOR, 13)   # under the power light
         return {**parts, **{n: tilt(p) for n, p in on_tray.items()}}
     bz = FLOOR + STANDOFF
 
@@ -443,7 +525,8 @@ def envelopes(relay=False):
 
     on_tray.update({
         "board": zone(0, 98, 0, 64, 0.01, 1.6),
-        "terminals": zone(0.5, 35, 52.6, 63.5, 1.61, 13).union(zone(53, 97.7, 52.6, 63.5, 1.61, 13)),
+        "terminals": zone(0.5, 28, 52.6, 63.5, 1.61, 13).union(zone(53, 97.7, 52.6, 63.5, 1.61, 13)),
+        "units jumper": zone(30.4, 35.6, 57, 59.8, 1.61, 12),
         "low parts, left": zone(2.5, 17, 29, 40, 1.61, 6),
         "Q3": zone(10.5, 18.5, 43.5, 49, 1.61, 11),
         "board buzzer": zone(22.7, 35.5, 36.2, 49, 1.61, 13),
@@ -453,7 +536,7 @@ def envelopes(relay=False):
         "regulator and capacitors": zone(57, 97, 34, 49, 1.61, 15),
         "low parts, front": zone(57, 98, 0.5, 15, 1.61, 5),
         "Nano": zone(37, 56, 1.7, 48, 1.61, 21),
-        "Nano USB plug": box(on_board(52, 0)[0], on_board(41, 0)[0], BOARD_Y + 48, BOARD_Y + 82, bz + 12, bz + 20.3),
+        "Nano USB plug": box(on_board(52, 0)[0], on_board(41, 0)[0], BOARD_Y + 48, BOARD_Y + 63, bz + 13.2, bz + 28),   # right-angle, cable upward
         "RTD amplifier": zone(8, 37, 1.4, 27.5, 1.61, 24),
     })
     # The LED module is in front of its board; the chip and the two STEMMA connectors are behind it
@@ -465,14 +548,11 @@ def envelopes(relay=False):
     # Drawn where the screws pull them: on the back of the board
     top = display_clamp()
     parts["display clamp"] = top.union(top.rotate((0, 0, 0), (0, 1, 0), 180)).translate((DISPLAY_X, back, f))
-    for name, (y, z, _) in RIGHT_HOLES.items():
-        on_tray[f"{name} button"] = rod("x", 15, 22, (right - 22, y, z))
-    for name, (x, y, _, size, depth) in FLOOR_HOLES.items():
-        on_tray[f"{name} (floor)"] = rod("z", size, depth, (x, y, FLOOR))
-    x, y = USB       # ears, body, then the cable with room to bend
-    on_tray["USB (floor)"] = (box(x - 12.5, x + 12.5, y - 5, y + 5, USB_PROUD, USB_PROUD + 5)
-                              .union(box(x - 6, x + 6, y - 5, y + 5, USB_PROUD, USB_PROUD + 20))
-                              .union(rod("z", 8, 38, (x, y, USB_PROUD))))
+    parts["offset rocker"] = rocker(OFFSET_AT, True)
+    u, z = USB_AT       # ears, body, then the cable with room to bend
+    parts["USB port"] = corner_frame()(box(u - 5, u + 5, USB_PROUD, USB_PROUD + 5, z - 12.5, z + 12.5)
+                                       .union(box(u - 5, u + 5, USB_PROUD, USB_PROUD + 20, z - 6, z + 6))
+                                       .union(rod("y", 8, 38, (u, USB_PROUD, z))))
     return {**parts, **{n: tilt(p) for n, p in on_tray.items()}}
 
 
@@ -481,7 +561,7 @@ def overlap(a, b):
 
 
 # Stand-ins on the circuit board overlap each other on purpose: KiCad checks those.
-ON_BOARD = {"board", "terminals", "low parts, left", "Q3", "board buzzer", "DISPLAY plug", "DC IN plug", "Q1",
+ON_BOARD = {"board", "terminals", "units jumper", "low parts, left", "Q3", "board buzzer", "DISPLAY plug", "DC IN plug", "Q1",
             "regulator and capacitors", "low parts, front", "Nano", "RTD amplifier"}
 
 
@@ -511,8 +591,9 @@ def check(relay):
 
 def in_hood(name):
     """True for the parts fitted to the hood. The rest go in with the tray."""
-    return (name in ("hood", "power light", "ARM switch", "alarm", "display", "display clamp")
-            or name.endswith("button") or name.startswith("bracket"))
+    return (name in ("hood", "power light", "ARM switch", "alarm", "display", "display clamp", "power rocker", "offset rocker",
+                     "USB port", "12 VDC jack")
+            or name.endswith(("cable", "outside")) or name.startswith("bracket"))
 
 
 def check_path(relay):
@@ -583,7 +664,8 @@ def main():
     for _, line in results:
         print(line)
     print("Bracket screws: " + ", ".join(f"x {x:.1f} z {z:.1f}" for x, z in bolts())
-          + f"; back {top_z(DEPTH) + SLOPE * DEPTH:.1f} mm tall, lowest point {SLOPE * DEPTH + HEIGHT + GAP:.0f} mm below the Solo's front edge")
+          + f"; opening between the legs {WIDTH - 2 * leg()[3][0]:.0f} to {2 * BRACKET_IN:.0f} mm wide, {MOUNT_D:.0f} mm deep"
+          + f"; lowest point {HEIGHT + GAP - bottom_z(DEPTH):.0f} mm below the Solo's front edge")
     sys.exit(0 if all(ok for ok, _ in results) else 1)
 
 

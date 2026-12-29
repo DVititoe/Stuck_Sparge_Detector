@@ -31,17 +31,22 @@ constexpr uint32_t FLOAT_SAMPLE_PERIOD_MS = 50;           // Float sensor sampli
 constexpr uint32_t ALARM_UPDATE_PERIOD_MS = 50;           // Siren alarm update.
 constexpr uint32_t ARM_LAMP_PERIOD_MS = 250;              // ARM lamp toggle period: 250 ms gives a 2 Hz blink.
 constexpr uint32_t BUZZER_BEEP_PERIOD_MS = 100;           // Buzzer toggle period: 100 ms on, 100 ms off.
-constexpr uint32_t BUTTON_POLL_PERIOD_MS = 10;            // Units select button polling.
+constexpr uint32_t BUTTON_POLL_PERIOD_MS = 10;            // Offset rocker polling.
 constexpr uint32_t TEMPERATURE_UPDATE_PERIOD_MS = 1000;   // Temperature reading and display update.
+constexpr uint32_t OFFSET_TIMEOUT_POLL_PERIOD_MS = 50;    // Check for the end of offset setup.
 
-// Units select button
-constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;  // The button must be stable this long to count.
+// Offset rocker
+constexpr uint32_t BUTTON_DEBOUNCE_MS = 30;  // A contact must be stable this long to count.
 
 // Temperature probe (Adafruit MAX31865, product 3328)
 constexpr float RTD_NOMINAL_OHMS = 100.0f;    // PT100: 100 Ohm at 0 degC.
 constexpr float RTD_REFERENCE_OHMS = 430.0f;  // Reference resistor on the Adafruit PT100 board.
 constexpr float TEMPERATURE_MIN_C = -40.0f;   // Readings below this are treated as a probe fault.
 constexpr float TEMPERATURE_MAX_C = 200.0f;   // Readings above this are treated as a probe fault.
+
+// Temperature offset (added to every reading before it is shown)
+constexpr uint32_t OFFSET_SETUP_MS = 5000;  // The offset stays on the display this long after the last press.
+constexpr int16_t OFFSET_LIMIT_C = 10;      // Largest offset either way, whole degC (18 degF).
 
 // Temperature simulation (turned on or off in main.cpp)
 //
@@ -56,6 +61,6 @@ constexpr uint8_t DISPLAY_I2C_ADDRESS = 0x70;  // Default HT16K33 backpack addre
 constexpr uint8_t DISPLAY_BRIGHTNESS = 8;      // 0-15; lower saves power on the 5 V supply.
 
 // EEPROM layout
-constexpr int EEPROM_UNIT_ADDRESS = 0;  // Byte that stores the degF/degC setting.
+constexpr int EEPROM_OFFSET_ADDRESS = 0;  // Three bytes that store the temperature offset: a marker, then the value.
 
 }  // namespace config

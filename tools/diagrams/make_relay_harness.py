@@ -146,7 +146,7 @@ v("Coil polarity matters: 14 = +, 13 = −.<br>D2 (1N4001, stripe to 14) only if
   txt("center", 10, "#B71C1C"), SX0 + 5, 866, SX1 - SX0 - 10, 48)
 
 # ---- Left: sensor connector, float probe ------------------------------------------------------------
-sen = part("Sensor connector", "2-pin waterproof", 230, 750, 170, 120, [("Pin 1", 790), ("Pin 2", 830)], "right")
+sen = part("Sensor connector", "2-pin waterproof,<br>on a cable", 230, 750, 170, 120, [("Pin 1", 790), ("Pin 2", 830)], "right")
 v("<b>Float probe</b><br><font style=\"font-size:11px\">Omega LVN-40,<br>10 kΩ in the plug</font>",
   box(*EXT), 20, 770, 140, 80)
 line([(160, 810), (230, 810)], "#444444", 2)

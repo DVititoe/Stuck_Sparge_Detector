@@ -359,6 +359,7 @@ FP_JST2 = "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 FP_JST4 = "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 FP_DIODE = "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+FP_JUMPER = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 FP_CP = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 
@@ -409,11 +410,11 @@ text("POWER INPUT AND 5 V SUPPLY", 25.4, 43.18, 2, True)
 J1 = put("Connector_Generic:Conn_01x02", "J1", "DC IN", FP_JST2, 35.56, 55.88, mirror=True,
          desc="JST-XH 2-pin: from the panel DC jack (1 = centre +, 2 = sleeve -)", **conn_left(35.56, 55.88, 2))
 J2 = put("Connector:Screw_Terminal_01x03", "J2", "POWER SW", FP_SCREW3, 35.56, 73.66, mirror=True,
-         desc="Screw terminal: lighted panel power switch (1 = supply, 2 = load, 3 = lamp ground)",
+         desc="Screw terminal: panel power switch (1 = supply, 2 = load; 3 = GND, spare)",
          **conn_left(35.56, 71.12, 3))
 path(J1["2"], (45.72, 58.42)); gnd((45.72, 58.42))
 text("12 VDC \\nPower In", 34.036, 51.054, centered=True)
-# The diode comes before the switch, so the switch's lamp never sees a reversed adapter.
+# The diode comes before the switch, so nothing after it sees a reversed adapter.
 D1 = put("Diode:1N5819", "D1", "1N5819", FP_DIODE, 60.96, 55.88, 180,
          desc="Reverse-polarity protection", **two_pin_h(60.96, 55.88, 180))
 path(J1["1"], D1["2"]); label("DC_IN", 50.8, 55.88, "R")
@@ -524,23 +525,16 @@ for num, net in (("6", "SIREN_CTL"), ("7", "UNITS_SEL"), ("8", "LAMP_CTL"), ("9"
                  ("13", "RTD_CS"), ("14", "MOSI"), ("15", "MISO"), ("16", "SCK")):
     x, y = A1[num]
     path((x, y), (x - 2.54, y)); label(net, x - 2.54, y, "L")
-for num, net in (("19", "FLOAT"), ("23", "SDA"), ("24", "SCL")):
+for num, net in (("19", "FLOAT"), ("21", "OFFSET_UP"), ("22", "OFFSET_DN"), ("23", "SDA"), ("24", "SCL")):
     x, y = A1[num]
     path((x, y), (x + 2.54, y)); label(net, x + 2.54, y, "R")
-for num in ("1", "2", "5", "10", "11", "12", "3", "18", "20", "21", "22", "25", "26", "17", "30"):
+for num in ("1", "2", "5", "10", "11", "12", "3", "18", "20", "25", "26", "28", "17", "30"):
     no_connect(*A1[num])
 x, y = A1["27"]; path((x, y), (x, y - 2.54)); rail("+5V", (x, y - 2.54))
 g1, g2 = A1["4"], A1["29"]
 path(g1, (g1[0], g1[1] + 2.54), (g2[0], g2[1] + 2.54), g2)
 gnd((g1[0], g1[1] + 2.54))
 text("VIN is not used: the Nano runs from +5V on its 5V pin.", 170.942, 163.83)
-
-# ---- Reset button: drawn straight from the Nano's RESET pin ----------------------
-J9 = put("Connector:Screw_Terminal_01x02", "J9", "RESET", FP_SCREW, 233.68, 111.76,
-         desc="Screw terminal: momentary panel reset button", **conn_right(233.68, 111.76, 2))
-path(A1["28"], (215.9, 111.76), J9["1"]); label("RESET", 215.9, 111.76, "R")
-path(J9["2"], (223.52, 114.3)); gnd((223.52, 114.3))
-text("Panel reset button on J9.\\nThe Nano has its own 10k pull-up.", 218.44, 127.0)
 
 # ---- Optional temperature readout and display ---------------------------------------
 items.append(f'(rectangle (start 254 86.36) (end 400.05 200.66) (stroke (width 0.25) (type dash)) '
@@ -556,12 +550,18 @@ part("Connector_Generic:Conn_01x04", "J8", "DISPLAY", FP_JST4, 297.18, 157.48,
      "JST-XH 4-pin: HT16K33 7-segment backpack (1 = +, 2 = -, 3 = D/SDA, 4 = C/SCL)",
      ref_at=(299.72, 154.94), val_at=(299.72, 165.1))
 text("HT16K33 backpack: + - D C", 312.42, 160.02)
-part("Connector:Screw_Terminal_01x02", "J7", "UNITS SELECT", FP_SCREW, 297.18, 182.88,
-     {"1": "UNITS_SEL", "2": "GND"}, "Screw terminal: momentary units select button (degF / degC)",
-     ref_at=(299.72, 182.88), val_at=(299.72, 185.42))
-part("Device:R", "R8", "10k", FP_R, 266.7, 179.07, {"1": "+5V", "2": "UNITS_SEL"},
-     "Units select button pull-up (backs up the Nano's internal pull-up)",
-     ref_at=(269.24, 177.8), val_at=(269.24, 180.34))
+part("Connector_Generic:Conn_01x02", "JP1", "UNITS", FP_JUMPER, 284.48, 182.88,
+     {"1": "UNITS_SEL", "2": "GND"}, "Units jumper, 2-pin header and jumper cap: open = degF, fitted = degC",
+     ref_at=(287.02, 182.88), val_at=(287.02, 185.42))
+text("Units jumper: open = °F, fitted = °C.\\nRead at power-up, with the Nano's own pull-up.", 259.08, 194.31)
+for i, (ref, net) in enumerate((("R9", "OFFSET_UP"), ("R10", "OFFSET_DN"))):
+    x = 327.66 + 17.78 * i
+    part("Device:R", ref, "10k", FP_R, x, 179.07, {"1": "+5V", "2": net},
+         "Offset rocker pull-up (backs up the Nano's internal pull-up)", ref_at=(x + 2.54, 177.8), val_at=(x + 2.54, 180.34))
+part("Connector:Screw_Terminal_01x03", "J9", "OFFSET", FP_SCREW3, 375.92, 182.88,
+     {"1": "OFFSET_UP", "2": "OFFSET_DN", "3": "GND"},
+     "Screw terminal: momentary offset rocker (1 = up, 2 = down, 3 = common)",
+     ref_at=(378.46, 180.34), val_at=(378.46, 185.42))
 
 # ---- Mounting holes -------------------------------------------------------------------------------
 text("MOUNTING", 259.08, 218.44, 2, True)
@@ -582,9 +582,9 @@ lib_syms = "\n".join(dump(s) for s in lib_cache.values())
 sch = f'''(kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0")
 (uuid "{ROOT_UUID}")
 (paper "A3")
-(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-23") (rev "3")
+(title_block (title "Stuck Sparge Detector - Arduino Controller Board") (date "2026-12-29") (rev "4")
   (comment 1 "Hardware: HW/ARDUINO_UPGRADE.md. Firmware: src/.")
-  (comment 2 "Panel parts connect to J1-J4 and J6-J9. Modules plug into female headers."))
+  (comment 2 "Panel parts connect to J1-J4, J6, J8 and J9. Modules plug into female headers."))
 (lib_symbols
 {lib_syms}
 )

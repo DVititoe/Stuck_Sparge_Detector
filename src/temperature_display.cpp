@@ -45,6 +45,14 @@ void TemperatureDisplay::showTemperature(float temperatureC, TempUnit unit) {
     }
 }
 
+void TemperatureDisplay::showOffset(int steps, TempUnit unit) {
+    if (unit == TempUnit::Fahrenheit) {
+        showWhole(steps, SEG_F);
+    } else {
+        showTenths(steps, SEG_C);
+    }
+}
+
 void TemperatureDisplay::showFault() {
     static constexpr uint8_t positions[] = {POS_HUNDREDS, POS_TENS, POS_ONES, POS_UNIT};
     for (uint8_t pos : positions) {

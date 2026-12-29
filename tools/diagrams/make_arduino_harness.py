@@ -87,8 +87,8 @@ v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1110, 110, 340,
 v("<b>Legend</b>", txt("left", 13), 1122, 116, 200, 22)
 for i, (c, t) in enumerate([("red", "Red: +12 V supply"), ("orange", "Orange: switched +12 V"),
                             ("black", "Black: ground"), ("blue", "Blue: float signal, display data"),
-                            ("yellow", "Yellow: display clock"), ("green", "Green: units select button"),
-                            ("white", "White: reset; PT100 single wire"), ("brown", "Brown: ARM lamp, switched by Q2")]):
+                            ("yellow", "Yellow: display clock, offset down"), ("green", "Green: offset up"),
+                            ("white", "White: PT100 single wire"), ("brown", "Brown: ARM lamp, switched by Q2")]):
     y = 148 + i * 22
     cells.append(f'<mxCell id="lg{i}" value="" style="line;strokeWidth=4;strokeColor={WIRE[c]};html=1;" vertex="1" '
                  f'parent="1"><mxGeometry x="1122" y="{y}" width="36" height="10" as="geometry" /></mxCell>')
@@ -96,8 +96,8 @@ for i, (c, t) in enumerate([("red", "Red: +12 V supply"), ("orange", "Orange: sw
 v("", "rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#444444;strokeWidth=1.5;dashed=1;dashPattern=6 4;html=1;",
   1122, 328, 36, 14)
 v("Optional: temperature readout", txt("left", 11), 1166, 324, 280, 22)
-v("<b>W1–W25</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md). W5 and W24 aren't used.<br>"
-  "Colours are a suggestion; any colour works<br>if each wire is labelled. <b>Cap</b> the ARM<br>switch's green and blue leads; never ground them.",
+v("<b>W1–W25</b>: wire numbers in the wire list<br>(ARDUINO_UPGRADE.md). W5, W13 and<br>W14 aren't used. "
+  "Colours are a suggestion;<br>any colour works if each wire is labelled. <b>Cap</b> the ARM<br>switch's green and blue leads; never ground them.",
   txt("left", 11, valign="top"), 1122, 352, 320, 90)
 
 # ---- The PCB -----------------------------------------------------------------------------
@@ -125,8 +125,10 @@ def conn(ref, name, label_below=True, pitch_px=None):
 conn("J1", "J1 DC IN")
 conn("J8", "")
 v("<b>J8 DISPLAY</b>", txt("right", 10, "#263238"), BX + S * board["J8"]["bbox"][0] - 86, pad("J8", "1")[1] - 7, 80, 14)
-for ref, name in (("J2", "J2"), ("J3", "J3"), ("J4", "J4"), ("J6", "J6"), ("J7", "J7"), ("J9", "J9")):
+for ref, name in (("J2", "J2"), ("J3", "J3"), ("J4", "J4"), ("J6", "J6"), ("J9", "J9")):
     conn(ref, name)
+conn("JP1", "")
+v("<b>JP1 UNITS</b><br>open °F<br>fitted °C", txt("center", 10, "#263238"), pad("JP1", "1")[0] - 32, BY + S * board["JP1"]["bbox"][1] - 44, 84, 42)
 
 # ---- Panel parts and external parts -------------------------------------------------------------
 
@@ -188,7 +190,7 @@ line([(1440, 795), (1500, 795)], "#444444", 2)
 x0, y0, x1, y1 = board["A2"]["bbox"]
 rx = BX + S * x0 + 22
 v("", "rounded=0;fillColor=#2E7D32;strokeColor=#1B5E20;html=1;", rx - 8, BY + S * y0 + 4, 16, 120)
-rconn = panel("RTD connector", "4-pin waterproof<br>(optional)", 200, 450, 170, 160, ["1", "2", "3", "4"],
+rconn = panel("RTD connector", "4-pin waterproof,<br>at the end of a cable<br>(optional)", 200, 450, 170, 160, ["1", "2", "3", "4"],
               side="right", opt=True)
 for (name, pin, col, w) in [("F+", "1", "red", "W21"), ("RTD+", "2", "red", "W22"), ("RTD−", "3", "white", "W23")]:
     tx, ty = rconn[pin]
@@ -204,9 +206,8 @@ line([(150, 530), (200, 530)], "#444444", 2, dashed=True)
 # bottom row: screw terminals -> panel parts
 ROW_Y, ROW_H = 990, 90
 parts = [  # title, sub, width, terminal names, optional; left to right as on the board
-    ("Float connector", "Panel socket", 140, ["Pin 1", "Pin 2"], False),
-    ("Reset button", "Momentary", 140, ["1", "2"], False),
-    ("Units select button", "Momentary (optional)", 150, ["1", "2"], True),
+    ("Float connector", "At the end of a cable", 140, ["Pin 1", "Pin 2"], False),
+    ("Offset rocker", "Momentary (optional)", 150, ["Up", "Down", "Com"], True),
     ("USB port", "Panel mount, Mini-B", 160, ["Cable"], False),
     ("Alarm (siren)", "12 VDC buzzer", 140, ["+ (red)", "− (black)"], False),
     ("ARM switch", "SPST toggle, lighted red", 190, ["Supply", "Load", "LED +", "Red −"], False),
@@ -220,11 +221,10 @@ for title, sub, w, terms, opt in parts:
     pts = panel(title, sub, x, ROW_Y, w, ROW_H, terms, opt=opt)
     targets += [(pts[t], opt) for t in terms]
     x += w + gap
-v("<b>Panel-mounted parts</b>", txt("left", 12, "#7A5C00"), BX + S * BW / 2 - total / 2 + 160, ROW_Y + ROW_H + 6, 200, 20)
+v("<b>Parts on the enclosure</b>", txt("left", 12, "#7A5C00"), BX + S * BW / 2 - total / 2 + 160, ROW_Y + ROW_H + 6, 200, 20)
 
 sources = [("J6", "1", "blue", "W11"), ("J6", "2", "black", "W12"),
-           ("J9", "1", "white", "W15"), ("J9", "2", "black", "W16"),
-           ("J7", "1", "green", "W13"), ("J7", "2", "black", "W14"),
+           ("J9", "1", "green", "W15"), ("J9", "2", "yellow", "W16"), ("J9", "3", "black", "W24"),
            ("USB", "", "usb", "USB"),
            ("J4", "1", "red", "W9"), ("J4", "2", "black", "W10"),
            ("J3", "1", "red", "W6"), ("J3", "2", "orange", "W7"), ("J3", "2", "orange", "W25"), ("J3", "3", "brown", "W8"),
@@ -247,7 +247,7 @@ for i, ((ref, num, col, w), (sx, sy)) in enumerate(zip(sources, src)):
     (tx, ty), opt = targets[i]
     line([(sx, sy), (sx, lane[i]), (tx, lane[i]), (tx, ty)], WIRE[col],
          4 if ref == "USB" else 2.5, dashed=opt)
-    wid(w, tx, ty - 16, WIRE[col] if col != "white" else "#757575")
+    wid(w, tx + (12 if ref == "USB" else 0), ty - 16, WIRE[col] if col != "white" else "#757575")
 
 # float probe outside the box
 fx, fy = targets[0][0]

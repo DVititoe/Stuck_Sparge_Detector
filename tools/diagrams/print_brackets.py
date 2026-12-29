@@ -26,7 +26,7 @@ for node in ast.parse(open(os.path.join(HERE, "make_solo_drawing.py"), encoding=
 
 INCH, L = 72, d["BAR_L"] + d["EXT_L"]
 OUTER, INNER = (d["BAR_CC"] + d["BAR_W"]) / 2, (d["BAR_CC"] - d["BAR_W"]) / 2
-HOLE_X, BOX_X = OUTER - d["PLATE_HOLE_X"], INNER + d["EXT_W"] / 2
+HOLE_X = BOX_X = OUTER - d["PLATE_HOLE_X"]
 INK, GREY, BLUE, ORANGE = (HexColor(c) for c in ("#111111", "#607d8b", "#1565c0", "#c2410c"))
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "HW", "enclosure", "brackets-full-size.pdf")
@@ -61,9 +61,7 @@ def text(s, x, y, size=9, colour=INK, bold=False, centre=False):
 
 def bracket(at):
     """One bracket. at() turns inches (from the centre line, and down from the top) into page points."""
-    r, w = d["CORNER"], INNER + d["EXT_W"]
-    path([at(*p) for p in [(INNER, L)] + arc(INNER + r, r, r, 180, 270) + arc(OUTER - r, r, r, 270, 360)
-          + arc(OUTER - r, d["BAR_L"] - r, r, 0, 90) + [(w, d["BAR_L"]), (w, L)]])
+    path([at(*p) for p in [(INNER, 0), (OUTER, 0), (OUTER, L), (INNER, L)]])
     big, small = d["KEY_D"] / 2, d["HOLE_D"] / 2
     a = math.degrees(math.asin(small / big))
     path([at(*p) for p in arc(HOLE_X, d["KEY_Y"], small, 180, 360) + arc(HOLE_X, d["KEY_Y"] + d["KEY_DROP"], big, 270 + a, 630 - a, 48)], BLUE)
@@ -117,7 +115,7 @@ for i, (s, colour) in enumerate(((f'Plate holes, left to right: {2 * HOLE_X:g}"'
                                  (f'Enclosure holes, upper to lower: {d["BOX_HOLES"][1] - d["BOX_HOLES"][0]:g}"', ORANGE))):
     text(s, W / 2, 346 - 14 * i, 9, colour, centre=True)
 text("Bottom of the Solo's plastic mount", W / 2, low + 5, 9, GREY, centre=True)
-text("The enclosure's back goes below this line", W / 2, low - 13, 9, GREY, centre=True)
+text("The enclosure's flanges go below this line", W / 2, low - 13, 9, GREY, centre=True)
 ruler(W / 2 - 2 * INCH, 60, 4, 1, 0)
 ruler(W / 2 - 1 * INCH, 382, 2, 0, 1)
 c.showPage()

@@ -47,21 +47,22 @@ for n in find(find(net_root, "nets")[0], "net"):
 TERM_Y = H - 5.6
 PLACE = {
     # Arduino Nano: USB end toward the terminals, set back 16 mm so the plug
-    # passes over the board through the gap between J7 and J4
+    # passes over the board through the gap between JP1 and J4
     "A1": (38.8, 5.8, 0),
     # MAX31865 breakout: header column on the right, RTD terminals to the left
     "A2": (33.6, 14.4, 90),
     # display connector, board buzzer and its driver (left)
     "J8": (23.0, 32.0, 0),           # DISPLAY, JST-XH 4
     "BZ1": (25.3, 42.6, 0),          # pin 1; the 12 mm body is centred 3.8 mm to its right
-    # left edge: flat parts, because the units button sits above them
+    # left edge
     "R7": (4.0, 31.0, 0),
     "D4": (4.5, 34.5, 0),
     "R6": (4.0, 38.0, 0),
     "Q3": (12.0, 46.5, 0),
     # right, front: only flat parts, because the panel switches sit above them
+    "R9": (58.2, 21.0, 0),
+    "R10": (58.2, 24.5, 0),
     "R1": (58.2, 2.5, 0),
-    "R8": (72.0, 2.5, 0),
     "R2": (58.2, 6.0, 0),
     "R3": (72.0, 6.0, 0),
     "R4": (58.2, 9.5, 0),
@@ -80,8 +81,8 @@ PLACE = {
     "U1": (84.0, 47.0, 0),           # Pololu socket, module extends toward -Y
     # terminals, left to right, with a gap for the USB plug
     "J6": (3.7, TERM_Y, 0),          # FLOAT
-    "J9": (15.1, TERM_Y, 0),         # RESET BUTTON
-    "J7": (26.5, TERM_Y, 0),         # UNITS SELECT BUTTON
+    "J9": (14.95, TERM_Y, 0),         # OFFSET ROCKER, 3-pin
+    "JP1": (31.73, TERM_Y, 90),      # UNITS jumper: a 2-pin header, clear of the USB plug
     "J4": (56.4, TERM_Y, 0),         # SIREN
     "J3": (67.8, TERM_Y, 0),         # ARM SW, 3-pin (lamp ground via Q2)
     "J2": (84.3, TERM_Y, 0),         # POWER SW, 3-pin (lamp ground)
@@ -200,8 +201,7 @@ TERM_LABELS = {
     "J3": ("ARM SW", "+12V", "SIREN+", "LAMP-"),
     "J4": ("SIREN", "+", "-"),
     "J6": ("FLOAT", "PIN1", "PIN2"),
-    "J7": ("UNITS SEL", "D4", "GND"),
-    "J9": ("RESET", "RST", "GND"),
+    "J9": ("OFFSET", "UP", "DN", "GND"),
 }
 for ref, (title, *pins) in TERM_LABELS.items():
     x, y, _ = PLACE[ref]
@@ -214,10 +214,13 @@ silk("+  -", x + 1.25, y - 3.9, 0.8)
 x, y, _ = PLACE["J8"]
 silk("DISPLAY", x - 4.6, y + 0.5, 0.9, rot=90, bold=True)
 silk("+  -  D  C", x + 3.75, y - 3.9, 0.8)
+x, y, _ = PLACE["JP1"]
+for i, line in enumerate(("UNITS", "OPEN: F", "FITTED: C")):
+    silk(line, x + 1.27, y - 5.9 + 1.5 * i, 0.9 if i == 0 else 0.8, bold=i == 0)
 silk("USB", 46.4, 50.5, 1.0, bold=True)
 # The top is full, so the title goes on the back
-for i, line in enumerate(("STUCK SPARGE DETECTOR", "Arduino controller rev 3", "github.com/DVititoe/",
-                          "Stuck_Sparge_Detector", "Optional: MAX31865,", "display, units button")):
+for i, line in enumerate(("STUCK SPARGE DETECTOR", "Arduino controller rev 4", "github.com/DVititoe/",
+                          "Stuck_Sparge_Detector", "Optional: MAX31865,", "display, offset rocker")):
     silk(line, 21.0, 7.0 + 2.4 * i, 0.9, bold=i == 0, layer=pcbnew.B_SilkS)
 
 pcbnew.SaveBoard(os.path.join(PRJ, NAME + ".kicad_pcb"), board)

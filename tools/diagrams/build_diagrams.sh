@@ -21,7 +21,7 @@ for d in relay-wiring relay-harness arduino-wiring arduino-harness front-panel; 
     "$DRAWIO" -x -f png -s 1.5 -b 10 -o "$HW/$d.png" "$HW/$d.drawio" >/dev/null 2>&1
 done
 page=1
-for d in solo-controller solo-brackets; do    # pages 1 and 2; page 3 is photos
+for d in solo-controller solo-enclosure solo-brackets; do    # pages 1 to 3; page 4 is photos
     "$DRAWIO" -x -f png -s 1.5 -b 10 -p $page -o "$HW/enclosure/$d.png" "$HW/enclosure/solo-mounting.drawio" >/dev/null 2>&1
     page=$((page + 1))
 done

@@ -15,7 +15,9 @@ constexpr uint8_t BUZZER = 6;         // Q3 gate: HIGH sounds the board buzzer.
 
 // Optional temperature readout
 // The 7-segment display uses the hardware I2C pins: A4 (SDA) and A5 (SCL).
-constexpr uint8_t UNITS_SELECT_BUTTON = 4;  // Momentary button to GND, read with INPUT_PULLUP.
+constexpr uint8_t UNITS_JUMPER = 4;    // JP1, to GND when fitted: fitted = degC, open = degF.
+constexpr uint8_t OFFSET_UP = A2;      // Offset rocker, up side: to GND while pressed.
+constexpr uint8_t OFFSET_DOWN = A3;    // Offset rocker, down side: to GND while pressed.
 constexpr uint8_t RTD_CS = 10;         // MAX31865 chip select (hardware SPI: D11 MOSI, D12 MISO, D13 SCK).
 
 }  // namespace pins

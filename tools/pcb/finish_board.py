@@ -24,8 +24,8 @@ gnd = board.FindNet("GND")
 for pad in board.FindFootprintByReference("A1").Pads():
     if pad.GetNetCode() == gnd.GetNetCode():
         pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
-# The same goes for two connector pads that tracks hem in.
-for ref, num in (("J2", "3"), ("J8", "2")):
+# The same goes for three pads that tracks hem in.
+for ref, num in (("J2", "3"), ("J8", "2"), ("Q1", "3")):
     pad = board.FindFootprintByReference(ref).FindPadByNumber(num)
     assert pad.GetNetCode() == gnd.GetNetCode()
     pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

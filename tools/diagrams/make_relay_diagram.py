@@ -46,7 +46,7 @@ v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry:
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward S1"), BOX_W, 445, 185, 180, 60)
-v("s1", label("S1 Power switch", "SPST rocker, no lamp<br>Under the box"), BOX_Y, 665, 180, 180, 70)
+v("s1", label("S1 Power switch", "SPST rocker, no lamp<br>Left rear corner"), BOX_Y, 665, 180, 180, 70)
 v("g_jack", "DC GND", GND, 282, 290, 96, 24)
 v("led1", label("LED1 Power light", "Red 12 V panel LED"), BOX_Y, 665, 303, 180, 54)
 v("g_led", "DC GND", GND, 530, 318, 96, 24)
@@ -90,7 +90,7 @@ e("w_nc1", "k1", "siren", "orange", "Siren (+)", (1, fy(550)), (0, .5))
 e("w_sirg", "siren", "g_siren", "grey", "", (.5, 1), (.5, 0))
 
 # float loop
-v("conn", label("Sensor connector", "2-pin waterproof<br>Pin 1: +12 V, Pin 2: to coil"), BOX_Y, 1130, 690, 200, 80)
+v("conn", label("Sensor connector", "2-pin waterproof, on a cable<br>Pin 1: +12 V, Pin 2: to coil"), BOX_Y, 1130, 690, 200, 80)
 v("probe", label("Float probe", "Omega LVN-40<br>Closed when dry<br>10 kΩ resistor across<br>pins, inside plug"), BOX_W, 1460, 670, 180, 120)
 e("w_pin1", "j2", "conn", "red", "+12 VDC to Pin 1", (1, .5), (.5, 0), [(1230, 330)])
 e("w_cable", "conn", "probe", "blue", "2-wire cable", (1, .5), (0, .5))

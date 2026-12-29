@@ -66,7 +66,7 @@ To edit the diagram, open [mechanical-layout.drawio](mechanical-layout.drawio) i
 * **Sensor:** The Omega LVN-40 is 2-1/8" long including its threads, with a float 1" in diameter and 1" tall. Install the float so the switch is closed (about 0 Ω) when the float hangs down.
 * **Splice:** The sensor's 24" wires end near the top of the tube, so splice them to the extension cable inside it. Stagger the two joints and seal each with adhesive-lined heat-shrink so the splice stays slim and dry.
 * **Probe plug:** Inside the probe plug, solder the 10 kΩ EOL resistor across Pin 1 and Pin 2, in parallel with the float switch.
-* **Drip loop:** Let the cable hang lower than the control box connector so condensation drips off before it reaches the box.
+* **Drip loop:** Let the cable hang lower than the bottom of the control box so condensation drips off before it reaches the box.
 * **Basket size:** Per Spike, the Solo basket is 12.0" deep (10 gal), 14.4" (15 gal) or 16.4" (20 gal) below its collar, so a 24" tube reaches the wort in all three.
 * **Remove the probe before lifting the basket, and for the boil:** The sensor is rated to 300°F, but its wires have PVC insulation that may not be. Use it for the mash and sparge only.
 
@@ -88,7 +88,7 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of D1, a **1N5819** Schottky diode. D1's cathode (striped end) goes to the supply terminal of S1, the power switch, and S1's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
 * **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on the power light or the ARM lamp.
-* **S1 power switch:** a sealed rocker with no lamp, under the box and away from the ARM switch. That way nobody turns the box off by mistake while reaching to silence an alarm.
+* **S1 power switch:** a sealed rocker with no lamp, at the left rear corner of the box, away from the ARM switch. That way nobody turns the box off by mistake while reaching to silence an alarm.
 * **LED1 power light:** a red 12 V panel LED on the front, lit whenever the power is on. Its + goes to the +12 V junction, on the load side of S1, and its − to DC GND. Choose one with a built-in resistor, rated for 12 V: a bare LED would burn out.
 * **K1 relay:** a 12 VDC double-pole relay in a socket with screw terminals, so no soldering to a board is needed. The diagram shows it held in, as it is while the probe is dry.
 * **Float loop:** +12 V runs to sensor connector Pin 1, through the float, and back on Pin 2 to the + end of K1's coil. The coil's − end goes to DC GND.
@@ -150,13 +150,14 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 
 ### Enclosure
 
-The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. It is 200 mm wide, 131 mm deep and 52 mm tall at the front, with a floor that slopes down 12° toward the back.
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. Its body is 200 mm wide, 91 mm deep and 52 mm tall, and slopes 12° like the Solo. Two legs behind it reach back to the brackets, and leave an opening for your hand to reach the Solo's own on/off switch.
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
 * **Front:** LED1 power light, S2 ARM switch and the alarm, evenly spaced.
-* **Bottom:** 12 VDC jack and float connector, on the left, with the S1 power switch behind them.
-* **Inside:** K1 and its socket lie on their side at the back right. The two junctions are behind the power light, and D1 with its connectors is under it.
+* **Left rear corner:** S1 power switch.
+* **Back, beside the left leg:** 12 VDC jack and the float cable, which leaves through a cable gland. The float connector is at the end of this cable.
+* **Inside:** K1 and its socket lie on their side at the back right. The ground junction is behind the power light, with D1 and its connectors in front of it. The +12 V junction is under the ARM switch.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, brackets, printing, assembly and mounting. If you would rather not make the brackets, use an ordinary project box.
 
@@ -173,9 +174,9 @@ The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike S
 | S2 (Daier 16 mm RGB toggle) | 16 mm | Body 16 mm across, 29.7 mm (1.17") deep including the nut, plus about 10 mm for the leads |
 | Alarm (Auber FLBuz-12) | 16 mm | 45 mm deep |
 | DC jack (Switchcraft 721A) | 8 mm | About 16 mm deep, plus the wires |
-| Float connector (GX12 or M12) | About 12 mm | About 21 mm deep, plus the wires |
+| Cable gland for the float cable (PG7) | 12.7 mm (1/2") | About 10 mm for its nut, plus the cable |
 
-**Layout:** put LED1, S2 and the alarm on the front, and S1, the jack and the float connector on the bottom, so drips fall away from them. Keep S1 away from S2. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
+**Layout:** put LED1, S2 and the alarm on the front, and S1, the jack and the float cable's gland on the bottom, so drips fall away from them. The float connector goes at the end of its cable. Keep S1 away from S2. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
 
 1. Set every part in place, with the box closed as far as it will go, and check that nothing touches. Then mark and drill the holes. Remove the electronics before drilling.
 2. Fix the socket to the box with screws through its mounting holes, or on a short piece of DIN rail, so the relay can't work loose.
@@ -233,7 +234,7 @@ A lit ARM lamp shows only that the float loop is closed. **It doesn't show that 
 
 **WARNING — BURNS:** mash wort at 145–160°F, its steam, and the metal tube and clamp can burn you within seconds. Wear heat-resistant gloves, and don't reach into the basket to touch the float.
 
-1. With ARM off, plug in the probe and turn the power on, with the switch under the box. The power light comes on.
+1. With ARM off, plug in the probe and turn the power on, with the switch at the left rear corner. The power light comes on.
 2. Turn ARM on. The ARM switch lights red and the siren stays quiet. (If the siren sounds and the lamp stays dark, the probe isn't connected.)
 3. Before the probe goes in the kettle, rinse and wipe the float and lift it by hand. It should move freely. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
 4. Wearing gloves, set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
@@ -277,7 +278,7 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
 | Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that hangs under the Spike Solo controller (its [brackets, inserts and screws](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
-| Control Box | 2-Pin Waterproof Connector (GX12 or M12) + cable glands | Amazon / DigiKey | 1 | \~\$6–\$10 |
+| Control Box | 2-pin waterproof connector pair, both halves for cables (e.g., an [RS PRO in-line pair](https://uk.rs-online.com/web/p/industrial-circular-connectors/1440629), which is the 4-pin version; choose 2-pin). Also one PG7 cable gland and about 1 ft of 2-conductor cable, 3 to 6.5 mm thick. Prices not checked | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
 **Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$87–\$157 | **Complete Build: \~\$282–\$421**.
 
@@ -336,8 +337,9 @@ The Solo's underside has been measured, and the draft [3D-printed enclosure](ENC
 **Still to check:**
 
 * **Shape:** print `outline-gauge`, `mount-gauge` and `angle-gauge` and hold them against the Solo.
-* **Space below the controller as mounted.** The box reaches about 81 mm below the Solo's lower front edge, and the plugs and cables hang under it.
-* **Space behind the box.** Its back lines up with the rear face of the Solo's plastic mount. The brackets and the mounting plate sit behind it. No screw heads stick out there.
+* **Space below the controller as mounted.** The box reaches about 72 mm below the Solo's lower front edge, and the cables hang under it.
+* **Reach to the Solo's own on/off switch,** through the opening between the legs. Try it with the [paper model](enclosure/arduino/arduino-paper-model.pdf).
+* **Space behind the box.** Its flanges line up with the rear face of the Solo's plastic mount. The brackets and the mounting plate sit behind it. No screw heads stick out there.
 * **Temperature of the underside** after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, use a thicker gap instead of adhesive.
 * **Mounting bolts:** the plate bolts must be longer by the bracket's thickness, 1/8".
 

@@ -7,12 +7,11 @@
 | **Controller** | Arduino Nano (5 V / ATmega328P) |
 | **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug), with a 5 V step-down regulator for the Nano |
 | **Programming Port** | Panel-mount USB Mini-B socket with a dust plug or cover, cabled to the Nano's USB port, so firmware can be loaded without opening the box |
-| **Reset Button** | Momentary panel button that restarts the Nano |
 | **Panel Lights** | The ARM switch's red lamp is lit while the probe is plugged in and blinks while it's unplugged. There is no separate power light: the temperature display shows that the box is on |
 | **Board Buzzer** | Small 5 V buzzer on the circuit board: rapid beeps while the probe is unplugged |
 | **Float Probe** | Same as the primary design, **with** the 10 kΩ EOL resistor in the plug (required here) |
 | **Temperature Probe** (optional) | PT100 RTD, 3-wire, read by an Adafruit MAX31865 amplifier |
-| **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, chosen with the units select button |
+| **Display** (optional) | 0.56" 4-digit 7-segment LED with HT16K33 I2C backpack; °F or °C, set with a jumper on the circuit board. A momentary rocker adjusts a temperature offset |
 | **Circuit Board** | 2-layer PCB, 98 × 64 mm. The Nano, MAX31865 and regulator plug into female headers; every panel part connects to a screw terminal or JST connector |
 
 ---
@@ -39,7 +38,7 @@ The upgrade removes one manual step of the relay box: turning ARM off to stir. I
 
 ### Microcontroller: Arduino Nano (5 V)
 
-The control box uses 10 of the Nano's pins (see the pin table), leaving several spare. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
+The control box uses 13 of the Nano's pins (see the pin table), leaving several spare. The Arduino Nano (45 × 18 mm) was selected over the Seeed Studio XIAO SAMD21 Plus because:
 
 * **Native 5 V logic:** Drives standard logic-level N-channel MOSFET gates cleanly with better noise immunity, and matches the 5 V RTD amplifier and display boards.
 * **Plenty of pins:** hardware SPI for the optional RTD amplifier and I2C for the optional display, with pins to spare.
@@ -50,7 +49,7 @@ With the float **normally closed (NC)** when dry and the **10 kΩ, 1/4 W resisto
 
 ### Temperature Readout (Optional)
 
-The temperature readout is an **optional, separate feature that only shares the control box**. It has nothing to do with the stuck-mash alarm, and temperature never sounds the siren. Builders who don't want it leave out the RTD amplifier, RTD connector, PT100 probe, display and units select button; the rest of the box is wired exactly the same, and the same firmware runs either way.
+The temperature readout is an **optional, separate feature that only shares the control box**. It has nothing to do with the stuck-mash alarm, and temperature never sounds the siren. Builders who don't want it leave out the RTD amplifier, RTD connector, PT100 probe, display, units jumper and offset rocker; the rest of the box is wired exactly the same, and the same firmware runs either way.
 
 The optional parts are drawn with dashed borders in the overview, the schematic and the panel wiring diagram.
 
@@ -70,7 +69,7 @@ The optional parts are drawn with dashed borders in the overview, the schematic 
 
 * Use a **3-wire PT100** and set the MAX31865 board's solder jumpers for 3-wire. The third wire cancels the resistance of the cable, which would otherwise add about 2.6 °C of error per ohm of cable. A 2-wire or 4-wire probe also works, with the jumpers set to match.
 * Choose a probe with a 316 stainless sheath and leads rated for boiling wort (PTFE or silicone), since a chiller probe starts out at about 212°F.
-* The probe gets its own **4-pin waterproof panel connector** (GX12 or M12), separate from the float connector, so the two plugs can't be swapped.
+* The probe gets its own **4-pin waterproof connector**, at the end of a short cable from the box. The float connector has 2 pins, so the two can't be swapped.
 
 #### Display: 0.56" 7-Segment LED
 
@@ -90,16 +89,42 @@ The reading needs to be visible at a glance from across the brewery, often throu
 | 100 °C and above | `212F` | `100C` (whole degrees, to fit) |
 | Probe unplugged or faulty | `----` | `----` |
 
-#### Units Select Button
+#### Units Jumper
 
-The **units select button**, a momentary push button on the panel, chooses the units. Each press switches between °F and °C. The new unit shows straight away, and the choice is saved in the Nano's EEPROM, so it survives turning the power off. Later settings, such as display brightness, could be added in firmware with a long press on the same button, with no new parts.
+The **units jumper**, JP1, is a 2-pin header on the circuit board that sets the units:
+
+| JP1 | Units |
+| :--- | :--- |
+| Open (no jumper cap) | °F |
+| Fitted (cap on both pins) | °C |
+
+It is inside the box, because most brewers set it once. To change it, turn the power off and unplug the adapter, unscrew the floor, then fit or remove the cap. The firmware reads it only at power-up. To avoid losing the cap while using °F, park it on one pin.
+
+#### Offset Rocker
+
+A **three-position momentary rocker** at the right rear corner of the box corrects the displayed temperature. It springs back to its center position, which is off.
+
+* **First press, up or down:** the display switches to setup mode and shows the present offset. The offset doesn't change.
+* **Each press after that:** up raises the offset, and down lowers it, by one step of the last digit shown: 1 °F or 0.1 °C. Holding the rocker counts as one press.
+* **5 seconds after the last press:** the display goes back to the temperature. Every press restarts the 5 seconds.
+
+| Offset | °F | °C |
+| :--- | :---: | :---: |
+| None | `  0F` | ` 0.0C` |
+| Positive | `  2F` | ` 1.5C` |
+| Negative | ` -2F` | `-1.5C` |
+
+The offset is added to every reading before it is shown. It can be up to 10 °C (18 °F) either way, and is saved in EEPROM after each change, so it survives turning the power off. Moving the units jumper doesn't change the offset, only the units it is shown in. The steps are finer in °C. It has no effect on the alarm.
+
+**To set it:** put the probe in a well-stirred ice bath, wait for the reading to settle, and adjust the offset until the display shows `32F` or `0.0C`.
 
 ### Programming Port: Panel-Mount USB Mini-B
 
 Firmware can be loaded or updated without opening the enclosure. A **panel-mount USB Mini-B socket** on the outside of the box connects through a short cable to the Nano's own USB port inside. Plugging a computer into the panel socket is the same as plugging it straight into the Nano.
 
 * **Part:** [Adafruit 3318](https://www.adafruit.com/product/3318), a 30 cm panel-mount extension cable with a **Mini-B socket** on the panel end and a **straight Mini-B plug** on the other, to match the official Arduino Nano (A000005). It carries data, and its mounting screws are included. The USB cable that fits the Nano then also fits the panel socket. If a Nano-compatible board with a USB-C port is used instead, use a USB-C socket to USB-C plug cable.
-* **Hole:** the [3D-printed enclosure](ENCLOSURE.md) is cut for the Adafruit 3318: a 9.6 × 6.9 mm opening with two 3.5 mm screw holes, 17 mm apart. The socket ends flush with the underside. For any other cable, measure its socket first and change the `USB` settings in `make_enclosure.py`. For the plug at the Nano, see [Controller PCB](#controller-pcb).
+* **Right-angle plug at the Nano:** the 3D-printed box has only about 23 mm behind the Nano, too little for the Adafruit cable's straight plug. A one-piece cable may do it: [Sojeck](https://www.sojeck.com/products/up-down-right-left-angled-90-degree-angle-mini-usb-male-to-mini-usb-female-extension-panel-mount-type-cable-with-screws-30cm) lists a panel cable with an angled plug, but its screw spacing isn't confirmed. The box needs 17 mm, and some similar cables are 28 mm. Otherwise, add a short Mini-B extension with a right-angle plug, such as this [up/down angled pair](https://www.amazon.co.uk/chenyang-Speed-Female-Extension-Adapter/dp/B0DDF9MNDB), between the Adafruit cable and the Nano. Use the one whose cable points up, away from the board, and check that it is no more than about 18 mm deep and carries data. It hasn't been tried.
+* **Hole:** the [3D-printed enclosure](ENCLOSURE.md) is cut for the Adafruit 3318: a 9.6 × 6.9 mm opening with two 3.5 mm screw holes, 17 mm apart. The socket is at the left rear corner of the box, flush with the outside. For any other cable, measure its socket first and change the `USB` settings in `make_enclosure.py`. For the plug at the Nano, see [Controller PCB](#controller-pcb).
 * **Data lines:** the cable must carry USB data, not just power. Cables sold as charging-only won't work for loading firmware.
 * **Sealing:** these cables aren't normally sealed. Fit a **rubber dust plug or cover** and keep it in place while brewing. A dust plug isn't a rated seal, so a box that must stay IP65 needs a sealed, capped socket instead. Those are deeper, so check the space first.
 * **Length:** keep the inside cable short (about 15–30 cm) and tie it down so it can't strain the Nano's USB port.
@@ -142,7 +167,7 @@ The Arduino version is described by four drawings, each for a different job:
 
 ### Front Panel Concept
 
-A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which hangs under the Spike Solo control panel. From left to right are the lighted ARM switch, the alarm and the temperature display. The units select button is on the right side, and the power switch, probe connectors, 12 VDC jack, USB port and reset button are underneath, so the front panel has only what the brewer watches and uses while brewing.
+A concept for the front panel, not to scale. The real dimensions are in the draft [3D-printed enclosure](ENCLOSURE.md), which hangs under the Spike Solo control panel. From left to right are the lighted ARM switch, the alarm and the temperature display. The offset rocker is on the right, the power switch and USB port are at the left rear corner, and the 12 VDC jack and probe cables are at the back, so the front panel has only what the brewer watches and uses while brewing.
 
 ![Front panel concept for the Arduino control box](front-panel.png)
 
@@ -150,7 +175,7 @@ To edit the drawing, change its script in [`tools/diagrams/`](../tools/README.md
 
 ### Enclosure
 
-The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It is the same size as the relay box: 200 mm wide, 131 mm deep and 52 mm tall at the front, with a floor that slopes down 12° toward the back.
+The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It has the same outside shape as the relay box: a sloped body 200 mm wide, 91 mm deep and 52 mm tall, with two legs behind it. The opening between the legs lets your hand reach the Solo's own on/off switch.
 
 ![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
 
@@ -171,27 +196,25 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of a **1N5819** Schottky diode, and the diode's cathode (striped end) goes to the power switch's supply terminal. The switch's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **Power switch:** a sealed rocker with no lamp, under the box as in the relay box, so it can't be turned off by mistake while reaching for the ARM switch. J2-3, the board's lamp ground, isn't used. Without the temperature display, and with ARM off, nothing on the front shows that the box is on. If you want a light, connect a red 12 V panel LED between J2-2 (+) and J2-3 (−), like the [relay box's power light](HARDWARE.md#3-control-box-wiring).
+* **Power switch:** a sealed rocker with no lamp, at the left rear corner as in the relay box, so it can't be turned off by mistake while reaching for the ARM switch. J2-3, the board's lamp ground, isn't used. Without the temperature display, and with ARM off, nothing on the front shows that the box is on. If you want a light, connect a red 12 V panel LED between J2-2 (+) and J2-3 (−), like the [relay box's power light](HARDWARE.md#3-control-box-wiring).
 * **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
 * **+12 V:** feeds the 5 V regulator, and the alarm (+) and ARM lamp through the ARM switch.
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up and the board buzzer, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
-* **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the sensor input filter, float connector Pin 2, and, if fitted, the units select button, the MAX31865 board and the display.
+* **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the sensor input filter, float connector Pin 2, and, if fitted, the units jumper, the offset rocker, the MAX31865 board and the display.
 * **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
 * **ARM lamp:** the ARM switch is the same lighted toggle as in the relay box. **Cap its green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](HARDWARE.md#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
 * **Board buzzer:** a small 5 V internally driven (active) buzzer on the circuit board, switched on its − side by Q3, a 2N7000 MOSFET driven from `D6`. A 1N5819 across it, stripe to its + lead, clamps the spike from a magnetic buzzer. It beeps rapidly (100 ms on, 100 ms off) while the float probe is unplugged, whether ARM is on or off, since the siren stays quiet then.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
-* **Units select button pull-up:** a 10 kΩ resistor from +5 V to `D4`. The firmware also turns on the Nano's internal pull-up (about 20–50 kΩ), but the stronger external one keeps a long button wire from picking up noise, for example from the siren wiring.
+* **Units jumper:** JP1 connects `D4` to DC GND when its cap is fitted. It needs no resistor: it is on the board, close to the Nano, so the Nano's internal pull-up is enough.
+* **Offset rocker pull-ups:** two 10 kΩ resistors, from +5 V to `A2` and `A3`. The firmware also turns on the Nano's internal pull-ups (about 20–50 kΩ), but the stronger external ones keep the rocker's long wires from picking up noise, for example from the siren wiring.
 * **RTD (optional):** the PT100's three wires run through the 4-pin RTD connector to the MAX31865 board's RTD terminals. Set the board's solder jumpers for 3-wire, as in Adafruit's guide.
   * Two of the probe's wires join at the same end of the sensing element. Find this pair with a multimeter: about 2 Ω between them, and about 110 Ω from either one to the third wire at room temperature. They are usually the same colour, but measure rather than trust the colours.
   * The pair goes to connector pins 1 and 2, then on to the MAX31865's **F+** and **RTD+** terminals (either way round). The single wire goes to pin 3, then to **RTD−**. Pin 4 is spare.
 * **Wire:** about 22 AWG for the 12 V, siren and switch wiring, and 24–26 AWG for the signal wires. Put ferrules on stranded wire that goes into the PCB's screw terminals.
 * **Programming port:** the panel-mount USB socket's cable plugs into the Nano's USB port. Unplug the 12 V adapter before connecting a computer to it.
-* **Reset button:** a momentary, normally open panel button from the Nano's `RESET` pin to DC GND. Pressing it restarts the Nano exactly as at power-up; the firmware needs no changes. The Nano's own 10 kΩ pull-up holds `RESET` high the rest of the time.
-  * Don't add a capacitor across the button: it would upset the automatic reset the computer uses to start a firmware upload over USB.
-  * The firmware also restarts the Nano by itself, through its watchdog timer, if it ever locks up for about 2 seconds.
-  * While the Nano restarts, about a second, the siren, ARM lamp and buzzer are off (the gate pull-downs hold them off). The alarm then sounds again 1.5 s later if the float is still lifted. The °F/°C choice is kept.
+* **No reset button.** To restart the Nano, turn the power switch off, wait a few seconds and turn it on again. The firmware also restarts the Nano by itself, through its watchdog timer, if it ever locks up for about 2 seconds. The temperature offset is kept.
 
 ### Pin-by-Pin Wiring Table (Arduino Nano)
 
@@ -205,12 +228,12 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 | **Siren Driver (Q1)** | `D3` | 220 Ω → Q1 Gate (`IRLZ44N` / `FQP30N06L`) | 10 kΩ gate-to-GND pull-down; drives 12V piezo |
 | **ARM Lamp Driver (Q2)** | `D5` | 220 Ω → Q2 Gate (`2N7000`) | 10 kΩ gate-to-GND; switches the ARM lamp's ground: 2 Hz blink or solid ON |
 | **Board Buzzer Driver (Q3)** | `D6` | 220 Ω → Q3 Gate (`2N7000`) | 10 kΩ gate-to-GND; 5 V active buzzer from +5 V, 1N5819 across it |
-| **Units Select Button** (optional) | `D4` | Momentary NO button → `GND` | 10 kΩ pull-up to +5 V (R8), backed by `INPUT_PULLUP`; debounced in firmware |
-| **Reset Button** | `RESET` | Momentary NO button → `GND` | The Nano's own 10 kΩ pull-up; no capacitor, no firmware |
+| **Units Jumper** (optional) | `D4` | JP1 → `GND` | Open = °F, fitted = °C. `INPUT_PULLUP`; read at power-up |
+| **Offset Rocker** (optional) | `A2` (up), `A3` (down) | Momentary (ON)-OFF-(ON) rocker, common → `GND` | 10 kΩ pull-ups to +5 V (R9, R10), backed by `INPUT_PULLUP`; debounced in firmware |
 | **RTD Amplifier** (optional) | `D10` (CS), `D11` (MOSI → SDI), `D12` (MISO ← SDO), `D13` (SCK → CLK) | Adafruit MAX31865 breakout | Hardware SPI. Board `Vin` from +5 V. |
 | **Display** (optional) | `A4` (SDA), `A5` (SCL) | HT16K33 7-segment backpack | I2C. The backpack has its own pull-ups. |
 
-Spare pins: `D2`, `D7`–`D9`, `A1`–`A3`, `A6`, `A7`. Without the temperature readout, `D4`, `D10`–`D13`, `A4` and `A5` are left unconnected.
+Spare pins: `D2`, `D7`–`D9`, `A1`, `A6`, `A7`. Without the temperature readout, `D4`, `D10`–`D13` and `A2`–`A5` are left unconnected.
 
 ### Controller PCB
 
@@ -220,19 +243,19 @@ The control box can be built on a circuit board instead of being wired point to 
 * the MAX31865 RTD amplifier
 * the Pololu 5 V regulator
 
-Every part on the panel connects to the board through a screw terminal, or a JST connector for the DC jack and the display.
+Every part on the enclosure connects to the board through a screw terminal, or a JST connector for the DC jack and the display.
 
 ![Controller PCB, 3D view](pcb/controller-board-3d.png)
 
 The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_pro`. See the [schematic (PDF)](pcb/stuck_sparge_controller-schematic.pdf), a [top view](pcb/controller-board-top.png), and the fabrication files in [`pcb/fabrication/`](pcb/fabrication/).
 
-**Board:** 2 layers, 98 × 64 mm, 1.6 mm thick, with four M3 mounting holes. Revision 3 has the same circuit as revision 2, laid out smaller to fit the [3D-printed enclosure](ENCLOSURE.md). All parts are through-hole.
+**Board:** 2 layers, 98 × 64 mm, 1.6 mm thick, with four M3 mounting holes. Revision 4 replaces revision 3's reset button terminal with one for the offset rocker (J9), adds its two pull-ups (R9, R10), and replaces the units button's terminal and pull-up with a jumper (JP1). It fits the [3D-printed enclosure](ENCLOSURE.md). All parts are through-hole.
 * **Traces:** power traces (12 V, 5 V, siren and ARM lamp) are 1.0 mm wide; signals are 0.4 mm.
 * **Ground:** fills both copper layers.
-* **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the UNITS SEL and SIREN terminals. The 3D-printed box has about 60 mm of space behind the Nano, so the recommended cable's straight plug fits. In a tighter box, use a right-angle Mini-B plug.
+* **USB:** the Nano's USB end faces the bottom edge. Its plug passes over the board through the gap between the OFFSET and SIREN terminals, clear of JP1. The 3D-printed box has only about 23 mm behind the Nano, so use a [right-angle Mini-B plug](#programming-port-panel-mount-usb-mini-b).
 * **Terminals:** the screw terminals line the bottom edge, with their wire entries facing out.
-* **Buzzer:** BZ1 sits beside the Nano, above the UNITS SEL terminals.
-* **Low parts:** the ARM switch and alarm sit above the top right corner in the enclosure, and the units select button above the left edge, so those areas hold only flat parts.
+* **Buzzer:** BZ1 sits beside the Nano, above JP1.
+* **Low parts:** the ARM switch and alarm sit above the top right corner in the enclosure, so that area holds only flat parts.
 
 **Connectors:** each panel part has its own connector. The name and pin labels are printed on the board.
 
@@ -243,11 +266,11 @@ The KiCad 10 project is in [`pcb/`](pcb/): open `stuck_sparge_controller.kicad_p
 | J3 | Screw terminal, 3-pin | +12V | SIREN+ | LAMP− (Q2) | | ARM switch: supply, load, lamp ground |
 | J4 | Screw terminal | + | − | | | Siren |
 | J6 | Screw terminal | PIN1 | PIN2 | | | Float connector Pin 1 and Pin 2 |
-| J7 | Screw terminal | D4 | GND | | | Units select button (optional) |
 | J8 | JST-XH, 4-pin | + (5 V) | − (GND) | D (SDA) | C (SCL) | Display backpack (optional) |
-| J9 | Screw terminal | RST | GND | | | Reset button |
+| J9 | Screw terminal, 3-pin | UP (A2) | DN (A3) | GND | | Offset rocker (optional) |
+| JP1 | 2-pin header | D4 | GND | | | Units jumper: a jumper cap, not a wire. Open = °F, fitted = °C (optional) |
 
-There is no J5: it was the status light's connector, which the lighted ARM switch replaces.
+There is no J5, J7 or R8: they were for parts that have since been removed.
 
 #### Panel Wiring
 
@@ -275,12 +298,11 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | W8 | J3-3 (LAMP−) | ARM switch, red LED lead (−) | Brown | 22 AWG | Goes to Q2, not to ground |
 | W9 | J4-1 (+) | Siren, red lead | Red | 22 AWG | Or the siren's own lead |
 | W10 | J4-2 (−) | Siren, black lead | Black | 22 AWG | Goes to Q1, not to ground |
-| W11 | J6-1 (PIN1) | Float connector, Pin 1 | Blue | 24 AWG | Signal |
+| W11 | J6-1 (PIN1) | Float connector, Pin 1 | Blue | 24 AWG | Signal. W11 and W12 are the two wires of the float cable |
 | W12 | J6-2 (PIN2) | Float connector, Pin 2 | Black | 24 AWG | Ground |
-| W13 | J7-1 (D4) | Units select button, either terminal | Green | 24 AWG | Optional |
-| W14 | J7-2 (GND) | Units select button, other terminal | Black | 24 AWG | Optional |
-| W15 | J9-1 (RST) | Reset button, either terminal | White | 24 AWG | |
-| W16 | J9-2 (GND) | Reset button, other terminal | Black | 24 AWG | |
+| W13, W14 | | | | | Not used: a jumper on the board sets the units |
+| W15 | J9-1 (UP) | Offset rocker, up contact | Green | 24 AWG | Optional; push-on terminal. See below |
+| W16 | J9-2 (DN) | Offset rocker, down contact | Yellow | 24 AWG | Optional; push-on terminal |
 | W17 | J8-1 (+) | Display backpack `+` | Red | 24 AWG | Optional; JST-XH plug |
 | W18 | J8-2 (−) | Display backpack `−` | Black | 24 AWG | Optional |
 | W19 | J8-3 (D) | Display backpack `D` (SDA) | Blue | 24 AWG | Optional |
@@ -288,9 +310,13 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 | W21 | MAX31865 `F+` | RTD connector, pin 1 | Red | 24 AWG | Optional; one of the PT100's joined pair |
 | W22 | MAX31865 `RTD+` | RTD connector, pin 2 | Red | 24 AWG | Optional; the other wire of the pair |
 | W23 | MAX31865 `RTD−` | RTD connector, pin 3 | White | 24 AWG | Optional; the PT100's single wire. Pin 4 is spare |
-| W24 | | | | | Not used |
+| W24 | J9-3 (GND) | Offset rocker, common contact | Black | 24 AWG | Optional; push-on terminal. Usually the middle one |
 | W25 | J3-2 (SIREN+) | ARM switch, LED + | Orange | 22 AWG | Shares the terminal with W7: use a twin ferrule |
 | USB | Nano USB port | Panel USB Mini-B socket | — | — | The socket's own cable, Mini-B plug for the official Nano |
+
+**Cables:** W11 and W12 run in one 2-conductor cable, and W21 to W23 in one 3- or 4-conductor cable. Each leaves the box through its gland, and has its connector at the far end. The cable's own wire colours will do.
+
+**Offset rocker contacts:** use a meter to find them. The common contact reads about 0 Ω to one end terminal with the rocker pressed one way, and to the other end terminal when pressed the other way. The up contact is the one that closes when the **+** end is pressed; it is often the terminal at the opposite end. If the offset moves the wrong way, swap W15 and W16.
 
 **Modules:**
 
@@ -308,7 +334,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 * the 12 V input capacitor (C1), the siren clamp diode (D3) and the buzzer clamp diode (D4)
 * all three MOSFET drivers (siren, ARM lamp, buzzer)
 * the 5 V board buzzer (BZ1)
-* the float input's pull-up and filter, and the units select button's 10 kΩ pull-up (R8)
+* the float input's pull-up and filter, the offset rocker's 10 kΩ pull-ups (R9, R10), and the units jumper (JP1)
 
 **Checks:**
 * The schematic passes KiCad's electrical rules check.
@@ -319,7 +345,7 @@ To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in dr
 
 1. **Resistors and diodes.** Match each diode's stripe to the stripe printed on the board. Resistors fit either way round.
 2. **Capacitors and transistors.** C1 and C2 have polarity: the longer lead is +. Match the flat side of Q2 and Q3 to the outline.
-3. **Female headers, terminals, JST connectors, the buzzer and Q1.** Put the modules in the headers while soldering to keep them straight, with no power connected. The buzzer's + lead goes to the pad marked +.
+3. **Female headers, the JP1 header, terminals, JST connectors, the buzzer and Q1.** Put the modules in the headers while soldering to keep them straight, with no power connected. The buzzer's + lead goes to the pad marked +.
 4. **Module pins.** The Pololu regulator and the MAX31865 come with loose header pins. Solder them so the pins point down when the components face up. Set the MAX31865's jumpers for 3-wire.
 5. Take the modules out again. Check with a meter that +12 V and +5 V aren't shorted to GND, then do step 3 of the [checklist](#5-assembly--verification-checklist) before plugging in the Nano.
 
@@ -367,7 +393,8 @@ The firmware must implement:
 * Running with or without the optional temperature parts: at power-up, check for the display on the I2C bus (address `0x70`), and skip all temperature code if it isn't found. If the display is fitted but the RTD amplifier isn't, the amplifier reports a fault and the display shows `----`.
 * Reading the RTD about once a second with the Adafruit MAX31865 library, and showing the result in the selected unit, as in the display table in section 2.
 * Showing `----` if the amplifier reports a fault (probe unplugged, open or shorted).
-* On each press of the units select button, switching between °F and °C, updating the display at once, and saving the choice in EEPROM. Reading it back at power-up.
+* Reading the units jumper at power-up: open is °F, fitted is °C.
+* On a press of the offset rocker, showing the offset instead of the temperature. While it is shown, each further press changes it by 1 °F or 0.1 °C and saves it in EEPROM. The temperature returns 5 seconds after the last press.
 * Keeping the temperature code independent of the alarm logic, so a probe fault or a slow display update can never delay or block the alarm.
 
 ### Firmware
@@ -397,10 +424,11 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | `tasks/arm_lamp_task.h/.cpp` | ARM lamp: solid while the probe is connected, 2 Hz blink while it's unplugged |
 | `tasks/probe_buzzer_task.h/.cpp` | Board buzzer: rapid beeps while the probe is unplugged |
 | `tasks/button_task.h/.cpp` | Debounced push button that calls a handler on each press |
-| `unit_setting.h/.cpp` | °F/°C choice, saved in EEPROM |
+| `unit_jumper.h/.cpp` | Reads the °F/°C jumper at power-up |
+| `temperature_offset.h/.cpp` | Offset added to the displayed temperature, saved in EEPROM |
 | `temperature_probe.h/.cpp` | Reads the MAX31865 without blocking, or simulates temperatures (see below) |
 | `temperature_display.h/.cpp` | Formats `152F`, `66.7C` and `----` on the 7-segment display |
-| `tasks/temperature_readout_task.h/.cpp` | Ties the probe, display and unit setting together |
+| `tasks/temperature_readout_task.h/.cpp` | Ties the probe, display, units jumper and offset together, and runs the offset setup mode |
 
 **Tasks:**
 
@@ -410,14 +438,15 @@ The firmware is a C++ PlatformIO project: [`platformio.ini`](../platformio.ini) 
 | Siren alarm | 50 ms | Always |
 | ARM lamp | 250 ms | Always |
 | Board buzzer | 100 ms | Always |
-| Units select button | 10 ms | Only if a display is found at power-up |
+| Offset rocker, up and down | 10 ms each | Only if a display is found at power-up |
+| Offset setup timeout | 50 ms | Only if a display is found at power-up |
 | Temperature readout | 1 s | Only if a display is found at power-up |
 
 **Non-blocking RTD reads:** the Adafruit library's `readRTD()` waits about 75 ms with `delay()` on every reading, which would stall the alarm tasks. Instead, the firmware runs the MAX31865 in continuous (auto-convert) mode with its bias current always on, and reads the latest result over SPI without waiting. The library still handles setup, fault clearing and the resistance-to-temperature conversion. The constant bias current warms the PT100 very slightly, which is negligible for a sheathed probe in liquid.
 
 **Temperature simulation:** to test the software without the RTD connected, set `SIMULATE_TEMPERATURE` to `true` at the top of `main.cpp`. The display then shows made-up temperatures that ramp between 20 and 105 °C, by 0.5 °C a second, and the MAX31865 is never accessed. The display must still be fitted, and the alarm is unaffected. The range and step are in `config.h`. Simulation is **currently on**: set it to `false` and upload again before using a real probe.
 
-**Memory use:** about 440 bytes of RAM (22%) and 12 KB of flash (39%).
+**Memory use:** about 475 bytes of RAM (23%) and 13 KB of flash (42%).
 
 ### Component Sizing Summary
 
@@ -440,12 +469,11 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | 5 V step-down regulator module (Pololu D24V5F5, 5 V / 500 mA) | Pololu / DigiKey | 1 | \~\$5–\$7 |
 | Controller | 1N5819 Schottky diodes: back-feed protection on the regulator output, siren clamp and buzzer clamp | DigiKey / Mouser | 3 | \~\$0.75 |
 | Controller | Board buzzer: 5 V internally driven (active) magnetic buzzer, 12 mm, 7.6 mm pin spacing, 30 mA or less (e.g., PUI Audio AI-1223-TWT-5V-R or Same Sky CMI-1275C-050; check the pin spacing in the data sheet) | DigiKey / Mouser | 1 | \~\$1–\$3 |
-| Controller | Momentary waterproof push button, normally open (reset) | Mouser / DigiKey | 1 | \~\$3–\$6 |
-| Controller | Panel-mount USB Mini-B socket to straight Mini-B plug extension cable, data-capable, 30 cm: [Adafruit 3318](https://www.adafruit.com/product/3318), plus a rubber dust plug or cover | Adafruit | 1 | \~\$5–\$8 |
+| Controller | Panel-mount USB Mini-B socket to straight Mini-B plug extension cable, data-capable, 30 cm: [Adafruit 3318](https://www.adafruit.com/product/3318), plus a rubber dust plug or cover. For the 3D-printed box, also a [right-angle adapter](#programming-port-panel-mount-usb-mini-b), price not checked | Adafruit | 1 | \~\$5–\$8 |
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
-| Controller | Resistors (2× 10 kΩ pull-up: float input and units button, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
+| Controller | Resistors (3× 10 kΩ pull-up: float input and 2 for the offset rocker, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$43–\$63.
+**Required parts:** \~\$40–\$57.
 
 ### Optional: Temperature Readout
 
@@ -453,12 +481,13 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | :--- | :--- | :--- | :---: | :---: |
 | Temperature | Adafruit PT100 RTD amplifier, MAX31865 (product 3328) | Adafruit / DigiKey | 1 | \~\$15 |
 | Temperature | PT100 RTD probe, 3-wire, Class B or better, 316 SS sheath, PTFE leads, fitting to suit where it's used | Auber / Amazon / DigiKey | 1 | \~\$15–\$40 |
-| Temperature | 4-pin waterproof connector (GX12 or M12) for the RTD | Amazon / DigiKey | 1 | \~\$5–\$8 |
+| Temperature | 4-pin waterproof connector pair for the RTD, both halves for cables (e.g., [RS PRO](https://uk.rs-online.com/web/p/industrial-circular-connectors/1440629)). Also one PG7 cable gland and about 1 ft of 3- or 4-conductor cable, 3 to 6.5 mm thick. Prices not checked | Amazon / DigiKey | 1 | \~\$5–\$8 |
 | Display | White 0.56" 4-digit 7-segment display with I2C backpack (HT16K33; e.g., Adafruit 5604, assembled) | Adafruit / DigiKey | 1 | \~\$10–\$15 |
-| Display | Momentary waterproof push button (units select) | Mouser / DigiKey | 1 | \~\$3–\$6 |
+| Display | Units jumper: 2-pin male header and jumper cap, 2.54 mm. Price not checked | DigiKey / Kit | 1 | \~\$1 |
+| Display | Offset rocker: momentary SPDT (ON)-OFF-(ON), snap-in, 19.2 × 13 mm cutout, 4.8 mm tabs (e.g., [Switch Electronics](https://www.switchelectronics.co.uk/products/on-off-on-momentary-rectangle-rocker-switch-spdt)), plus 3 insulated push-on terminals. It must be the momentary kind. It isn't sealed. Price not checked | Switch Electronics / DigiKey | 1 | \~\$1–\$4 |
 | Display | Clear window or gasket for the display cutout | Hardware / Amazon | 1 | \~\$3–\$5 |
 
-**Optional parts:** \~\$51–\$89.
+**Optional parts:** \~\$50–\$88.
 
 ### Optional: Controller PCB
 
@@ -468,8 +497,8 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 | :--- | :--- | :--- | :---: | :---: |
 | PCB | Controller PCB, 2 layers, 98 × 64 mm, from the Gerber zip | JLCPCB / PCBWay / OSH Park | 1 (sold in batches) | \~\$5–\$30 per batch |
 | PCB | Female headers, 2.54 mm: 2× 1×15 (Nano), 1× 1×8 (MAX31865), 1× 1×4 (regulator) | DigiKey / Mouser / Amazon | 4 | \~\$2–\$4 |
-| PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent) | DigiKey / Mouser | 4 | \~\$2–\$4 |
-| PCB | 3-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/3-5,08 or equivalent), for the power and ARM switches | DigiKey / Mouser | 2 | \~\$2 |
+| PCB | 2-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/2-5,08 or equivalent), for the siren and the float | DigiKey / Mouser | 2 | \~\$2–\$3 |
+| PCB | 3-pole PCB screw terminals, 5.08 mm pitch (Phoenix MKDS 1,5/3-5,08 or equivalent), for the power and ARM switches and the offset rocker | DigiKey / Mouser | 3 | \~\$2–\$3 |
 | PCB | JST-XH headers: 1× 2-pin (B2B-XH-A) and 1× 4-pin (B4B-XH-A), with mating housings and crimped leads | DigiKey / Mouser / Amazon | 1 set | \~\$3–\$6 |
 | PCB | Standoffs and screws: 4× M3 for the board, 2× M2.5 about 11 mm for the MAX31865 | Hardware / Amazon | 1 set | \~\$2–\$4 |
 
@@ -477,7 +506,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70 mm instead of the PCB, plus the same headers, terminals, JST parts and standoffs.
 
-**Estimated upgrade cost:** \~\$43–\$63 without the temperature readout, or \~\$94–\$152 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+**Estimated upgrade cost:** \~\$40–\$57 without the temperature readout, or \~\$90–\$145 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
 
 ---
 
@@ -491,12 +520,12 @@ A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70
 6. **High-Water Alarm & Reset (repeat the float test before each brew day):** With ARM on, dip float in 145–160°F water to confirm alarm triggers after 1–2 s debounce. The ARM lamp stays on. Turn ARM off to verify silence, then back on. Lower water level to confirm clean reset within a few seconds.
 7. **Temperature Reading (optional):** Check that `SIMULATE_TEMPERATURE` is `false` in `main.cpp`, so the display shows real readings. With the PT100 plugged in, the display shows room temperature. Put the probe in a stirred ice-water bath: it should read close to `32F` / `0.0C`, within about 1 °C. Check it against a trusted thermometer in hot water as well.
 8. **Temperature Probe Fault (optional):** Unplug the PT100. The display shows `----`, and the alarm, ARM lamp and buzzer are unaffected.
-9. **Units Select Button (optional):** Press the button: the unit switches between °F and °C. Turn the power off and on: the display comes back in the last unit chosen.
-10. **Reset Button:** With the float in hot water and the siren sounding, press reset. The siren and ARM lamp go off for about a second while the Nano restarts, then the lamp comes back and the siren sounds again after the 1.5 s delay. The display, if fitted, comes back in the same unit.
+9. **Units Jumper (optional):** Check that the display's last character is the unit you want. If not, turn the power off, unplug the adapter and move the cap on JP1: open is °F, fitted is °C.
+10. **Offset Rocker (optional):** Press the rocker once: the display shows the offset, unchanged. Press **+**: it goes up by one. Press **−**: it goes down by one. Leave it alone: the temperature returns after 5 seconds, with the offset added. Turn the power off and on: the offset is kept.
 
 ---
 
 ## 6. Open Questions
 
 1. **Run from 5 V instead of 12 V?** This would remove the 5 V regulator, its back-feed diode and the reverse-polarity diode, with a USB-C charger and a separate USB-C power socket replacing the 12 V adapter. It depends on whether a 5 V siren is loud enough over the pump and other brewery noise. See [open question 1 in HARDWARE.md](HARDWARE.md#1-run-both-boxes-from-5-v-instead-of-12-v), which applies to both boxes.
-2. **Fit under the Spike Solo controller.** The controller PCB fits the new enclosure without changes, but the enclosure itself still needs to be checked against the Solo. See [open question 2 in HARDWARE.md](HARDWARE.md#2-fit-under-the-spike-solo-controller).
+2. **Fit under the Spike Solo controller.** The controller PCB fits the enclosure, but the enclosure itself still needs to be checked against the Solo. See [open question 2 in HARDWARE.md](HARDWARE.md#2-fit-under-the-spike-solo-controller).

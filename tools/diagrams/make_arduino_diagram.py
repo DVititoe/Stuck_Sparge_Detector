@@ -52,7 +52,7 @@ v("lg_n", "All <b>DC GND</b> tags connect together, and<br>all <b>+5 V</b> tags 
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
 v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("Reverse-polarity diode", "1N5819, stripe toward switch"), BOX_W, 445, 185, 180, 60)
-v("s1", label("Power switch", "SPST rocker, no lamp<br>Under the box"), BOX_Y, 670, 180, 175, 70)
+v("s1", label("Power switch", "SPST rocker, no lamp<br>Left rear corner"), BOX_Y, 670, 180, 175, 70)
 v("g_jack", "DC GND", GND, 298, 268, 64, 20)
 e("adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))
 e("jack", "d1", "red", "+ (center)", (1, .5), (0, .5))
@@ -88,8 +88,8 @@ v("usb", label("USB port", "Panel mount,<br>Mini-B, covered<br><br>For loading<b
 v("p_usb", "<b>USB</b>", txt("left", 12), NX + 6, 805, 60, 20)
 v("g_nano", "DC GND", GND, NX + NW / 2 - 32, NY + NH + 18, 64, 20)
 e("nano", "g_nano", "grey", "", (.5, 1), (.5, 0))
-rows = {"D5": 500, "D6": 600, "D3": 690, "A0": 810, "D4": 930, "SPI": 1050, "I2C": 1160, "RST": 1270}
-pinlab = {"D5": "D5", "D6": "D6", "D3": "D3", "A0": "A0", "D4": "D4", "SPI": "D10–D13", "I2C": "A4, A5", "RST": "RESET"}
+rows = {"D5": 500, "D6": 600, "D3": 690, "A0": 810, "D4": 930, "SPI": 1050, "I2C": 1160, "OFS": 1270}
+pinlab = {"D5": "D5", "D6": "D6", "D3": "D3", "A0": "A0", "D4": "D4", "SPI": "D10–D13", "I2C": "A4, A5", "OFS": "A2, A3"}
 def fy(y): return round((y - NY) / NH, 6)
 for k, y in rows.items():
     v(f"p_{k}", f"<b>{pinlab[k]}</b>", txt("right", 12), NX + NW - 90, y - 10, 84, 20)
@@ -101,7 +101,7 @@ def mid(id, t, sub, y, h=60, opt=False):
     v(id, label(t + (" (optional)" if opt else ""), sub), BOX_G + (OPT if opt else ""), MX, y - h / 2, MW, h)
 def pan(id, t, sub, y, h=60, opt=False):
     v(id, label(t + (" (optional)" if opt else ""), sub), BOX_Y + (OPT if opt else ""), PX, y - h / 2, PW, h)
-v("panel", "<b>Panel-mounted parts</b>", txt("center", 12, "#7A5C00"), PX, 432, PW, 22)
+v("panel", "<b>Parts on the enclosure</b>", txt("center", 12, "#7A5C00"), PX, 432, PW, 22)
 
 # row D5: ARM switch lamp
 y = rows["D5"]
@@ -139,7 +139,7 @@ e("alarm", "clamp", "red", "+", (.8, 0), (.8, 1))
 # row A0: float sensor
 y = rows["A0"]
 mid("sense", "Sensor input", "10 kΩ pull-up to 5 V,<br>100 nF filter", y)
-pan("conn", "Float connector", "2-pin waterproof<br>Pin 1: signal, Pin 2: GND", y, 70)
+pan("conn", "Float connector", "2-pin waterproof, on a cable<br>Pin 1: signal, Pin 2: GND", y, 70)
 v("probe", label("Float probe", "Omega LVN-40<br>Closed when dry<br>10 kΩ resistor across<br>pins, inside plug"), BOX_W, 1560, y - 55, 170, 110)
 e("nano", "sense", "blue", "Sensor reading", (1, fy(y)), (0, .5))
 e("sense", "conn", "blue", "Signal to Pin 1", (1, .5), (0, .5))
@@ -148,16 +148,16 @@ tag("v_sense", "5v", "sense", MX, MW, y + 30, .3)
 tag("g_sense", "gnd", "sense", MX, MW, y + 30, .7)
 tag("g_conn", "gnd", "conn", PX, PW, y + 35, .5)
 
-# row D4: units select button
+# row D4: units jumper
 y = rows["D4"]
-pan("btn", "Units select button", "Momentary, normally open<br>Each press: °F ↔ °C", y, opt=True)
-e("nano", "btn", "blue", "10 kΩ pull-up to 5 V;<br>press connects D4 to GND", (1, fy(y)), (0, .5))
-tag("g_btn", "gnd", "btn", PX, PW, y + 30, .5)
+mid("units", "Units jumper", "On the board. Open: °F<br>Fitted (D4 to GND): °C", y, opt=True)
+e("nano", "units", "blue", "Units", (1, fy(y)), (0, .5))
+tag("g_units", "gnd", "units", MX, MW, y + 30, .5)
 
 # row SPI: RTD amplifier
 y = rows["SPI"]
 mid("rtdamp", "RTD amplifier", "Adafruit MAX31865 (PT100)<br>set for 3-wire", y, 70, opt=True)
-pan("rtdconn", "RTD connector", "4-pin waterproof<br>(GX12 or M12)", y, opt=True)
+pan("rtdconn", "RTD connector", "4-pin waterproof,<br>on a cable", y, opt=True)
 v("rtd", label("PT100 probe (optional)", "3-wire RTD<br>316 SS sheath<br>Placed where the<br>brewer chooses"), BOX_W + OPT, 1560, y - 55, 170, 110)
 e("nano", "rtdamp", "blue", "SPI (4 wires)", (1, fy(y)), (0, .5))
 e("rtdamp", "rtdconn", "blue", "3 RTD wires", (1, .5), (0, .5))
@@ -174,11 +174,11 @@ v("g_disp", "DC GND", GND, PX + PW + 30, y + 2, 64, 20)
 e("disp", "v_disp", "orange", "", (1, .3), (0, .5))
 e("disp", "g_disp", "grey", "", (1, .7), (0, .5))
 
-# row RESET: reset button
-y = rows["RST"]
-pan("rst", "Reset button", "Momentary, normally open<br>Press: restarts the Nano", y)
-e("nano", "rst", "blue", "Press connects RESET to GND", (1, fy(y)), (0, .5))
-tag("g_rst", "gnd", "rst", PX, PW, y + 30, .5)
+# row A2, A3: temperature offset rocker
+y = rows["OFS"]
+pan("ofs", "Offset rocker", "Momentary, center off<br>Up or down: 1 °F or 0.1 °C", y, opt=True)
+e("nano", "ofs", "blue", "10 kΩ pull-ups to 5 V; up connects<br>A2 to GND, down connects A3", (1, fy(y)), (0, .5))
+tag("g_ofs", "gnd", "ofs", PX, PW, y + 30, .5)
 
 e("usb", "nano", "purple", "", (1, .5), (0, fy(815)))
 
