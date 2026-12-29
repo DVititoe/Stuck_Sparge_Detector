@@ -20,6 +20,7 @@ LEAN = 6.5              # the front face leans forward at the top, in degrees fr
 SIDE_UP = 0.1875        # the side flats are this much nearer the front than the middle
 TILT = 12.0             # degrees
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
+MOUNT_FRONT_W = 6.375   # its width where it meets the controller
 # The mount is open in the middle: a strip along the controller, two sides and two feet. These sizes are estimated from a photo.
 MOUNT_T, MOUNT_STRIP, FOOT_W = 0.1, 0.4, 1.0
 # ---- Brackets --------------------------------------------------------------
@@ -166,8 +167,9 @@ text("<b>Underside</b>", ex(-1.5), 130, 3 * S, 28, "center", 18)
 for side in (-1, 1):       # ends of the brackets, behind the mount
     c = side * BAR_CC / 2
     v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", ex(c - BAR_W / 2), ey(total), BAR_W * S, BAR_T * S)
-lean = (k - f) / MOUNT_D                    # the sides lean outward
-side_x = lambda y: f + lean * (y - FACE_D)
+j = MOUNT_FRONT_W / 2
+lean = (k - j) / MOUNT_D                    # the sides lean outward
+side_x = lambda y: j + lean * (y - FACE_D)
 half = [(side_x(FACE_D), FACE_D), (side_x(total - MOUNT_T), total - MOUNT_T), (k + FOOT_W, total - MOUNT_T), (k + FOOT_W, total),
         (k - MOUNT_T, total), (side_x(FACE_D + MOUNT_STRIP) - MOUNT_T, FACE_D + MOUNT_STRIP)]
 poly([(ex(x), ey(y)) for x, y in half + [(-x, y) for x, y in reversed(half)]], MOUNT, MOUNT_L)
@@ -175,9 +177,9 @@ poly([(ex(x), ey(y)) for x, y in [(-f, 0), (f, 0), (m, corner_y), (m, corner_y +
                                   (-m, corner_y + SIDE_FLAT), (-m, corner_y)]], BODY, BODY_L)
 text("<b>Front</b> (display and switches)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13, "#1F4E6B")
 text("<b>Controller</b><br>flat, no openings, slopes 12°", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14, "#1F4E6B")
-text("<b>Plastic mount</b>", ex(-1.5), ey(FACE_D + MOUNT_STRIP / 2) - 11, 3 * S, 22, "center", 13, "#2F5D22")
+text("<b>Plastic mount</b>, 6 3/8\" (161.9 mm) wide at this edge", ex(-2.5), ey(FACE_D + MOUNT_STRIP / 2) - 11, 5 * S, 22, "center", 13, "#2F5D22")
 text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-1.5), ey(FACE_D + 0.98) - 20, 3 * S, 40, "center", 13, "#C62828")
-text("Side", ex(-3.15) - 60, ey(FACE_D + 0.75) - 11, 50, 22, "right", 12, "#2F5D22")
+text("Side", ex(-3.32) - 60, ey(FACE_D + 0.75) - 11, 50, 22, "right", 12, "#2F5D22")
 text("Foot", ex(-3.85) - 25, ey(total - MOUNT_T) - 23, 50, 20, "center", 12, "#2F5D22")
 text("Bracket", ex(-4.25), ey(total + BAR_T) + 3, 70, 20, "left", 12, METAL_L)
 text("Bracket", ex(4.25) - 70, ey(total + BAR_T) + 3, 70, 20, "right", 12, METAL_L)

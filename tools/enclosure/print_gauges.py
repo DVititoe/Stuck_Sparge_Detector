@@ -93,7 +93,8 @@ c.showPage()
 page("Mount and angle gauges, full size", PRINT)
 x, y = 14, 141
 gw, gh = draw(m.mount_gauge(), x, y)
-text("BACK EDGE, against the mounting plate", x + gw / 2, y + gh - 6.5, 3.4, True, centre=True)
+text("BACK EDGE, against the mounting plate: 6 5/8\"", x + gw / 2, y + gh - 6.5, 3.4, True, centre=True)
+text("FRONT EDGE, next to the sloped face: 6 3/8\"", x + gw / 2, y + 3.8, 3.4, True, centre=True)
 text("Mount gauge", x, y - 9, 4.4, True)
 for i, s in enumerate(("Hold it level under the plastic mount, behind the sloped part.",
                        "Its front, back and outer sides should line up with the mount's. The mount's feet stick out past it at the back.")):

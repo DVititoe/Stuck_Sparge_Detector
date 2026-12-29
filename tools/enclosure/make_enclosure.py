@@ -29,6 +29,7 @@ FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo'
 FACE_D, SIDE_FLAT = 3.6 * IN, 0.375 * IN      # the underside, front to back; the flat at each side
 SIDE_UP = 0.1875 * IN                        # the flats are this much nearer the front than the middle
 MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
+MOUNT_FRONT_W = 6.375 * IN                   # its width where it meets the controller, slightly wider than the controller there
 ANGLE = 12.0                                 # the underside gets lower toward the back, measured from square to the mounting plate
 FACE_TILT = 6.5                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
 # ---- Brackets --------------------------------------------------------------
@@ -162,9 +163,16 @@ def top_z(y):
 
 
 def left_side():
-    """The left half of the outline of the Solo and its mount seen from above, front to back. The body of the box is the first four points."""
+    """The left half of the outline of the box seen from above, front to back. The first four points are the body, and match the Solo.
+    The last is the back of the leg, which lines up with the back of the Solo's mount."""
     c, side = WIDTH / 2, (FACE_D - SIDE_FLAT) / 2 - SIDE_UP
     return [(c - FRONT_W / 2, 0), (0, side), (0, side + SIDE_FLAT), (c - FRONT_W / 2, FACE_D), (c - MOUNT_W / 2, DEPTH)]
+
+
+def mount_outline():
+    """Outline of the Solo's plastic mount seen from above: front left, back left, back right, front right."""
+    c, f, b = WIDTH / 2, MOUNT_FRONT_W / 2, MOUNT_W / 2
+    return [(c - f, FACE_D), (c - b, DEPTH), (c + b, DEPTH), (c + f, FACE_D)]
 
 
 def outline(wall=0.0, back=0.0):
@@ -468,8 +476,7 @@ def outline_gauge():
 
 def mount_gauge():
     """Flat frame the shape of the underside of the Solo's plastic mount. The wider edge goes at the back."""
-    left = left_side()[3:]
-    pts = [(x, y - FACE_D) for x, y in left + [(WIDTH - x, y) for x, y in reversed(left)]]
+    pts = [(x, y - FACE_D) for x, y in mount_outline()]
     plate = cq.Workplane("XY").polyline(pts).close()
     return plate.extrude(1.6).cut(cq.Workplane("XY").polyline(pts).close().offset2D(-10).extrude(1.6))
 

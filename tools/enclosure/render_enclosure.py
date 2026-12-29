@@ -126,7 +126,7 @@ def solo(tilt=m.FACE_TILT):
     ahead = [(m.WIDTH - left[0][0], -lean), (left[0][0], -lean)] if tilt else []
     body = m.prism(left[:4] + mirror[1:] + ahead).intersect(m.side_profile(-5, m.WIDTH + 5, [
         (0, m.solo_z(0)), (m.FACE_D, m.solo_z(m.FACE_D)), (m.FACE_D, top), (-lean, top)]))
-    mount = m.prism(left[3:] + mirror[:2]).intersect(m.box(-5, m.WIDTH + 5, m.FACE_D, m.DEPTH, m.solo_z(m.DEPTH), top))
+    mount = m.prism(m.mount_outline()).intersect(m.box(-5, m.WIDTH + 5, m.FACE_D, m.DEPTH, m.solo_z(m.DEPTH), top))
     return body, mount
 
 
