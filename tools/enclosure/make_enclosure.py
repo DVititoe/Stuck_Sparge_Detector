@@ -27,6 +27,7 @@ IN = 25.4
 # ---- Measured on the Solo (also in tools/diagrams/make_solo_drawing.py) -----
 FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo's underside; its widest point
 FACE_D, SIDE_FLAT = 3.6 * IN, 0.375 * IN      # the underside, front to back; the flat at each side
+SIDE_UP = 0.1875 * IN                        # the flats are this much nearer the front than the middle
 MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
 ANGLE = 12.0                                 # the underside gets lower toward the back
 # ---- Brackets --------------------------------------------------------------
@@ -161,7 +162,7 @@ def top_z(y):
 
 def left_side():
     """The left half of the outline of the Solo and its mount seen from above, front to back. The body of the box is the first four points."""
-    c, side = WIDTH / 2, (FACE_D - SIDE_FLAT) / 2
+    c, side = WIDTH / 2, (FACE_D - SIDE_FLAT) / 2 - SIDE_UP
     return [(c - FRONT_W / 2, 0), (0, side), (0, side + SIDE_FLAT), (c - FRONT_W / 2, FACE_D), (c - MOUNT_W / 2, DEPTH)]
 
 

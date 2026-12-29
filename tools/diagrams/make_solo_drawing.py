@@ -16,6 +16,7 @@ FRONT_W = 6.06          # front and back edges of the underside
 WIDEST = 7.875
 FACE_D = 3.6            # sloped face, straight front to back (3 11/16 along the slope)
 SIDE_FLAT = 0.375
+SIDE_UP = 0.1875        # the side flats are this much nearer the front than the middle
 TILT = 12.0             # degrees
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
 # The mount is open in the middle: a strip along the controller, two sides and two feet. These sizes are estimated from a photo.
@@ -34,8 +35,9 @@ POWER_U, USB_U, OFFSET_U = 1.22, 0.453, 0.925   # along the rear corner walls, f
 JACK_X, FLOAT_X, TEMP_X = -1.654, -1.575, -0.846   # on the back of the body, from the middle
 PLATE_LOW = 0.8         # bottom of the mounting plate, below the mount (from a photo)
 
-corner_y = (FACE_D - SIDE_FLAT) / 2
-corner_angle = math.degrees(math.atan((WIDEST - FRONT_W) / 2 / corner_y))
+corner_y = (FACE_D - SIDE_FLAT) / 2 - SIDE_UP
+rear_y = FACE_D - SIDE_FLAT - corner_y       # front to back, along a rear corner
+corner_angle, rear_angle = (math.degrees(math.atan((WIDEST - FRONT_W) / 2 / y)) for y in (corner_y, rear_y))
 rise = FACE_D * math.tan(math.radians(TILT))
 
 MEASURED, CALC, PROPOSED = "#111111", "#1565C0", "#C2410C"
@@ -184,13 +186,18 @@ dim_h(ex(-m), ex(m), ey(0) - 70, size_label(WIDEST, "7 7/8"), ext=(ey(corner_y),
 dim_h(ex(-k), ex(k), ey(total) + 48, size_label(MOUNT_W), ext=(ey(total + BAR_T), ey(total + BAR_T)))
 right = ex(m)
 dim_v(ey(corner_y), ey(corner_y + SIDE_FLAT), right + 28, size_label(SIDE_FLAT, "3/8"), ext=(right, right), side=True)
+dim_v(ey(0), ey(corner_y), right + 28, size_label(corner_y, f"{corner_y:.2f}"), CALC, side=True)
+dim_v(ey(corner_y + SIDE_FLAT), ey(FACE_D), right + 28, size_label(rear_y, f"{rear_y:.2f}"), CALC, side=True)
 dim_v(ey(0), ey(FACE_D), right + 215, size_label(FACE_D), ext=(ex(f), ex(f)))
 dim_v(ey(FACE_D), ey(total), right + 215, size_label(MOUNT_D), ext=(None, ex(k)), side=True)
 dim_v(ey(0), ey(total), right + 345, size_label(total, f"{total:.2f}"), CALC, ext=(right + 215, right + 335))
 # Corner angle, from a vertical line down from the front corner
 line([(ex(-f), ey(0)), (ex(-f), ey(1.25))], CALC, 1, "6 4")
 line(arc(ex(-f), ey(0), 0.95 * S, 90, 90 + corner_angle), CALC)
-text(f"<b>{corner_angle:.0f}°</b><br>all four", ex(-f) + 6, ey(0.95) - 18, 60, 36, "left", 13, CALC)
+text(f"<b>{corner_angle:.0f}°</b><br>both sides", ex(-f) + 6, ey(0.95) - 18, 80, 36, "left", 13, CALC)
+line([(ex(-f), ey(FACE_D)), (ex(-f), ey(FACE_D - 1.25))], CALC, 1, "6 4")
+line(arc(ex(-f), ey(FACE_D), 0.95 * S, 270 - rear_angle, 270), CALC)
+text(f"<b>{rear_angle:.0f}°</b><br>both sides", ex(-f) + 6, ey(FACE_D - 0.95) - 18, 80, 36, "left", 13, CALC)
 
 # Side view, lined up with the underside view
 sx = lambda x: 1500 + S * x
@@ -221,7 +228,7 @@ for a, b in (((-rise, 0), p), ((0, FACE_D), q)):
 text(size_label(3.6875, "3 11/16"), sx((p[0] + q[0]) / 2) - 148, ey((p[1] + q[1]) / 2) - 10, 140, 20, "right", 13)
 dim_h(sx(0), sx(EXT_L), ey(total) + 48, size_label(EXT_L), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
 note("<b>Notes</b><br>"
-     f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.0f}°, and the drawing uses the lengths.<br>"
+     f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.1f}° at the front and {rear_angle:.1f}° at the back, and the drawing uses the lengths.<br>"
      f"• The two depth measurements agree: 3.6\" at a 12° slope is {FACE_D / math.cos(t):.2f}\" along the face, and 3 11/16\" is 3.69\".<br>"
      "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.<br>"
      "• The mount is open in the middle. The width of its feet, the depth of its strip and its thickness are estimated from a photo.",
@@ -251,8 +258,8 @@ text("<b>Front</b> (ARM, alarm, display)", ex(-1.5), ey(0) + 8, 3 * S, 22, "cent
 text("<b>Body</b><br>slopes 12°; its floor unscrews from below", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14)
 text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-0.55), ey(FACE_D + 0.72), 2.4 * S, 40, "center", 13, "#C62828")
 # Parts on the rear corners and the back
-n = math.hypot(m - f, corner_y)
-ux, uy = (m - f) / n, corner_y / n            # along a rear corner wall, from its rear end
+n = math.hypot(m - f, rear_y)
+ux, uy = (m - f) / n, rear_y / n            # along a rear corner wall, from its rear end
 
 
 def on_wall(u, side, length, colour, depth=0.13):

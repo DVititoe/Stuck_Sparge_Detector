@@ -396,7 +396,7 @@ def gauge_picture(out):
     against = [outline.translate((0, 0, -1.6)).rotate((0, 0, 0), (1, 0, 0), -m.ANGLE).translate((0, 0, z)),
                mount.translate((0, m.FACE_D, m.solo_z(m.DEPTH) - 1.6)),
                angle.rotate((0, 0, 0), (1, 1, 1), 120).translate((m.WIDTH / 2 - 2, 0, z))]
-    text = [("outline-gauge", "Flat frame, 200 × 93.5 mm, 1.6 mm thick", "Seen from below. The edges should line up with the Solo's."),
+    text = [("outline-gauge", "Flat frame, 200 × 93.5 mm, 1.6 mm thick", "Seen from below. The shorter angled edges go at the front."),
             ("mount-gauge", "Flat frame, 168.4 × 40.4 mm, 1.6 mm thick", "Seen from below. The wider edge goes at the back."),
             ("angle-gauge", "Bent strip, 4 mm thick, with the 12° slope", "It should touch the front and underside, with no gap.")]
     font = lambda s, bold=False: ImageFont.truetype("arialbd.ttf" if bold else "arial.ttf", s)
