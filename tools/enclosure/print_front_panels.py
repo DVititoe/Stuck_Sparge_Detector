@@ -60,15 +60,16 @@ def cross(x, y, r):
     c.line(x, y - r, x, y + r)
 
 
-def digits(x, y):
-    """152F on the 0.56 inch display."""
-    w, h, t, pitch = 7.6, 14.2, 1.6, 12.4
-    c.setFillColor(white)
+def digits(x, y, scale=1.0, colour=white):
+    """152F on the 0.56 inch display, or smaller on the meter."""
+    w, h, t, pitch = (v * scale for v in (7.6, 14.2, 1.6, 12.4))
+    gap = 0.4 * scale
+    c.setFillColor(colour)
     for i, ch in enumerate("152F"):
         x0, y0, mid = x + (i - 1.5) * pitch - w / 2, y - h / 2, h / 2
         spans = {"a": (t, h - t, w - 2 * t, t), "g": (t, mid - t / 2, w - 2 * t, t), "d": (t, 0, w - 2 * t, t),
-                 "f": (0, mid + 0.4, t, mid - 0.8), "b": (w - t, mid + 0.4, t, mid - 0.8),
-                 "e": (0, 0.4, t, mid - 0.8), "c": (w - t, 0.4, t, mid - 0.8)}
+                 "f": (0, mid + gap, t, mid - 2 * gap), "b": (w - t, mid + gap, t, mid - 2 * gap),
+                 "e": (0, gap, t, mid - 2 * gap), "c": (w - t, gap, t, mid - 2 * gap)}
         for s in SEGMENTS[ch]:
             a, b, sw, sh = spans[s]
             c.rect(x0 + a, y0 + b, sw, sh, stroke=0, fill=1)
@@ -95,9 +96,13 @@ def panel(relay, y0):
     c.roundRect(X(x) - LEVER / 2, Y(f) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
     circle(X(x) - SWING, Y(f), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
     cross(X(x), Y(f), 2)
-    if m.LED_X is not None:
-        circle(X(m.LED_X), Y(f), m.LED_FRONT, METAL)
-        circle(X(m.LED_X), Y(f), m.LED_FRONT - 3, RED)
+    if relay:
+        (w, h), (hw, hh) = m.METER_BEZEL, m.METER_HOLE
+        c.setFillColor(METAL)
+        c.setStrokeColor(INK)
+        c.rect(X(m.METER_X) - w / 2, Y(f) - h / 2, w, h, stroke=1, fill=1)
+        shape([(X(m.METER_X) + a * hw / 2, Y(f) + b * hh / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], INK, 0.2, ([1, 1],))
+        digits(X(m.METER_X), Y(f) + 2, 0.5, RED)
     circle(X(m.ALARM_X), Y(f), m.ALARM_FRONT, RED)
     cross(X(m.ALARM_X), Y(f), 2)
     if not relay:
@@ -121,8 +126,8 @@ text("Front panels, full size", 15, H - 16, 6, "Helvetica-Bold")
 text('Print at 100% ("Actual size"), not "Fit to page". Then check the ruler below before using it.', 15, H - 22.5, 3.6)
 text("Cut out a panel and hold its top edge just under the Solo's lower front edge. Dashed: the box's angled sides, seen from straight ahead.",
      15, H - 27.5, 3.6)
-panel(True, 121)
-panel(False, 48)
+panel(True, 107)
+panel(False, 44)
 
 x0, y = (W - 150) / 2, 20                # rulers
 c.setStrokeColor(INK)
@@ -139,6 +144,6 @@ for i in range(49):
         text(f'{i // 8}"', x0 + k, y - 7, 2.6, centre=True)
 text("mm", x0 - 8, y + 1, 3)
 text("inches", x0 - 12, y - 4, 3)
-text("Hole positions, the alarm and the display are exact. The switch nut, lever and power light are typical sizes. Red lever: ON. Dashed circle: OFF.",
-     W / 2, 32, 3, colour=GREY, centre=True)
+text("Hole positions, the alarm and the display are exact. The switch nut and lever are typical sizes. Dashed line in the meter: its cutout. Red lever: ON. Dashed circle: OFF.",
+     W / 2, 30.5, 3, colour=GREY, centre=True)
 c.save()
