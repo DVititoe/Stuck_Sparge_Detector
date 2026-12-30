@@ -150,13 +150,13 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 
 ### Enclosure
 
-The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. Its body is 200 mm wide, 91 mm deep and 52 mm tall, and slopes 12° like the Solo. Two legs behind it reach back to the brackets, and leave an opening for your hand to reach the Solo's own on/off switch.
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. Its body is 200 mm wide, 90 mm deep and 52 mm tall, and slopes 15.1° like the Solo. Two legs behind it reach back to the brackets, and leave an opening for your hand to reach the Solo's own on/off switch.
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
 * **Front:** LED1 power light, S2 ARM switch and the alarm, evenly spaced.
 * **Left rear corner:** S1 power switch.
-* **Back, beside the left leg:** 12 VDC jack and the float cable, which leaves through a cable gland. The float connector is at the end of this cable.
+* **Back, beside the left leg:** the float cable, which leaves through a cable gland, and the 12 VDC jack next to it. The float connector is at the end of this cable.
 * **Inside:** K1 and its socket lie on their side at the back right. The ground junction is behind the power light, with D1 and its connectors in front of it. The +12 V junction is under the ARM switch.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, brackets, printing, assembly and mounting. If you would rather not make the brackets, use an ordinary project box.
@@ -337,7 +337,7 @@ The Solo's underside has been measured, and the draft [3D-printed enclosure](ENC
 **Still to check:**
 
 * **Shape:** print `outline-gauge`, `mount-gauge` and `angle-gauge` and hold them against the Solo.
-* **Space below the controller as mounted.** The box reaches about 72 mm below the Solo's lower front edge, and the cables hang under it.
+* **Space below the controller as mounted.** The box reaches about 77 mm below the Solo's lower front edge, and the cables hang under it.
 * **Reach to the Solo's own on/off switch,** through the opening between the legs. Try it with the [paper model](enclosure/arduino/arduino-paper-model.pdf).
 * **Space behind the box.** Its flanges line up with the rear face of the Solo's plastic mount. The brackets and the mounting plate sit behind it. No screw heads stick out there.
 * **Temperature of the underside** after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, use a thicker gap instead of adhesive.

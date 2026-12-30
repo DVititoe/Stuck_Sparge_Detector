@@ -14,11 +14,11 @@ out, photo_controller, photo_plate = sys.argv[1:4]
 # ---- Measured on the controller (inches) -----------------------------------
 FRONT_W = 6.06          # front and back edges of the underside
 WIDEST = 7.875
-FACE_D = 3.6            # sloped face, straight front to back (3 11/16 along the slope)
+FACE_D = 3.56           # sloped face, straight front to back (3 11/16 along the slope, measured)
 SIDE_FLAT = 0.375
-LEAN = 6.5              # the front face leans forward at the top, in degrees from the mounting plate
+LEAN = 3.4              # the front face leans forward at the top, in degrees from the mounting plate
 SIDE_UP = 0.1875        # the side flats are this much nearer the front than the middle
-TILT = 12.0             # degrees
+TILT = 15.1             # degrees, found with paper gauges
 MOUNT_D, MOUNT_W = 1.59, 6.63   # plastic mount at the back: depth, and width at its rear face
 MOUNT_FRONT_W = 6.375   # its width where it meets the controller
 # The mount is open in the middle: a strip along the controller, two sides and two feet. These sizes are estimated from a photo.
@@ -34,7 +34,7 @@ BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1575   # from tools/e
 BOX_H, BOX_GAP = 2.047, 0.04          # height, and gap below the controller (52 mm and 1 mm)
 FLANGE_T, LEG_W = 0.197, 1.065        # 5 mm; width of a leg from left to right
 POWER_U, USB_U, OFFSET_U = 1.22, 0.453, 0.925   # along the rear corner walls, from their rear ends
-JACK_X, FLOAT_X, TEMP_X = -1.654, -1.575, -0.846   # on the back of the body, from the middle
+JACK_X, FLOAT_X, TEMP_X = -1.193, -1.594, -0.768   # on the back of the body, from the middle
 PLATE_LOW = 0.8         # bottom of the mounting plate, below the mount (from a photo)
 
 corner_y = (FACE_D - SIDE_FLAT) / 2 - SIDE_UP
@@ -176,7 +176,7 @@ poly([(ex(x), ey(y)) for x, y in half + [(-x, y) for x, y in reversed(half)]], M
 poly([(ex(x), ey(y)) for x, y in [(-f, 0), (f, 0), (m, corner_y), (m, corner_y + SIDE_FLAT), (f, FACE_D), (-f, FACE_D),
                                   (-m, corner_y + SIDE_FLAT), (-m, corner_y)]], BODY, BODY_L)
 text("<b>Front</b> (display and switches)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13, "#1F4E6B")
-text("<b>Controller</b><br>flat, no openings, slopes 12°", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14, "#1F4E6B")
+text(f"<b>Controller</b><br>flat, no openings, slopes {TILT:g}°", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14, "#1F4E6B")
 text("<b>Plastic mount</b>, 6 3/8\" (161.9 mm) wide at this edge", ex(-2.5), ey(FACE_D + MOUNT_STRIP / 2) - 11, 5 * S, 22, "center", 13, "#2F5D22")
 text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-1.5), ey(FACE_D + 0.98) - 20, 3 * S, 40, "center", 13, "#C62828")
 text("Side", ex(-3.32) - 60, ey(FACE_D + 0.75) - 11, 50, 22, "right", 12, "#2F5D22")
@@ -191,7 +191,7 @@ right = ex(m)
 dim_v(ey(corner_y), ey(corner_y + SIDE_FLAT), right + 28, size_label(SIDE_FLAT, "3/8"), ext=(right, right), side=True)
 dim_v(ey(0), ey(corner_y), right + 28, size_label(corner_y, f"{corner_y:.2f}"), CALC, side=True)
 dim_v(ey(corner_y + SIDE_FLAT), ey(FACE_D), right + 28, size_label(rear_y, f"{rear_y:.2f}"), CALC, side=True)
-dim_v(ey(0), ey(FACE_D), right + 215, size_label(FACE_D), ext=(ex(f), ex(f)))
+dim_v(ey(0), ey(FACE_D), right + 215, size_label(FACE_D), CALC, ext=(ex(f), ex(f)))
 dim_v(ey(FACE_D), ey(total), right + 215, size_label(MOUNT_D), ext=(None, ex(k)), side=True)
 dim_v(ey(0), ey(total), right + 345, size_label(total, f"{total:.2f}"), CALC, ext=(right + 215, right + 335))
 # Corner angle, from a vertical line down from the front corner
@@ -219,7 +219,7 @@ text("Space for the<br>enclosure", sx(0.45), ey(2.2), 130, 44, "center", 14, "#7
 line([(sx(0), ey(FACE_D)), (sx(0), ey(0) - 8)], CALC, 1, "6 4")
 text("Underside", sx(0) + 10, ey(3.05), 90, 22, "left", 12, "#1F4E6B")
 line(arc(sx(0), ey(FACE_D), 2.3 * S, 270, 270 - TILT), MEASURED)
-text("<b>12°</b>", sx(0) + 8, ey(FACE_D - 2.3) - 11, 44, 22)
+text(f"<b>{TILT:g}°</b>", sx(0) + 8, ey(FACE_D - 2.3) - 11, 54, 22)
 dim_h(sx(-rise), sx(0), ey(0) - 30, size_label(rise, f"{rise:.2f}"), CALC, ext=(ey(0), None))
 cells.pop()                # this label doesn't fit between the arrows, so move it beside them
 text(size_label(rise, f"{rise:.2f}"), sx(0) + 10, ey(0) - 40, 130, 20, "left", 13, CALC)
@@ -233,8 +233,8 @@ text(size_label(3.6875, "3 11/16"), sx((p[0] + q[0]) / 2) - 148, ey((p[1] + q[1]
 dim_h(sx(0), sx(EXT_L), ey(total) + 48, size_label(EXT_L), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
 note("<b>Notes</b><br>"
      f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.1f}° at the front and {rear_angle:.1f}° at the back, and the drawing uses the lengths.<br>"
-     f"• The front face and the underside open {TILT + LEAN:g}° past square: the 12° slope plus the front's {LEAN:g}° lean. Found with paper gauges.<br>"
-     f"• The two depth measurements agree: 3.6\" at a 12° slope is {FACE_D / math.cos(t):.2f}\" along the face, and 3 11/16\" is 3.69\".<br>"
+     f"• The front face and the underside open {TILT + LEAN:g}° past square: the {TILT:g}° slope plus the front's {LEAN:g}° lean. Found with paper gauges.<br>"
+     f"• The depth is worked out from 3 11/16\" along the face at a {TILT:g}° slope. It was first measured as 3.6\" straight.<br>"
      "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.<br>"
      "• The mount is open in the middle. The width of its feet, the depth of its strip and its thickness are estimated from a photo.",
      50, ey(total) + 95, 1010, 110)
@@ -260,7 +260,7 @@ for side in (-1, 1):
 poly([(ex(x), ey(y)) for x, y in [(-f, 0), (f, 0), (m, corner_y), (m, corner_y + SIDE_FLAT), (f, FACE_D), (-f, FACE_D),
                                   (-m, corner_y + SIDE_FLAT), (-m, corner_y)]], "#ECEFF1", METAL_L)
 text("<b>Front</b> (ARM, alarm, display)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13)
-text("<b>Body</b><br>slopes 12°; its floor unscrews from below", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14)
+text(f"<b>Body</b><br>slopes {TILT:g}°; its floor unscrews from below", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14)
 text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-0.55), ey(FACE_D + 0.72), 2.4 * S, 40, "center", 13, "#C62828")
 # Parts on the rear corners and the back
 n = math.hypot(m - f, rear_y)
@@ -283,15 +283,15 @@ callout("<b>Power switch</b>", ex(-m) - 50, ey(2.55), on_wall(POWER_U, -1, 0.59,
 callout("<b>USB port</b><br>Arduino box", ex(-m) - 50, ey(3.35), on_wall(USB_U, -1, 0.39, "#90A4AE", 0.06), "right")
 callout("<b>Temperature offset rocker</b><br>Arduino box", ex(m) + 50, ey(3.0), on_wall(OFFSET_U, 1, 0.59, "#37474F"), "left", 180)
 low = ey(total) + 95
-for x, w, d, colour, s, lx in ((JACK_X, 0.43, 0.1, "#90A4AE", "<b>12 VDC jack</b><br>below the float cable", -3.2),
-                               (FLOAT_X, 0.68, 0.5, "#37474F", "<b>Float cable</b>", -1.4),
-                               (TEMP_X, 0.68, 0.5, "#37474F", "<b>Temperature cable</b><br>Arduino box", 0.0)):
+for x, w, d, colour, s, lx in ((JACK_X, 0.43, 0.1, "#90A4AE", "<b>12 VDC jack</b><br>between the cables", -1.25),
+                               (FLOAT_X, 0.68, 0.5, "#37474F", "<b>Float cable</b>", -2.85),
+                               (TEMP_X, 0.68, 0.5, "#37474F", "<b>Temperature cable</b><br>Arduino box", 0.4)):
     if x != JACK_X:
         v("", f"html=1;fillColor={colour};strokeColor=#263238;strokeWidth=1;", ex(x - w / 2), ey(FACE_D), w * S, d * S)
     text(s, ex(lx) - 80, low - 4, 160, 40, "center", 13, PROPOSED)
-    start = (ex(x - 0.31), ey(FACE_D + 0.06)) if x == JACK_X else (ex(x), ey(FACE_D + d))
+    start = (ex(x), ey(FACE_D + d))
     line([start, (ex(lx), low - 6)], PROPOSED, 0.8)
-v("", "html=1;fillColor=#90A4AE;strokeColor=#263238;strokeWidth=1;", ex(JACK_X - 0.31), ey(FACE_D), 0.12 * S, 0.1 * S)
+v("", "html=1;fillColor=#90A4AE;strokeColor=#263238;strokeWidth=1;", ex(JACK_X - 0.215), ey(FACE_D), 0.43 * S, 0.1 * S)
 callout("<b>Flange</b>, 5 mm thick, in front<br>of the whole bracket", ex(outer) + 45, ey(total - 0.1), (ex(outer), ey(total - 0.1)), "left", 190)
 callout("<b>Screws</b> (4), from the front", ex(outer) + 45, ey(total - 0.75), (ex(outer - PLATE_HOLE_X) + 9, ey(total - FLANGE_T) - 4), "left", 190)
 text("Bracket", ex(-outer), ey(total + BAR_T) + 2, 80, 20, "left", 12, METAL_L)
@@ -311,10 +311,10 @@ poly([(sx(x), ey(y)) for x, y in [(g, FACE_D), (h, FACE_D), (h, total), (g, tota
 poly([(sx(x), ey(y)) for x, y in [(g - rise, 0), (h - rise, 0), (h, FACE_D), (g, FACE_D)]], "#ECEFF1", METAL_L)
 text("Controller", sx(left) + 10, ey(0.5), 90, 22, "left", 13, "#1F4E6B")
 text("Plastic mount", sx(left) + 10, ey(FACE_D + MOUNT_D / 2) - 11, 110, 22, "left", 13, "#2F5D22")
-text("<b>Body</b><br>slopes 12°", sx(0.05), ey(1.7), 1.7 * S, 40, "center", 14)
+text(f"<b>Body</b><br>slopes {TILT:g}°", sx(0.05), ey(1.7), 1.7 * S, 40, "center", 14)
 text("<b>Leg</b><br>level", sx(0.2), ey(FACE_D + MOUNT_D / 2) - 20, 1.7 * S, 40, "center", 14, "#2F5D22")
 text("Bracket", sx(left), ey(total + BAR_T) + 3, 80, 20, "left", 12, METAL_L)
-dim_v(ey(0), ey(FACE_D), sx(h) + 60, size_label(FACE_D), ext=(sx(h - rise), sx(h)))
+dim_v(ey(0), ey(FACE_D), sx(h) + 60, size_label(FACE_D), CALC, ext=(sx(h - rise), sx(h)))
 dim_v(ey(FACE_D), ey(total), sx(h) + 60, size_label(MOUNT_D), ext=(None, sx(h)), side=True)
 dim_h(sx(g), sx(h), ey(total) + 60, size_label(BOX_H, "2.05"), PROPOSED, ext=(ey(total + BAR_T), ey(total)))
 note("<b>Notes</b><br>"

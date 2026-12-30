@@ -242,7 +242,7 @@ def side_page():
         if len(s) > 1:                              # + and - are drawn on the rocker instead
             text(s, end - u if on_right else left[0] + u, y0 + z, size / 0.74 * 0.72, True, centre=True)
     for x, s in ((left[0] + side[1][0] / 2, "LEFT REAR CORNER"), (right[1] + side[1][0] / 2, "RIGHT REAR CORNER")):
-        text(s, x, y0 - 9, 2.6, colour=GREY, centre=True)
+        text(s, x, y0 - 12.8, 2.6, colour=GREY, centre=True)
     for x, s in ((left[1] + side[0][0] / 2, "LEFT SIDE"), (right[0] + side[0][0] / 2, "RIGHT SIDE")):
         for i, word in enumerate(s.split()):              # the panel is narrow
             text(word, x, y0 - 4 - 3 * i, 2.2, True, centre=True)

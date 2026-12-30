@@ -47,7 +47,7 @@ For builders comfortable loading firmware, an [Arduino Nano control box](HW/ARDU
 
 ## Enclosures
 
-There is a 3D-printed enclosure for each version of the control box. Both have the same outside shape and hang under the Spike Solo controller on two aluminum brackets, so the Solo isn't drilled. The body is 200 mm wide, 91 mm deep and 52 mm tall, and follows the slope of the Solo's underside. Two legs reach back to the brackets, and the opening between them leaves room to reach the Solo's own on/off switch.
+There is a 3D-printed enclosure for each version of the control box. Both have the same outside shape and hang under the Spike Solo controller on two aluminum brackets, so the Solo isn't drilled. The body is 200 mm wide, 90 mm deep and 52 mm tall, and follows the slope of the Solo's underside. Two legs reach back to the brackets, and the opening between them leaves room to reach the Solo's own on/off switch.
 
 | Relay box (main design) | Arduino box (optional upgrade) |
 | :---: | :---: |

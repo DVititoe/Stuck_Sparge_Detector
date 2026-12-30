@@ -5,9 +5,12 @@ Open work on the Stuck Sparge Detector, grouped by what it holds up. The linked 
 ## Before Printing a Box or Cutting the Brackets
 
 - [x] **Measure the Solo controller's underside.** Done: see the [drawing](HW/enclosure/solo-mounting.drawio).
-- [ ] **Try the paper model under the Solo.** Build [`arduino-paper-model.pdf`](HW/enclosure/arduino/arduino-paper-model.pdf) and check that your hand reaches the Solo's own on/off switch between the legs. Its first page lists what else to try.
+- [ ] **Build the paper model and try it under the Solo, before printing a box.** Print [`arduino-paper-model.pdf`](HW/enclosure/arduino/arduino-paper-model.pdf) at 100%, cut it out and glue it together. Throw away any older copy: the slope is now 15.1° and the 12 VDC jack has moved. Its first page lists what else to try. Hold it with its back upright and check that:
+  - [ ] the top touches the sloped underside all the way from front to back. The first model, at 12°, left a gap of about 3/16" at the front
+  - [ ] the edges line up with the Solo's all round
+  - [ ] your hand reaches the Solo's own on/off switch between the legs
+  - [ ] a real 12 V plug fits between the float and temperature cables
 - [ ] **Check the Solo's shape on paper first.** Print [`gauges-full-size.pdf`](HW/enclosure/gauges-full-size.pdf), cut out the outline gauge and hold it against the sloped underside. The short sides are 3/8" and sit 3/16" nearer the front than the middle, so look closely there and at the corners.
-- [ ] **Confirm the 12° slope with the paper model.** The side gauge fitted best at 12°, but it was hard to tell. Build the [paper model](HW/enclosure/arduino/arduino-paper-model.pdf) and hold it under the Solo with its back upright: the top should touch the sloped underside all the way along. Do this before printing a box.
 - [ ] **Print the three gauges and hold them against the Solo:** [`outline-gauge`](HW/enclosure/outline-gauge.stl), [`mount-gauge`](HW/enclosure/mount-gauge.stl) and [`angle-gauge`](HW/enclosure/angle-gauge.stl). The outline gauge's edges should line up with the Solo's sloped underside all round, and the mount gauge's with the plastic mount behind it. The angle gauge should touch the Solo's front face and underside with no gap.
 - [ ] **Check the rest of the fit on the Solo.** Work through the checklist in [HARDWARE.md, open question 2](HW/HARDWARE.md#2-fit-under-the-spike-solo-controller).
 - [ ] **Check the new bracket holes on paper** with [`brackets-full-size.pdf`](HW/enclosure/brackets-full-size.pdf). The plate holes were checked and haven't moved. The brackets are now flat bars with rounded corners (compare them with the Solo's feet), and the enclosure holes are in line with the plate holes, 7.5" apart.

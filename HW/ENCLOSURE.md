@@ -8,10 +8,10 @@ The **body** of the box follows the Solo's sloped underside, so it looks like pa
 
 | Size | |
 | :--- | :--- |
-| Body | 200 mm wide, 91 mm deep, 52 mm tall, sloped 12° |
+| Body | 200 mm wide, 90 mm deep, 52 mm tall, sloped 15.1° |
 | Whole box, with legs and flanges | 216 mm wide, 132 mm deep |
 | Opening between the legs | 100 mm wide at the body, 114 mm at the brackets, and 40 mm deep |
-| Lowest edge | About 72 mm below the Solo's lower front edge |
+| Lowest edge | About 77 mm below the Solo's lower front edge |
 
 ![The enclosure under the Solo, from below and from the side](enclosure/solo-enclosure.png)
 
@@ -29,7 +29,7 @@ The **body** of the box follows the Solo's sloped underside, so it looks like pa
 
 * **Power switch:** a sealed snap-in rocker with no lamp. It is well away from the ARM switch, so nobody turns the box off by mistake while reaching to silence an alarm.
 * **Height:** the temperature display and its clamp set the height. The relay box uses the same height.
-* **Cables:** the float and temperature probe cables leave through cable glands at the back and hang down below the box. Their connectors are at the ends of the cables. The glands and the 12 VDC jack are all close to the left leg, which leaves the rest of the opening clear.
+* **Cables:** the float and temperature probe cables leave through cable glands at the back and hang down below the box. Their connectors are at the ends of the cables. The 12 VDC jack is centered between the two glands, and lower, so that its plug passes between the cables. All three are close to the left leg, which leaves the rest of the opening clear.
 * **Drips:** let each cable hang in a loop below its gland. The drain hole is at the back, where the floor is lowest, and each hollow leg has a small one too.
 * **Alarm:** an Auber FLBuz-12 flashing buzzer: 16 mm hole, 19.2 mm front, 45 mm deep behind the panel. It is rated 85 dB at 10 cm, quieter than a siren, but the author has used it before and found it loud enough.
 * **Hood:** front, sides, back, top and legs, in one piece. It holds every switch, light and cable. Its flanges screw to the brackets from the front.
@@ -90,22 +90,22 @@ The printed parts alone:
 
 | Load | Part | Peak tension | Peak across layers | Movement |
 | :--- | :--- | :---: | :---: | :---: |
-| 10 kg pulling down on the front edge | Relay hood | 13 MPa | 6 MPa | 3.1 mm |
-| | Arduino hood | 13 MPa | 7 MPa | 3.4 mm |
-| 10 kg hanging from the tray screws | Both hoods | 7 MPa | 4 MPa | 1.0 mm |
-| 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 5 MPa | 1.3 mm |
-| | Arduino hood | 6 MPa | 4 MPa | 1.2 mm |
+| 10 kg pulling down on the front edge | Relay hood | 13 MPa | 6 MPa | 3.0 mm |
+| | Arduino hood | 13 MPa | 6 MPa | 3.2 mm |
+| 10 kg hanging from the tray screws | Both hoods | 7 MPa | 3 MPa | 1.0 mm |
+| 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 4 MPa | 1.2 mm |
+| | Arduino hood | 6 MPa | 4 MPa | 1.1 mm |
 | 10 kg pushing on one side | Both hoods | 2 MPa | 1 MPa | 0.4 mm |
-| 5 kg pushing on the power switch | Both hoods | 5 MPa | 3 MPa | 0.5 mm |
+| 5 kg pushing on the power switch | Both hoods | 4 MPa | 3 MPa | 0.4 mm |
 | 5 kg pulling down on the float cable | Both hoods | 3 MPa | 2 MPa | 0.2 mm |
 | 5 kg pushing up under one leg | Both hoods | 1 MPa | 1 MPa | 0.1 mm |
-| 10 kg pushing up on the middle of the floor | Relay tray | 12 MPa | 8 MPa | 1.8 mm |
+| 10 kg pushing up on the middle of the floor | Relay tray | 13 MPa | 8 MPa | 1.8 mm |
 | | Arduino tray | 14 MPa | 7 MPa | 1.8 mm |
-| 5 kg pushing up on the front edge of the floor | Relay tray | 11 MPa | 3 MPa | 1.5 mm |
-| | Arduino tray | 11 MPa | 6 MPa | 3.1 mm |
+| 5 kg pushing up on the front edge of the floor | Relay tray | 11 MPa | 4 MPa | 1.5 mm |
+| | Arduino tray | 12 MPa | 6 MPa | 3.1 mm |
 | 5 kg pushing up on the back edge of the floor | Relay tray | 9 MPa | 6 MPa | 1.2 mm |
 | | Arduino tray | 10 MPa | 4 MPa | 1.2 mm |
-| 5 kg pushing the relay socket's upright backward | Relay tray | 9 MPa | 7 MPa | 0.8 mm |
+| 5 kg pushing the relay socket's upright backward | Relay tray | 8 MPa | 7 MPa | 0.8 mm |
 
 * **The hood is worked out without help from the adhesive or the Solo.** It hangs only from its four bracket screws, so it should hold even if the adhesive lets go.
 * **Brackets:** by hand calculation, 10 kg on the front edge takes 1/8" 6061-T6 aluminum to about a third of the stress that would bend it for good. Don't use thinner bar or a softer alloy.
@@ -125,9 +125,9 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 | | `angle-gauge` | For both boxes. Checks the angle between the Solo's front face and underside: it should touch both with no gap |
 | | [`solo-mounting.drawio`](enclosure/solo-mounting.drawio) | Drawing of the Solo's underside, the enclosure and the brackets, with dimensions |
 
-**Try the gauges on paper first:** [`gauges-full-size.pdf`](enclosure/gauges-full-size.pdf) has all three at full size to cut out. It also has a side gauge, which rests against the mounting plate and checks the 12° slope.
+**Try the gauges on paper first:** [`gauges-full-size.pdf`](enclosure/gauges-full-size.pdf) has all three at full size to cut out. It also has a side gauge, which rests against the mounting plate and checks the 15.1° slope.
 
-The Solo's front face leans forward about 6.5° at the top, so it and the sloped underside open 18.5° past square. The box's own front is upright, so it doesn't follow this lean.
+The Solo's front face leans forward about 3.4° at the top, so it and the sloped underside open 18.5° past square. The box's own front is upright, so it doesn't follow this lean.
 
 **Print the three gauges first.** They are quick to print, and they show whether the box will fit your Solo.
 

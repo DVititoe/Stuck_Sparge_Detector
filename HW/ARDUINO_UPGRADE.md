@@ -175,7 +175,7 @@ To edit the drawing, change its script in [`tools/diagrams/`](../tools/README.md
 
 ### Enclosure
 
-The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It has the same outside shape as the relay box: a sloped body 200 mm wide, 91 mm deep and 52 mm tall, with two legs behind it. The opening between the legs lets your hand reach the Solo's own on/off switch.
+The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It has the same outside shape as the relay box: a sloped body 200 mm wide, 90 mm deep and 52 mm tall, with two legs behind it. The opening between the legs lets your hand reach the Solo's own on/off switch.
 
 ![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
 

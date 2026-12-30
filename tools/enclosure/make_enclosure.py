@@ -26,12 +26,12 @@ import cadquery as cq
 IN = 25.4
 # ---- Measured on the Solo (also in tools/diagrams/make_solo_drawing.py) -----
 FRONT_W, WIDTH = 6.06 * IN, 7.875 * IN       # front and back edges of the Solo's underside; its widest point
-FACE_D, SIDE_FLAT = 3.6 * IN, 0.375 * IN      # the underside, front to back; the flat at each side
+FACE_D, SIDE_FLAT = 3.56 * IN, 0.375 * IN     # the underside, straight front to back (3 11/16 along the slope); the flat at each side
 SIDE_UP = 0.1875 * IN                        # the flats are this much nearer the front than the middle
 MOUNT_D, MOUNT_W = 1.59 * IN, 6.63 * IN      # plastic mount behind it: depth, and width at its rear face
 MOUNT_FRONT_W = 6.375 * IN                   # its width where it meets the controller, slightly wider than the controller there
-ANGLE = 12.0                                 # the underside gets lower toward the back, measured from square to the mounting plate
-FACE_TILT = 6.5                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
+ANGLE = 15.1                                 # the underside gets lower toward the back, measured from square to the mounting plate
+FACE_TILT = 3.4                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
 # ---- Brackets --------------------------------------------------------------
 BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
 BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width
@@ -74,7 +74,7 @@ FRONT_GAP = (FRONT_W - SWITCH_NUT - ALARM_FRONT - WINDOW[0]) / 4
 _arm = (WIDTH - FRONT_W) / 2 + FRONT_GAP + SWITCH_NUT / 2
 _alarm = _arm + SWITCH_NUT / 2 + FRONT_GAP + ALARM_FRONT / 2
 DISPLAY_X = _alarm + ALARM_FRONT / 2 + FRONT_GAP + WINDOW[0] / 2
-ARDUINO_FRONT = (_arm, _alarm, 23.9)
+ARDUINO_FRONT = (_arm, _alarm, 23.1)
 ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
 LED_X = None           # the Arduino box has no power light
 # Adafruit 5604 display. MEASURE YOURS: the thicknesses are typical values, from the module's face to the back of its board.
@@ -83,15 +83,16 @@ CLAMP_X, CLAMP_Z = 16.0, 16.7    # display clamp posts, from the display's centr
 POST_END = WALL - 0.2 + DISPLAY_STACK - 0.3   # just short of the back of the board, so the clamps press on it
 CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
 # ---- Rear corner and back openings ----
-# In the back of the body, between the legs and close to the left one, so that the middle stays clear for a hand.
+# In the back of the body, between the legs and close to the left one, so that the middle stays clear for a hand. The jack is
+# centered between the two glands and lower, so that its plug passes between the cables.
 # name: (x, z, hole diameter)
 JACK_PANEL, JACK_FLANGE = 2.2, 12.0          # Switchcraft 721A: its thread is short, so the wall is thinner inside, for its 11 mm flange
-REAR_HOLES = {"12 VDC": (58.0, -3.5, 8.2), "FLOAT": (60.0, 13.5, 12.7), "RTD": (78.5, 13.5, 12.7)}   # the relay box has no RTD
+REAR_HOLES = {"12 VDC": (69.7, -5.0, 8.2), "FLOAT": (59.5, 10.0, 12.7), "RTD": (80.5, 10.0, 12.7)}   # the relay box has no RTD
 # FLOAT and RTD are PG7 cable glands (3 to 6.5 mm cable); the connectors are at the far ends of their cables.
 GLAND_W, GLAND_IN, GLAND_OUT = 17.4, 9.0, 22.0    # across the corners; depth inside with its nut; length outside (typical sizes)
 # In the angled walls at the rear corners: (distance along the wall from its rear end, height of the centre).
-POWER_AT, USB_AT = (31.0, 18.0), (11.5, 8.0)      # left corner
-OFFSET_AT = (23.5, 18.0)                          # right corner, Arduino box only
+POWER_AT, USB_AT = (31.0, 16.0), (11.5, 6.0)      # left corner
+OFFSET_AT = (23.5, 16.0)                          # right corner, Arduino box only
 # USB port: Adafruit 3318 panel cable, from its maker's drawing, on its end. Its ears lie in a pocket inside the wall.
 USB_OPENING, USB_EARS = (6.9, 9.6), (10.6, 25.6)  # the socket is 6.3 x 9, the ears 10 x 25
 USB_SCREWS, USB_SCREW_HOLE, USB_PROUD = 17.0, 3.5, 2.0
@@ -106,15 +107,15 @@ ROCKER_BODY, ROCKER_DEPTH = (13.0, 19.2), 32.0     # depth from the outside of t
 # the ARM switch and the alarm.
 # It stands on pads, so cable ties and water can pass under it.
 SOCKET_PAD = 1.5
-SOCKET_X, SOCKET_BACK, SOCKET_Z = 130.0, 80.6, FLOOR + SOCKET_PAD  # centre, back face, underside
+SOCKET_X, SOCKET_BACK, SOCKET_Z = 130.0, 78.9, FLOOR + SOCKET_PAD  # centre, back face, underside
 SOCKET_W, SOCKET_H, SOCKET_D = 72.0, 23.0, 31.5
 SOCKET_HOLES = [(-29.5, -7.5), (29.5, 7.5)]                       # Omron PYF08A and PYFZ-08, from the centre of the face
 PADS = [(95.0, 111.0), (121.0, 125.0), (135.0, 139.0), (149.0, 165.0)]   # x0, x1
 RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
 # Stiffening for the trays. All 3 mm thick.
 RIB_TOP, WEB_TOP = 11.0, 19.0
-RELAY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 48.0),
-              (150.5, 153.5, 12.0, 48.0)]                         # on the floor: x0, x1, y0, y1
+RELAY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 46.3),
+              (150.5, 153.5, 12.0, 46.3)]                         # on the floor: x0, x1, y0, y1
 ARDUINO_RIBS = [(67.0, 150.0, 80.0, 83.0)]                         # stiffens the back edge, behind the board
 ARDUINO_RIB_TOP = 9.5                                             # below the wires from the terminals
 WEBS = [95.5, 112.0, 148.0, 162.5]                                # x of the small webs behind the upright
@@ -308,10 +309,10 @@ def corner_engraving(text, size, u, z, right):
 
 def corner_labels(relay):
     """Engraved lettering on the rear corners: (text, size, distance along the wall, height, on the right)."""
-    labels = [("POWER", 3.4, POWER_AT[0], 1.5, False)]
+    labels = [("POWER", 3.4, POWER_AT[0], -0.5, False)]
     if not relay:
         u, z = OFFSET_AT
-        labels += [("USB", 3.4, USB_AT[0], -5.5, False), ("OFFSET", 3.4, u, 1.5, True),
+        labels += [("USB", 3.4, USB_AT[0], -8.5, False), ("OFFSET", 3.4, u, -0.5, True),
                    ("+", 5, u + 11.5, z + 6, True), ("–", 5, u + 11.5, z - 6, True)]
     return labels
 
@@ -320,7 +321,7 @@ def back_labels(relay):
     """Engraved lettering on the back, between the legs: (text, size, x, z)."""
     above = GLAND_W / 2 + 4.0         # clear of the glands' nuts
     (jx, jz, _), (fx, fz, _), (tx, tz, _) = (REAR_HOLES[n] for n in ("12 VDC", "FLOAT", "RTD"))
-    labels = [("12 VDC", 3.4, jx + 17.5, jz), ("FLOAT", 3.4, fx, fz + above)]      # the jack's is beside it, where a plug won't hide it
+    labels = [("12 VDC", 3.4, jx, jz - 9.5), ("FLOAT", 3.4, fx, fz + above)]      # the jack's is below its plug
     if not relay:
         labels.append(("TEMP", 3.4, tx, tz + above))
     return labels
@@ -333,7 +334,7 @@ def back_engraving(text, size, x, z):
 
 def front_labels(display):
     """Engraved front panel lettering: (text, size, x, z)."""
-    up = FRONT_Z - ARDUINO_FRONT[2]   # the labels move with the parts
+    up = FRONT_Z - 23.9               # the labels move with the parts
     labels = [("ARM", 4, ARM_X, 10 + up), ("ALARM", 4, ALARM_X, 10 + up), ("OFF     ON", 3.4, ARM_X, 38 + up)]
     if LED_X is not None:
         labels.append(("POWER", 4, LED_X, 10 + up))
@@ -365,7 +366,7 @@ def hood(display=True, extras=True):
     flange = box(WIDTH / 2 - BRACKET_IN - BRACKET_W, xi, y1, yb, z0, z1).edges("|Y").edges("<X").edges("<Z").fillet(BRACKET_R)
     solid = solid.union(flange).cut(cavity)
     solid = solid.cut(rod("z", 4, WALL + 2, ((xf + xj) / 2 - 3, yf + 12, z0 - 1)))      # weep hole
-    window = box(xf + side + 1.5, xj - side - 1.5, yf - WALL - 1, yf + 1, -6, 24)
+    window = box(xf + side + 1.5, xj - side - 1.5, yf - WALL - 1, yf + 1, z0 + 13.4, z1 - 8.6)
     body = body.union(both(solid.intersect(cq.Workplane("XY").box(400, 400, 400).translate((0, yf - 1 + 200, 0))))).cut(both(window))
 
     # Ledges along the front and back stop the floor being pushed in

@@ -87,7 +87,7 @@ for i, (s, bold) in enumerate((
         ("3. All eight edges should line up with the controller's. Look closely at the two short sides and the four angled corners.", False),
         ("If an edge is off, measure the gap and note which edge it is, before printing the box.", False))):
     text(s, x, 60 - 6.5 * i, 3.4, bold)
-text(f'Size: {gw:.1f} × {gh:.1f} mm. The height is measured along the 12° slope: 3.6" straight front to back.', x, 24, 3, colour=GREY)
+text(f'Size: {gw:.1f} × {gh:.1f} mm. The height is measured along the {m.ANGLE:g}° slope: 3.56" straight front to back.', x, 24, 3, colour=GREY)
 c.showPage()
 
 page("Mount and angle gauges, full size", PRINT)
