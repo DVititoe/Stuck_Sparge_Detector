@@ -20,17 +20,18 @@
 
 | Feature | Relay box (primary) | Arduino box (upgrade) |
 | :--- | :--- | :--- |
+| Alarms | High wort, and a temperature you set, each with its own switch | High wort only |
 | Alarm delay | About 1 s, from a capacitor. Varies with the relay | 1–2 s, set in the firmware |
 | Stirring the mash | Usually no action needed | Usually no action needed |
-| Silencing an alarm | ARM switch, turned back on by hand | Same: ARM switch, turned back on by hand |
-| Probe unplugged | Siren sounds after about 1 s (when armed), ARM lamp off | ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; siren stays quiet |
+| Silencing the float alarm | FLOAT ALARM switch, turned back on by hand | ARM switch, turned back on by hand |
+| Probe unplugged | Siren sounds after about 1 s, and the FLOAT ALARM lamp goes out (when on) | ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; siren stays quiet |
 | Shorted cable | Not detected | Not detected |
 | Temperature readout | PT100 probe and an off-the-shelf meter, °F or °C | Optional: PT100 probe and 4-digit display, °F or °C, for any brewing temperature (see [section 2](#temperature-readout-optional)) |
 | Firmware | None | Loaded onto the Nano from [`src/`](../src/) with PlatformIO |
 
-The upgrade tells an unplugged probe from high water, sets the delay in firmware, and fits a box 20 mm shorter. In exchange, it needs firmware, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
+The upgrade tells an unplugged probe from high water, sets the delay in firmware, and fits a box 20 mm shorter. In exchange, it needs firmware, it has no temperature alarm, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing the float alarm works the same way in both: the brewer turns its switch off, and turns it back on when ready.
 
-**Reused from the relay box:** adapter, DC jack, power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself, and the PT100 probe and its connector. **No longer needed:** the relay, its socket, the flyback diode, the splash delay parts and the temperature meter. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. The brackets have the same holes, but the relay box's are 7/8" longer.
+**Reused from the relay box:** adapter, DC jack, power switch, 1N5819 diode, siren, float connector and the float probe itself, and the PT100 probe and its connector. **No longer needed:** the relay, its socket, the flyback diode, the splash delay parts, the two alarm switches and the temperature meter. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. The brackets have the same holes, but the relay box's are 7/8" longer.
 
 ---
 
@@ -202,8 +203,8 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.
 * **+5 V:** the regulator's output feeds the Nano's `5V` pin through the 1N5819 back-feed diode (stripe toward the Nano). The +5 V net, at about 4.6 V, also feeds the float sensor pull-up and the board buzzer, and, if fitted, the MAX31865 board's `Vin` and the display backpack's power pins. Nothing connects to the Nano's `VIN`.
 * **DC GND:** shared by the regulator, the Nano, the Q1, Q2 and Q3 sources, the sensor input filter, float connector Pin 2, and, if fitted, the units jumper, the offset rocker, the MAX31865 board and the display.
-* **ARM switch:** a panel toggle in series with the siren's + lead, as in the relay box. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
-* **ARM lamp:** the ARM switch is the same lighted toggle as in the relay box. **Cap its green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](HARDWARE.md#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
+* **ARM switch:** a panel toggle in series with the siren's + lead. OFF silences the siren without involving the Nano, so it works even if the firmware misbehaves. The Nano doesn't know whether ARM is on.
+* **ARM lamp:** the ARM switch is a lighted toggle, used with its red lamp only. The relay box uses a different one, with a smaller hole. **Cap its green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. Its red lead goes to Q2, a 2N7000 MOSFET driven from `D5`, instead of to ground. The lamp gets its supply from the switch's own load side (its LED + shares J3-2), so it can light only while ARM is on. Then it is steady while the probe is plugged in and blinks at 2 Hz while it's unplugged. [Identify the leads](#switch-leads) before wiring. The lamp must be a 12 V type that draws no more than about 100 mA, which a 2N7000 switches easily; lighted toggles typically draw 10–30 mA.
 * **Board buzzer:** a small 5 V internally driven (active) buzzer on the circuit board, switched on its − side by Q3, a 2N7000 MOSFET driven from `D6`. A 1N5819 across it, stripe to its + lead, clamps the spike from a magnetic buzzer. It beeps rapidly (100 ms on, 100 ms off) while the float probe is unplugged, whether ARM is on or off, since the siren stays quiet then.
 * **Siren clamp diode:** a **1N5819** across the siren's terminals, stripe toward the siren's + lead (after the ARM switch). It clamps the voltage spike when Q1 switches off, which protects Q1 if the siren is the electromagnetic kind. With a piezo siren it does nothing, so fit it either way.
 * **Float sensor input:** Inside the control box, a 10 kΩ pull-up connects +5 V to `A0`, a 100 nF capacitor connects `A0` to DC GND, and `A0` connects to float connector Pin 1. Inside the probe plug, the 10 kΩ EOL resistor sits across Pin 1 and Pin 2, in parallel with the LVN-40 float switch (closed when dry).
@@ -279,6 +280,13 @@ The panel wiring diagram shows every wire from a panel part to its connector on 
 ![Arduino controller panel wiring](arduino-harness.png)
 
 To edit the diagram, open [arduino-harness.drawio](arduino-harness.drawio) in draw.io, then re-export it as `arduino-harness.png`, or change its script in [`tools/diagrams/`](../tools/README.md#wiring-diagrams-toolsdiagrams) and regenerate it.
+
+<a id="switch-leads"></a>**ARM switch leads.** The suggested switch, a [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), has six leads: two for the switch contacts, one LED + shared by all three colors, and one − for each color. Identify them with a meter and the 12 V adapter before wiring, because makers' diagrams can be wrong:
+
+1. The two contact leads read about 0 Ω together with the lever ON, and open with it OFF. Either one can be the supply.
+2. Put +12 V on the LED + lead, then touch the red lead to ground through a 1 kΩ resistor. It should light red, perhaps dimly. The LED is listed for 12–24 V, so it shouldn't need a resistor in the finished box.
+3. Check that the LED + lead isn't joined to either contact inside the switch. If it is joined to one, use that contact as the load and leave out W25.
+4. Cap the green and blue leads separately.
 
 **Wire list.** The colours are a suggestion. Any colours work if both ends of each wire are labelled with its number.
 * **22 AWG** for the 12 V, siren and switch wiring.
@@ -465,6 +473,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 
 | Subsystem | Part / Specification | Suggested Supplier | Qty | Est. Cost |
 | :--- | :--- | :--- | :---: | :---: |
+| Controller | ARM switch: SPST lighted toggle, on-off, 12 V LED with a separate + lead, lamp ≤ 100 mA, ≥ 12 VDC / 2 A (e.g., [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), 6 leads, pre-wired, listed as 20 A and IP67). Only its red LED is used. Price not checked; it may be sold in packs | Daier / Motorobit | 1 | \~\$5–\$10 |
 | Controller | Arduino Nano (5 V / ATmega328P, A000005 or equiv.) | DigiKey / Mouser / Rokland | 1 | \~\$24–\$28 |
 | Controller | 5 V step-down regulator module (Pololu D24V5F5, 5 V / 500 mA) | Pololu / DigiKey | 1 | \~\$5–\$7 |
 | Controller | 1N5819 Schottky diodes: back-feed protection on the regulator output, siren clamp and buzzer clamp | DigiKey / Mouser | 3 | \~\$0.75 |
@@ -473,7 +482,7 @@ These parts are needed in addition to the reused parts listed in section 1. The 
 | Controller | MOSFETs: 1× `IRLZ44N` (Q1), 2× `2N7000` (Q2, Q3) | DigiKey / Mouser | 3 | \~\$2–\$5 |
 | Controller | Resistors (3× 10 kΩ pull-up: float input and 2 for the offset rocker, 3× 10 kΩ gate pull-down, 3× 220 Ω) + Caps (2× 100 nF, 1× 100 µF, 1× 47 µF 25 V) | DigiKey / Kit | 1 set | \~\$2–\$5 |
 
-**Required parts:** \~\$40–\$57.
+**Required parts:** \~\$45–\$67.
 
 ### Optional: Temperature Readout
 
@@ -506,7 +515,7 @@ Needed only if the box is built on the [controller PCB](#controller-pcb) instead
 
 A [perfboard](#building-on-perfboard) build needs a perfboard of about 100 × 70 mm instead of the PCB, plus the same headers, terminals, JST parts and standoffs.
 
-**Estimated upgrade cost:** \~\$40–\$57 without the temperature readout, or \~\$90–\$145 with it, plus \~\$16–\$50 for the controller PCB, less the relay and socket (\~\$23–\$37) if the box is built as an Arduino box from the start.
+**Estimated upgrade cost:** \~\$45–\$67 without the temperature readout, or \~\$95–\$155 with it, plus \~\$16–\$50 for the controller PCB, less the relay, socket and alarm switches (\~\$28–\$47) if the box is built as an Arduino box from the start.
 
 ---
 

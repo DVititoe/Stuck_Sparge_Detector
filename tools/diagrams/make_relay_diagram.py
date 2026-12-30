@@ -36,11 +36,11 @@ v("enclosure", "<b>Control box (plastic enclosure)</b>", "rounded=1;arcSize=2;fi
 # legend
 v("legend", "", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1010, 90, 370, 222)
 v("lg_t", "<b>Legend</b>", txt("left", 13), 1022, 96, 200, 24)
-for i, (c, t) in enumerate([("red", "+12 VDC"), ("blue", "Float loop: through the float to the relay coil"), ("orange", "Switched by the ARM switch or K1 contacts"), ("purple", "PT100 temperature probe")]):
+for i, (c, t) in enumerate([("red", "+12 VDC"), ("blue", "Float loop: through the float to the relay coil"), ("orange", "Alarm: switched by S2, S3, K1 or the meter"), ("purple", "PT100 temperature probe")]):
     y = 128 + i * 24
     cells.append(f'<mxCell id="lg_l{i}" value="" style="line;strokeWidth=4;strokeColor={COL[c]};html=1;" vertex="1" parent="1"><mxGeometry x="1022" y="{y}" width="40" height="10" as="geometry" /></mxCell>')
     v(f"lg_x{i}", t, txt("left", 12), 1072, y - 7, 300, 24)
-v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry: K1 held in,<br>siren off, ARM lamp lit (ARM on).<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 222, 350, 84)
+v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the float probe dry and S2 on:<br>K1 held in, siren off, S2's lamp lit.<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 222, 350, 84)
 
 # power entry
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
@@ -48,7 +48,7 @@ v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward S1"), BOX_W, 445, 185, 180, 60)
 v("s1", label("S1 Power switch", "SPST rocker, no lamp<br>Left rear corner"), BOX_Y, 665, 180, 180, 70)
 v("g_jack", "DC GND", GND, 282, 290, 96, 24)
-v("led1", label("Temperature meter", "Auber SYL-1612B, 12 V<br>PT100, °F or °C"), BOX_Y, 665, 295, 180, 70)
+v("led1", label("Temperature meter", "Auber SYL-1612B, 12 V<br>PT100, °F or °C<br>Its alarm contact: far right"), BOX_Y, 665, 295, 180, 70)
 v("tconn", label("Temperature connector", "On a cable"), BOX_Y, 250, 375, 165, 50)
 v("pt100", label("PT100 probe", "3-wire. Goes wherever<br>you want to measure"), BOX_W, 20, 365, 140, 70)
 e("w_tcab", "pt100", "tconn", "purple", "", (1, .5), (0, .5))
@@ -79,12 +79,12 @@ v("p_coilm", "<b>Coil −</b>", txt("center", 12), RX + 70, RY + RH - 24, 80, 20
 v("g_k1", "DC GND", GND, 622, 870, 96, 24)
 e("w_k1g", "k1", "g_k1", "grey", "", (.5, 1), (.5, 0))
 
-# pole 2: grounds the ARM lamp while the relay is held in
+# pole 2: grounds S2's lamp while the relay is held in
 v("g_com2", "DC GND", GND, 430, 473, 96, 24)
 e("w_com2", "g_com2", "k1", "grey", "", (1, .5), (0, fy(485)))
 
-# pole 1: ARM and siren
-v("arm", label("S2 ARM switch", "SPST toggle, lighted red<br>Red LED lead to NO 2:<br>lit while armed and probe OK"), BOX_Y, 900, 420, 200, 80)
+# pole 1: float alarm switch and siren
+v("arm", label("S2 FLOAT ALARM switch", "SPST toggle, red lamp<br>Lit while on, with the<br>probe plugged in and dry"), BOX_Y, 900, 420, 200, 80)
 v("siren", label("Siren", "12 VDC alarm"), BOX_Y, 900, 520, 200, 60)
 v("g_siren", "DC GND", GND, 952, 610, 96, 24)
 e("w_arm", "j2", "arm", "red", "", (.5, 1), (.5, 0))
@@ -96,7 +96,21 @@ e("w_sirg", "siren", "g_siren", "grey", "", (.5, 1), (.5, 0))
 # float loop
 v("conn", label("Sensor connector", "2-pin waterproof, on a cable<br>Pin 1: +12 V, Pin 2: to coil"), BOX_Y, 1130, 690, 200, 80)
 v("probe", label("Float probe", "Omega LVN-40<br>Closed when dry<br>10 kΩ resistor across<br>pins, inside plug"), BOX_W, 1460, 670, 180, 120)
-e("w_pin1", "j2", "conn", "red", "+12 VDC to Pin 1", (1, .5), (.5, 0), [(1230, 330)])
+v("j5", "", DOT, 1205, 325, 10, 10)
+e("w_j2j5", "j2", "j5", "red", "", (1, .5), (0, .5))
+e("w_pin1", "j5", "conn", "red", "", (1, .5), (.5, 0), [(1385, 330), (1385, 672), (1230, 672)])
+v("t_pin1", "+12 VDC to Pin 1", txt("right", 11, COL["red"]), 1236, 650, 140, 18)
+
+# temperature alarm: S3, the meter's contact and D4, to the same siren
+v("s3", label("S3 TEMP ALARM switch", "SPST toggle, red lamp<br>Lit while on"), BOX_Y, 1120, 354, 180, 66)
+v("g_s3", "DC GND", GND, 1322, 375, 52, 24)
+v("mcon", label("Meter's alarm contact", "Terminals 4 and 5"), BOX_Y, 1120, 440, 180, 50)
+v("d4", label("D4 Blocking diode", "1N5819, stripe<br>toward the siren"), BOX_G, 1140, 514, 140, 72)
+e("w_s3", "j5", "s3", "red", "", (.5, 1), (.5, 0))
+e("w_s3g", "s3", "g_s3", "grey", "", (1, .5), (0, .5))
+e("w_s3m", "s3", "mcon", "orange", "", (.5, 1), (.5, 0))
+e("w_md4", "mcon", "d4", "orange", "", (.5, 1), (.5, 0))
+e("w_d4s", "d4", "siren", "orange", "", (0, .5), (1, .5))
 e("w_cable", "conn", "probe", "blue", "2-wire cable", (1, .5), (0, .5))
 v("j3", "", DOTB, 935, 725, 10, 10)
 e("w_pin2", "conn", "j3", "blue", "Pin 2 (float loop)", (0, .5), (1, .5))

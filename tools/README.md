@@ -62,7 +62,7 @@ sh tools/diagrams/build_diagrams.sh    # regenerate all the diagrams below (draw
 | Script | Diagram |
 | :--- | :--- |
 | `make_relay_diagram.py` | `HW/relay-wiring`: relay box, how it works |
-| `make_relay_harness.py` | `HW/relay-harness`: relay box panel wiring, W1–W24 |
+| `make_relay_harness.py` | `HW/relay-harness`: relay box panel wiring, W1–W28 |
 | `make_arduino_diagram.py` | `HW/arduino-wiring`: Arduino box overview |
 | `make_arduino_harness.py` | `HW/arduino-harness`: controller PCB panel wiring, W1–W25. Reads connector positions from `HW/pcb` |
 | `make_front_panel.py` | `HW/front-panel`: front panel concept for the Arduino box, not to scale |

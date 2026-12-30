@@ -260,7 +260,7 @@ for side in (-1, 1):
         v("", "html=1;fillColor=#F9A825;strokeColor=#B26A00;strokeWidth=1;", px - 9, ey(total - FLANGE_T) - 8, 18, 8)
 poly([(ex(x), ey(y)) for x, y in [(-f, 0), (f, 0), (m, corner_y), (m, corner_y + SIDE_FLAT), (f, FACE_D), (-f, FACE_D),
                                   (-m, corner_y + SIDE_FLAT), (-m, corner_y)]], "#ECEFF1", METAL_L)
-text("<b>Front</b> (ARM, alarm, display)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13)
+text("<b>Front</b> (switches, alarm, display)", ex(-1.5), ey(0) + 8, 3 * S, 22, "center", 13)
 text(f"<b>Body</b><br>slopes {TILT:g}°; its floor unscrews from below", ex(-1.5), ey(FACE_D / 2) - 22, 3 * S, 44, "center", 14)
 text("<b>Open</b>: reach the controller's<br>on/off switch here", ex(-0.55), ey(FACE_D + 0.72), 2.4 * S, 40, "center", 13, "#C62828")
 # Parts on the rear corners and the back

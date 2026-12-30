@@ -22,13 +22,13 @@ The **body** of the box follows the Solo's sloped underside, so it looks like pa
 
 | Place | Relay box | Arduino box |
 | :--- | :--- | :--- |
-| Front, left to right | ARM switch, alarm, temperature meter | ARM switch, alarm, temperature display |
+| Front, left to right | FLOAT ALARM switch above TEMP ALARM switch, alarm, temperature meter | ARM switch, alarm, temperature display |
 | Left rear corner | Power switch | Power switch, USB port |
 | Right rear corner | None | Temperature offset rocker |
 | Back of the body, beside the left leg | 12 VDC jack, float cable, temperature probe cable | The same |
 | Floor | Drain hole | Drain hole |
 
-* **Power switch:** a sealed snap-in rocker with no lamp. It is well away from the ARM switch, so nobody turns the box off by mistake while reaching to silence an alarm.
+* **Power switch:** a sealed snap-in rocker with no lamp. It is well away from the front switches, so nobody turns the box off by mistake while reaching to silence an alarm.
 * **Height:** the temperature display sets it on both boxes. The relay box's meter is 75 mm deep, and the box's top slopes down behind it, so the front must be 72 mm tall for the meter to sit level and halfway up. The relay fits under it.
 * **Cables:** the float and temperature probe cables leave through cable glands at the back and hang down below the box. Their connectors are at the ends of the cables. The 12 VDC jack is centered between the two glands, and lower, so that its plug passes between the cables. All three are close to the left leg, which leaves the rest of the opening clear.
 * **Drips:** let each cable hang in a loop below its gland. The drain hole is at the back, where the floor is lowest, and each hollow leg has a small one too.
@@ -48,9 +48,10 @@ In the pictures of the insides, the blocks and cylinders show the space each par
 ![The relay box from below and behind](enclosure/relay/relay-below.png)
 
 * **Relay:** the socket lies on its side against an upright at the back, with the relay pointing forward, under the meter. Screw it to the upright through the two diagonal holes, which match Omron's PYF08A and PYFZ-08, using M3 screws and nuts long enough for your socket. Or use cable ties: pass each one through a slot in the upright, around the socket, and back through the gap under it.
-* **Meter:** it slides in from the front, and its own clip holds it from behind. The gaps between the ARM switch, the alarm and the meter, and to the ends of the front, are all about 16 mm.
+* **Switches:** one above the other, 28 mm apart, each with its name and OFF and ON above it. FLOAT ALARM is the upper one. The alarm is about 27 mm to the right of their centers.
+* **Meter:** it slides in from the front, and its own clip holds it from behind. The gaps between the alarm and the meter, and from the meter to the end of the front, are about 16 mm.
 * **Splash delay:** the capacitor stands in a printed cup at the right, leads up, with a drop of silicone to hold it. R1 and D3 lie beside the relay.
-* **Lever connectors:** they lie on the floor at the left. The ground junction is toward the back, with connector A to its right and connector B to its left. The +12 V junction and D1's two 2-way connectors are in front of them, under the ARM switch and alarm. Hold them with double-sided foam tape.
+* **Lever connectors:** they lie on the floor at the left. The ground junction is toward the back, with connector A to its right and connector B to its left. The +12 V junction and D1's two 2-way connectors are in front of them, under the switches and alarm. Hold them with double-sided foam tape.
 
 ### Arduino Box
 
@@ -97,8 +98,9 @@ The printed parts alone:
 | | Arduino hood | 13 MPa | 6 MPa | 3.2 mm |
 | 10 kg hanging from the tray screws | Relay hood | 7 MPa | 5 MPa | 0.8 mm |
 | | Arduino hood | 7 MPa | 3 MPa | 1.0 mm |
-| 5 kg pushing on the ARM switch | Relay hood | 6 MPa | 4 MPa | 1.2 mm |
-| | Arduino hood | 6 MPa | 4 MPa | 1.1 mm |
+| 5 kg pushing on the FLOAT ALARM switch | Relay hood | 6 MPa | 5 MPa | 0.6 mm |
+| 5 kg pushing on the TEMP ALARM switch | Relay hood | 11 MPa | 6 MPa | 2.5 mm |
+| 5 kg pushing on the ARM switch | Arduino hood | 6 MPa | 4 MPa | 1.1 mm |
 | 10 kg pushing on one side | Relay hood | 2 MPa | 1 MPa | 0.5 mm |
 | | Arduino hood | 2 MPa | 1 MPa | 0.4 mm |
 | 5 kg pushing on the power switch | Relay hood | 5 MPa | 3 MPa | 0.7 mm |
@@ -125,6 +127,9 @@ Each box has its own folder with everything needed to print it, as STL and STEP,
 | Folder | File | Use |
 | :--- | :--- | :--- |
 | [`enclosure/relay/`](enclosure/relay/) | `relay-hood`, `relay-tray` | Relay box |
+| | `relay-side-gauge` | Relay box. A thin frame the shape of the box seen from the side, to check the space under the Solo |
+| | `relay-front-gauge` | Relay box. Its front panel alone, to try the switches, alarm and meter |
+| | `relay-rear-gauge` | Relay box. The walls around the cable glands, 12 VDC jack and power switch, to try those parts |
 | [`enclosure/arduino/`](enclosure/arduino/) | `arduino-hood`, `arduino-tray`, `display-clamp` | Arduino box, for the 98 × 64 mm controller PCB (revision 4) |
 | [`enclosure/`](enclosure/) | `outline-gauge` | For both boxes. A thin frame the shape of the Solo's sloped underside: its edges should line up with the Solo's all round. Its shorter angled edges go at the front |
 | | `mount-gauge` | For both boxes. The same for the plastic mount behind the controller, with its wider edge at the back |
@@ -138,6 +143,29 @@ The Solo's front face leans forward about 3.4° at the top, so it and the sloped
 **Print the three gauges first.** They are quick to print, and they show whether the box will fit your Solo.
 
 ![The three gauges, alone and held against the Solo](enclosure/gauges.png)
+
+### Relay Box Gauges
+
+The three gauges above fit both boxes. The relay box has three more of its own, for its taller body and its panel parts. They are cut from the hood's model, so their openings match it.
+
+![The relay box's three gauges, and where each is used](enclosure/relay/relay-gauges.png)
+
+Print all three lying flat as they come, without supports, in the material and with the settings you'll use for the hood. Hole sizes depend on both. They use about 50 cm³ of plastic, against 240 cm³ for the hood.
+
+1. **Side gauge:** leave the Solo on its mount. Stand the gauge on edge under it, with its sloped part under the Solo's sloped face, and push it up until it touches. Its back edge should line up with the rear face of the plastic mount.
+   * It should touch the sloped face and the mount with no gap.
+   * Its lower edge is the bottom of the box. Check that there is room for it, and for the cables, which hang lower still.
+   * Try it on both sides of the Solo's on/off switch, and check that your hand can still reach the switch.
+2. **Front gauge:** fit the two switches, the alarm and the meter.
+   * Each should go in without force, and its nut or clip should hold on the 3 mm panel.
+   * The switch nuts shouldn't cover the lettering, and the two switches shouldn't touch each other behind the panel.
+   * Flip both levers. Your fingers should clear the alarm.
+   * Hold it under the Solo's front edge to see how the box will look.
+3. **Rear gauge:** the plain side is the inside. Fit the two cable glands, the jack from the inside and the power switch from the outside.
+   * The rocker's clips should catch on the thinner wall around its opening, and the jack's flange should sit in its pocket.
+   * Tighten both gland nuts, then plug in the adapter. The plug should pass between the cables.
+
+If a part doesn't fit, change its setting at the top of `make_enclosure.py`, run the script again and reprint that gauge. **The gauges don't check depth.** Measure the meter, its clip and its wires too: only about 0.6 mm is left between the meter's top rear edge and the sloped top. See [Limits](#limits).
 
 The dimensions are settings at the top of [`make_enclosure.py`](../tools/enclosure/make_enclosure.py). Each time it runs, it checks for collisions and that the tray can go straight up into the hood.
 
@@ -218,7 +246,10 @@ The two boxes use the same holes, so either fits either pair of brackets. On the
 * **Warmth:** the box covers the Solo's sloped underside, which has no openings. Check that the underside stays below about 50°C (122°F) after an hour of heating.
 * **Space below:** the cables and their connectors hang under the box, so leave room for them.
 * **The USB opening fits one cable:** the [Adafruit 3318](https://www.adafruit.com/product/3318). For another, change the `USB` settings in `make_enclosure.py` before printing the Arduino hood. Its own plug is straight, so it also needs a [right-angle adapter](ARDUINO_UPGRADE.md#programming-port-panel-mount-usb-mini-b).
-* **Measure the switch nuts before printing a hood.** The front panels are cut for the Daier 16 mm RGB toggle: 16.2 mm holes, a round 16 mm body, and 29.7 mm of depth plus 10 mm for its leads. Its nut size isn't published, so 22 mm across is assumed. A wider nut or bezel would cover the engraved labels; change `SWITCH_NUT` in `make_enclosure.py` to suit.
+* **Measure the front switches before printing a hood.**
+  * **Relay box:** two Daier ASW-07D-2 toggles in 12.2 mm holes, with bodies 28.3 × 16 mm and 27 mm deep, plus 10 mm for wires. A 14 mm nut is assumed. A nut or rubber boot wider than about 17 mm would cover the lettering. For another switch, change the `TOGGLE` settings in `make_enclosure.py`.
+  * **Arduino box:** a Daier 16 mm RGB toggle in a 16.2 mm hole, with a round 16 mm body, 29.7 mm deep plus 10 mm for its leads. Its nut size isn't published, so 22 mm across is assumed. A wider nut or bezel would cover the lettering; change `SWITCH_NUT` to suit.
+* **The relay box's front switches aren't sealed.** They are rated only IP40, so keep splashes off them, or fit clear rubber boots that let the lamps show.
 * **Measure the power switch and the offset rocker before printing a hood.** Both openings are 13.2 × 19.4 mm, for a rocker with a 13 × 19.2 mm cutout, in wall thinned to 2 mm so the clips can catch. The suggested [E-Switch RCA1913F1ABLKBLKWHT3](https://www.e-switch.com/product/rca1913-series-sealed-power-rocker-switch/) is sealed (IP68); the joint around it may need a little silicone. The [offset rocker](ARDUINO_UPGRADE.md#offset-rocker) isn't sealed, so keep splashes off it. Their depth, 32 mm with wires, is assumed. For another switch, change the `ROCKER` settings in `make_enclosure.py`.
 * **Measure the meter before printing the relay hood.** Its opening is 45.2 × 22.4 mm, for an [Auber SYL-1612B](https://www.auberins.com/index.php?main_page=product_info&products_id=83) with a 45 × 22 mm cutout. Only about 0.6 mm is left between its top rear edge and the sloped top, if all of its 75 mm is behind the panel. The size of its clip and the 10 mm for its wires are assumed. If yours differ, change the `METER` settings in `make_enclosure.py`.
 * **Measure the capacitor before printing the relay tray.** Its cup fits one 18 mm across, and there is room for a length of 36 mm. If yours differs, change `CAP_D` and `CAP_L`.

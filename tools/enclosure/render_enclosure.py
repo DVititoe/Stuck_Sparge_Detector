@@ -144,11 +144,13 @@ def brackets():
 
 
 LOOKS = {"alarm": "c62828", "meter": "212121", "delay capacitor": "6a1b9a", "delay resistor and diode": "6a1b9a",
-         "delay connector 1": "9575cd", "delay connector 2": "9575cd", "ARM switch": "e53935", "display": "111111", "board": "2e7d32",
+         "delay connector 1": "9575cd", "delay connector 2": "9575cd", "ARM switch": "e53935",
+         "FLOAT ALARM switch": "e53935", "TEMP ALARM switch": "e53935", "display": "111111", "board": "2e7d32",
          "Nano": "1565c0", "power rocker": "212121", "offset rocker": "212121", "RTD amplifier": "1565c0", "relay": "1565c0", "relay socket": "546e7a"}
 NAMES = {   # inside view: part -> label
     "meter": "Temperature meter", "delay capacitor": "Splash delay: capacitor",
-    "delay resistor and diode": "Splash delay: resistor and diode", "delay connector 1": "Splash delay: connectors", "ARM switch": "ARM switch", "alarm": "Alarm (flashing buzzer)",
+    "delay resistor and diode": "Splash delay: resistor and diode", "delay connector 1": "Splash delay: connectors", "ARM switch": "ARM switch",
+    "FLOAT ALARM switch": "Float alarm switch", "TEMP ALARM switch": "Temperature alarm switch", "alarm": "Alarm (flashing buzzer)",
     "display": "Temperature display", "12 VDC jack": "12 VDC jack", "FLOAT cable": "Float cable gland",
     "RTD cable": "Temperature cable gland", "units jumper": "Units jumper (°F or °C)", "USB port": "USB port",
     "offset rocker": "Offset rocker", "power rocker": "Power switch", "board": "Controller PCB", "Nano": "Arduino Nano",
@@ -245,8 +247,9 @@ def pictures(relay, out):
     if not relay:
         front.append(actor(m.box(m.DISPLAY_X - 25, m.DISPLAY_X + 25, 1, 3, m.FRONT_Z - 9, m.FRONT_Z + 9), "111111"))
         front.append(actor(digits(1), "ffffff"))
-    front.append(actor(m.rod("y", m.SWITCH_NUT, 3, (m.ARM_X, -3, m.FRONT_Z)), "b0bec5"))
-    front.append(actor(m.rod("y", 6, 18, (m.ARM_X, -20, m.FRONT_Z)), "e53935"))
+    for _, _, x, z, _, nut in m.front_switches():
+        front.append(actor(m.rod("y", nut, 3, (x, -3, z)), "b0bec5"))
+        front.append(actor(m.rod("y", 6, 18, (x, -20, z)), "e53935"))
     if relay:
         front += meter_face()
     front += outside_parts(relay)
@@ -325,7 +328,7 @@ def structure_pictures(relay, out):
               ("Temperature cable hole", (m.REAR_HOLES["RTD"][0], m.FACE_D - m.WALL, m.REAR_HOLES["RTD"][1])),
               ("Power switch opening", m.on_corner(m.POWER_AT[0], m.ROCKER_PANEL, m.POWER_AT[1])),
               ("Screw boss (6)", m.tilted(*corners[0], m.FLOOR + m.FIT))]
-    labels += [("ARM switch hole", (m.ARM_X, m.WALL, m.FRONT_Z)), ("Alarm hole", (m.ALARM_X, m.WALL, m.FRONT_Z))]
+    labels += [(f"{NAMES[name]} hole", (x, m.WALL, z)) for name, _, x, z, _, _ in m.front_switches()] + [("Alarm hole", (m.ALARM_X, m.WALL, m.FRONT_Z))]
     if relay:
         labels.append(("Meter cutout", (m.METER_X, m.WALL, m.FRONT_Z)))
     else:
@@ -333,7 +336,7 @@ def structure_pictures(relay, out):
                    ("Display opening", (m.DISPLAY_X, m.WALL, m.FRONT_Z)),
                    ("USB port opening", m.on_corner(m.USB_AT[0], m.USB_PROUD, m.USB_AT[1])),
                    ("Offset rocker opening", m.on_corner(m.OFFSET_AT[0], m.ROCKER_PANEL, m.OFFSET_AT[1], True))]
-    front_half = [l for l in labels if l[0] in ("ARM switch hole", "Alarm hole", "Meter cutout", "Display clamp post (4)", "Display opening", "Front, 3 mm")]
+    front_half = [l for l in labels if "switch hole" in l[0] or l[0] in ("Alarm hole", "Meter cutout", "Display clamp post (4)", "Display opening", "Front, 3 mm")]
     rear_half = [l for l in labels if l not in front_half]
     render([actor(hood, HOOD)], (0, -0.8, -0.8), prefix + "-s1.png", zoom=1.3, size=size, labels=rear_half)
     render([actor(hood, HOOD)], (0.3, 0.75, -0.9), prefix + "-s3.png", zoom=1.25, size=size, labels=front_half)
@@ -405,7 +408,7 @@ def joint_picture(out):
 
 def gauge_picture(out):
     """The three gauges on their own, and held against the Solo."""
-    z, gold, size = m.solo_z(0), "f9a825", (900, 640)
+    z, gold = m.solo_z(0), "f9a825"
     outline, mount, angle = m.outline_gauge(), m.mount_gauge(), m.angle_gauge()
     against = [outline.translate((0, 0, -1.6)).rotate((0, 0, 0), (1, 0, 0), -m.ANGLE).translate((0, 0, z)),
                mount.translate((0, m.FACE_D, m.solo_z(m.DEPTH) - 1.6)),
@@ -413,32 +416,65 @@ def gauge_picture(out):
     text = [("outline-gauge", "Flat frame, 200 × 93.7 mm, 1.6 mm thick", "Seen from below. The shorter angled edges go at the front."),
             ("mount-gauge", "Flat frame, 168.4 × 40.4 mm, 1.6 mm thick", "Seen from below. The wider edge goes at the back."),
             ("angle-gauge", "Bent strip, 4 mm thick, opens 18.5° past square", "It should touch the front and underside, with no gap.")]
+    solids = [actor(shape, colour) for shape, colour in zip(solo(), ("5a6168", "33383c"))]
+    gauge_sheet(os.path.join(out, "gauges.png"), [
+        (part, 215 if i < 2 else 145, True, words, "Held against the Solo", solids + [actor(placed, gold)],
+         (-1, -0.55, -0.12) if i == 2 else (-0.5, -0.75, -0.85))
+        for i, (part, placed, words) in enumerate(zip((outline, mount, angle), against, text))])
+
+
+def relay_gauge_picture(out):
+    """The relay box's own gauges, and where each is used."""
+    m.configure(True)
+    gold, (body, back) = "f9a825", solo()
+    dark = [actor(body, "5a6168"), actor(back, "33383c")]
+    f = m.FRONT_Z
+    fitted = [actor(m.rod("y", m.ALARM_FRONT, 9, (m.ALARM_X, -9, f)), "c62828")] + meter_face()
+    for _, _, x, z, _, nut in m.front_switches():
+        fitted += [actor(m.rod("y", nut, 3, (x, -3, z)), "b0bec5"), actor(m.rod("y", 6, 18, (x, -20, z)), "e53935")]
+    side = m.relay_side_gauge().rotate((0, 0, 0), (1, 1, 1), 120).translate((m.WIDTH / 2, 0, 0))
+    hood = m.hood(False, False)
+    front, rear = m.front_piece(hood), m.rear_pieces(hood)
+    rest = hood.cut(rear[0]).cut(rear[1]).intersect(m.box(-5, m.WIDTH + 5, -5, m.FACE_D, -60, 150))      # without its legs
+    gauge_sheet(os.path.join(out, "relay", "relay-gauges.png"), [
+        (m.relay_front_gauge(hood), 215, False, ("relay-front-gauge", "Flat plate, 154 × 72 mm, 3 mm thick", "Try the real switches, alarm and meter in it."),
+         "Held under the Solo, with the parts fitted", dark + [actor(front, gold)] + fitted, (-0.55, -1, 0.1)),
+        (m.relay_side_gauge(), 215, False, ("relay-side-gauge", "Flat frame, 131 × 97 mm, 3 mm thick", "It shows how low the box will hang."),
+         "Held against the Solo", dark + [actor(side, gold)], (-1, -0.75, -0.25)),
+        (m.relay_rear_gauge(hood), 120, False, ("relay-rear-gauge", "Flat plate, 73 × 45 mm, 3 mm thick", "Try the cable glands, 12 VDC jack and power switch in it."),
+         "Where its two halves are on the box (legs left out)", [actor(rest, "cfd8dc")] + [actor(p, gold) for p in rear], (-0.6, 1, 0.15))])
+
+
+def gauge_sheet(path, items):
+    """Three gauges side by side. Each item: gauge, width shown (mm), seen from straight above, (name, size, note), heading, scene, camera."""
     font = lambda s, bold=False: ImageFont.truetype("arialbd.ttf" if bold else "arial.ttf", s)
     sheet = Image.new("RGB", (2700, 1520), "white")
     draw = ImageDraw.Draw(sheet)
-    body, back = solo()
-    path = os.path.join(out, "gauge-part.png")
-    for i, (part, placed, words) in enumerate(zip((outline, mount, angle), against, text)):
+    part_png = path + ".part.png"
+    for i, (part, across, above, words, heading, scene, camera) in enumerate(items):
         for y, s, f, c in ((25, words[0], font(38, True), "#111111"), (75, words[1], font(26), "#555555"),
-                           (745, "Held against the Solo", font(30, True), "#111111"), (785, words[2], font(26), "#555555")):
+                           (745, heading, font(30, True), "#111111"), (785, words[2], font(26), "#555555")):
             draw.text((900 * i + 40, y), s, fill=c, font=f)
         b = part.val().BoundingBox()
-        # The two frames are to the same scale
-        render([actor(part, gold)], (0, -0.001, 1), path, size=(580, 860),
-               view=(((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, 0), 215 if i < 2 else 145))
-        sheet.paste(Image.open(path).convert("RGB").rotate(90, expand=True), (900 * i + 20, 125))
-        render([actor(body, "5a6168"), actor(back, "33383c"), actor(placed, gold)],
-               (-1, -0.55, -0.12) if i == 2 else (-0.5, -0.75, -0.85), path, size=(860, 640))
-        sheet.paste(Image.open(path).convert("RGB"), (900 * i + 20, 850))
+        middle = ((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, 0)
+        if above:       # that view comes out turned a quarter turn
+            render([actor(part, "f9a825")], (0, -0.001, 1), part_png, size=(580, 860), view=(middle, across))
+            sheet.paste(Image.open(part_png).convert("RGB").rotate(90, expand=True), (900 * i + 20, 125))
+        else:
+            render([actor(part, "f9a825")], (0, -0.45, 1), part_png, size=(860, 580), view=(middle, across * 580 / 860))
+            sheet.paste(Image.open(part_png).convert("RGB"), (900 * i + 20, 125))
+        render(scene, camera, part_png, size=(860, 640))
+        sheet.paste(Image.open(part_png).convert("RGB"), (900 * i + 20, 850))
     for x in (900, 1800):
         draw.line([(x, 30), (x, 1490)], fill="#cfd8dc", width=2)
-    sheet.save(os.path.join(out, "gauges.png"))
-    os.remove(path)
+    sheet.save(path)
+    os.remove(part_png)
 
 
 if __name__ == "__main__":
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure")
     with ProcessPoolExecutor(max_workers=5) as pool:
         for job in ([pool.submit(f, relay, folder) for f in (pictures, structure_pictures) for relay in (False, True)]
-                    + [pool.submit(joint_picture, folder), pool.submit(gauge_picture, folder)]):
+                    + [pool.submit(joint_picture, folder), pool.submit(gauge_picture, folder),
+                       pool.submit(relay_gauge_picture, folder)]):
             job.result()

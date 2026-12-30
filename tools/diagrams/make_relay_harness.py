@@ -103,17 +103,17 @@ v("<b>Control box (plastic enclosure)</b>",
 LX, LY = 1170, 110
 v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", LX, LY, 320, 277)
 v("<b>Legend</b>", txt("left", 13), LX + 12, LY + 6, 200, 22)
-for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched by ARM or K1"),
+for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched by S2, S3, K1 or the meter"),
                             ("blue", "Blue: float loop to the relay coil"), ("black", "Black: ground"),
                             ("purple", "Purple: PT100 temperature probe")]):
     y = LY + 38 + i * 22
     cells.append(f'<mxCell id="lg{i}" value="" style="line;strokeWidth=4;strokeColor={WIRE[c]};html=1;" vertex="1" '
                  f'parent="1"><mxGeometry x="{LX + 12}" y="{y}" width="36" height="10" as="geometry" /></mxCell>')
     v(t, txt("left", 11), LX + 56, y - 6, 260, 22)
-v("<b>W1–W24</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
+v("<b>W1–W28</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
   "Colours are a suggestion; label both ends.<br>Wires cross without connecting (arcs).<br>"
   "Shown: Omron MY2N-D2 relay in a PYFZ-08<br>or PYF08A socket, socket top view.<br>"
-  "S2: cap its green and blue LED leads.<br>Never ground them: they would light.",
+  "S2 and S3: terminal names vary by maker,<br>so check yours.",
   txt("left", 11, valign="top"), LX + 12, LY + 150, 300, 122)
 
 # ---- Top row: DC jack, D1, S1, +12 V junction ---------------------------------------------------
@@ -122,7 +122,7 @@ d1 = part("D1 1N5819", "Joined to W1 and W2 with<br>2-way lever connectors", 430
           [("Anode", 470), ("Stripe", 570)], "bottom", colors=("#E8F5E9", "#2E7D32"))
 s1 = part("S1 power switch", "SPST rocker, no lamp", 640, 150, 190, 80, [("Supply", 690), ("Load", 780)], "bottom")
 tcon = part("", "", 230, 335, 112, 150, [("Pin 1", 400), ("Pin 2", 430), ("Pin 3", 460)], "right", valign="top")
-met = part("", "", 392, 335, 138, 150, [("1  +", 410), ("2  −", 440)], "right", valign="top")
+met = part("", "", 392, 335, 138, 190, [("1  +", 410), ("2  −", 440), ("4", 470), ("5", 500)], "right", valign="top")
 caption("Temperature<br>connector", "on a cable", 230, 337, 112)
 caption("Temperature meter", "Auber SYL-1612B,<br>12 V model", 392, 337, 138)
 for name, y in (("6", 400), ("7", 430), ("8", 460)):
@@ -139,7 +139,6 @@ bus12 = {}
 for i, x in enumerate([890, 935, 980, 1025, 1070]):
     term(x, 210)
     bus12[i] = (x, 210)
-v("spare", txt("center", 9, "#757575"), 1050, 182, 40, 14)
 
 # ---- Relay socket (top view) ---------------------------------------------------------------------
 SX0, SX1 = 700, 900
@@ -167,10 +166,16 @@ v("<b>Float probe</b><br><font style=\"font-size:11px\">Omega LVN-40,<br>10 kΩ 
   box(*EXT), 20, 770, 140, 80)
 line([(160, 810), (230, 810)], "#444444", 2)
 
-# ---- Right: siren and S2 ----------------------------------------------------------------------------
+# ---- Right: siren and S2; left: S3; D4 ----------------------------------------------------------------------------
 sir = part("Siren", "12 VDC piezo", 1110, 450, 170, 90, [("+ (red)", 480), ("− (black)", 510)], "left")
-s2 = part("S2 ARM switch", "SPST toggle, lighted red", 1110, 646, 170, 136,
-          [("Supply", 673), ("Load", 700), ("LED +", 728), ("Red −", 756)], "left")
+s2 = part("S2 FLOAT ALARM switch", "SPST toggle, red lamp", 1110, 646, 170, 120,
+          [("Supply", 673), ("Load", 700), ("Lamp", 740)], "left")
+s3 = part("S3 TEMP ALARM switch", "SPST toggle, red lamp", 230, 570, 170, 125,
+          [("Load", 600), ("Supply", 636), ("Lamp", 672)], "right")
+v("<b>D4</b><br><font style=\"font-size:11px\">1N5819</font>", box("#E8F5E9", "#2E7D32"), 912, 362, 96, 76)
+for name, y, dy in (("anode", 362, 8), ("stripe", 438, -20)):
+    term(960, y)
+    v(name, txt("center", 10, LBL), 930, y + dy, 60, 12)
 
 # ---- Splash delay ------------------------------------------------------------------------------------
 v("Splash delay", "rounded=1;arcSize=4;fillColor=#F3E5F5;strokeColor=#7B1FA2;dashed=1;verticalAlign=bottom;align=left;"
@@ -210,15 +215,15 @@ line([jack["Centre +"], (343, 262), (470, 262), d1["Anode"]], R); wid("W1", 347,
 # W2 D1 cathode -> S1 supply
 line([d1["Stripe"], (570, 262), (690, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
 # W3 jack sleeve -> ground
-line([jack["Sleeve −"], (287, 250), (210, 250), (210, 1150), (800, 1150), gnd[2]], Bk); wid("W3", 214, 600, Bk)
+line([jack["Sleeve −"], (287, 250), (210, 250), (210, 1150), (800, 1150), gnd[2]], Bk); wid("W3", 214, 722, Bk)
 # W4 S1 load -> +12 V junction
 line([s1["Load"], (780, 252), (890, 252), bus12[0]], R); wid("W4", 845, 243, R)
 # W5 meter - -> ground (lane x 560)
-line([met["2  −"], (570, 440), (570, 1170), (720, 1170), gnd[1]], Bk); wid("W5", 574, 520, Bk)
+line([met["2  −"], (570, 440), (570, 1170), (720, 1170), gnd[1]], Bk); wid("W5", 566, 722, Bk, "right")
 # W6 +12 V -> S2 supply
 line([bus12[3], (1025, 673), s2["Supply"]], R); wid("W6", 1029, 420, R)
 # W7 +12 V -> sensor pin 1 (lane 300)
-line([bus12[1], (935, 300), (600, 300), (600, 790), sen["Pin 1"]], R); wid("W7", 604, 400, R)
+line([bus12[1], (935, 300), (600, 300), (600, 790), sen["Pin 1"]], R); wid("W7", 604, 722, R)
 # W8 S2 load -> COM 1
 line([s2["Load"], K["9"]], O); wid("W8", 1040, 690, O)
 # W9 NC 1 -> siren +
@@ -234,14 +239,20 @@ line([D["B out"], (930, 1160), (880, 1160), gnd[3]], Bk); wid("W21", 934, 1145, 
 line([K["13"], (930, 810), cb["W11"]], Bk); wid("W11", 934, 870, Bk)
 # W12 siren - -> ground
 line([sir["− (black)"], (1060, 510), (1060, 1180), (960, 1180), gnd[4]], Bk); wid("W12", 1064, 600, Bk)
-# W13 ground -> COM 2 (pole 2 switches the ARM lamp's ground)
-line([gnd[0], (640, 700), K["12"]], Bk); wid("W13", 644, 660, Bk)
-# W14 NO 2 -> S2 red LED lead
-line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 756), s2["Red −"]], O); wid("W14", 636, 600, O)
+# W13 ground -> COM 2 (pole 2 switches the ground of S2's lamp)
+line([gnd[0], (640, 700), K["12"]], Bk); wid("W13", 644, 745, Bk)
+# W14 NO 2 -> S2 lamp
+line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 740), s2["Lamp"]], O); wid("W14", 636, 600, O)
 # W15 +12 V junction -> meter +, on the load side of S1
 line([bus12[2], (980, 320), (550, 320), (550, 410), met["1  +"]], R); wid("W15", 984, 260, R)
-# W16 S2 LED + -> COM 1, sharing the socket terminal with W8
-line([s2["LED +"], (918, 728), (918, 700), K["9"]], O); wid("W16", 990, 718, O)
+# W16 +12 V -> S3 supply (lane 585)
+line([bus12[4], (1070, 280), (585, 280), (585, 636), s3["Supply"]], R); wid("W16", 1074, 250, R); wid("W16", 440, 626, R)
+# W25 S3 load -> meter 4; W26 meter 5 -> D4; W27 D4 -> siren +, sharing socket terminal 1 with W9
+line([s3["Load"], (550, 600), (550, 470), met["4"]], O); wid("W25", 440, 590, O)
+line([met["5"], (620, 500), (620, 342), (960, 342), (960, 362)], O); wid("W26", 624, 480, O)
+line([(960, 438), (960, 460), (918, 460), (918, 480), K["1"]], O); wid("W27", 964, 452, O)
+# W28 S3 lamp -> ground at socket terminal 12, shared with W13
+line([s3["Lamp"], (665, 672), (665, 700), K["12"]], Bk); wid("W28", 440, 662, Bk)
 
 # W22 to W24 PT100: the matching pair to 6 and 7, the single wire to 8
 for w, pin, t in (("W22", "Pin 1", "6"), ("W23", "Pin 2", "7"), ("W24", "Pin 3", "8")):

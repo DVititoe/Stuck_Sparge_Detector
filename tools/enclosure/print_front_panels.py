@@ -14,7 +14,7 @@ from reportlab.pdfgen import canvas
 import make_enclosure as m
 
 INK, GREY, RED, METAL = HexColor("#111111"), HexColor("#78909c"), HexColor("#c62828"), HexColor("#cfd8dc")
-NUT, LEVER, SWING = m.SWITCH_NUT, 6.0, 9.0       # lighted toggle: assumed nut, typical lever, and how far the tip leans (approximate)
+LEVER, SWING = 6.0, 9.0       # lighted toggles: typical lever, and how far the tip leans (approximate)
 SEGMENTS = {"1": "bc", "2": "abged", "5": "afgcd", "F": "afge"}
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure", "front-panels.pdf")
@@ -89,13 +89,13 @@ def panel(relay, y0):
     text("cut along the solid line", X(right) - 33, Y(m.HEIGHT) + 2.5, 3, colour=GREY)
 
     f = m.FRONT_Z
-    x = m.ARM_X
-    circle(X(x), Y(f), NUT, METAL)
-    c.setFillColor(RED)
-    c.setStrokeColor(INK)
-    c.roundRect(X(x) - LEVER / 2, Y(f) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
-    circle(X(x) - SWING, Y(f), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
-    cross(X(x), Y(f), 2)
+    for _, _, x, z, _, nut in m.front_switches():
+        circle(X(x), Y(z), nut, METAL)
+        c.setFillColor(RED)
+        c.setStrokeColor(INK)
+        c.roundRect(X(x) - LEVER / 2, Y(z) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
+        circle(X(x) - SWING, Y(z), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
+        cross(X(x), Y(z), 2)
     if relay:
         (w, h), (hw, hh) = m.METER_BEZEL, m.METER_HOLE
         c.setFillColor(METAL)
@@ -144,6 +144,6 @@ for i in range(49):
         text(f'{i // 8}"', x0 + k, y - 7, 2.6, centre=True)
 text("mm", x0 - 8, y + 1, 3)
 text("inches", x0 - 12, y - 4, 3)
-text("Hole positions, the alarm and the display are exact. The switch nut and lever are typical sizes. Dashed line in the meter: its cutout. Red lever: ON. Dashed circle: OFF.",
+text("Hole positions, the alarm and the display are exact. The switch nuts and levers are typical sizes. Dashed line in the meter: its cutout. Red lever: ON. Dashed circle: OFF.",
      W / 2, 30.5, 3, colour=GREY, centre=True)
 c.save()

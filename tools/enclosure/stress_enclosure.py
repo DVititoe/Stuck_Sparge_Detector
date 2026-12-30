@@ -70,7 +70,8 @@ def cases(name):
         z0 = m.FLOOR + m.FIT
         boss = lambda p: (lambda q: np.any([(abs(q[2] - z0) < 0.05) & (np.hypot(q[0] - x, q[1] - y) < 4.5)
                                             for x, y in m.corners()], axis=0))(untilt(p))
-        arm = lambda p: (p[1] < 0.01) & (np.hypot(p[0] - m.ARM_X, p[2] - m.FRONT_Z) < m.SWITCH_NUT / 2)
+        press = lambda x, z, nut: (lambda p: (p[1] < 0.01) & (np.hypot(p[0] - x, p[2] - z) < nut / 2))
+        switches = [(f"pushing on the {name}", 5, (0, 1, 0), press(x, z, nut)) for name, _, x, z, _, nut in m.front_switches()]
         side = lambda p: (p[0] < 0.01)
         ring = lambda n: (lambda p: (p[1] > m.FACE_D - 0.01) & (p[1] < m.FACE_D + 0.01)
                           & (np.hypot(p[0] - m.REAR_HOLES[n][0], p[2] - m.REAR_HOLES[n][1]) < 8.7))
@@ -81,7 +82,7 @@ def cases(name):
         return m.hood(not relay, not relay), held, [
             ("pulling down on the front edge", 10, (0, 0, -1), lambda p: (p[1] < 0.01) & (p[2] < 6)),
             ("hanging from the tray screws", 10, (0, 0, -1), boss),
-            ("pushing on the ARM switch", 5, (0, 1, 0), arm),
+            *switches,
             ("pushing on one side", 10, (1, 0, 0), side),
             ("pulling down on the float cable", 5, (0, 0, -1), ring("FLOAT")),
             ("pushing up under one leg", 5, (0, 0, 1), foot),
