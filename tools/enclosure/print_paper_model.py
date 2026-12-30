@@ -1,4 +1,4 @@
-"""Full-size paper model of the outside of the Arduino box, to cut out, fold and glue.
+"""Full-size paper model of the outside of the primary box, to cut out, fold and glue.
 
 Usage: python print_paper_model.py [out.pdf]     (needs: pip install cadquery reportlab)
 US Letter pages, landscape. Every size and position comes from make_enclosure.py.
@@ -15,9 +15,8 @@ from reportlab.pdfgen import canvas
 import make_enclosure as m
 
 INK, GREY, BLUE, TAB = HexColor("#111111"), HexColor("#607d8b"), HexColor("#1565c0"), HexColor("#e3e8ea")
-RED, BRACKET, METAL, BOARD = HexColor("#c62828"), HexColor("#e65100"), HexColor("#cfd8dc"), HexColor("#dcedc8")
+RED, BRACKET, METAL = HexColor("#c62828"), HexColor("#e65100"), HexColor("#cfd8dc")
 LEVER, SWING = 6.0, 9.0        # typical lever, and how far its tip leans (assumed)
-SEGMENTS = {"1": "bc", "2": "abged", "5": "afgcd", "F": "afge"}
 W, H = (v / mm for v in landscape(letter))
 COS = math.cos(math.radians(m.ANGLE))
 m.configure(False)
@@ -27,9 +26,9 @@ FRONT_X0, FRONT_LEN = LEFT[0][0], m.WIDTH - 2 * LEFT[0][0]
 BACK_LEN = m.WIDTH - 2 * LEFT[-1][0]
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(__file__), "..", "..", "HW", "enclosure", "arduino", "arduino-paper-model.pdf")
+    os.path.dirname(__file__), "..", "..", "HW", "enclosure", "primary", "primary-paper-model.pdf")
 c = canvas.Canvas(out, pagesize=landscape(letter))
-c.setTitle("Stuck Sparge Detector: paper model of the Arduino box")
+c.setTitle("Stuck Sparge Detector: paper model of the primary box")
 page_no = 0
 
 
@@ -113,20 +112,6 @@ def page(title, note=""):
     text("50 mm: check with a ruler", x + 25, y - 3.4, 2.6, centre=True)
 
 
-def digits(x, y):
-    """152F on the 0.56 inch display."""
-    w, h, t, pitch = 7.6, 14.2, 1.6, 12.4
-    c.setFillColor(HexColor("#ff5252"))
-    for i, ch in enumerate("152F"):
-        x0, y0, mid = x + (i - 1.5) * pitch - w / 2, y - h / 2, h / 2
-        spans = {"a": (t, h - t, w - 2 * t, t), "g": (t, mid - t / 2, w - 2 * t, t), "d": (t, 0, w - 2 * t, t),
-                 "f": (0, mid + 0.4, t, mid - 0.8), "b": (w - t, mid + 0.4, t, mid - 0.8),
-                 "e": (0, 0.4, t, mid - 0.8), "c": (w - t, 0.4, t, mid - 0.8)}
-        for s in SEGMENTS[ch]:
-            a, b, sw, sh = spans[s]
-            c.rect(x0 + a, y0 + b, sw, sh, stroke=0, fill=1)
-
-
 # ---- Front panel parts, centred on x, y ------------------------------------
 def switch(x, y, colour=RED):
     circle(x, y, m.SWITCH_NUT, METAL)
@@ -142,15 +127,15 @@ def alarm(x, y):
     cross(x, y)
 
 
-def display(x, y):
-    w, h = m.WINDOW
-    rect(x - w / 2, y - h / 2, w, h, INK)
-    digits(x, y)
+def power_light(x, y):
+    circle(x, y, m.LED_FRONT, METAL)
+    circle(x, y, 6.5, RED)
+    cross(x, y)
 
 
 def engraved(X, Y):
     """The panel's lettering, at its real size."""
-    for s, size, x, z in m.front_labels(True):
+    for s, size, x, z in m.front_labels():
         b = m.engrave(s, size, x, z).val().BoundingBox()
         cap = b.zlen / 0.74
         if "  " in s:                    # OFF and ON are one engraving with a gap between
@@ -197,10 +182,9 @@ def front_page():
     x0, y0 = (W - 2 * corner[0] - FRONT_LEN) / 2, 105
     _, xf, _ = walls(x0, y0, [back_to_front(corner), (FRONT_LEN, 0, 0), corner], ["fold", "fold"], ("left", "right"))
     X, Y = lambda x: xf + x - FRONT_X0, lambda z: y0 + z
-    switch(X(m.ARM_X), Y(m.FRONT_Z))
+    switch(X(m.SWITCH_X), Y(m.FRONT_Z))
     alarm(X(m.ALARM_X), Y(m.FRONT_Z))
-    display(X(m.DISPLAY_X), Y(m.FRONT_Z))
-    cross(X(m.DISPLAY_X), Y(m.FRONT_Z))
+    power_light(X(m.LED_X), Y(m.FRONT_Z))
     engraved(X, Y)
     text("LEFT FRONT CORNER", x0 + corner[0] / 2, y0 + 22, 2.8, colour=GREY, centre=True)
     text("RIGHT FRONT CORNER", xf + FRONT_LEN + corner[0] / 2, y0 + 22, 2.8, colour=GREY, centre=True)
@@ -208,8 +192,8 @@ def front_page():
     text("glue behind RIGHT SIDE", xf + FRONT_LEN + corner[0] - 28, y0 - 21, 2.8, colour=GREY)
     text("The red lever shows ON; the dashed circle shows where it goes for OFF. Nut size, lever size and swing are assumed: measure the real switch.",
          W / 2, 60, 3, centre=True)
-    text("To try real parts, glue this sheet to thin card and cut the holes: 16.2 mm (5/8\") for the switch and alarm, "
-         "51 x 19.6 mm for the display.", W / 2, 55, 3, centre=True)
+    text("To try real parts, glue this sheet to thin card and cut the holes: 8.2 mm for the light, 12.2 mm for the switch, "
+         "16.2 mm (5/8\") for the alarm.", W / 2, 55, 3, centre=True)
 
 
 def rocker(x, y, marks):
@@ -222,7 +206,7 @@ def rocker(x, y, marks):
 
 
 def side_page():
-    page("Sides", "Printed side out. The two rear corners carry the switches and the USB port.")
+    page("Sides", "Printed side out. The left rear corner carries the power switch.")
     y0, gap = 105, 20
     side = EDGES[1:]
     length = sum(e[0] for e in side)
@@ -232,15 +216,8 @@ def side_page():
     end = right[1] + side[1][0]                     # rear end of the right side
     u, z = m.POWER_AT
     rocker(left[0] + u, y0 + z, "IO")
-    u, z = m.USB_AT
-    (w, h), x = m.USB_OPENING, left[0] + u
-    rect(x - w / 2, y0 + z - h / 2, w, h, METAL)
-    for s in (-1, 1):
-        circle(x, y0 + z + s * m.USB_SCREWS / 2, m.USB_SCREW_HOLE)
-    rocker(end - m.OFFSET_AT[0], y0 + m.OFFSET_AT[1], "+-")
-    for s, size, u, z, on_right in m.corner_labels(False):
-        if len(s) > 1:                              # + and - are drawn on the rocker instead
-            text(s, end - u if on_right else left[0] + u, y0 + z, size / 0.74 * 0.72, True, centre=True)
+    for s, size, u, z in m.corner_labels():
+        text(s, left[0] + u, y0 + z, size / 0.74 * 0.72, True, centre=True)
     for x, s in ((left[0] + side[1][0] / 2, "LEFT REAR CORNER"), (right[1] + side[1][0] / 2, "RIGHT REAR CORNER")):
         text(s, x, y0 - 12.8, 2.6, colour=GREY, centre=True)
     for x, s in ((left[1] + side[0][0] / 2, "LEFT SIDE"), (right[0] + side[0][0] / 2, "RIGHT SIDE")):
@@ -249,7 +226,7 @@ def side_page():
     text("glue tab: behind BACK", xl - 9, y0 - 28, 2.8, colour=GREY)
     text("glue tab: behind BACK", end - 20, y0 - 28, 2.8, colour=GREY)
     text("The front's tabs go behind the free edges of LEFT SIDE and RIGHT SIDE.", W / 2, 60, 3, centre=True)
-    text("Rocker rims are typical sizes: measure the real switches.", W / 2, 55, 3, centre=True)
+    text("The rocker's rim is a typical size: measure the real switch.", W / 2, 55, 3, centre=True)
 
 
 def back_page():
@@ -265,11 +242,11 @@ def back_page():
     for x in (xj, m.WIDTH - xj):
         line((X(x), z0), (X(x), z0 + high - low), "thin")
     rect(x0, z0, BACK_LEN, high - low, width=0.35)
-    for name, (x, z, d) in m.REAR_HOLES.items():
-        circle(X(x), Z(z), m.GLAND_W if name != "12 VDC" else 12, METAL)
-        circle(X(x), Z(z), 6 if name == "12 VDC" else 5, INK)
+    for x, z, _ in m.REAR_HOLES.values():
+        circle(X(x), Z(z), m.GLAND_W, METAL)
+        circle(X(x), Z(z), 5, INK)
         cross(X(x), Z(z), 1.5)
-    for s, size, x, z in m.back_labels(False):
+    for s, size, x, z in m.back_labels():
         text(s, X(x), Z(z) - size * 0.35, size / 0.74 * 0.72, True, centre=True)
     text("BACK, seen from behind", X(118), z0 + 28, 3.4, True, centre=True)
     text("keep this part clear for your hand", X(118), z0 + 22, 2.8, colour=GREY, centre=True)
@@ -296,7 +273,7 @@ def back_page():
         text("front, facing you as you brew", fx + w / 2, zb - 5, 2.6, colour=GREY, centre=True)
     text("Each flange is as wide as its bracket (2\") and covers it. The real one is 5 mm thick: glue it to thick card if you like.",
          W / 2, 90, 3, centre=True)
-    text("To try real parts, cut the holes: 8 mm (5/16\") for the jack, and 1/2\" for the cable glands or 5 mm for just a cable.",
+    text("To try real parts, cut the holes: 1/2\" for the cable glands, or 5 mm for just the cables.",
          W / 2, 14, 3, centre=True)
 
 
@@ -337,7 +314,7 @@ def leg_page():
         text("glue on", *at(long + wide / 2, h / 2 + 1), 2.6, colour=GREY, centre=True)
         text("the flange", *at(long + wide / 2, h / 2 - 3), 2.6, colour=GREY, centre=True)
         text("outer side", *at(1.5 * long + wide, h / 2), 2.8, colour=GREY, centre=True)
-    text("The legs are level and 52 mm tall. They lean outward toward the back.", W / 2, 30, 3, centre=True)
+    text(f"The legs are level and {m.HEIGHT:.0f} mm tall. They lean outward toward the back.", W / 2, 30, 3, centre=True)
 
 
 def outline_points(X, Y, flat):
@@ -375,7 +352,7 @@ def floor_page():
 
 
 def first_page():
-    page("Paper model of the Arduino box, full size", "The outside only. Print all pages one-sided at 100% (\"Actual size\"), not \"Fit to page\". Use card stock if you can.")
+    page("Paper model of the primary box, full size", "The outside only. Print all pages one-sided at 100% (\"Actual size\"), not \"Fit to page\". Use card stock if you can.")
     steps = [
         ("You need", ["Scissors or a knife and ruler, a glue stick and removable tape.", "Score each fold with an empty pen first."]),
         ("1. Check the size", ["Measure the 50 mm line on each page. If it is wrong, print again at 100%."]),
@@ -395,7 +372,7 @@ def first_page():
             text(s, 10, y, 3.1)
             y -= 4.3
         y -= 1.9
-    for name, px, pw, ratio in (("arduino-front.png", 8, 82, 1000 / 1400), ("arduino-below.png", 92, 82, 1300 / 1700)):
+    for name, px, pw, ratio in (("primary-front.png", 8, 82, 1000 / 1400), ("primary-below.png", 92, 82, 1300 / 1700)):
         c.drawImage(os.path.join(PICTURES, name), px, 9, pw, pw * ratio)
     x = 181
     text("Lines", x, H - 28, 3.7, True)
@@ -406,13 +383,11 @@ def first_page():
     text("Glue tab, tuck-in flap or glue area", x + 19, H - 46, 3.1)
     text("Try these with the box in place", x, H - 60, 3.7, True)
     tests = [("Can you reach the Solo's own on/off switch", "between the legs, and work it easily?"),
-             ("Do the jack and cables get in the way of", "your hand? Push real cables through to see."),
+             ("Do the two cables get in the way of your", "hand? Push real cables through to see."),
              ("Do the flanges cover the brackets, and line", "up with the edges of the Solo's own bracket?"),
              ("Is there room for a hex key at each of the", "four flange screws?"),
              ("Reach round the left side to POWER. Can you", "tell by feel whether it's on?"),
-             ("Can you plug a cable into USB?", ""),
-             ("Reach OFFSET at the right rear corner without", "looking. Can you tell + from −?"),
-             ("Flip ARM on and off. Do your knuckles hit", "the alarm?"),
+             ("Flip FLOAT ALARM on and off. Do your", "knuckles hit the alarm?"),
              ("From where you stand to brew, can you read", "every label?")]
     y = H - 66
     for a, b in tests:
@@ -424,7 +399,7 @@ def first_page():
         y -= 6.6
 
 
-PICTURES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure", "arduino")
+PICTURES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), "..", "..", "HW", "enclosure", "primary")
 for draw in (first_page, front_page, side_page, back_page, leg_page, top_page, floor_page):
     draw()
 c.save()

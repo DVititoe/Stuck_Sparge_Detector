@@ -2,6 +2,9 @@
 
 Usage: python make_enclosure.py [output_dir]     (needs: pip install cadquery)
 
+There are two boxes. The primary one has a power light, a float alarm switch and the alarm, and is as low as those parts allow.
+The alternate one is taller, and has a temperature meter and a temperature alarm switch instead of the power light.
+
 Axes, in mm, with the box as the brewer sees it:
   x = left to right, y = front face (0) to back, z = up.
 The box follows the underside of the Solo. Its body is under the sloped face and
@@ -33,12 +36,12 @@ MOUNT_FRONT_W = 6.375 * IN                   # its width where it meets the cont
 ANGLE = 15.1                                 # the underside gets lower toward the back, measured from square to the mounting plate
 FACE_TILT = 3.4                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
 # ---- Brackets --------------------------------------------------------------
-BRACKET_LENGTHS = (2.0 * IN, 2.875 * IN)     # below the mount: Arduino box, relay box (level with the bottom of its flanges)
+BRACKET_LENGTHS = (1.75 * IN, 2.875 * IN)   # below the mount: primary box, alternate box (level with the bottom of its flanges)
 BRACKET_L, BRACKET_T = BRACKET_LENGTHS[0], 0.125 * IN   # the length is set by configure()
 BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width
 BRACKET_R = 0.375 * IN                       # rounded corners, to match the Solo's feet (estimated from a photo)
 BOLT_SPREAD = 7.5 * IN                       # between the left and right box holes: in line with the plate holes above them
-BOLT_DROP = (0.5 * IN, 1.5 * IN)             # box holes, below the underside of the mount
+BOLT_DROP = (0.5 * IN, 1.25 * IN)            # box holes, below the underside of the mount. The same on both boxes
 # M4 x 8 flanged button-head screws, from the front of the flanges into threads in the brackets. The mounting plate is
 # behind the brackets, so the screws must not be longer. The slots let the hood hang 1 mm low, clear of the
 # Solo, until the screws are started; then it is pushed up onto the adhesive.
@@ -46,9 +49,9 @@ BOLT_SLOT, BOLT_TRAVEL = 4.5, 1.0            # width, and movement up and down f
 BOLT_HEAD, BOLT_HEAD_H, BOLT_L = 9.4, 2.2, 8.0
 
 # ---- Box -------------------------------------------------------------------
-ARDUINO_HEIGHT = 52.0  # front face height; the display and its clamp set this
-RELAY_HEIGHT = 72.0    # so that the meter, level and at mid-height, clears the sloped top behind it
-HEIGHT = ARDUINO_HEIGHT
+HEIGHTS = (43.0, 72.0)  # front face height. Primary: the lowest at which the alarm, level, clears the sloped top behind it while its
+#                         wires pass over the relay's socket. Alternate: the lowest for its meter
+HEIGHT = HEIGHTS[0]
 DEPTH = FACE_D + MOUNT_D
 WALL = 3.0
 BACK = 5.0             # the flanges, thicker because the brackets hold the box by them
@@ -58,68 +61,59 @@ FIT = 0.3              # gap between hood and tray
 GAP = 1.0              # between the box and the Solo, for the adhesive
 
 # ---- Panel holes: check against the parts you buy --------------------------
-SWITCH_HOLE = 16.2     # Arduino box: Daier 16 mm RGB toggle, pre-wired
-SWITCH_BODY, SWITCH_DEPTH = 16.0, 29.7   # round body; depth includes the nut (1.17 in)
-SWITCH_WIRES = 10.0    # room for the leads to bend behind it
-# Relay box: two Daier ASW-07D-2 lighted toggles, one above the other. The nut is typical. MEASURE YOURS before printing a hood
-TOGGLE_HOLE, TOGGLE_NUT = 12.2, 14.0
-TOGGLE_BODY = (28.3, 16.0, 27.0)         # width, height, and depth with its terminals
-TOGGLE_Z = (48.0, 20.0)                  # heights of the float alarm's switch and the temperature alarm's
+# Float alarm switch, and on the alternate box the temperature alarm switch below it: Daier ASW-07D-2 lighted toggles.
+# The nut is typical. MEASURE YOURS before printing a hood
+SWITCH_HOLE, SWITCH_NUT = 12.2, 14.0
+SWITCH_BODY = (28.3, 16.0, 27.0)         # width, height, and depth with its terminals
+SWITCH_WIRES = 10.0                      # room for the wires behind it
+SWITCH_NUT_T = 4.0                       # thickness of a nut behind the panel (assumed)
 ALARM_HOLE = 16.2      # Auber FLBuz-12 flashing buzzer: 19.2 mm front, 45 mm deep
 ALARM_FRONT, ALARM_BODY, ALARM_DEPTH = 19.2, 16.0, 45.0
-WINDOW = (51.0, 19.6)  # 0.56" 4-digit display
-# Temperature meter, relay box only: 1/32 DIN, 48 x 24 x 75 mm with a 45 x 22 mm cutout (Auber SYL-1612B or Sensor Connection
+ALARM_NUT, ALARM_NUT_T = 22.0, 4.0       # ASSUMED: MEASURE YOURS before printing a hood
+ALARM_WIRES = (10.0, 4.0, 10.0)          # room for its two wires, side by side: width, height, and depth behind it (assumed)
+# Power light, primary box only: 8 mm sealed 12 V LED (APEM Q8 or similar). The front, nut and depth with its leads are
+# ASSUMED: MEASURE YOURS before printing a hood
+LED_HOLE, LED_FRONT, LED_NUT, LED_DEPTH = 8.2, 10.0, 14.0, 28.0
+# Temperature meter, alternate box only: 1/32 DIN, 48 x 24 x 75 mm with a 45 x 22 mm cutout (Auber SYL-1612B or Sensor Connection
 # PMD1XT, from their data sheets). Its lit display also shows that the power is on, so there is no power light.
 # The depth is taken from the outside of the panel, though part of the 75 mm is the bezel. The clip and the room for wires are
 # ASSUMED: MEASURE YOURS before printing a hood
 METER_HOLE, METER_BODY, METER_BEZEL, METER_DEPTH = (45.2, 22.4), (45.0, 22.0), (48.0, 24.0), 75.0
 METER_CLIP, METER_CLIP_D = (3.0, 2.0), 10.0           # beyond the body at each side, and above and below; and front to back
 METER_WIRES = 10.0                                    # behind the terminals
-# Front panel positions: switches and alarm (x), and the height of the centre line (z)
-SWITCH_NUT = 22.0      # across the switch's nut. ASSUMED: MEASURE YOURS before printing a hood
-SWITCH_NUT_T = 4.0     # thickness of a nut behind the panel (assumed)
-# Arduino box: ARM switch, alarm and display. The gaps between them, and to the ends of the front face, are all equal.
-FRONT_GAP = (FRONT_W - SWITCH_NUT - ALARM_FRONT - WINDOW[0]) / 4
-_arm = (WIDTH - FRONT_W) / 2 + FRONT_GAP + SWITCH_NUT / 2
-_alarm = _arm + SWITCH_NUT / 2 + FRONT_GAP + ALARM_FRONT / 2
-DISPLAY_X = _alarm + ALARM_FRONT / 2 + FRONT_GAP + WINDOW[0] / 2
-ARDUINO_FRONT = (_arm, _alarm, 23.1)
-# Relay box: the same order, with the meter in place of the display. The alarm and meter are at half the height of the panel, and the
-# two switches above and below it. The gaps are again equal, counting the switches as 22 mm wide.
-METER_GAP = (FRONT_W - SWITCH_NUT - ALARM_FRONT - METER_BEZEL[0]) / 4
-_arm = (WIDTH - FRONT_W) / 2 + METER_GAP + SWITCH_NUT / 2
-_alarm = _arm + SWITCH_NUT / 2 + METER_GAP + ALARM_FRONT / 2
+# Front panel positions. Primary box: the power light, switch and alarm are evenly spaced about the middle, with the relay between
+# the last two.
+LED_X = 47.0
+PRIMARY_FRONT = (100.0, 153.0, 17.5)       # x of the switch and of the alarm, and the height of their centre line
+# Alternate box: the switches, alarm and meter. The alarm and meter are at half the height of the panel, and the two switches above
+# and below it. The gaps between them, and to the ends of the front face, are all equal, counting the switches as 22 mm wide.
+METER_GAP = (FRONT_W - 22.0 - ALARM_FRONT - METER_BEZEL[0]) / 4
+_switch = (WIDTH - FRONT_W) / 2 + METER_GAP + 11.0
+_alarm = _switch + 11.0 + METER_GAP + ALARM_FRONT / 2
 METER_X = _alarm + ALARM_FRONT / 2 + METER_GAP + METER_BEZEL[0] / 2
-RELAY_FRONT = (_arm, _alarm, RELAY_HEIGHT / 2)
-ARM_X, ALARM_X, FRONT_Z = ARDUINO_FRONT
-# Adafruit 5604 display. MEASURE YOURS: the thicknesses are typical values, from the module's face to the back of its board.
-DISPLAY_W, DISPLAY_H, DISPLAY_STACK = 50.0, 26.8, 9.6
-CLAMP_X, CLAMP_Z = 16.0, 16.7    # display clamp posts, from the display's centre
-POST_END = WALL - 0.2 + DISPLAY_STACK - 0.3   # just short of the back of the board, so the clamps press on it
-CLAMP_INSERT = 3.5     # M2.5 heat-set inserts
+ALTERNATE_FRONT = (_switch, _alarm, HEIGHTS[1] / 2)
+SWITCH_Z = (48.0, 20.0)                    # alternate box: heights of the float alarm's switch and the temperature alarm's
+SWITCH_X, ALARM_X, FRONT_Z = PRIMARY_FRONT
 # ---- Rear corner and back openings ----
-# In the back of the body, between the legs and close to the left one, so that the middle stays clear for a hand. The jack is
-# centered between the two glands and lower, so that its plug passes between the cables.
+# In the back of the body, between the legs and close to the left one, so that the middle stays clear for a hand.
+# On the alternate box, the 12 VDC cable is centered below the other two.
 # name: (x, z, hole diameter)
-JACK_PANEL, JACK_FLANGE = 2.2, 12.0          # Switchcraft 721A: its thread is short, so the wall is thinner inside, for its 11 mm flange
-REAR_HOLES = {"12 VDC": (69.7, -5.0, 8.2), "FLOAT": (59.5, 10.0, 12.7), "RTD": (80.5, 10.0, 12.7)}
-# FLOAT and RTD are PG7 cable glands (3 to 6.5 mm cable); the connectors are at the far ends of their cables.
+PRIMARY_HOLES = {"12 VDC": (80.5, 0.0, 12.7), "FLOAT": (59.5, 0.0, 12.7)}
+ALTERNATE_HOLES = {"12 VDC": (70.0, 0.0, 12.7), "FLOAT": (59.5, 18.5, 12.7), "TEMP": (80.5, 18.5, 12.7)}
+REAR_HOLES = PRIMARY_HOLES
+# All are PG7 cable glands (3 to 6.5 mm cable); the connectors are at the far ends of their cables.
 GLAND_W, GLAND_IN, GLAND_OUT = 17.4, 9.0, 22.0    # across the corners; depth inside with its nut; length outside (typical sizes)
-# In the angled walls at the rear corners: (distance along the wall from its rear end, height of the centre).
-POWER_AT, USB_AT = (31.0, 16.0), (11.5, 6.0)      # left corner
-OFFSET_AT = (23.5, 16.0)                          # right corner, Arduino box only
-# USB port: Adafruit 3318 panel cable, from its maker's drawing, on its end. Its ears lie in a pocket inside the wall.
-USB_OPENING, USB_EARS = (6.9, 9.6), (10.6, 25.6)  # the socket is 6.3 x 9, the ears 10 x 25
-USB_SCREWS, USB_SCREW_HOLE, USB_PROUD = 17.0, 3.5, 2.0
-# Power switch: sealed snap-in rocker, E-Switch RCA1913 or similar with a 19.2 x 13 mm cutout, upright. The offset rocker,
-# a momentary (ON)-OFF-(ON) type, has the same cutout. The wall is thinner around each so that its clips can catch.
-# MEASURE YOURS: these switches vary by a few tenths of a millimetre.
+# Power switch: in the angled wall at the left rear corner. (distance along the wall from its rear end, height of the centre)
+POWER_SPOTS = (36.0, 6.6), (31.0, 16.0)           # primary box, alternate box
+POWER_AT = POWER_SPOTS[0]
+# A sealed snap-in rocker, E-Switch RCA1913 or similar with a 19.2 x 13 mm cutout, upright. The wall is thinner around it so that
+# its clips can catch. MEASURE YOURS: these switches vary by a few tenths of a millimetre.
 ROCKER_HOLE = (13.2, 19.4)
 ROCKER_POCKET, ROCKER_PANEL = (19.0, 25.0), 2.0    # the thinner area inside, and the thickness left there
 ROCKER_BODY, ROCKER_DEPTH = (13.0, 19.2), 32.0     # depth from the outside of the wall, with room for terminals and wires
 
-# ---- Relay box: the socket lies on its side across the back, with the relay pointing forward, both
-# under the meter.
+# ---- Tray: the relay socket lies on its side across the back, with the relay pointing forward: between the switch and the
+# alarm on the primary box, and under the meter on the alternate one.
 # It stands on pads, so cable ties and water can pass under it.
 SOCKET_PAD = 1.5
 SOCKET_X, SOCKET_BACK, SOCKET_Z = 130.0, 78.9, FLOOR + SOCKET_PAD  # centre, back face, underside
@@ -129,52 +123,53 @@ PADS = [(95.0, 111.0), (121.0, 125.0), (135.0, 139.0), (149.0, 165.0)]   # x0, x
 RELAY_W, RELAY_D = 28.0, 32.5                                     # beyond the front of the socket
 # Stiffening for the trays. All 3 mm thick.
 RIB_TOP, WEB_TOP = 11.0, 19.0
-RELAY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 46.3),
-              (150.5, 153.5, 12.0, 46.3)]                         # on the floor: x0, x1, y0, y1
-ARDUINO_RIBS = [(67.0, 150.0, 80.0, 83.0)]                         # stiffens the back edge, behind the board
-ARDUINO_RIB_TOP = 9.5                                             # below the wires from the terminals
+PRIMARY_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 46.3),
+                (144.8, 147.8, 12.0, 46.3)]                       # on the floor: x0, x1, y0, y1
+ALTERNATE_RIBS = [(37.5, 160.0, 11.0, 14.0), (37.5, 40.5, 12.0, 27.0), (104.5, 107.5, 12.0, 46.3),
+                  (150.5, 153.5, 12.0, 46.3)]
 WEBS = [95.5, 112.0, 148.0, 162.5]                                # x of the small webs behind the upright
 WEB_D = 6.0
 SIDE_WEB = (90.5, 93.5, 56.0)                                     # brace beside the socket: x0, x1, front end
 
-# Splash delay, relay box only: a 4700 uF 25 V capacitor across the relay's coil. It stands in a printed cup beside the meter, with
-# its leads up. The size is typical: MEASURE YOURS
+# Splash delay: a 4700 uF 25 V capacitor across the relay's coil. The size is typical: MEASURE YOURS
 CAP_D, CAP_L = 18.0, 36.0
+# Primary box: it lies front to back in a printed cradle at the right, held by a cable tie. Its underside is this far above the floor
+CRADLE_X, CRADLE_Y, CRADLE_UP = 176.0, 43.5, 3.0               # the middle of the capacitor
+# Alternate box: it stands in a printed cup beside the meter, with its leads up
 CAP_X, CAP_Y = 170.0, 35.0
 CUP_WALL, CUP_H = 2.0, 16.0                                    # the cup is open at one side, to drain and to pass a cable tie
-
-# ---- Controller board (HW/pcb): terminals and USB face the back -------------
-BOARD_X, BOARD_Y = 76.0, 14.2
-BOARD_W, BOARD_D = 98.0, 64.0
-BOARD_HOLES = [(4.0, 4.0), (94.0, 4.0), (4.0, 47.5), (94.0, 47.5)]   # as in gen_board.py
-STANDOFF = 3.0
 INSERT_D, INSERT_DEPTH = 4.0, 6.0   # M3 heat-set inserts
 
 SLOPE = math.tan(math.radians(ANGLE))
 DRAIN = (42.0, 84.5)   # in the floor's frame: near a screw, because a hole in the middle of the back edge would weaken it
 
 
-RELAY = False
+ALTERNATE = False
 # Tray screws: (side of the outline, position along it from 0 to 1). The right side mirrors the left.
-SCREWS = [("front corner", 0.5), ("rear corner", 0.45)]
+SCREW_SPOTS = ([("front corner", 0.36), ("rear corner", 0.69)],   # primary box: clear of the capacitor and its lower power switch
+               [("front corner", 0.5), ("rear corner", 0.45)])
+SCREWS = SCREW_SPOTS[0]
 REAR_SCREW = 28.0      # x of the left one at the back
 SCREW_IN = 4.4         # from the inside of the wall
 
 
-def configure(relay):
-    """Choose the relay or Arduino box. Call before building a part."""
-    global RELAY, HEIGHT, BRACKET_L, ARM_X, ALARM_X, FRONT_Z
-    RELAY = relay
-    ARM_X, ALARM_X, FRONT_Z = RELAY_FRONT if relay else ARDUINO_FRONT
-    HEIGHT = RELAY_HEIGHT if relay else ARDUINO_HEIGHT
-    BRACKET_L = BRACKET_LENGTHS[bool(relay)]
+def configure(alternate):
+    """Choose the primary or alternate box. Call before building a part."""
+    global ALTERNATE, HEIGHT, BRACKET_L, SWITCH_X, ALARM_X, FRONT_Z, REAR_HOLES, POWER_AT, SCREWS
+    ALTERNATE = bool(alternate)
+    SWITCH_X, ALARM_X, FRONT_Z = ALTERNATE_FRONT if alternate else PRIMARY_FRONT
+    REAR_HOLES = ALTERNATE_HOLES if alternate else PRIMARY_HOLES
+    HEIGHT, BRACKET_L, POWER_AT, SCREWS = (v[ALTERNATE] for v in (HEIGHTS, BRACKET_LENGTHS, POWER_SPOTS, SCREW_SPOTS))
+
+
+def box_name():
+    return "Alternate box" if ALTERNATE else "Primary box"
 
 
 def front_switches():
-    """The switches on the front of the box: (name, lettering, x, z, hole, nut)."""
-    if RELAY:
-        return [(f"{label} switch", label, ARM_X, z, TOGGLE_HOLE, TOGGLE_NUT) for label, z in zip(("FLOAT ALARM", "TEMP ALARM"), TOGGLE_Z)]
-    return [("ARM switch", "ARM", ARM_X, FRONT_Z, SWITCH_HOLE, SWITCH_NUT)]
+    """The switches on the front of the box: (name, lettering, x, z)."""
+    spots = zip(("FLOAT ALARM", "TEMP ALARM"), SWITCH_Z) if ALTERNATE else [("FLOAT ALARM", FRONT_Z)]
+    return [(f"{label} switch", label, SWITCH_X, z) for label, z in spots]
 
 
 def solo_z(y):
@@ -297,11 +292,6 @@ def rod(axis, d, length, at):
     return cq.Workplane(obj=cq.Solid.makeCylinder(d / 2, length, cq.Vector(*at), cq.Vector(*direction)))
 
 
-def on_board(px, py):
-    """Position in the floor's frame of a point on the board: KiCad's x runs right to left here."""
-    return BOARD_X + BOARD_W - px, BOARD_Y + py
-
-
 def screw_spots():
     """Tray screws in the floor's frame: (x, y, inward direction from the nearest wall). Left three, then right three."""
     left, c = left_side(), math.cos(math.radians(ANGLE))
@@ -327,30 +317,20 @@ def engrave(text, size, x, z):
     return (cq.Workplane("XZ").center(x, z).text(text, size, -0.6, kind="bold", combine=False))
 
 
-def corner_engraving(text, size, u, z, right):
-    """Lettering on a rear corner. On the right the wall is mirrored, so the lettering is mirrored first to read correctly.
-    Seen from outside, the front of the box is to the right on the left side, and to the left on the right side."""
-    s = engrave(text, size, 0, z)
-    if right:
-        s = s.mirror("YZ", (0, 0, 0))
-    return corner_frame(right)(s.translate((u, 0, 0)))
+def corner_engraving(text, size, u, z):
+    """Lettering on the left rear corner. Seen from outside, the front of the box is to the right."""
+    return corner_frame()(engrave(text, size, 0, z).translate((u, 0, 0)))
 
 
-def corner_labels(relay):
-    """Engraved lettering on the rear corners: (text, size, distance along the wall, height, on the right)."""
-    labels = [("POWER", 3.4, POWER_AT[0], -0.5, False)]
-    if not relay:
-        u, z = OFFSET_AT
-        labels += [("USB", 3.4, USB_AT[0], -8.5, False), ("OFFSET", 3.4, u, -0.5, True),
-                   ("+", 5, u + 11.5, z + 6, True), ("–", 5, u + 11.5, z - 6, True)]
-    return labels
+def corner_labels():
+    """Engraved lettering on the rear corners: (text, size, distance along the wall, height)."""
+    return [("POWER", 3.4, POWER_AT[0], POWER_AT[1] - (16.5 if ALTERNATE else 15.0))]
 
 
 def back_labels():
-    """Engraved lettering on the back, between the legs: (text, size, x, z)."""
-    above = GLAND_W / 2 + 4.0         # clear of the glands' nuts
-    (jx, jz, _), (fx, fz, _), (tx, tz, _) = (REAR_HOLES[n] for n in ("12 VDC", "FLOAT", "RTD"))
-    return [("12 VDC", 3.4, jx, jz - 9.5), ("FLOAT", 3.4, fx, fz + above), ("TEMP", 3.4, tx, tz + above)]      # the jack's is below its plug
+    """Engraved lettering on the back, between the legs: (text, size, x, z). Each is above its cable, except below the lower one on the alternate box."""
+    away = GLAND_W / 2 + 4.0         # clear of the glands' nuts
+    return [(name, 3.4, x, z - away if ALTERNATE and name == "12 VDC" else z + away) for name, (x, z, _) in REAR_HOLES.items()]
 
 
 def back_engraving(text, size, x, z):
@@ -358,18 +338,17 @@ def back_engraving(text, size, x, z):
     return engrave(text, size, 0, z).rotate((0, 0, 0), (0, 0, 1), 180).translate((x, FACE_D, 0))
 
 
-def front_labels(display):
-    """Engraved front panel lettering: (text, size, x, z)."""
-    up = FRONT_Z - 23.9               # the labels move with the parts
-    labels = [("ALARM", 4, ALARM_X, 10 + up)]
-    for _, label, x, z, _, _ in front_switches():      # the relay box has both lines above each switch, so it is clear which they name
-        labels += ([("OFF     ON", 3.4, x, z + 10.5), (label, 4, x, z + 16.5)] if RELAY
-                   else [(label, 4, x, 10 + up), ("OFF     ON", 3.4, x, 38 + up)])
-    labels.append(("TEMPERATURE", 4, DISPLAY_X, 39.5) if display else ("TEMPERATURE", 4, METER_X, FRONT_Z + METER_BEZEL[1] / 2 + 5))
-    return labels
+def front_labels():
+    """Engraved front panel lettering: (text, size, x, z). Every switch has its name and OFF and ON above it."""
+    labels = []
+    for _, label, x, z in front_switches():
+        labels += [("OFF     ON", 3.4, x, z + 10.5), (label, 4, x, z + 16.5)]
+    if ALTERNATE:
+        return labels + [("ALARM", 4, ALARM_X, FRONT_Z - 13.9), ("TEMPERATURE", 4, METER_X, FRONT_Z + METER_BEZEL[1] / 2 + 5)]
+    return labels + [("POWER", 4, LED_X, FRONT_Z + 16.5), ("ALARM", 4, ALARM_X, FRONT_Z + 16.5)]
 
 
-def hood(display=True, extras=True):
+def hood():
     """Front, sides, back and top. Print with the sloped top down."""
     far, drop = FACE_D + 10, SLOPE * (FACE_D + 10)
     slope_top = lambda y: HEIGHT - SLOPE * y
@@ -399,6 +378,9 @@ def hood(display=True, extras=True):
     z0 = FLOOR + FIT
     for y, s in ((WALL, 1), (back_y(), -1)):
         ledge = side_profile(40, WIDTH - 40, [(y - 2.5 * s, z0), (y + 2.5 * s, z0), (y - 2.5 * s, z0 + 5)])
+        if s > 0 and not ALTERNATE:      # gaps for the switch's body and the alarm's nut, which sit low in this box
+            for x, w in ((SWITCH_X, SWITCH_BODY[0]), (ALARM_X, ALARM_NUT)):
+                ledge = ledge.cut(box(x - w / 2 - 1, x + w / 2 + 1, -10, 20, -10, 30))
         body = body.union(tilt(ledge).intersect(outside))
 
     # Screw bosses. Each tapers into the wall at 45 degrees, so it prints without support.
@@ -409,47 +391,26 @@ def hood(display=True, extras=True):
         body = body.union(tilt(boss).intersect(outside)).cut(tilt(rod("z", INSERT_D, INSERT_DEPTH, (x, y, z0 - 0.01))))
 
     # Front panel
-    for _, _, x, z, hole, _ in front_switches():
-        body = body.cut(rod("y", hole, WALL + 2, (x, -1, z)))
-    if not display:
+    for _, _, x, z in front_switches():
+        body = body.cut(rod("y", SWITCH_HOLE, WALL + 2, (x, -1, z)))
+    body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
+    if ALTERNATE:
         w, h = METER_HOLE
         body = body.cut(box(METER_X - w / 2, METER_X + w / 2, -1, WALL + 1, FRONT_Z - h / 2, FRONT_Z + h / 2))
-    body = body.cut(rod("y", ALARM_HOLE, WALL + 2, (ALARM_X, -1, FRONT_Z)))
-    labels = front_labels(display)
-    if display:
-        w, h = WINDOW
-        body = body.cut(box(DISPLAY_X - w / 2, DISPLAY_X + w / 2, -1, WALL + 1, FRONT_Z - h / 2, FRONT_Z + h / 2))
-        # Pocket behind the opening for a 1 mm clear sheet
-        body = body.cut(box(DISPLAY_X - w / 2 - 0.7, DISPLAY_X + w / 2 + 0.7, WALL - 1.2, WALL + 1,
-                            FRONT_Z - h / 2 - 2, FRONT_Z + h / 2 + 2))
-        for x in (DISPLAY_X - CLAMP_X, DISPLAY_X + CLAMP_X):   # posts for the two display clamps
-            for z in (FRONT_Z - CLAMP_Z, FRONT_Z + CLAMP_Z):
-                body = body.union(rod("y", 6.5, POST_END - WALL + 0.5, (x, WALL - 0.5, z)))
-                body = body.cut(rod("y", CLAMP_INSERT, INSERT_DEPTH, (x, POST_END - INSERT_DEPTH, z)))
-    for text, size, x, z in labels:
-        body = body.cut(engrave(text, size, x, z))
+    else:
+        body = body.cut(rod("y", LED_HOLE, WALL + 2, (LED_X, -1, FRONT_Z)))
+    for label in front_labels():
+        body = body.cut(engrave(*label))
 
-    # Back: 12 VDC jack and cable glands
+    # Back: cable glands
     for x, z, d in REAR_HOLES.values():
         body = body.cut(rod("y", d, WALL + 2, (x, FACE_D - WALL - 1, z)))
-    x, z, _ = REAR_HOLES["12 VDC"]
-    body = body.cut(rod("y", JACK_FLANGE, 6, (x, FACE_D - JACK_PANEL - 6, z)))
 
-    # Rear corners: power switch, USB port and offset rocker
-    def opening(at, hole, pocket, left, right=False):
-        u, z = at
-        for (w, h), y0 in ((hole, -1), (pocket, left)):
-            yield corner_frame(right)(box(u - w / 2, u + w / 2, y0, WALL + 1, z - h / 2, z + h / 2))
-    cuts = list(opening(POWER_AT, ROCKER_HOLE, ROCKER_POCKET, ROCKER_PANEL))
-    if extras:
-        cuts += opening(OFFSET_AT, ROCKER_HOLE, ROCKER_POCKET, ROCKER_PANEL, True)
-        cuts += opening(USB_AT, USB_OPENING, USB_EARS, USB_PROUD)
-        for s in (-1, 1):
-            cuts.append(corner_frame()(rod("y", USB_SCREW_HOLE, WALL + 2, (USB_AT[0], -1, USB_AT[1] + s * USB_SCREWS / 2))))
-    for text, size, u, z, right in corner_labels(not extras):
-        cuts.append(corner_engraving(text, size, u, z, right))
-    for text, size, x, z in back_labels():
-        cuts.append(back_engraving(text, size, x, z))
+    # Power switch: the opening, and the thinner wall around it inside
+    u, z = POWER_AT
+    cuts = [corner_frame()(box(u - w / 2, u + w / 2, y0, WALL + 1, z - h / 2, z + h / 2))
+            for (w, h), y0 in ((ROCKER_HOLE, -1), (ROCKER_POCKET, ROCKER_PANEL))]
+    cuts += [corner_engraving(*label) for label in corner_labels()] + [back_engraving(*label) for label in back_labels()]
     for c in cuts:
         body = body.cut(c)
     for x, z in bolts():
@@ -459,41 +420,39 @@ def hood(display=True, extras=True):
     return body
 
 
-def tray(relay=False):
+def tray():
     """The floor, carrying the electronics. Print it flat."""
     body = prism(outline(WALL + FIT, WALL + FIT)).intersect(tilt(box(-20, WIDTH + 20, -20, DEPTH + 40, 0, FLOOR)))
     for x, y in corners():
         body = body.cut(tilt(rod("z", 3.4, FLOOR + 2, (x, y, -1))))
     body = body.cut(tilt(rod("z", 4, FLOOR + 2, (*DRAIN, -1))))   # weep hole, at the lowest edge
-    for rib in (RELAY_RIBS if relay else ARDUINO_RIBS):
-        body = body.union(tilt(box(*rib, FLOOR - 1, RIB_TOP if relay else ARDUINO_RIB_TOP)))
-    if relay:
-        # The relay socket stands against this upright: two screw holes, or slots for cable ties
-        # Its right end stops short of the socket's, to pass the rear screw boss as the tray goes in
-        x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2 - 1.5, SOCKET_BACK + 0.3
-        body = body.union(tilt(box(x0, x1, y, y + 2.6, FLOOR - 1, 28.5)))
-        for x in WEBS:
-            web = side_profile(x - 1.5, x + 1.5, [(y + 1, FLOOR - 1), (y + WEB_D, FLOOR - 1), (y + WEB_D, FLOOR + 2), (y + 2.6, WEB_TOP), (y + 1, WEB_TOP)])
-            body = body.union(tilt(web))
-        a, b, front = SIDE_WEB
-        body = body.union(tilt(box(a, x0 + 1, y, y + 2.6, FLOOR - 1, 28.5)))
-        body = body.union(tilt(side_profile(a, b, [(front, FLOOR - 1), (y + 1, FLOOR - 1), (y + 1, 28.5), (y - 4, 28.5), (front, FLOOR + 4)])))
-        for x in PADS:
-            body = body.union(tilt(box(*x, SOCKET_BACK - SOCKET_D, y + 1, FLOOR - 1, SOCKET_Z)))
-        for x in (114, 128, 142):
-            body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, 9.5, 21)))
-            body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, FLOOR, FLOOR + 2.5)))   # drain, and the way out for a tie
-        for dx, dz in SOCKET_HOLES:
-            body = body.cut(tilt(rod("y", 4.5, 5, (SOCKET_X + dx, y - 1, SOCKET_Z + SOCKET_H / 2 + dz))))
+    for rib in (ALTERNATE_RIBS if ALTERNATE else PRIMARY_RIBS):
+        body = body.union(tilt(box(*rib, FLOOR - 1, RIB_TOP)))
+    # The relay socket stands against this upright: two screw holes, or slots for cable ties
+    # Its right end stops short of the socket's, to pass the rear screw boss as the tray goes in
+    x0, x1, y = SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2 - 1.5, SOCKET_BACK + 0.3
+    body = body.union(tilt(box(x0, x1, y, y + 2.6, FLOOR - 1, 28.5)))
+    for x in WEBS:
+        web = side_profile(x - 1.5, x + 1.5, [(y + 1, FLOOR - 1), (y + WEB_D, FLOOR - 1), (y + WEB_D, FLOOR + 2), (y + 2.6, WEB_TOP), (y + 1, WEB_TOP)])
+        body = body.union(tilt(web))
+    a, b, front = SIDE_WEB
+    body = body.union(tilt(box(a, x0 + 1, y, y + 2.6, FLOOR - 1, 28.5)))
+    body = body.union(tilt(side_profile(a, b, [(front, FLOOR - 1), (y + 1, FLOOR - 1), (y + 1, 28.5), (y - 4, 28.5), (front, FLOOR + 4)])))
+    for x in PADS:
+        body = body.union(tilt(box(*x, SOCKET_BACK - SOCKET_D, y + 1, FLOOR - 1, SOCKET_Z)))
+    for x in (114, 128, 142):
+        body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, 9.5, 21)))
+        body = body.cut(tilt(box(x, x + 4, y - 1, y + 3.6, FLOOR, FLOOR + 2.5)))   # drain, and the way out for a tie
+    for dx, dz in SOCKET_HOLES:
+        body = body.cut(tilt(rod("y", 4.5, 5, (SOCKET_X + dx, y - 1, SOCKET_Z + SOCKET_H / 2 + dz))))
+    if ALTERNATE:
         d, at = CAP_D + 0.6, (CAP_X, CAP_Y, FLOOR - 1)
         cup = rod("z", d + 2 * CUP_WALL, CUP_H + 1, at).cut(rod("z", d, CUP_H + 2, (CAP_X, CAP_Y, FLOOR)))
-        body = body.union(tilt(cup.cut(box(CAP_X - 4, CAP_X + 4, CAP_Y, CAP_Y + CAP_D, FLOOR, FLOOR + CUP_H + 1))))
-    else:
-        for hole in BOARD_HOLES:
-            x, y = on_board(*hole)
-            body = body.union(tilt(rod("z", 7.5, STANDOFF + 1, (x, y, FLOOR - 1))))
-            body = body.cut(tilt(rod("z", INSERT_D, INSERT_DEPTH, (x, y, FLOOR + STANDOFF - INSERT_DEPTH + 0.01))))
-    return body
+        return body.union(tilt(cup.cut(box(CAP_X - 4, CAP_X + 4, CAP_Y, CAP_Y + CAP_D, FLOOR, FLOOR + CUP_H + 1))))
+    x, y, d = CRADLE_X, CRADLE_Y, CAP_D + 0.6
+    cradle = box(x - 9.5, x + 9.5, y - 8, y + 8, FLOOR - 1, FLOOR + CRADLE_UP + 6)
+    cradle = cradle.cut(rod("y", d, 20, (x, y - 10, FLOOR + CRADLE_UP + d / 2)))
+    return body.union(tilt(cradle.cut(box(x - 12, x + 12, y - 2.5, y + 2.5, FLOOR, FLOOR + 2))))      # a tunnel for the cable tie
 
 
 def outline_gauge():
@@ -512,19 +471,6 @@ def mount_gauge():
     return plate.extrude(1.6).cut(cq.Workplane("XY").polyline(pts).close().offset2D(-10).extrude(1.6))
 
 
-def display_clamp():
-    """Bar that holds the display's top or bottom edge against the window. Print two.
-
-    It touches only the outer 2.5 mm of the board near its corners. The middle is
-    cut back to clear the wires, and the chip and connectors stay uncovered.
-    """
-    bar = box(-CLAMP_X - 5, CLAMP_X + 5, 0, 3, DISPLAY_H / 2 - 2.5, CLAMP_Z + 2.5)
-    bar = bar.cut(box(-12, 12, -1, 4, 0, DISPLAY_H / 2 + 1))
-    for x in (-CLAMP_X, CLAMP_X):
-        bar = bar.cut(rod("y", 2.9, 6, (x, -1, CLAMP_Z)))
-    return bar
-
-
 def angle_gauge():
     """Template: lay it on the Solo's front face and underside to check ANGLE and FACE_TILT together."""
     a = math.radians(ANGLE + FACE_TILT)
@@ -536,7 +482,7 @@ def angle_gauge():
     return cq.Workplane("XY").polyline(pts).close().extrude(4)
 
 
-def side_gauge(slope=ANGLE, tilt=FACE_TILT):
+def paper_side_gauge(slope=ANGLE, tilt=FACE_TILT):
     """Paper template of the Solo's underside seen from its left side: front face, sloped underside, mount and mounting plate.
     With its back edge on the plate, it checks ANGLE and FACE_TILT separately.
     The length along the sloped face stays the same whatever the slope."""
@@ -552,23 +498,24 @@ def side_gauge(slope=ANGLE, tilt=FACE_TILT):
 def front_piece(shell=None):
     """The hood's front panel, in its place on the box. Pass a hood that is already built to save time."""
     edge = (WIDTH - FRONT_W) / 2
-    return (shell or hood(not RELAY, not RELAY)).intersect(box(edge, WIDTH - edge, -1, WALL, -60, 150))
+    return (shell or hood()).intersect(box(edge, WIDTH - edge, -1, WALL, -60, 150))
 
 
 def rear_pieces(shell=None):
     """The walls around the back openings and the power switch, in their places on the box."""
-    shell, (u, z) = shell or hood(not RELAY, not RELAY), POWER_AT
-    return (shell.intersect(box(50.6, 91, FACE_D - WALL, FACE_D + 1, -19, 26)),
+    shell, (u, z) = shell or hood(), POWER_AT
+    z0, z1 = (-19, 35) if ALTERNATE else (-14, 17)
+    return (shell.intersect(box(50.6, 91, FACE_D - WALL, FACE_D + 1, z0, z1)),
             shell.intersect(corner_frame()(box(u - 17, u + 16, -1, WALL, z - 20, z + 18))))
 
 
-def relay_front_gauge(shell=None):
-    """The front panel on its own, lying on its back, to try the real switches, alarm and meter in it."""
+def front_gauge(shell=None):
+    """The front panel on its own, lying on its back, to try the real parts in it."""
     return front_piece(shell).rotate((0, 0, 0), (1, 0, 0), -90)
 
 
-def relay_rear_gauge(shell=None):
-    """The walls around the 12 VDC jack, the two cable glands and the power switch, joined in one flat plate."""
+def rear_gauge(shell=None):
+    """The walls around the cable glands and the power switch, joined in one flat plate."""
     back, corner = rear_pieces(shell)
     back = back.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), 180)
     (x1, y1), (x0, y0) = left_side()[2:4]
@@ -582,101 +529,61 @@ def relay_rear_gauge(shell=None):
     return out
 
 
-def relay_side_gauge():
-    """The relay box seen from its left side, with the adhesive's gap added on top, so that it can rest against the Solo.
+def side_gauge():
+    """The box seen from its left side, with the adhesive's gap added on top, so that it can rest against the Solo.
     It shows how low the box hangs, and how much room is left around it. Its back edge lines up with the back of the mount."""
     pts = [(y, solo_z(y)) for y in (0, FACE_D, DEPTH)] + [(y, bottom_z(y)) for y in (DEPTH, FACE_D, 0)]
     outer = cq.Workplane("XY").polyline(pts).close()
     return outer.extrude(3).cut(cq.Workplane("XY").polyline(pts).close().offset2D(-12).extrude(3))
 
 
-def envelopes(relay=False):
+def envelopes():
     """Rough space taken by the parts, for the collision check."""
     f = FRONT_Z
 
-    def switch(x, z, nut):
-        if relay:
-            w, h, d = TOGGLE_BODY
-            body = box(x - w / 2, x + w / 2, WALL, WALL + d + SWITCH_WIRES, z - h / 2, z + h / 2)
-        else:
-            body = rod("y", SWITCH_BODY, SWITCH_DEPTH + SWITCH_WIRES, (x, WALL, z))
-        return body.union(rod("y", nut, SWITCH_NUT_T, (x, WALL, z)))
+    def switch(x, z):
+        w, h, d = SWITCH_BODY
+        return (box(x - w / 2, x + w / 2, WALL, WALL + d + SWITCH_WIRES, z - h / 2, z + h / 2)
+                .union(rod("y", SWITCH_NUT, SWITCH_NUT_T, (x, WALL, z))))
 
-    parts = {
-        **{name: switch(x, z, nut) for name, _, x, z, _, nut in front_switches()},
-        "alarm": rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)),
-    }
+    parts = {name: switch(x, z) for name, _, x, z in front_switches()}
+    parts["alarm"] = rod("y", ALARM_BODY, ALARM_DEPTH - WALL + 3, (ALARM_X, WALL, f)).union(rod("y", ALARM_NUT, ALARM_NUT_T, (ALARM_X, WALL, f)))
+    (w, h, d), y = ALARM_WIRES, ALARM_DEPTH + 3
+    parts["alarm wires"] = box(ALARM_X - w / 2, ALARM_X + w / 2, y, y + d, f - h / 2, f + h / 2)
     for i, (x, z) in enumerate(bolts()):
         parts[f"bracket screw head {i + 1}"] = rod("y", BOLT_HEAD, BOLT_HEAD_H, (x, DEPTH - BACK - BOLT_HEAD_H, z))
     inner = FACE_D - WALL
-    x, z, _ = REAR_HOLES["12 VDC"]
-    parts["12 VDC jack"] = rod("y", 11.8, 21, (x, inner + WALL - JACK_PANEL - 21, z))
-    parts["12 VDC plug, outside"] = rod("y", 12, 36, (x, FACE_D, z))
-    for name, (x, z, _) in REAR_HOLES.items():
-        if name != "12 VDC":      # the gland and its cable, bending sideways inside
-            parts[f"{name} cable"] = rod("y", GLAND_W, GLAND_IN, (x, inner - GLAND_IN, z)).union(rod("y", 7, 22, (x, inner - 22, z)))
-            parts[f"{name} cable, outside"] = rod("y", GLAND_W, GLAND_OUT, (x, FACE_D, z))
-
-    def rocker(at, right=False):
-        (u, z), (w, h) = at, ROCKER_BODY
-        return corner_frame(right)(box(u - w / 2, u + w / 2, 0, ROCKER_DEPTH, z - h / 2, z + h / 2))
-    parts["power rocker"] = rocker(POWER_AT)
-    on_tray = {}      # drawn in the floor's frame
-    if relay:
+    for name, (x, z, _) in REAR_HOLES.items():      # each gland and its cable, bending sideways inside
+        parts[f"{name} cable"] = rod("y", GLAND_W, GLAND_IN, (x, inner - GLAND_IN, z)).union(rod("y", 7, 22, (x, inner - 22, z)))
+        parts[f"{name} cable, outside"] = rod("y", GLAND_W, GLAND_OUT, (x, FACE_D, z))
+    (u, z), (w, h) = POWER_AT, ROCKER_BODY
+    parts["power rocker"] = corner_frame()(box(u - w / 2, u + w / 2, 0, ROCKER_DEPTH, z - h / 2, z + h / 2))
+    if ALTERNATE:
         def meter(w, h, y0, y1, dz=0.0):
             return box(METER_X - w / 2, METER_X + w / 2, y0, y1, f - h / 2 + dz, f + h / 2 + dz)
         (w, h), (side, edge) = METER_BODY, METER_CLIP
         parts["meter"] = meter(w, h, 0, METER_DEPTH).union(meter(w + 2 * side, h + 2 * edge, WALL, WALL + METER_CLIP_D))
         parts["meter wires"] = meter(w - 4, h - 4, METER_DEPTH, METER_DEPTH + METER_WIRES, -2)
-        front, top = SOCKET_BACK - SOCKET_D, SOCKET_Z + SOCKET_H
-        on_tray["relay socket"] = box(SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, front, SOCKET_BACK, SOCKET_Z, top)
-        on_tray["relay"] = box(SOCKET_X - RELAY_W / 2, SOCKET_X + RELAY_W / 2, front - RELAY_D, front, SOCKET_Z, top)
-        for i in range(2):   # 5-way for +12 V and ground, each with a 2-way beside it for D1
-            x0, y0 = ((73, 20), (41, 40))[i]
-            on_tray[f"lever connector {i + 1}"] = box(x0, x0 + 30, y0, y0 + 19, FLOOR, 13)
-            on_tray[f"small lever connector {i + 1}"] = box(44 + 14 * i, 57 + 14 * i, 20, 39, FLOOR, 13)   # under the switches
-            x0, y0 = ((71.2, 39.5), (21, 40))[i]
-            on_tray[f"delay connector {i + 1}"] = box(x0, x0 + 19, y0, y0 + 19, FLOOR, 13)               # 3-way
+    else:
+        parts["power light"] = rod("y", LED_NUT, LED_DEPTH, (LED_X, WALL, f))
+
+    on_tray = {}      # drawn in the floor's frame
+    front, top = SOCKET_BACK - SOCKET_D, SOCKET_Z + SOCKET_H
+    on_tray["relay socket"] = box(SOCKET_X - SOCKET_W / 2, SOCKET_X + SOCKET_W / 2, front, SOCKET_BACK, SOCKET_Z, top)
+    on_tray["relay"] = box(SOCKET_X - RELAY_W / 2, SOCKET_X + RELAY_W / 2, front - RELAY_D, front, SOCKET_Z, top)
+    lever = lambda x, y, w: box(x, x + w, y, y + 19, FLOOR, 13)           # lever connectors, lying flat
+    # 5-way for +12 V and ground, a 2-way at each end of D1, and 3-way for the splash delay
+    on_tray["lever connector 1"], on_tray["lever connector 2"] = lever(73, 20, 30), lever(41, 40, 30)
+    on_tray["small lever connector 1"], on_tray["small lever connector 2"] = lever(44, 20, 13), lever(58, 20, 13)
+    on_tray["delay connector 1"] = lever(71.2, 39.5, 19)
+    if ALTERNATE:
+        on_tray["delay connector 2"] = lever(21, 40, 19)
         on_tray["delay resistor and diode"] = box(107.8, 115.6, 15, 46, FLOOR, 16)                       # beside the relay
         on_tray["delay capacitor"] = rod("z", CAP_D, CAP_L, (CAP_X, CAP_Y, FLOOR))
-        return {**parts, **{n: tilt(p) for n, p in on_tray.items()}}
-    bz = FLOOR + STANDOFF
-
-    def zone(px0, px1, py0, py1, z0, z1):
-        """Space on the board, in KiCad board coordinates."""
-        (x1, y0), (x0, y1) = on_board(px0, py0), on_board(px1, py1)
-        return box(x0, x1, y0, y1, bz + z0, bz + z1)
-
-    on_tray.update({
-        "board": zone(0, 98, 0, 64, 0.01, 1.6),
-        "terminals": zone(0.5, 28, 52.6, 63.5, 1.61, 13).union(zone(53, 97.7, 52.6, 63.5, 1.61, 13)),
-        "units jumper": zone(30.4, 35.6, 57, 59.8, 1.61, 12),
-        "low parts, left": zone(2.5, 17, 29, 40, 1.61, 6),
-        "Q3": zone(10.5, 18.5, 43.5, 49, 1.61, 11),
-        "board buzzer": zone(22.7, 35.5, 36.2, 49, 1.61, 13),
-        "DISPLAY plug": zone(20, 33.5, 29, 36, 1.61, 16),
-        "DC IN plug": zone(86, 94.5, 24, 31, 1.61, 16),
-        "Q1": zone(56, 67, 34, 39.2, 1.61, 22),
-        "regulator and capacitors": zone(57, 97, 34, 49, 1.61, 15),
-        "low parts, front": zone(57, 98, 0.5, 15, 1.61, 5),
-        "Nano": zone(37, 56, 1.7, 48, 1.61, 21),
-        "Nano USB plug": box(on_board(52, 0)[0], on_board(41, 0)[0], BOARD_Y + 48, BOARD_Y + 63, bz + 13.2, bz + 28),   # right-angle, cable upward
-        "RTD amplifier": zone(8, 37, 1.4, 27.5, 1.61, 24),
-    })
-    # The LED module is in front of its board; the chip and the two STEMMA connectors are behind it
-    face, back, w, h = WALL - 0.2, WALL - 0.2 + DISPLAY_STACK, DISPLAY_W / 2, DISPLAY_H / 2
-    parts["display"] = (box(-w, w, WALL, back - 1.6, -9.6, 9.6).union(box(-w, w, back - 1.6, back, -h, h))
-                        .union(box(-9.5, 9.5, back, back + 2.7, -5.5, 5.5))
-                        .union(box(-w, -w + 5.5, back, back + 3.2, -3.5, 3.5))
-                        .union(box(w - 5.5, w, back, back + 3.2, -3.5, 3.5)).translate((DISPLAY_X, 0, f)))
-    # Drawn where the screws pull them: on the back of the board
-    top = display_clamp()
-    parts["display clamp"] = top.union(top.rotate((0, 0, 0), (0, 1, 0), 180)).translate((DISPLAY_X, back, f))
-    parts["offset rocker"] = rocker(OFFSET_AT, True)
-    u, z = USB_AT       # ears, body, then the cable with room to bend
-    parts["USB port"] = corner_frame()(box(u - 5, u + 5, USB_PROUD, USB_PROUD + 5, z - 12.5, z + 12.5)
-                                       .union(box(u - 5, u + 5, USB_PROUD, USB_PROUD + 20, z - 6, z + 6))
-                                       .union(rod("y", 8, 38, (u, USB_PROUD, z))))
+    else:
+        on_tray["delay connector 2"] = lever(148.3, 16, 19)                                              # under the alarm
+        on_tray["delay resistor and diode"] = box(41, 72, 60, 72, FLOOR, 12)                             # behind the ground junction
+        on_tray["delay capacitor"] = rod("y", CAP_D, CAP_L, (CRADLE_X, CRADLE_Y - CAP_L / 2, FLOOR + CRADLE_UP + CAP_D / 2 + 0.3))
     return {**parts, **{n: tilt(p) for n, p in on_tray.items()}}
 
 
@@ -684,16 +591,10 @@ def overlap(a, b):
     return a.intersect(b).val().Volume() if a.intersect(b).vals() else 0.0
 
 
-# Stand-ins on the circuit board overlap each other on purpose: KiCad checks those.
-ON_BOARD = {"board", "terminals", "units jumper", "low parts, left", "Q3", "board buzzer", "DISPLAY plug", "DC IN plug", "Q1",
-            "regulator and capacitors", "low parts, front", "Nano", "RTD amplifier"}
-
-
-def check(relay):
+def check(alternate):
     """List every pair of printed parts and components that overlap."""
-    configure(relay)
-    name = "Relay box" if relay else "Arduino box"
-    shell, base, parts = hood(not relay, not relay), tray(relay), envelopes(relay)
+    configure(alternate)
+    shell, base, parts = hood(), tray(), envelopes()
     solids = {"hood": shell, "tray": base, **parts}
     names = list(solids)
     boxes = {n: s.val().BoundingBox() for n, s in solids.items()}
@@ -706,24 +607,23 @@ def check(relay):
     bad = []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if near(a, b) and not {a, b} <= ON_BOARD:
+            if near(a, b):
                 v = overlap(solids[a], solids[b])
                 if v > 0.5:
                     bad.append(f"{a} / {b}: {v:.0f} mm3")
-    return not bad, f"{name}: {len(names)} parts, " + ("COLLISIONS: " + "; ".join(bad) if bad else "no collisions")
+    return not bad, f"{box_name()}: {len(names)} parts, " + ("COLLISIONS: " + "; ".join(bad) if bad else "no collisions")
 
 
 def in_hood(name):
     """True for the parts fitted to the hood. The rest go in with the tray."""
-    return (name in ("hood", "meter", "meter wires", "alarm", "display", "display clamp", "power rocker", "offset rocker",
-                     "USB port", "12 VDC jack")
+    return (name in ("hood", "meter", "meter wires", "power light", "alarm", "alarm wires", "power rocker")
             or name.endswith(("switch", "cable", "outside")) or name.startswith("bracket"))
 
 
-def check_path(relay):
+def check_path(alternate):
     """Lower the tray straight down in steps and list anything it catches on."""
-    configure(relay)
-    solids = {"hood": hood(not relay, not relay), "tray": tray(relay), **envelopes(relay)}
+    configure(alternate)
+    solids = {"hood": hood(), "tray": tray(), **envelopes()}
     boxes = {n: s.val().BoundingBox() for n, s in solids.items()}
     bad = set()
     for a in (n for n in solids if not in_hood(n)):
@@ -735,41 +635,33 @@ def check_path(relay):
                 if p.zmin - d < q.zmax and q.zmin < p.zmax - d and overlap(solids[a].translate((0, 0, -d)), solids[b]) > 0.5:
                     bad.add(f"{a} / {b} at {d} mm")
                     break
-    name = "Relay box" if relay else "Arduino box"
-    return not bad, f"{name}: tray path " + ("BLOCKED: " + "; ".join(sorted(bad)) if bad else "clear")
+    return not bad, f"{box_name()}: tray path " + ("BLOCKED: " + "; ".join(sorted(bad)) if bad else "clear")
 
 
 PARTS = {
-    "arduino-hood": hood,
-    "arduino-tray": tray,
-    "relay-hood": lambda: hood(False, False),
-    "relay-tray": lambda: tray(True),
-    "display-clamp": display_clamp,
+    **{f"{b}-{n}": f for b in ("primary", "alternate") for n, f in (
+        ("hood", hood), ("tray", tray), ("front-gauge", front_gauge), ("rear-gauge", rear_gauge), ("side-gauge", side_gauge))},
     "angle-gauge": angle_gauge,
     "outline-gauge": outline_gauge,
     "mount-gauge": mount_gauge,
-    "relay-front-gauge": relay_front_gauge,
-    "relay-rear-gauge": relay_rear_gauge,
-    "relay-side-gauge": relay_side_gauge,
 }
 
 
 def folder(name):
     """Subfolder for a part: one for each box, and none for the gauges that both use."""
-    if name.startswith("relay"):
-        return "relay"
-    return "" if name.endswith("gauge") else "arduino"
+    first = name.split("-")[0]
+    return first if first in ("primary", "alternate") else ""
 
 
 def export(name, out):
     """Build one part, check that it is a single valid solid, and write its STL and STEP."""
     out = os.path.join(out, folder(name))
     os.makedirs(out, exist_ok=True)
-    configure(name.startswith("relay"))
+    configure(name.startswith("alternate"))
     part = PARTS[name]()
     solids = part.solids().vals()
     # STLs are turned the way they should be printed
-    flat = part.rotate((0, 0, 0), (1, 0, 0), 90) if name == "display-clamp" else part
+    flat = part
     if name.endswith("hood"):
         flat = part.rotate((0, 0, 0), (1, 0, 0), ANGLE + 180)
     if name.endswith("tray"):
@@ -792,8 +684,8 @@ def main():
         print(line)
     print("Bracket screws: " + ", ".join(f"x {x:.1f} z {z:.1f}" for x, z in bolts())
           + f"; opening between the legs {WIDTH - 2 * leg()[3][0]:.0f} to {2 * BRACKET_IN:.0f} mm wide, {MOUNT_D:.0f} mm deep"
-          + f"; lowest point {ARDUINO_HEIGHT + GAP - bottom_z(DEPTH):.0f} mm (Arduino box) and {RELAY_HEIGHT + GAP - bottom_z(DEPTH):.0f} mm "
-          + "(relay box) below the Solo's front edge")
+          + f"; lowest point {HEIGHTS[0] + GAP - bottom_z(DEPTH):.0f} mm (primary box) and {HEIGHTS[1] + GAP - bottom_z(DEPTH):.0f} mm "
+          + "(alternate box) below the Solo's front edge")
     sys.exit(0 if all(ok for ok, _ in results) else 1)
 
 

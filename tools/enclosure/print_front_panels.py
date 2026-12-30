@@ -6,7 +6,7 @@ One US Letter page, landscape. Positions come from make_enclosure.py.
 import os
 import sys
 
-from reportlab.lib.colors import HexColor, white
+from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import landscape, letter
 from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
@@ -60,8 +60,8 @@ def cross(x, y, r):
     c.line(x, y - r, x, y + r)
 
 
-def digits(x, y, scale=1.0, colour=white):
-    """152F on the 0.56 inch display, or smaller on the meter."""
+def digits(x, y, scale, colour):
+    """152F on the meter."""
     w, h, t, pitch = (v * scale for v in (7.6, 14.2, 1.6, 12.4))
     gap = 0.4 * scale
     c.setFillColor(colour)
@@ -75,9 +75,9 @@ def digits(x, y, scale=1.0, colour=white):
             c.rect(x0 + a, y0 + b, sw, sh, stroke=0, fill=1)
 
 
-def panel(relay, y0):
+def panel(alternate, y0):
     """Front of one box, its lower edge at y0 on the page."""
-    m.configure(relay)
+    m.configure(alternate)
     ox = (W - m.WIDTH) / 2
     left, right = m.left_side()[0][0], m.WIDTH - m.left_side()[0][0]
     drop = m.SLOPE * m.left_side()[1][1]
@@ -85,18 +85,18 @@ def panel(relay, y0):
     for a, b in ((0, left), (m.WIDTH, right)):       # angled sides, as seen from straight ahead
         shape([(X(b), Y(0)), (X(a), Y(-drop)), (X(a), Y(m.HEIGHT - drop)), (X(b), Y(m.HEIGHT))], GREY, 0.2, ([1.5, 1],))
     shape([(X(left), Y(0)), (X(right), Y(0)), (X(right), Y(m.HEIGHT)), (X(left), Y(m.HEIGHT))], INK, 0.35)
-    text("Relay box" if relay else "Arduino box", X(left), Y(m.HEIGHT) + 2.5, 4.2, "Helvetica-Bold")
+    text(m.box_name(), X(left), Y(m.HEIGHT) + 2.5, 4.2, "Helvetica-Bold")
     text("cut along the solid line", X(right) - 33, Y(m.HEIGHT) + 2.5, 3, colour=GREY)
 
     f = m.FRONT_Z
-    for _, _, x, z, _, nut in m.front_switches():
-        circle(X(x), Y(z), nut, METAL)
+    for _, _, x, z in m.front_switches():
+        circle(X(x), Y(z), m.SWITCH_NUT, METAL)
         c.setFillColor(RED)
         c.setStrokeColor(INK)
         c.roundRect(X(x) - LEVER / 2, Y(z) - LEVER / 2, SWING + LEVER, LEVER, LEVER / 2, stroke=1, fill=1)       # on
         circle(X(x) - SWING, Y(z), LEVER, None, GREY, 0.2, ([0.8, 0.8],))                                        # off
         cross(X(x), Y(z), 2)
-    if relay:
+    if alternate:
         (w, h), (hw, hh) = m.METER_BEZEL, m.METER_HOLE
         c.setFillColor(METAL)
         c.setStrokeColor(INK)
@@ -105,12 +105,11 @@ def panel(relay, y0):
         digits(X(m.METER_X), Y(f) + 2, 0.5, RED)
     circle(X(m.ALARM_X), Y(f), m.ALARM_FRONT, RED)
     cross(X(m.ALARM_X), Y(f), 2)
-    if not relay:
-        w, h = m.WINDOW
-        c.setFillColor(INK)
-        c.rect(X(m.DISPLAY_X) - w / 2, Y(f) - h / 2, w, h, stroke=0, fill=1)
-        digits(X(m.DISPLAY_X), Y(f))
-    for s, size, x, z in m.front_labels(not relay):
+    if not alternate:
+        circle(X(m.LED_X), Y(f), m.LED_FRONT, METAL)
+        circle(X(m.LED_X), Y(f), 6.5, RED)
+        cross(X(m.LED_X), Y(f), 2)
+    for s, size, x, z in m.front_labels():
         # Match the height and width of the engraved letters
         b = m.engrave(s, size, x, z).val().BoundingBox()
         word = " ".join(s.split())
@@ -126,8 +125,8 @@ text("Front panels, full size", 15, H - 16, 6, "Helvetica-Bold")
 text('Print at 100% ("Actual size"), not "Fit to page". Then check the ruler below before using it.', 15, H - 22.5, 3.6)
 text("Cut out a panel and hold its top edge just under the Solo's lower front edge. Dashed: the box's angled sides, seen from straight ahead.",
      15, H - 27.5, 3.6)
-panel(True, 107)
-panel(False, 44)
+panel(True, 96)
+panel(False, 45)
 
 x0, y = (W - 150) / 2, 20                # rulers
 c.setStrokeColor(INK)
@@ -144,6 +143,6 @@ for i in range(49):
         text(f'{i // 8}"', x0 + k, y - 7, 2.6, centre=True)
 text("mm", x0 - 8, y + 1, 3)
 text("inches", x0 - 12, y - 4, 3)
-text("Hole positions, the alarm and the display are exact. The switch nuts and levers are typical sizes. Dashed line in the meter: its cutout. Red lever: ON. Dashed circle: OFF.",
+text("Hole positions, the alarm and the meter are exact. The power light, switch nuts and levers are typical sizes. Dashed line in the meter: its cutout. Red lever: ON. Dashed circle: OFF.",
      W / 2, 30.5, 3, colour=GREY, centre=True)
 c.save()

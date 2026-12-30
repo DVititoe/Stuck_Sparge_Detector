@@ -1,6 +1,6 @@
 """Stress analysis of the printed parts: linear finite elements, quadratic tetrahedra.
 
-Usage: python stress_enclosure.py [relay-hood | arduino-hood | relay-tray | arduino-tray] ...
+Usage: python stress_enclosure.py [primary-hood | alternate-hood | primary-tray | alternate-tray] ...
 Needs: pip install cadquery gmsh scikit-fem pypardiso
 
 Prints, for each load, the peak tension, the peak tension across the printed layers, and
@@ -60,8 +60,7 @@ def untilt(p):
 
 def cases(name):
     """Return the shape, the held surface, and loads: (label, kg, direction, surface). Surfaces are tests on points."""
-    relay = name.startswith("relay")
-    m.configure(relay)
+    m.configure(name.startswith("alternate"))
     a = math.radians(m.ANGLE)
     if name.endswith("hood"):
         m.engrave = lambda *_: m.box(-50, -49, 0, 1, 0, 1)       # leave the lettering out
@@ -71,7 +70,7 @@ def cases(name):
         boss = lambda p: (lambda q: np.any([(abs(q[2] - z0) < 0.05) & (np.hypot(q[0] - x, q[1] - y) < 4.5)
                                             for x, y in m.corners()], axis=0))(untilt(p))
         press = lambda x, z, nut: (lambda p: (p[1] < 0.01) & (np.hypot(p[0] - x, p[2] - z) < nut / 2))
-        switches = [(f"pushing on the {name}", 5, (0, 1, 0), press(x, z, nut)) for name, _, x, z, _, nut in m.front_switches()]
+        switches = [(f"pushing on the {name}", 5, (0, 1, 0), press(x, z, m.SWITCH_NUT)) for name, _, x, z in m.front_switches()]
         side = lambda p: (p[0] < 0.01)
         ring = lambda n: (lambda p: (p[1] > m.FACE_D - 0.01) & (p[1] < m.FACE_D + 0.01)
                           & (np.hypot(p[0] - m.REAR_HOLES[n][0], p[2] - m.REAR_HOLES[n][1]) < 8.7))
@@ -79,7 +78,7 @@ def cases(name):
         at, tip = (np.array(m.on_corner(m.POWER_AT[0], d, m.POWER_AT[1])) for d in (0, 1))
         inward = tip - at
         power = lambda p: (abs((p.T - at) @ inward).reshape(p.shape[1:]) < 0.05) & (np.linalg.norm(p - at[:, None], axis=0) < 14)
-        return m.hood(not relay, not relay), held, [
+        return m.hood(), held, [
             ("pulling down on the front edge", 10, (0, 0, -1), lambda p: (p[1] < 0.01) & (p[2] < 6)),
             ("hanging from the tray screws", 10, (0, 0, -1), boss),
             *switches,
@@ -93,11 +92,10 @@ def cases(name):
     spot = lambda x, y, r: (lambda p: (lambda q: (q[2] < 0.01) & (np.hypot(q[0] - x, q[1] - y) < r))(untilt(p)))
     loads = [("pushing up on the middle of the floor", 10, up, spot(m.WIDTH / 2, 62, 15)),
              ("pushing up on the front edge", 5, up, spot(m.WIDTH / 2, 8, 12)),
-             ("pushing up on the back edge", 5, up, spot(m.WIDTH / 2, m.back_y() - 14, 10))]
-    if relay:
-        loads.append(("pushing the relay socket's upright back", 5, (0, math.cos(a), -math.sin(a)),
-                      lambda p: (lambda q: (abs(q[1] - m.SOCKET_BACK - 0.3) < 0.05) & (q[2] > 18))(untilt(p))))
-    return m.tray(relay), held, loads
+             ("pushing up on the back edge", 5, up, spot(m.WIDTH / 2, m.back_y() - 14, 10)),
+             ("pushing the relay socket's upright back", 5, (0, math.cos(a), -math.sin(a)),
+              lambda p: (lambda q: (abs(q[1] - m.SOCKET_BACK - 0.3) < 0.05) & (q[2] > 18))(untilt(p)))]
+    return m.tray(), held, loads
 
 
 def analyse(name):
@@ -142,7 +140,7 @@ def analyse(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or ["relay-hood", "arduino-hood", "relay-tray", "arduino-tray"]
+    names = sys.argv[1:] or ["primary-hood", "alternate-hood", "primary-tray", "alternate-tray"]
     with ProcessPoolExecutor(max_workers=2) as pool:
         for text in pool.map(analyse, names):
             print(text, flush=True)

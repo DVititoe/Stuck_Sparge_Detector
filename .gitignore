@@ -1,17 +1,8 @@
-# PlatformIO: build output, downloaded libraries and per-machine editor files
-.pio/
+# Editor files
 .vscode/
 
-# KiCad: lock files, automatic backups and per-user view settings
-*.lck
-*-backups/
-*.kicad_prl
-fp-info-cache
-
-# Generator scripts: build folders, the Freerouting jar and Python caches
-tools/pcb/build/
+# Generator scripts: build folders and Python caches
 tools/diagrams/build/
-tools/pcb/freerouting.jar
 __pycache__/
 
 # draw.io backups

@@ -115,7 +115,7 @@ c.showPage()
 for slope, lean in ((m.ANGLE, m.FACE_TILT),):
     page("Side gauge, full size", PRINT)
     x, y = 40, 86
-    gauge = m.side_gauge(slope, lean)
+    gauge = m.paper_side_gauge(slope, lean)
     draw(gauge, x, y)
     b = gauge.val().BoundingBox()
     at = lambda px, py: (x + px - b.xmin, y + py - b.ymin)
