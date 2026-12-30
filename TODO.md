@@ -20,12 +20,14 @@ Open work on the Stuck Sparge Detector, grouped by what it holds up. The linked 
 - [ ] **Arduino box: measure the display,** from the front of the LED module to the back of its board. If it isn't 9.6 mm, change `DISPLAY_STACK` in `make_enclosure.py`. See [ENCLOSURE.md](HW/ENCLOSURE.md#arduino-box).
 - [ ] **Arduino box: buy the USB panel cable** (Adafruit 3318) and a right-angle Mini-B adapter for the Nano's end, before printing the hood. Check that the adapter is no more than about 18 mm deep and carries data. See [ARDUINO_UPGRADE.md](HW/ARDUINO_UPGRADE.md#programming-port-panel-mount-usb-mini-b).
 - [ ] **Both boxes: buy and measure the power switch** (E-Switch RCA1913 rocker) before printing a hood. On the Arduino box, also the offset rocker. See [ENCLOSURE.md](HW/ENCLOSURE.md#limits).
+- [ ] **Both boxes: buy and measure the 12 VDC jack and the adapter's plug** before printing a hood. The hood assumes a Switchcraft 721A jack in an 8.2 mm hole, and a plug no more than 12 mm wide, so that it fits between the cables. If yours differ, change the 12 VDC entry in `REAR_HOLES`, and `JACK_PANEL` and `JACK_FLANGE`, in `make_enclosure.py`, then regenerate.
 - [ ] **Relay box: buy and measure the power light** (8 mm red 12 V panel LED) before printing its hood. Check that it has a built-in resistor.
 
 ## Before Ordering Parts or the PCB
 
 - [ ] **Decide between 5 V and 12 V.** It depends on how loud the alarm must be over the pump. See [HARDWARE.md, open question 1](HW/HARDWARE.md#1-run-both-boxes-from-5-v-instead-of-12-v).
 - [x] **Controller PCB: check that it still fits** the box. It does. It is now revision 4, with a terminal for the offset rocker instead of the reset button, and a units jumper instead of the units button. Decide between 5 V and 12 V before ordering it.
+- [ ] **Breadboard the controller PCB's circuit before ordering the board,** using the final components, including the switches and the display. Wire it from the [schematic](HW/ARDUINO_UPGRADE.md#schematic), upload the firmware, and work through the [verification checklist](HW/ARDUINO_UPGRADE.md#5-assembly--verification-checklist).
 - [ ] **Buy push-on terminals,** 0.187" (4.8 mm), insulated: two for the power switch and, on the Arduino box, three for the offset rocker. The Daier ARM switch comes with leads.
 - [ ] **Check the ARM switch's leads and price.** Confirm the pack size and price, and [identify the leads](HW/HARDWARE.md#switch-leads) when they arrive. For the Arduino box, check that the red LED draws 100 mA or less.
 - [ ] **Choose the cable connectors and glands.** The float and temperature probe connectors are now at the ends of cables, so both halves must be the kind that fits a cable. The glands are PG7, for cable 3 to 6.5 mm thick. See the [hardware list](HW/ENCLOSURE.md#hardware).
