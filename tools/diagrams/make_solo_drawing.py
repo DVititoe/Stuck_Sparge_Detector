@@ -29,9 +29,10 @@ PLATE_HOLE_X = 0.5      # from the bracket's outer edge
 KEY_Y, HOLE_Y = 1.69, 6.69                    # narrow end of the keyhole, and lower hole (checked with a paper template)
 HOLE_D, KEY_D, KEY_DROP = 0.38, 0.58, 0.42
 CORNER_R = 0.375        # to match the feet of the mount (estimated from a photo)
-BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1575   # from tools/enclosure; M4 thread
+BAR_T, EXT_L, BOX_HOLES, BOX_D = 0.125, 2.0, (0.5, 1.5), 0.1575   # from tools/enclosure; M4 thread. EXT_L is for the Arduino box
+EXT_RELAY = 2.875       # the relay box is taller, so its brackets are longer
 # ---- Enclosure, from tools/enclosure ----------------------------------------
-BOX_H, BOX_GAP = 2.047, 0.04          # height, and gap below the controller (52 mm and 1 mm)
+RELAY_H, BOX_H, BOX_GAP = 2.835, 2.047, 0.04   # heights of the relay and Arduino boxes, and gap below the controller (72, 52 and 1 mm)
 FLANGE_T, LEG_W = 0.197, 1.065        # 5 mm; width of a leg from left to right
 POWER_U, USB_U, OFFSET_U = 1.22, 0.453, 0.925   # along the rear corner walls, from their rear ends
 JACK_X, FLOAT_X, TEMP_X = -1.193, -1.594, -0.768   # on the back of the body, from the middle
@@ -210,7 +211,7 @@ zig = [(left + (0.1 if i % 2 else -0.1), FACE_D - i * FACE_D / 9) for i in range
 poly([(sx(x), ey(y)) for x, y in [(left, (left + rise) * math.tan(math.radians(LEAN))), (-rise, 0), (0, FACE_D), (left, FACE_D)] + zig], BODY, BODY_L)
 poly([(sx(x), ey(y)) for x, y in [(left, FACE_D), (0, FACE_D), (0, total), (left, total)]], MOUNT, MOUNT_L)
 line([(sx(left), ey(total - MOUNT_T)), (sx(0), ey(total - MOUNT_T))], MOUNT_L, 1)       # front of the foot
-v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_L - left) * S, BAR_T * S)
+v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_RELAY - left) * S, BAR_T * S)
 text("Controller", sx(left) + 14, ey(0.3), 90, 22, "left", 14, "#1F4E6B")
 text(f"Front leans <b>{LEAN:g}°</b>", sx(left), ey((left + rise) * math.tan(math.radians(LEAN))) - 26, 140, 20, "left", 13)
 text("<b>Plastic mount</b>", sx(left) + 14, ey(FACE_D + MOUNT_D / 2) - 11, 130, 22, "left", 13, "#2F5D22")
@@ -230,15 +231,15 @@ line([(sx(p[0]), ey(p[1])), (sx(q[0]), ey(q[1]))], MEASURED, 1, arrows=(True, Tr
 for a, b in (((-rise, 0), p), ((0, FACE_D), q)):
     line([(sx(a[0]), ey(a[1])), (sx(b[0]), ey(b[1]))], MEASURED, 0.6)
 text(size_label(3.6875, "3 11/16"), sx((p[0] + q[0]) / 2) - 148, ey((p[1] + q[1]) / 2) - 10, 140, 20, "right", 13)
-dim_h(sx(0), sx(EXT_L), ey(total) + 48, size_label(EXT_L), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
+dim_h(sx(0), sx(EXT_RELAY), ey(total) + 48, size_label(EXT_RELAY, "2.875"), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
 note("<b>Notes</b><br>"
      f"• The corners were first measured as 35°. The measured lengths give {corner_angle:.1f}° at the front and {rear_angle:.1f}° at the back, and the drawing uses the lengths.<br>"
      f"• The front face and the underside open {TILT + LEAN:g}° past square: the {TILT:g}° slope plus the front's {LEAN:g}° lean. Found with paper gauges.<br>"
      f"• The depth is worked out from 3 11/16\" along the face at a {TILT:g}° slope. It was first measured as 3.6\" straight.<br>"
-     "• The mount and the top 8\" of each bracket end level with each other, so only the bottom 2\" of the bracket shows below the controller.<br>"
+     "• The mount and the top 8\" of each bracket end level with each other, so only the bottom of the bracket shows below the controller: 2-7/8\" for the relay box, as drawn, or 2\" for the Arduino box.<br>"
      "• The mount is open in the middle. The width of its feet, the depth of its strip and its thickness are estimated from a photo.",
-     50, ey(total) + 95, 1010, 110)
-page("Controller", 1740, 960)
+     50, ey(total) + 95, 1010, 128)
+page("Controller", 1800, 960)
 
 # ==== Page 2: enclosure =======================================================
 LEG, LEG_L = "#CDE7C1", "#4E8A3A"
@@ -285,7 +286,7 @@ callout("<b>Temperature offset rocker</b><br>Arduino box", ex(m) + 50, ey(3.0), 
 low = ey(total) + 95
 for x, w, d, colour, s, lx in ((JACK_X, 0.43, 0.1, "#90A4AE", "<b>12 VDC jack</b><br>between the cables", -1.25),
                                (FLOAT_X, 0.68, 0.5, "#37474F", "<b>Float cable</b>", -2.85),
-                               (TEMP_X, 0.68, 0.5, "#37474F", "<b>Temperature cable</b><br>Arduino box", 0.4)):
+                               (TEMP_X, 0.68, 0.5, "#37474F", "<b>Temperature cable</b>", 0.4)):
     if x != JACK_X:
         v("", f"html=1;fillColor={colour};strokeColor=#263238;strokeWidth=1;", ex(x - w / 2), ey(FACE_D), w * S, d * S)
     text(s, ex(lx) - 80, low - 4, 160, 40, "center", 13, PROPOSED)
@@ -305,10 +306,11 @@ left = -2.0
 text("<b>Side</b>", sx(-0.6), 130, 2.4 * S, 28, "center", 18)
 poly([(sx(x), ey(y)) for x, y in [(left, (left + rise) * math.tan(math.radians(LEAN))), (-rise, 0), (0, FACE_D), (left, FACE_D)]], BODY, BODY_L)
 poly([(sx(x), ey(y)) for x, y in [(left, FACE_D), (0, FACE_D), (0, total), (left, total)]], MOUNT, MOUNT_L)
-v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_L - left) * S, BAR_T * S)
-g, h = BOX_GAP, BOX_GAP + BOX_H
+v("", f"html=1;fillColor={METAL};strokeColor={METAL_L};strokeWidth=1;", sx(left), ey(total), (EXT_RELAY - left) * S, BAR_T * S)
+g, h, h2 = BOX_GAP, BOX_GAP + RELAY_H, BOX_GAP + BOX_H
 poly([(sx(x), ey(y)) for x, y in [(g, FACE_D), (h, FACE_D), (h, total), (g, total)]], LEG, LEG_L)
 poly([(sx(x), ey(y)) for x, y in [(g - rise, 0), (h - rise, 0), (h, FACE_D), (g, FACE_D)]], "#ECEFF1", METAL_L)
+line([(sx(h2 - rise), ey(0)), (sx(h2), ey(FACE_D)), (sx(h2), ey(total))], METAL_L, 1.2, "7 5")
 text("Controller", sx(left) + 10, ey(0.5), 90, 22, "left", 13, "#1F4E6B")
 text("Plastic mount", sx(left) + 10, ey(FACE_D + MOUNT_D / 2) - 11, 110, 22, "left", 13, "#2F5D22")
 text(f"<b>Body</b><br>slopes {TILT:g}°", sx(0.05), ey(1.7), 1.7 * S, 40, "center", 14)
@@ -316,20 +318,23 @@ text("<b>Leg</b><br>level", sx(0.2), ey(FACE_D + MOUNT_D / 2) - 20, 1.7 * S, 40,
 text("Bracket", sx(left), ey(total + BAR_T) + 3, 80, 20, "left", 12, METAL_L)
 dim_v(ey(0), ey(FACE_D), sx(h) + 60, size_label(FACE_D), CALC, ext=(sx(h - rise), sx(h)))
 dim_v(ey(FACE_D), ey(total), sx(h) + 60, size_label(MOUNT_D), ext=(None, sx(h)), side=True)
-dim_h(sx(g), sx(h), ey(total) + 60, size_label(BOX_H, "2.05"), PROPOSED, ext=(ey(total + BAR_T), ey(total)))
+dim_h(sx(g), sx(h2), ey(total) + 50, size_label(BOX_H, "2.05"), PROPOSED, ext=(ey(total + BAR_T), ey(total + BAR_T)))
+text("Arduino box (dashed)", sx(g) - 160, ey(total) + 40, 150, 20, "right", 13, PROPOSED)
+dim_h(sx(g), sx(h), ey(total) + 90, size_label(RELAY_H, "2.83"), PROPOSED, ext=(ey(total) + 50, ey(total + BAR_T)))
+text("Relay box", sx(g) - 160, ey(total) + 80, 150, 20, "right", 13, PROPOSED)
 note("<b>Notes</b><br>"
      "• The body and legs are one printed part, the hood. The floor of the body is the other.<br>"
      "• The cables and the jack are close to the left leg, to leave the rest of the opening clear.<br>"
      "• The controller's own switch wasn't measured. Check that you can reach it with the paper model before you print.",
      1050, low + 40, 640, 92)
-page("Enclosure", 1740, 960)
+page("Enclosure", 1800, 960)
 
 # ==== Page 3: brackets =======================================================
 S = 74
 heading("Enclosure brackets", "Two aluminum bars with rounded corners, mirror images, seen from the front. They fit between the controller's "
         "plastic mount and the mounting plate. To scale.")
 bx, by = lambda x: 520 + S * x, lambda y: 220 + S * y
-L = BAR_L + EXT_L
+L = BAR_L + EXT_RELAY
 outer, inner = BAR_CC / 2 + BAR_W / 2, BAR_CC / 2 - BAR_W / 2
 hole_x = box_x = outer - PLATE_HOLE_X      # the enclosure's holes are in line with the plate's
 for side in (-1, 1):
@@ -346,11 +351,15 @@ for side in (-1, 1):
     line([(X(BAR_CC / 2), by(0) - 28), (X(BAR_CC / 2), by(1.1))], MEASURED, 0.6, "12 3 3 3")
 poly([(bx(x), by(y)) for x, y in [(-k, 0), (k, 0), (k, BAR_L), (-k, BAR_L)]], "none", MOUNT_L, 1.2, "7 5")
 for side in (-1, 1):       # flanges of the enclosure
-    poly([(bx(side * x), by(BAR_L + y)) for x, y in rounded(inner, BOX_GAP, outer, BOX_GAP + BOX_H, CORNER_R, (0, 0, 1, 0))],
+    poly([(bx(side * x), by(BAR_L + y)) for x, y in rounded(inner, BOX_GAP, outer, BOX_GAP + RELAY_H, CORNER_R, (0, 0, 1, 0))],
          "none", LEG_L, 1.4, "7 5")
 text('<b>Plastic mount</b><br>8" long, 6.63" wide at the back', bx(-1.7), by(2.0), 3.4 * S, 44, "center", 13, "#2F5D22")
 line([(bx(-inner), by(BAR_L + PLATE_LOW)), (bx(inner), by(BAR_L + PLATE_LOW))], "#6D4C41", 1.2, "3 4")
 text('Bottom of the mounting plate, ≈ 0.8" below the mount', bx(-2.2), by(BAR_L + PLATE_LOW) + 2, 4.4 * S, 20, "center", 12, "#6D4C41")
+for side in (-1, 1):       # where the Arduino box's brackets end
+    a, b = sorted((bx(side * inner), bx(side * outer)))
+    line([(a, by(BAR_L + EXT_L)), (b, by(BAR_L + EXT_L))], PROPOSED, 1.2, "7 5")
+text('<b>Relay box:</b> 10-7/8" brackets, as drawn<br><b>Arduino box:</b> 10" brackets, ending at the dashed line', bx(-inner) + 6, by(BAR_L + EXT_L) - 4, 2 * inner * S - 12, 44, "center", 13, PROPOSED)
 text("Dashed green: the enclosure's flanges", bx(-1.9), by(8.2), 3.8 * S, 24, "center", 13, "#2F5D22")
 
 dim_h(bx(-outer), bx(outer), by(0) - 70, size_label(2 * outer), CALC, ext=(by(0.3), by(0.3)))
@@ -363,7 +372,7 @@ dim_h(bx(-outer), bx(-inner), by(L) + 48, size_label(BAR_W), ext=(by(L), by(L)),
 dim_h(bx(box_x), bx(outer), by(L) + 48, size_label(PLATE_HOLE_X), PROPOSED, ext=(by(BAR_L + BOX_HOLES[1]) + 4, by(L)), below=True)
 x = bx(-outer)
 dim_v(by(0), by(BAR_L), x - 100, size_label(BAR_L), ext=(x + 20, x + 20))
-dim_v(by(BAR_L), by(L), x - 100, size_label(EXT_L), PROPOSED, ext=(None, x))
+dim_v(by(BAR_L), by(L), x - 100, size_label(EXT_RELAY, "2.875"), PROPOSED, ext=(None, x))
 dim_h(bx(-outer), bx(-hole_x), by(7.35), "", ext=(None, by(HOLE_Y) + HOLE_D * S / 2))
 cells.pop()
 text(size_label(PLATE_HOLE_X).replace(" (", "<br>("), x - 72, by(7.35) - 20, 68, 40, "center", 13, MEASURED, "#FFFFFF")
@@ -407,11 +416,11 @@ note("<b>Before cutting</b><br>"
      "• Mark the keyholes and plate holes directly from the Spike bracket. Their positions "
      "were checked with a paper template, but their sizes are approximate.<br>"
      "• Best: print the hood first, and mark the box holes at the middle of the slots in its flanges. Its top sits 1 mm below the mount.<br>"
-     '• Suggested material: 2" × 1/8" 6061-T6 aluminum bar, cut to two 10" lengths. Round all four corners to 3/8\" (or trace a corner of the controller\'s foot) with a file. The controller mounting bolts will need to be longer by its thickness.<br>'
+     '• Suggested material: 2" × 1/8" 6061-T6 aluminum bar, cut to two 10-7/8" lengths for the relay box, or 10" for the Arduino box. The holes are the same. Round all four corners to 3/8\" (or trace a corner of the controller\'s foot) with a file. The controller mounting bolts will need to be longer by its thickness.<br>'
      "• Hang the brackets and controller on the plate first, then screw the enclosure on from the front. "
      "The plate covers the upper box holes, so nothing goes in from behind.",
-     cx - 190, 660, 420, 255)
-page("Brackets", 1640, 1090)
+     cx - 190, 660, 420, 290)
+page("Brackets", 1640, 1160)
 
 # ==== Page 4: photos =========================================================
 heading("Reference photos", "Taken by the owner.", ())

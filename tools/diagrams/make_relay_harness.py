@@ -3,6 +3,7 @@
 Usage: python make_relay_harness.py <out.drawio>
 Relay socket terminals follow Omron's PYFZ-08 top view (same numbers as the
 MY2 relay pins): 4 1 / 8 5 / 12 9 / 14 13. MY2N-D2 coil: 14 = +, 13 = -.
+Meter terminals follow the Auber SYL-1612B manual (version 2.9), 12 V model.
 """
 import html
 import sys
@@ -51,7 +52,7 @@ def box(fill, stroke, valign="middle", dashed=False, extra=""):
 PANEL = ("#FFF8E1", "#B28704")
 EXT = ("#FFFFFF", "#444444")
 BUS = ("#ECEFF1", "#455A64")
-WIRE = {"red": "#D32F2F", "black": "#212121", "orange": "#F57C00", "blue": "#1565C0"}
+WIRE = {"red": "#D32F2F", "black": "#212121", "orange": "#F57C00", "blue": "#1565C0", "purple": "#7B1FA2"}
 TERM = "rounded=0;fillColor=#9E9E9E;strokeColor=#424242;html=1;"
 LBL = "#5D4037"
 
@@ -85,6 +86,11 @@ def part(title, sub, x, y, w, h, terms, side, colors=PANEL, valign=None, dashed=
     return pts
 
 
+def caption(title, sub, x, y, w, h=50):
+    """Text at a fixed place in a part whose own title would run into its terminal names."""
+    v(f"<b>{title}</b><br><font style=\"font-size:11px\">{sub}</font>", txt("center", 12), x, y, w, h)
+
+
 def wid(text, x, y, color, align="left"):
     v(f"<b>{text}</b>", txt(align, 10, color), x if align == "left" else x - 40, y - 8, 40, 16)
 
@@ -93,28 +99,38 @@ def wid(text, x, y, color, align="left"):
 v("<b>Stuck Sparge Detector: relay control box panel wiring</b>", txt("left", 20), 180, 30, 1000, 36)
 v("<b>Control box (plastic enclosure)</b>",
   "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;"
-  "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1330, 1030)
+  "spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 180, 90, 1330, 1225)
 LX, LY = 1170, 110
-v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", LX, LY, 320, 255)
+v("", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", LX, LY, 320, 277)
 v("<b>Legend</b>", txt("left", 13), LX + 12, LY + 6, 200, 22)
 for i, (c, t) in enumerate([("red", "Red: +12 V"), ("orange", "Orange: switched by ARM or K1"),
-                            ("blue", "Blue: float loop to the relay coil"), ("black", "Black: ground")]):
+                            ("blue", "Blue: float loop to the relay coil"), ("black", "Black: ground"),
+                            ("purple", "Purple: PT100 temperature probe")]):
     y = LY + 38 + i * 22
     cells.append(f'<mxCell id="lg{i}" value="" style="line;strokeWidth=4;strokeColor={WIRE[c]};html=1;" vertex="1" '
                  f'parent="1"><mxGeometry x="{LX + 12}" y="{y}" width="36" height="10" as="geometry" /></mxCell>')
     v(t, txt("left", 11), LX + 56, y - 6, 260, 22)
-v("<b>W1–W16</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
+v("<b>W1–W24</b>: wire numbers in the wire list<br>(HARDWARE.md). All wires 22 AWG.<br>"
   "Colours are a suggestion; label both ends.<br>Wires cross without connecting (arcs).<br>"
   "Shown: Omron MY2N-D2 relay in a PYFZ-08<br>or PYF08A socket, socket top view.<br>"
   "S2: cap its green and blue LED leads.<br>Never ground them: they would light.",
-  txt("left", 11, valign="top"), LX + 12, LY + 128, 300, 122)
+  txt("left", 11, valign="top"), LX + 12, LY + 150, 300, 122)
 
 # ---- Top row: DC jack, D1, S1, +12 V junction ---------------------------------------------------
 jack = part("DC jack", "Panel mount, 2.1 mm", 230, 150, 170, 80, [("Sleeve −", 287), ("Centre +", 343)], "bottom")
 d1 = part("D1 1N5819", "Joined to W1 and W2 with<br>2-way lever connectors", 430, 150, 180, 80,
           [("Anode", 470), ("Stripe", 570)], "bottom", colors=("#E8F5E9", "#2E7D32"))
 s1 = part("S1 power switch", "SPST rocker, no lamp", 640, 150, 190, 80, [("Supply", 690), ("Load", 780)], "bottom")
-led = part("LED1 power light", "Red 12 V panel LED", 290, 380, 190, 90, [("LED +", 410), ("LED −", 440)], "right")
+tcon = part("", "", 230, 335, 112, 150, [("Pin 1", 400), ("Pin 2", 430), ("Pin 3", 460)], "right", valign="top")
+met = part("", "", 392, 335, 138, 150, [("1  +", 410), ("2  −", 440)], "right", valign="top")
+caption("Temperature<br>connector", "on a cable", 230, 337, 112)
+caption("Temperature meter", "Auber SYL-1612B,<br>12 V model", 392, 337, 138)
+for name, y in (("6", 400), ("7", 430), ("8", 460)):
+    term(392, y)
+    v(name, txt("left", 10, LBL), 402, y - 8, 30, 16)
+    met[name] = (392, y)
+v("<b>PT100 probe</b><br><font style=\"font-size:11px\">3-wire. Pins 1 and 2:<br>the matching pair</font>", box(*EXT), 20, 370, 140, 80)
+line([(160, 410), (230, 410)], "#444444", 2)
 v("<b>12 VDC adapter</b><br><font style=\"font-size:11px\">Plugs into the jack</font>", box(*EXT), 20, 155, 140, 70)
 line([(160, 190), (230, 190)], "#444444", 2)
 v("<b>+12 V junction</b><br><font style=\"font-size:11px\">5-way lever connector</font>",
@@ -156,13 +172,36 @@ sir = part("Siren", "12 VDC piezo", 1110, 450, 170, 90, [("+ (red)", 480), ("−
 s2 = part("S2 ARM switch", "SPST toggle, lighted red", 1110, 646, 170, 136,
           [("Supply", 673), ("Load", 700), ("LED +", 728), ("Red −", 756)], "left")
 
+# ---- Splash delay ------------------------------------------------------------------------------------
+v("Splash delay", "rounded=1;arcSize=4;fillColor=#F3E5F5;strokeColor=#7B1FA2;dashed=1;verticalAlign=bottom;align=left;"
+  "spacingLeft=10;fontSize=12;fontStyle=1;fontColor=#7B1FA2;html=1;", 228, 960, 802, 172)
+DLY = ("#FFFFFF", "#7B1FA2")
+ca = part("", "", 245, 975, 125, 105, [("W10", 280), ("W17", 335)], "top", colors=BUS)
+r1 = part("", "", 412, 975, 134, 105, [], "top", colors=DLY)
+c1 = part("", "", 690, 975, 130, 105, [], "top", colors=DLY)
+cb = part("", "", 875, 975, 125, 105, [("W11", 930)], "top", colors=BUS)
+caption("Connector A", "3-way lever", 245, 1004, 125, 36)
+caption("R1 and D3", "side by side:<br>100 Ω 3 W, 1N5819", 412, 984, 134)
+caption("C1 capacitor", "4700 µF, 25 V", 690, 992, 130, 36)
+caption("Connector B", "3-way lever", 875, 1004, 125, 36)
+DY = 1058
+D = {}
+for key, x, label, side in (("A", 370, "", 0), ("R stripe", 412, "stripe", 1), ("R other", 546, "other end", -1),
+                            ("C +", 690, "<b>+</b>", 1), ("C −", 820, "<b>−</b>", -1), ("B", 875, "", 0)):
+    term(x, DY)
+    D[key] = (x, DY)
+    if side:
+        v(label, txt("left" if side > 0 else "right", 10, LBL), x + 10 if side > 0 else x - 70, DY - 8, 60, 16)
+term(930, 1080)
+D["B out"] = (930, 1080)
+
 # ---- Ground junction ----------------------------------------------------------------------------------
 v("<b>Ground junction</b><br><font style=\"font-size:11px\">5-way lever connector</font>",
-  box(*BUS, "bottom", extra="spacingBottom=4;"), 600, 1010, 400, 70)
+  box(*BUS, "bottom", extra="spacingBottom=4;"), 600, 1215, 400, 70)
 gnd = {}
 for i, x in enumerate([640, 720, 800, 880, 960]):
-    term(x, 1010)
-    gnd[i] = (x, 1010)
+    term(x, 1215)
+    gnd[i] = (x, 1215)
 
 # ---- Wires ----------------------------------------------------------------------------------------------
 R, O, B, Bk = WIRE["red"], WIRE["orange"], WIRE["blue"], WIRE["black"]
@@ -171,11 +210,11 @@ line([jack["Centre +"], (343, 262), (470, 262), d1["Anode"]], R); wid("W1", 347,
 # W2 D1 cathode -> S1 supply
 line([d1["Stripe"], (570, 262), (690, 262), s1["Supply"]], R); wid("W2", 574, 250, R)
 # W3 jack sleeve -> ground
-line([jack["Sleeve −"], (287, 250), (210, 250), (210, 945), (800, 945), gnd[2]], Bk); wid("W3", 214, 400, Bk)
+line([jack["Sleeve −"], (287, 250), (210, 250), (210, 1150), (800, 1150), gnd[2]], Bk); wid("W3", 214, 600, Bk)
 # W4 S1 load -> +12 V junction
 line([s1["Load"], (780, 252), (890, 252), bus12[0]], R); wid("W4", 845, 243, R)
-# W5 power light - -> ground (lane x 560)
-line([led["LED −"], (560, 440), (560, 960), (720, 960), gnd[1]], Bk); wid("W5", 564, 520, Bk)
+# W5 meter - -> ground (lane x 560)
+line([met["2  −"], (570, 440), (570, 1170), (720, 1170), gnd[1]], Bk); wid("W5", 574, 520, Bk)
 # W6 +12 V -> S2 supply
 line([bus12[3], (1025, 673), s2["Supply"]], R); wid("W6", 1029, 420, R)
 # W7 +12 V -> sensor pin 1 (lane 300)
@@ -184,24 +223,33 @@ line([bus12[1], (935, 300), (600, 300), (600, 790), sen["Pin 1"]], R); wid("W7",
 line([s2["Load"], K["9"]], O); wid("W8", 1040, 690, O)
 # W9 NC 1 -> siren +
 line([K["1"], sir["+ (red)"]], O); wid("W9", 1050, 470, O)
-# W10 sensor pin 2 -> coil +
-line([sen["Pin 2"], (660, 830), (660, 810), K["14"]], B); wid("W10", 410, 840, B)
-# W11 coil - -> ground
-line([K["13"], (930, 810), (930, 940), (880, 940), gnd[3]], Bk); wid("W11", 934, 870, Bk)
+# W10 sensor pin 2 -> connector A; W17 A -> coil +; W18 A -> R1 and D3; W19 -> C1 +
+line([sen["Pin 2"], (425, 830), (425, 905), (280, 905), ca["W10"]], B); wid("W10", 430, 865, B)
+line([ca["W17"], (335, 940), (660, 940), (660, 810), K["14"]], B); wid("W17", 450, 930, B)
+line([D["A"], D["R stripe"]], B); wid("W18", 378, 1046, B)
+line([D["R other"], D["C +"]], B); wid("W19", 600, 1046, B)
+# W11 coil - -> connector B; W20 C1 - -> B; W21 B -> ground
+line([D["C −"], D["B"]], Bk); wid("W20", 834, 1046, Bk)
+line([D["B out"], (930, 1160), (880, 1160), gnd[3]], Bk); wid("W21", 934, 1145, Bk)
+line([K["13"], (930, 810), cb["W11"]], Bk); wid("W11", 934, 870, Bk)
 # W12 siren - -> ground
-line([sir["− (black)"], (1060, 510), (1060, 975), (960, 975), gnd[4]], Bk); wid("W12", 1064, 600, Bk)
+line([sir["− (black)"], (1060, 510), (1060, 1180), (960, 1180), gnd[4]], Bk); wid("W12", 1064, 600, Bk)
 # W13 ground -> COM 2 (pole 2 switches the ARM lamp's ground)
 line([gnd[0], (640, 700), K["12"]], Bk); wid("W13", 644, 660, Bk)
 # W14 NO 2 -> S2 red LED lead
 line([K["8"], (680, 590), (680, 925), (1085, 925), (1085, 756), s2["Red −"]], O); wid("W14", 636, 600, O)
-# W15 +12 V junction -> power light +, on the load side of S1, so it lights only while S1 is on
-line([bus12[2], (980, 325), (530, 325), (530, 410), led["LED +"]], R); wid("W15", 984, 260, R)
+# W15 +12 V junction -> meter +, on the load side of S1
+line([bus12[2], (980, 320), (550, 320), (550, 410), met["1  +"]], R); wid("W15", 984, 260, R)
 # W16 S2 LED + -> COM 1, sharing the socket terminal with W8
 line([s2["LED +"], (918, 728), (918, 700), K["9"]], O); wid("W16", 990, 718, O)
 
+# W22 to W24 PT100: the matching pair to 6 and 7, the single wire to 8
+for w, pin, t in (("W22", "Pin 1", "6"), ("W23", "Pin 2", "7"), ("W24", "Pin 3", "8")):
+    line([tcon[pin], met[t]], WIRE["purple"]); wid(w, 353, tcon[pin][1] - 10, WIRE["purple"])
+
 xml = ('<mxfile host="app.diagrams.net">\n  <diagram id="relay-harness" name="Relay Panel Wiring">\n'
        '    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" '
-       'fold="1" page="1" pageScale="1" pageWidth="1530" pageHeight="1140" background="#FFFFFF" math="0" shadow="0">\n'
+       'fold="1" page="1" pageScale="1" pageWidth="1530" pageHeight="1335" background="#FFFFFF" math="0" shadow="0">\n'
        '      <root>\n        <mxCell id="0" />\n        <mxCell id="1" parent="0" />\n'
        + "".join("        " + c + "\n" for c in cells) +
        '      </root>\n    </mxGraphModel>\n  </diagram>\n</mxfile>\n')

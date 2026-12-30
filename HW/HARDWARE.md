@@ -9,6 +9,7 @@
 | **Sensor** | Omega LVN-40 (316 SS, 1/8" NPT male, 300°F, SPST) |
 | **Mount Type** | Rim-Clamp Bosshead Fixture (all-metal) |
 | **Controller** | 12 VDC relay, held in by the float loop. No PCB, no microcontroller, no firmware. |
+| **Temperature Readout** | PT100 probe and an off-the-shelf panel meter, °F or °C. Separate from the alarm |
 | **Power Input** | 12 VDC plug-in adapter (UL-listed, ≥ 1 A, 2.1 mm center-positive plug) |
 | **Operating Temp** | 145°F – 160°F (63–71°C) |
 
@@ -18,11 +19,12 @@
 
 ### Goals
 
-* **No PCB and no microcontroller.** Most homebrewers have no experience building circuit boards or loading firmware. Everything in the control box is wired point to point on screw terminals and switch lugs, with no more than one or two loose parts.
+* **No PCB and no microcontroller.** Most homebrewers have no experience building circuit boards or loading firmware. Everything in the control box is wired point to point on screw terminals and switch lugs, with only a few loose parts.
 * **Sound an alarm when the float sensor is lifted by the wort.**
 * **Let the user enable and disable the alarm.** A plain on/off switch is enough: automatic re-arming is not required.
 * **Show that the probe is properly connected.** The lighted ARM switch does this: it is lit only while the alarm is armed and the probe is plugged in and dry.
-* **No alarm delay.** Little splashing is expected in the kettle, so the siren sounds as soon as the float lifts (see [False alarms](#false-alarms)).
+* **Ride through a splash.** A capacitor holds the relay in for about a second after the float lifts, so a brief splash doesn't sound the siren (see [Splash delay](#splash-delay)).
+* **Show a temperature.** A ready-made panel meter reads a PT100 probe, which can go wherever the brewer likes. It has nothing to do with the alarm.
 
 ### Sensor Selection: Omega LVN-40
 
@@ -42,7 +44,7 @@ The Spike Solo grain basket's 1.5" Tri-Clamp port is already used to return reci
 
 The float is wired in series with the coil of a 12 V relay, K1. While the probe is plugged in and dry, current flows through the float loop and holds the relay in. The siren is wired through K1's **normally closed** contact, so it stays quiet only while the relay is held in.
 
-Anything that breaks the loop releases the relay and sounds the siren: wort lifting the float, the probe being unplugged, or a broken wire. This makes the **float loop fail-safe**: a loose connection in it gives a false alarm, not a silent failure. The rest of the box is not fail-safe; see [What the box can't detect](#what-the-box-cant-detect).
+Anything that breaks the loop releases the relay and sounds the siren: wort lifting the float, the probe being unplugged, or a broken wire. This makes the **float loop fail-safe**: a loose connection in it gives a false alarm, not a silent failure. The splash delay keeps this: its capacitor can hold the relay in for only about a second. The rest of the box is not fail-safe; see [What the box can't detect](#what-the-box-cant-detect).
 
 ### 10 kΩ End-of-Line (EOL) Resistor: Fit It Anyway
 
@@ -87,17 +89,57 @@ To edit the diagram, open [relay-wiring.drawio](relay-wiring.drawio) in draw.io,
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of D1, a **1N5819** Schottky diode. D1's cathode (striped end) goes to the supply terminal of S1, the power switch, and S1's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on the power light or the ARM lamp.
+* **D1 reverse-polarity diode:** Without it, a center-negative adapter would push current forward through D2 and the float switch with nothing but the adapter to limit it, which could weld the float's reed contacts. It drops about 0.4 V, so the box runs at about 11.6 V. It comes before S1 so that a reversed adapter can't put reverse voltage on the meter, the capacitor or the ARM lamp.
 * **S1 power switch:** a sealed rocker with no lamp, at the left rear corner of the box, away from the ARM switch. That way nobody turns the box off by mistake while reaching to silence an alarm.
-* **LED1 power light:** a red 12 V panel LED on the front, lit whenever the power is on. Its + goes to the +12 V junction, on the load side of S1, and its − to DC GND. Choose one with a built-in resistor, rated for 12 V: a bare LED would burn out.
+* **Temperature meter:** an Auber SYL-1612B on the front, lit whenever the power is on, so there is no separate power light. See [Temperature meter](#temperature-meter).
 * **K1 relay:** a 12 VDC double-pole relay in a socket with screw terminals, so no soldering to a board is needed. The diagram shows it held in, as it is while the probe is dry.
 * **Float loop:** +12 V runs to sensor connector Pin 1, through the float, and back on Pin 2 to the + end of K1's coil. The coil's − end goes to DC GND.
+* **C1, R1 and D3:** the [splash delay](#splash-delay), across the relay coil.
 * **D2 flyback diode:** across the relay coil, cathode to the + side. When the float opens, the coil's stored energy would otherwise arc across the float's reed contacts and wear them out. Not needed if K1 has a diode built in.
-* **S2 ARM switch:** in series with the siren. OFF disables the alarm. It is a lighted toggle, used with its red lamp only. The suggested switch, a [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), has six leads: two for the switch contacts, one LED + shared by all three colors, and one − for each color. **Cap the green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. The lamp gets its supply from the switch's own load side: its LED + shares socket terminal 9 with the load wire. Its red lead goes to K1's NO 2 contact, whose COM 2 is grounded. So the lamp is lit only while ARM is on **and** the relay is held in: armed, probe plugged in and dry. When the float lifts or the probe is unplugged, the lamp goes out and the siren sounds. Lead colors vary, so [identify the leads](#switch-leads) before wiring.
+* **S2 ARM switch:** in series with the siren. OFF disables the alarm. It is a lighted toggle, used with its red lamp only. The suggested switch, a [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), has six leads: two for the switch contacts, one LED + shared by all three colors, and one − for each color. **Cap the green and blue leads separately. Don't ground them:** each color lights when its lead is grounded. The lamp gets its supply from the switch's own load side: its LED + shares socket terminal 9 with the load wire. Its red lead goes to K1's NO 2 contact, whose COM 2 is grounded. So the lamp is lit only while ARM is on **and** the relay is held in: armed, probe plugged in and dry. When the float lifts or the probe is unplugged, the lamp goes out and the siren sounds, about a second later. Lead colors vary, so [identify the leads](#switch-leads) before wiring.
+
+### Splash Delay
+
+A 4700 µF capacitor, C1, sits across K1's coil. When the float opens, C1 feeds the coil for about a second, so K1 stays in through a brief splash. If the float stays up, K1 then releases and the siren sounds.
+
+* **R1 (100 Ω, 3 W)** limits the current that charges C1 through the float switch to about 0.12 A. With the coil, the float carries about 0.2 A at first, falling to 75 mA within a couple of seconds.
+* **D3 (1N5819)** sits side by side with R1, its stripe toward K1's terminal 14. It lets C1 feed the coil at full strength.
+* **How long:** by calculation, about 0.8 to 1.7 s, depending on the voltage at which your relay lets go. **This hasn't been tested.** Try it on a breadboard with your own relay, and time it in the [checklist](#6-assembly--verification-checklist). A bigger capacitor gives a longer delay, in proportion.
+* **C1 has a polarity.** Its − side has a stripe down the can. **Fitted backwards it can burst,** so check it before turning the power on.
+* **If a part of the delay fails,** the alarm still works, usually with no delay. R1 is rated 3 W so that it can take a shorted C1, which would make it run hot at about 1.3 W.
+
+The delay applies to every alarm, including an unplugged probe.
+
+### Temperature Meter
+
+The meter is an [Auber SYL-1612B](https://www.auberins.com/index.php?main_page=product_info&products_id=83), **12 V model**. It is sold as a temperature controller, but nothing is wired to its outputs, so here it only shows the temperature. It never affects the alarm. Details are from [its manual](https://www.auberins.com/images/Manual/SYL-1612B%20instruction%201.0.pdf), version 2.9.
+
+| Meter terminal | Connects to |
+| :--- | :--- |
+| 1 | +12 V (the 12 V model takes 9 to 15 V) |
+| 2 | Ground |
+| 6 and 7 | The PT100's two matching wires, usually red, either way round |
+| 8 | The PT100's single wire, usually white |
+| 3, 4, 5, 9 and 10 | Not used. Leave them empty |
+
+**Which wires match:** measure the probe with a meter. The matching pair read close to 0 Ω together. Either of them to the single wire reads about 108 Ω at room temperature.
+
+**Set it up once, before first use.** It leaves the factory set for a thermocouple, so it shows an error (`EEEE`) or a wrong temperature with a PT100 until you change it. Press SET, enter the code, and press SET again:
+
+| Code | Setting | Set to | Why |
+| :--- | :--- | :--- | :--- |
+| 0089 | `inty` | `P10.0` | PT100, in tenths of a degree, up to 999.9°F |
+| 0089 | `outy` | 0 | Turns off the control output |
+| 0089 | `CorF` | 1 for °F, 0 for °C | Units |
+| 0089 | `PSb` | 0 | Offset, to correct your probe. See the [checklist](#6-assembly--verification-checklist) |
+| 0001 | `AH1` and `AL1` | The same number | Turns off its alarm 1 |
+| 0001 | `AH2` and `AL2` | The same number | Turns off its alarm 2 |
+
+If the display blinks and shows another number, someone pressed an arrow key: that is the controller's target temperature, which does nothing here. The real temperature comes back after a few seconds.
 
 ### Panel Wiring
 
-The panel wiring diagram shows every wire in the box, with the relay socket's real terminal numbers. Each wire has a number (W1–W16) that matches the wire list below.
+The panel wiring diagram shows every wire in the box, with the relay socket's real terminal numbers. Each wire has a number (W1–W24) that matches the wire list below.
 
 ![Relay control box panel wiring](relay-harness.png)
 
@@ -110,13 +152,15 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | 9 | COM 1: from the ARM switch | 12 | COM 2: ground |
 | 1 | NC 1: to the siren | 4 | NC 2: not used |
 | 5 | NO 1: not used | 8 | NO 2: to the ARM switch's red LED lead |
-| 14 | **Coil +**: from the float loop | 13 | **Coil −**: to ground |
+| 14 | **Coil +**: from the float loop, through connector A | 13 | **Coil −**: to ground, through connector B |
 
 * **Coil polarity matters.** The MY2N-D2 has a diode and an LED across its coil, so terminal 14 must be + and 13 must be −. **Wired the other way round, that diode is a short circuit** from +12 V to ground through the float switch. It could weld the float's contacts closed, which ruins the sensor and leaves it always reading dry. A separate D2 fitted backwards does the same. Do [checklist step 3](#6-assembly--verification-checklist) before plugging in the probe for the first time.
 * **Don't buy the similar MY2N1-D2:** its coil polarity is the opposite way round.
 * **D2** is needed only with a relay that has no built-in diode. Fit it across 14 and 13, stripe to 14.
 
-**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. The DC jack has solder lugs, and so do many float connectors and some sirens. The suggested ARM switch comes with leads about 158 mm long. Extend any that don't reach, with solder and heat-shrink. The suggested power switch has 0.187" (4.8 mm) tabs: use insulated push-on terminals.
+**Junctions.** The box has no circuit board, so the +12 V and ground wires meet in two 5-way lever connectors, for example Wago 221-415. D1 sits between the jack and S1: one 2-way lever connector (Wago 221-412) joins its anode lead to W1, and another joins its striped cathode lead to W2. Two 3-way lever connectors (Wago 221-413) join the splash delay to the relay coil: **A** for the coil's + side and **B** for its − side. The DC jack has solder lugs, and so do many float connectors and some sirens. The suggested ARM switch comes with leads about 158 mm long. Extend any that don't reach, with solder and heat-shrink. The suggested power switch has 0.187" (4.8 mm) tabs: use insulated push-on terminals.
+
+**R1 and D3.** Lay them side by side, twist their leads together at each end, and solder a wire to each end. The end with D3's stripe gets W18, and the other end gets W19. Cover the bare metal with heat-shrink. Solder W19 and W20 to C1's leads and cover those too.
 
 <a id="switch-leads"></a>**ARM switch leads.** Identify them with a meter and the 12 V adapter before wiring, because makers' diagrams can be wrong:
 
@@ -135,29 +179,37 @@ To edit the diagram, open [relay-harness.drawio](relay-harness.drawio) in draw.i
 | W2 | D1 cathode (stripe) | S1 power switch, supply contact | Red | Joined with a 2-way lever connector. Either terminal |
 | W3 | DC jack, sleeve (−) | Ground junction | Black | |
 | W4 | S1 power switch, load contact | +12 V junction | Red | |
-| W5 | LED1 power light, − | Ground junction | Black | |
+| W5 | Temperature meter, terminal 2 (−) | Ground junction | Black | |
 | W6 | +12 V junction | S2 ARM switch, supply contact | Red | Either contact lead |
 | W7 | +12 V junction | Sensor connector, Pin 1 | Red | |
 | W8 | S2 ARM switch, load contact | K1 socket 9 (COM 1) | Orange | Shares the terminal with W16 |
 | W9 | K1 socket 1 (NC 1) | Siren + (red lead) | Orange | Or the siren's own lead |
-| W10 | Sensor connector, Pin 2 | K1 socket 14 (coil +) | Blue | Float loop |
-| W11 | K1 socket 13 (coil −) | Ground junction | Black | |
+| W10 | Sensor connector, Pin 2 | Connector A | Blue | Float loop |
+| W11 | K1 socket 13 (coil −) | Connector B | Black | |
 | W12 | Siren − (black lead) | Ground junction | Black | |
 | W13 | Ground junction | K1 socket 12 (COM 2) | Black | |
 | W14 | K1 socket 8 (NO 2) | S2 ARM switch, red LED lead (−) | Orange | Lamp ground, switched by K1. Not to the ground junction |
-| W15 | LED1 power light, + | +12 V junction | Red | On the load side of S1, so the light goes out with the power |
+| W15 | Temperature meter, terminal 1 (+) | +12 V junction | Red | On the load side of S1, so the display goes out with the power |
 | W16 | S2 ARM switch, LED + | K1 socket 9 (COM 1) | Orange | Shares the terminal with W8: use a twin ferrule |
+| W17 | Connector A | K1 socket 14 (coil +) | Blue | Float loop |
+| W18 | Connector A | R1 and D3, the end with D3's stripe | Blue | Splash delay |
+| W19 | R1 and D3, the other end | C1 + | Blue | Splash delay |
+| W20 | C1 − (striped side of the can) | Connector B | Black | Splash delay |
+| W21 | Connector B | Ground junction | Black | |
+| W22 | Temperature connector, Pin 1 | Meter, terminal 6 | Red | One of the PT100's matching pair |
+| W23 | Temperature connector, Pin 2 | Meter, terminal 7 | Red | The other wire of the pair |
+| W24 | Temperature connector, Pin 3 | Meter, terminal 8 | White | The PT100's single wire |
 
 ### Enclosure
 
-The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. Its body is 200 mm wide, 90 mm deep and 52 mm tall, and slopes 15.1° like the Solo. Two legs behind it reach back to the brackets, and leave an opening for your hand to reach the Solo's own on/off switch.
+The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike Solo controller on two aluminum brackets, and follows the shape of its underside. Its body is 200 mm wide, 90 mm deep and 72 mm tall, and slopes 15.1° like the Solo. Two legs behind it reach back to the brackets, and leave an opening for your hand to reach the Solo's own on/off switch.
 
 ![Inside of the relay box, with the hood lifted and each part labelled](enclosure/relay/relay-inside.png)
 
-* **Front:** LED1 power light, S2 ARM switch and the alarm, evenly spaced.
+* **Front, left to right:** S2 ARM switch, the alarm and the temperature meter, evenly spaced and halfway up.
 * **Left rear corner:** S1 power switch.
-* **Back, beside the left leg:** the float cable, which leaves through a cable gland, and the 12 VDC jack next to it. The float connector is at the end of this cable.
-* **Inside:** K1 and its socket lie on their side at the back right. The ground junction is behind the power light, with D1 and its connectors in front of it. The +12 V junction is under the ARM switch.
+* **Back, beside the left leg:** the float and temperature cables, which leave through cable glands, with the 12 VDC jack between them and lower. Their connectors are at the ends of the cables.
+* **Inside:** K1 and its socket lie on their side at the back right, under the meter. C1 stands in a printed cup at the right, with R1 and D3 beside the relay. The junctions, D1's connectors and connectors A and B are on the left.
 
 [ENCLOSURE.md](ENCLOSURE.md) covers the files, hardware, brackets, printing, assembly and mounting. If you would rather not make the brackets, use an ordinary project box.
 
@@ -170,37 +222,38 @@ The draft [3D-printed relay box](ENCLOSURE.md#relay-box) hangs under the Spike S
 | Part | Hole | Room needed inside |
 | :--- | :---: | :--- |
 | S1 (E-Switch RCA1913 rocker) | 19.2 × 13 mm, rectangular | Allow about 32 mm deep, with its terminals and wires (assumed) |
-| LED1 (8 mm panel LED) | 8 mm | Allow about 28 mm deep, with its leads (assumed) |
+| Temperature meter (Auber SYL-1612B) | 45 × 22 mm, rectangular | 75 mm deep, plus about 10 mm for the wires (assumed) |
 | S2 (Daier 16 mm RGB toggle) | 16 mm | Body 16 mm across, 29.7 mm (1.17") deep including the nut, plus about 10 mm for the leads |
 | Alarm (Auber FLBuz-12) | 16 mm | 45 mm deep |
 | DC jack (Switchcraft 721A) | 8 mm | About 16 mm deep, plus the wires |
-| Cable gland for the float cable (PG7) | 12.7 mm (1/2") | About 10 mm for its nut, plus the cable |
+| Two cable glands, for the float and temperature cables (PG7) | 12.7 mm (1/2") each | About 10 mm for the nut, plus the cable |
+| C1 (inside, no hole) | None | About 18 mm across and 36 mm long. Fix it down with a cable tie or tape |
 
-**Layout:** put LED1, S2 and the alarm on the front, and S1, the jack and the float cable's gland on the bottom, so drips fall away from them. The float connector goes at the end of its cable. Keep S1 away from S2. The relay and socket together stand about 64 mm tall, so in a box about 70 mm deep, lay them on their side or keep them clear of the front panel parts.
+**Layout:** put S2, the alarm and the meter on the front, and S1, the jack and the two cable glands on the bottom, so drips fall away from them. The connectors go at the ends of their cables. Keep S1 away from S2. The relay and socket together stand about 64 mm tall, so lay them on their side or keep them clear of the front panel parts. The meter needs a box at least 90 mm deep behind the front panel.
 
 1. Set every part in place, with the box closed as far as it will go, and check that nothing touches. Then mark and drill the holes. Remove the electronics before drilling.
 2. Fix the socket to the box with screws through its mounting holes, or on a short piece of DIN rail, so the relay can't work loose.
 3. Fit the panel parts, then wire the box from the [wire list](#panel-wiring). Leave enough slack to open it.
-4. Label S1, LED1, S2 and the connectors.
-5. Do checklist steps 1–5 with the box still open, then close it and do the rest.
+4. Label S1, S2, the meter and the connectors.
+5. Do checklist steps 1–6 with the box still open, then close it and do the rest.
 
 ### Float Switch Rating (Checked)
 
-The float carries K1's coil current, about 75 mA at 12 VDC (0.9 VA), the whole time it is dry. That is well within the LVN-40's rating:
+The float carries K1's coil current, about 75 mA at 12 VDC (0.9 VA), the whole time it is dry. For a second or two after it closes, it also carries up to about 0.12 A to charge the splash delay's capacitor: about 0.2 A (2.3 VA) in all. Both are well within the LVN-40's rating:
 
 | Source | LVN-40 switch rating | Coil load as a share of it |
 | :--- | :--- | :---: |
-| LVN-40 Series data sheet (ordering table) | 50 VA | about 2% |
-| Omega product page | 1 A at 60 or 120 Vac/Vdc | about 8% |
+| LVN-40 Series data sheet (ordering table) | 50 VA | about 2%, or 5% while charging |
+| Omega product page | 1 A at 60 or 120 Vac/Vdc | about 8%, or 20% while charging |
 
-Neither document gives a separate maximum current for 12 VDC. Using the lower figure, 1 A, the coil still draws less than a tenth of the rating.
+Neither document gives a separate maximum current for 12 VDC. Using the lower figure, 1 A, the coil alone draws less than a tenth of the rating, and the coil and capacitor together about a fifth.
 
 * **Keep the flyback diode.** The ratings are for the switch itself and say nothing about inductive loads. A relay coil is inductive, and without a diode, the voltage spike each time the float opens would arc across the reed contacts and shorten their life. The user's guide also warns that contact life "varies with applications". Either fit D2 or choose a relay with a built-in diode, such as the MY2N-D2.
 * **Don't confuse it with the older LV-40,** which is rated only 10 VA. Older documents may give that figure.
 
 ### Component Sizing Summary
 
-* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + relay coil (\~75 mA) + power light and ARM lamp (\~10–30 mA each) = \~245–435 mA typical (\~735 mA worst case). Within a 1 A adapter's rating and the 1N5819's 1 A rating.
+* **12 V Power Budget:** 105 dB piezo siren (150–300 mA typ., 400–600 mA peak) + temperature meter (under 2 W, \~170 mA at most) + relay coil (\~75 mA) + splash delay while charging (\~120 mA at most) + ARM lamp (\~10–30 mA) = \~1 A if everything peaked together. That can't happen, because the siren sounds only while the relay is out, when the coil, the charging current and the ARM lamp are off. The real worst case is the siren and the meter, \~770 mA. Within a 1 A adapter's rating and the 1N5819's 1 A rating.
 * **Input protection:** A UL-listed adapter has its own overload and short-circuit protection, so the box needs no fuse.
 
 ---
@@ -215,7 +268,7 @@ Neither document gives a separate maximum current for 12 VDC. Using the lower fi
 | Probe unplugged, or cable broken | OFF | **ON** | Lamp and siren OFF |
 | Cable shorted | ON | OFF (**not detected**) | Lamp and siren OFF |
 
-The red power light is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
+The siren sounds, and the lamp goes out, about a second after the float lifts or the loop breaks. The temperature display is lit whenever the power is on. A dark ARM lamp with no siren means ARM is off. With ARM off the box shows nothing about the probe, so check it with ARM on. A shorted cable reads as dry, so the alarm will not sound; test the float before each brew day.
 
 ### What the Box Can't Detect
 
@@ -225,29 +278,29 @@ These faults make no sound:
 * **K1 stuck in,** or not fully seated in its socket.
 * **The float stuck down,** for example by grain or dried sugar, or its contacts welded closed.
 * **A shorted cable.**
-* **Lost power:** a tripped GFCI, a failed adapter or a pulled plug. The power light and ARM lamp both go dark, with no sound.
+* **Lost power:** a tripped GFCI, a failed adapter or a pulled plug. The temperature display and ARM lamp both go dark, with no sound.
 * **ARM left off.**
 
-A lit ARM lamp shows only that the float loop is closed. **It doesn't show that the siren works; only lifting the float does.** If both lights are dark, you have no protection. The box also never switches off the pump or the heating element: it only sounds an alarm.
+A lit ARM lamp shows only that the float loop is closed. **It doesn't show that the siren works; only lifting the float does.** If the display and the lamp are both dark, you have no protection. The box also never switches off the pump or the heating element: it only sounds an alarm.
 
 ### Brew Day
 
 **WARNING — BURNS:** mash wort at 145–160°F, its steam, and the metal tube and clamp can burn you within seconds. Wear heat-resistant gloves, and don't reach into the basket to touch the float.
 
-1. With ARM off, plug in the probe and turn the power on, with the switch at the left rear corner. The power light comes on.
+1. With ARM off, plug in the probe and turn the power on, with the switch at the left rear corner. The temperature display comes on.
 2. Turn ARM on. The ARM switch lights red and the siren stays quiet. (If the siren sounds and the lamp stays dark, the probe isn't connected.)
-3. Before the probe goes in the kettle, rinse and wipe the float and lift it by hand. It should move freely. The lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
+3. Before the probe goes in the kettle, rinse and wipe the float and lift it by hand. It should move freely. Hold it up for a couple of seconds: the lamp goes out and the siren sounds. Lower it again: the siren stops and the lamp comes back on.
 4. Wearing gloves, set the probe height as described in [Mechanical Layout](#2-mechanical-layout--key-dimensions).
-5. Slide the tube down until the wort lifts the float and check that the siren sounds. Then slide it back up to the height you set: the siren stops and the ARM lamp lights.
-6. **Before stirring the mash, turn ARM off.** Stirring is the one time wort is likely to splash onto the float. Turn ARM back on when you finish.
+5. Slide the tube down until the wort lifts the float, wait a couple of seconds, and check that the siren sounds. Then slide it back up to the height you set: the siren stops and the ARM lamp lights.
+6. **Stirring the mash:** you can leave ARM on, since the splash delay ignores brief splashes. If stirring holds the float up for longer than the delay, the siren sounds until it drops. If you turn ARM off to stop that, turn it back on when you finish.
 7. When the alarm sounds, turn ARM off to silence it. Turn off the heating element and the pump, then stir the mash for about a minute. Restart the pump, and check that the wort is draining and the element is covered before turning it back on. Then turn ARM back on.
 8. When the mash is finished, turn ARM off, then the power, and unplug and remove the probe before lifting the basket. Rinse and wipe the float so sugar can't dry on it.
 
-**Forgetting to re-arm** after a stir or an alarm is the main risk of this design. The red ARM lamp, and a label such as "ALARM OFF = NO PROTECTION", make the off state hard to miss: a dark lamp means no protection.
+**Forgetting to re-arm** after an alarm is the main risk of this design. The red ARM lamp, and a label such as "ALARM OFF = NO PROTECTION", make the off state hard to miss: a dark lamp means no protection.
 
 ### False Alarms
 
-The pump's return flow is not expected to splash the float. The only foreseeable source of splashing is the brewer stirring the mash. Rather than add a delay, this design accepts one extra step: turn ARM off before stirring, and back on afterwards. The [Arduino upgrade](ARDUINO_UPGRADE.md) adds a 1–2 s delay that rides through splashes, so it doesn't need this step.
+The pump's return flow is not expected to splash the float. The only foreseeable source of splashing is the brewer stirring the mash. The [splash delay](#splash-delay) rides through brief splashes, so ARM can normally stay on. A float held up for longer than about a second still sounds the siren. The [Arduino upgrade](ARDUINO_UPGRADE.md) has a similar 1–2 s delay, set in its firmware.
 
 ---
 
@@ -266,36 +319,43 @@ The pump's return flow is not expected to splash the float. The only foreseeable
 | Fixture | 3/8" silicone hole plug/grommet + P-clamp strain relief | McMaster-Carr / Hardware | 1 | \~\$5–\$7 |
 | Control Box | K1: 12 VDC double-pole relay, about 75 mA coil (e.g., Omron MY2N-D2-DC12, with built-in diode and LED). Omron has ended this model in Europe and names MY2N-D2-GS-R DC12 as its replacement. If you buy that one, check its coil polarity and current on the datasheet first | DigiKey / Mouser | 1 | \~\$15–\$25 |
 | Control Box | Relay socket with screw terminals (e.g., Omron PYFZ-08 or PYF08A, terminals numbered like the relay pins; DIN-rail or screw mount) | DigiKey / Mouser | 1 | \~\$8–\$12 |
-| Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 2× 2-way (Wago 221-412) for D1's leads | DigiKey / Amazon / Hardware | 4 | \~\$3–\$6 |
+| Control Box | Lever connectors: 2× 5-way (e.g., Wago 221-415) for the +12 V and ground junctions, 2× 3-way (221-413) for the splash delay, 2× 2-way (221-412) for D1's leads | DigiKey / Amazon / Hardware | 6 | \~\$4–\$8 |
 | Control Box | Hook-up wire, 22 AWG stranded, several colours + ferrules | DigiKey / Amazon | 1 lot | \~\$5–\$10 |
 | Control Box | 12 VDC plug-in adapter: UL-listed, ≥ 1 A, 2.1 × 5.5 mm center-positive plug (e.g., Mean Well GST18U12-P1J, 12 V / 1.5 A, which plugs straight into a US outlet) | DigiKey / Mouser | 1 | \~\$12–\$20 |
 | Control Box | Panel-mount 2.1 mm DC power jack (e.g., Switchcraft 721A, solder lugs, 8 mm hole; must match the adapter's 2.1 mm plug) | DigiKey / Mouser | 1 | \~\$3–\$5 |
 | Control Box | S1 Power Switch: sealed SPST rocker, on-off, no lamp, ≥ 12 VDC / 2 A, snap-in, 19.2 × 13 mm cutout (e.g., [E-Switch RCA1913F1ABLKBLKWHT3](https://www.e-switch.com/product/rca1913-series-sealed-power-rocker-switch/), listed as IP68 and 16 A at 30 VDC). Price not checked | DigiKey / Mouser | 1 | \~\$3–\$8 |
 | Control Box | Push-on terminals for S1: insulated female, 0.187" (4.8 mm), for 22 AWG | DigiKey / Hardware | 2 | \~\$2–\$4 |
-| Control Box | LED1 Power Light: red panel LED, 12 VDC with a built-in resistor, 8 mm hole, sealed (e.g., [APEM Q8P1CXXR12E](https://uk.rs-online.com/web/p/panel-mount-indicators/2873763), listed as IP67 and 20 mA). Not used in the Arduino box. Price not checked | RS / DigiKey / Mouser | 1 | \~\$5–\$12 |
+| Control Box | C1: 4700 µF, 25 V aluminum electrolytic capacitor, radial leads, rated 105°C. For the 3D-printed enclosure, no more than 18 mm across and about 36 mm long. Price not checked | DigiKey / Mouser | 1 | \~\$1–\$3 |
+| Control Box | R1: 100 Ω, 3 W resistor, axial leads. Price not checked | DigiKey / Mouser | 1 | \~\$0.50–\$1 |
+| Control Box | D3: 1N5819 Schottky diode, the same as D1 | DigiKey / Mouser | 1 | \~\$0.25 |
+| Temperature | Panel meter: [Auber SYL-1612B](https://www.auberins.com/index.php?main_page=product_info&products_id=83), **12 V model**. A 1/32 DIN controller used only as a display; see [Temperature meter](#temperature-meter) for its settings | Auber Instruments | 1 | \~\$42 |
+| Temperature | PT100 RTD probe, 3-wire, Class B or better, 316 SS sheath, PTFE leads, fitting to suit where it's used | Auber / Amazon / DigiKey | 1 | \~\$15–\$40 |
+| Temperature | 4-pin waterproof connector pair, both halves for cables (e.g., [RS PRO](https://uk.rs-online.com/web/p/industrial-circular-connectors/1440629)); pin 4 is spare. Wired the same as the Arduino box's, so the probe fits either. Also one PG7 cable gland and about 1 ft of 3- or 4-conductor cable, 3 to 6.5 mm thick. Prices not checked | Amazon / DigiKey | 1 | \~\$5–\$8 |
 | Control Box | S2 ARM Switch: SPST lighted toggle, on-off, 12 V LED with a separate + lead, ≥ 12 VDC / 2 A (e.g., [Daier 16 mm RGB toggle](https://www.daierswitches.com/products/16mm-spst-on-off-12v-rgb-6-pin-pre-wired-led-toggle-switch), 6 leads, pre-wired, listed as 20 A and IP67). Only its red LED is used. For the Arduino box, its lamp must draw ≤ 100 mA. Price not checked; it may be sold in packs | Daier / Motorobit | 1 | \~\$5–\$10 |
 | Control Box | D1: 1N5819 Schottky diode (reverse-polarity protection) | DigiKey / Mouser | 1 | \~\$0.25 |
 | Control Box | D2: 1N4001 diode (flyback; not needed if K1 has one built in) | DigiKey / Mouser | 1 | \~\$0.10 |
 | Control Box | 12 VDC alarm, panel mount. For the [3D-printed enclosure](ENCLOSURE.md): Auber FLBuz-12 flashing buzzer (16 mm hole, 85 dB at 10 cm), which the author has used before and found loud enough. For a noisier brewery, a 95–105 dB piezo siren | Auber Instruments / DigiKey / Mouser | 1 | \~\$7–\$15 |
-| Control Box | IP65 Polycarbonate/ABS Project Box (\~150×100×70 mm), or the draft [3D-printed enclosure](ENCLOSURE.md) that hangs under the Spike Solo controller (its [brackets, inserts and screws](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
+| Control Box | IP65 Polycarbonate/ABS Project Box (\~200×120×90 mm; the meter needs about 85 mm behind the front panel), or the draft [3D-printed enclosure](ENCLOSURE.md) that hangs under the Spike Solo controller (its [brackets, inserts and screws](ENCLOSURE.md#hardware) are listed separately) | DigiKey / Amazon | 1 | \~\$12–\$20 |
 | Control Box | 2-pin waterproof connector pair, both halves for cables (e.g., an [RS PRO in-line pair](https://uk.rs-online.com/web/p/industrial-circular-connectors/1440629), which is the 4-pin version; choose 2-pin). Also one PG7 cable gland and about 1 ft of 2-conductor cable, 3 to 6.5 mm thick. Prices not checked | Amazon / DigiKey | 1 | \~\$6–\$10 |
 
-**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$87–\$157 | **Complete Build: \~\$282–\$421**.
+**Estimated Totals (excl. shipping/taxes):** Sensor + Rim Fixture \~\$195–\$264 | Control Box \~\$85–\$151 | Temperature \~\$62–\$90 | **Complete Build: \~\$342–\$505**.
 
 ---
 
 ## 6. Assembly & Verification Checklist
 
-Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
+Do steps 1–6 with the box open. Unplug the adapter before changing any wiring.
 
 1. **Probe Multimeter Check:** Before plugging into the control box, measure across the probe plug: `~0 Ω` with the float down and `~10.0 kΩ` with it lifted. `~10.0 kΩ` with the float **down** means a broken wire, a bad splice or a float fitted upside down. `OL` with the float **lifted** means the EOL resistor is missing or badly soldered.
-2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. The power light is on. Turn S1 off: it goes dark. If it stays lit, W15 is on the supply side of S1. If it never lights, its leads may be swapped.
-3. **Coil Polarity (before the probe is ever plugged in):** With the adapter unplugged and the relay out of its socket, use the meter's continuity beep to check that float connector Pin 2 connects to socket terminal 14, and that terminal 13 connects to DC GND. If you fitted D2 yourself, check that its stripe is at 14. Then plug the relay in.
+2. **DC Power Input:** Confirm the adapter is labeled center-positive. With S1 on and the probe unplugged, verify about 11.6 V between +12 V and DC GND. The temperature display is on. Turn S1 off: it goes dark. If it stays lit, W15 is on the supply side of S1. If it never lights, check that W15 is on the meter's terminal 1 and W5 on terminal 2.
+3. **Coil Polarity (before the probe is ever plugged in):** With the adapter unplugged and the relay out of its socket, use the meter's continuity beep to check that float connector Pin 2 connects to socket terminal 14, and that terminal 13 connects to DC GND. If you fitted D2 yourself, check that its stripe is at 14. Check that D3's stripe end goes to connector A, and that C1's striped (−) lead goes to connector B. Then plug the relay in.
 4. **Relay & ARM Lamp:** With ARM off, plug in the probe: the relay clicks in, and the ARM lamp stays dark. Turn ARM on: the lamp lights red and the siren stays quiet. If it lights any color but red, the wrong LED lead is connected to W14. Turn ARM off again.
-5. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds as soon as the float lifts. Lower the water and the siren stops.
-6. **ARM Switch:** Lift the float, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
-7. **Unplugged Alarm:** With ARM on, unplug the probe. The siren sounds and the ARM lamp goes out.
-8. **Loudness:** With the pump running, and the fan if you use one, sound the alarm and listen from everywhere you might be during the mash, with doors closed as usual. If you can't hear it easily, fit a louder siren.
+5. **High-Water Alarm (repeat before each brew day):** With ARM on, dip the float in 145–160°F water. The siren sounds about a second after the float lifts, and the lamp goes out. Lower the water and the siren stops.
+6. **Splash Delay:** Leave the float down for at least 5 seconds, then lift the float and time how long the siren takes to sound: expect about 1 to 2 seconds. Then lift it for just an instant: the siren should stay quiet. If there is no delay, check W18 to W20 and D3's direction. If it's too short, fit a bigger capacitor. If the siren hasn't sounded within 3 seconds, turn the box off and find the fault.
+7. **ARM Switch:** Lift the float, wait for the siren, then turn ARM off. The siren stops and the lamp stays dark. Turn ARM back on and lower the float: the siren stays quiet and the lamp lights.
+8. **Unplugged Alarm:** With ARM on, unplug the probe. After about a second, the siren sounds and the ARM lamp goes out.
+9. **Temperature:** [Set the meter up](#temperature-meter) and plug in the PT100. It shows room temperature. Put the probe in a stirred ice-water bath: it should read close to 32.0°F. If it's off, enter the difference as the offset `PSb`; for example, −1.5 if it reads 33.5. Then check it against a trusted thermometer in hot water. Unplug the PT100: the display shows an error, and the alarm isn't affected.
+10. **Loudness:** With the pump running, and the fan if you use one, sound the alarm and listen from everywhere you might be during the mash, with doors closed as usual. If you can't hear it easily, fit a louder siren.
 
 ---
 
@@ -308,7 +368,7 @@ Do steps 1–5 with the box open. Unplug the adapter before changing any wiring.
 **What 5 V would change:**
 
 * **Power input:** a UL-listed USB-C phone charger and a panel-mount USB-C power socket would replace the 12 V adapter and barrel jack. A USB-C plug can't go in backwards, so the reverse-polarity diode goes too. That matters at 5 V, where its 0.4 V drop would be 8% of the supply. The socket must have 5.1 kΩ resistors on its CC pins, or a USB-C charger won't supply any power. Use a wall charger, not a power bank, since many power banks switch off at light loads.
-* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The power light and ARM lamp become 5 V types.
+* **Relay box:** K1 becomes a 5 VDC relay. Its coil draws roughly twice the current for the same power, about 150–180 mA through the float switch, which is still well within the LVN-40's 1 A rating. The ARM lamp becomes a 5 V type. The temperature meter needs at least 9 V, so it would have to be replaced or fed by a step-up converter, and the splash delay's parts would change.
 * **Arduino upgrade:** the 5 V regulator, its back-feed diode and the reverse-polarity diode would all go. The power socket would be a USB-C socket, separate from the Mini-B programming port and labeled "POWER". Feeding the whole box through the programming port isn't recommended, because that power would pass through the Nano's small USB diode, rated only about 0.5 A.
 * **Siren:** a 5 V siren is needed, and most are quieter than the 12 V siren. This is the deciding factor.
 
@@ -337,8 +397,8 @@ The Solo's underside has been measured, and the draft [3D-printed enclosure](ENC
 **Still to check:**
 
 * **Shape:** print `outline-gauge`, `mount-gauge` and `angle-gauge` and hold them against the Solo.
-* **Space below the controller as mounted.** The box reaches about 77 mm below the Solo's lower front edge, and the cables hang under it.
-* **Reach to the Solo's own on/off switch,** through the opening between the legs. Try it with the [paper model](enclosure/arduino/arduino-paper-model.pdf).
+* **Space below the controller as mounted.** The relay box reaches about 97 mm, and the Arduino box about 77 mm, below the Solo's lower front edge, and the cables hang under it.
+* **Reach to the Solo's own on/off switch,** through the opening between the legs. Try it with the [paper model](enclosure/arduino/arduino-paper-model.pdf). It's the Arduino box; the relay box reaches 20 mm lower.
 * **Space behind the box.** Its flanges line up with the rear face of the Solo's plastic mount. The brackets and the mounting plate sit behind it. No screw heads stick out there.
 * **Temperature of the underside** after an hour of heating. Under about 50°C (122°F) is fine. If it is hotter, use a thicker gap instead of adhesive.
 * **Mounting bolts:** the plate bolts must be longer by the bracket's thickness, 1/8".

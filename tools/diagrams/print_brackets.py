@@ -2,6 +2,7 @@
 
 Usage: python print_brackets.py [out.pdf]     (needs: pip install reportlab)
 US Letter. Page 1: both brackets in position. Page 2: each bracket on its own, to cut out.
+Both pages draw the Arduino box's 10" brackets. The relay box's are too long for the paper, so page 2 has an end piece to add to each.
 The dimensions are read from the top of make_solo_drawing.py.
 """
 import ast
@@ -25,6 +26,7 @@ for node in ast.parse(open(os.path.join(HERE, "make_solo_drawing.py"), encoding=
         d.update(zip([e.id for e in t.elts], value) if isinstance(t, ast.Tuple) else [(t.id, value)])
 
 INCH, L = 72, d["BAR_L"] + d["EXT_L"]
+EXTRA = d["EXT_RELAY"] - d["EXT_L"]
 OUTER, INNER = (d["BAR_CC"] + d["BAR_W"]) / 2, (d["BAR_CC"] - d["BAR_W"]) / 2
 HOLE_X = BOX_X = OUTER - d["PLATE_HOLE_X"]
 INK, GREY, BLUE, ORANGE = (HexColor(c) for c in ("#111111", "#607d8b", "#1565c0", "#c2410c"))
@@ -59,11 +61,16 @@ def text(s, x, y, size=9, colour=INK, bold=False, centre=False):
     (c.drawCentredString if centre else c.drawString)(x, y, s)
 
 
-def bracket(at):
-    """One bracket. at() turns inches (from the centre line, and down from the top) into page points."""
+def bracket(at, square=False):
+    """One bracket. at() turns inches (from the centre line, and down from the top) into page points.
+    square: leave the lower end square, for an end piece, and mark its rounded corners with dashes."""
     r = d["CORNER_R"]
-    path([at(*p) for p in arc(INNER + r, r, r, 180, 270) + arc(OUTER - r, r, r, 270, 360) + arc(OUTER - r, L - r, r, 0, 90)
-          + arc(INNER + r, L - r, r, 90, 180)])
+    low = arc(OUTER - r, L - r, r, 0, 90), arc(INNER + r, L - r, r, 90, 180)
+    ends = [(OUTER, L), (INNER, L)] if square else low[0] + low[1]
+    path([at(*p) for p in arc(INNER + r, r, r, 180, 270) + arc(OUTER - r, r, r, 270, 360) + ends])
+    if square:
+        for curve in low:
+            path([at(*p) for p in curve], GREY, 0.6, False, (4, 3))
     big, small = d["KEY_D"] / 2, d["HOLE_D"] / 2
     a = math.degrees(math.asin(small / big))
     path([at(*p) for p in arc(HOLE_X, d["KEY_Y"], small, 180, 360) + arc(HOLE_X, d["KEY_Y"] + d["KEY_DROP"], big, 270 + a, 630 - a, 48)], BLUE)
@@ -118,6 +125,8 @@ for i, (s, colour) in enumerate(((f'Plate holes, left to right: {2 * HOLE_X:g}"'
     text(s, W / 2, 346 - 14 * i, 9, colour, centre=True)
 text("Bottom of the Solo's plastic mount", W / 2, low + 5, 9, GREY, centre=True)
 text("The enclosure's flanges go below this line", W / 2, low - 13, 9, GREY, centre=True)
+text(f'Relay box: its brackets are {EXTRA:g}" longer than these.', W / 2, low - 40, 9, bold=True, centre=True)
+text("The holes are the same.", W / 2, low - 54, 9, centre=True)
 ruler(W / 2 - 2 * INCH, 60, 4, 1, 0)
 ruler(W / 2 - 1 * INCH, 382, 2, 0, 1)
 c.showPage()
@@ -128,11 +137,23 @@ c.setPageSize((W, H))
 x0 = (W - L * INCH) / 2
 text("Brackets, full size: cut-out copies", x0, H - 46, 16, bold=True)
 text('Print at 100% ("Actual size"), check the ruler, then cut along the black lines. Printed side toward you, as seen from the front.', x0, H - 62, 10)
-for name, base, side in (("Left bracket", 335, 1), ("Right bracket", 155, -1)):
+for name, base, side in (("Left bracket", 374, 1), ("Right bracket", 216, -1)):
     # Top of the bracket at the left. Turning the page a quarter turn clockwise stands it upright.
     mid = base + d["BAR_W"] * INCH / 2
-    bracket(lambda x, y: (x0 + y * INCH, mid - side * (x - d["BAR_CC"] / 2) * INCH))
+    bracket(lambda x, y: (x0 + y * INCH, mid - side * (x - d["BAR_CC"] / 2) * INCH), True)
     text(name, x0 + 3.2 * INCH, mid + 8, 12, bold=True)
     text("Top at this end", x0 + 12, mid - 3, 9, GREY)
-ruler(x0 + 2 * INCH, 80, 6, 1, 0)
+# End pieces for the relay box: the glue strip goes under the square end of the bracket
+w, h, r, glue, base = d["BAR_W"] * INCH, EXTRA * INCH, d["CORNER_R"] * INCH, 18, 98
+for x in (x0, x0 + w + 24):
+    path([(x, base + h + glue), (x + w, base + h + glue)] + arc(x + w - r, base + r, r, 0, -90) + arc(x + r, base + r, r, 270, 180))
+    path([(x, base + h), (x + w, base + h)], GREY, 0.6, False, (4, 3))
+    text("Glue under the bracket's end", x + w / 2, base + h + 6, 7.5, GREY, centre=True)
+    text("Relay box: end piece", x + w / 2, base + h / 2 - 3, 10, bold=True, centre=True)
+x = x0 + 2 * w + 42
+for i, s in enumerate((f'Relay box: {L + EXTRA:g}" brackets. Glue an end piece to the square end of each, up to its dashed line.',
+                       f'Arduino box: {L:g}" brackets. Leave out the end pieces and round the corners along the dashes.',
+                       "The holes are the same for both boxes.")):
+    text(s, x, base + 54 - 15 * i, 8.4)
+ruler(x0 + 2 * INCH, 48, 6, 1, 0)
 c.save()

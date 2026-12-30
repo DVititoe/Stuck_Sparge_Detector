@@ -19,7 +19,7 @@ def v(id, value, style, x, y, w, h):
     cells.append(f'<mxCell id="{id}" value="{esc(value)}" style="{style}" vertex="1" parent="1"><mxGeometry x="{x}" y="{y}" width="{w}" height="{h}" as="geometry" /></mxCell>')
 def label(title, sub):
     return f"<b>{title}</b><br><font style=\"font-size:11px\">{sub}</font>"
-COL = {"red":"#D32F2F","blue":"#1565C0","orange":"#F57C00","grey":"#444444"}
+COL = {"red":"#D32F2F","blue":"#1565C0","orange":"#F57C00","grey":"#444444","purple":"#7B1FA2"}
 def e(id, src, tgt, color, value="", exit=None, entry=None, points=()):
     c = COL[color]
     st = f"edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;startArrow=none;jumpStyle=arc;strokeColor={c};strokeWidth=2.5;fontSize=11;fontColor={c};labelBackgroundColor=#FFFFFF;"
@@ -32,15 +32,15 @@ def e(id, src, tgt, color, value="", exit=None, entry=None, points=()):
 
 # frame
 v("title", "<b>Stuck Sparge Detector: relay control box wiring</b>", txt("left", 20), 200, 15, 900, 36)
-v("enclosure", "<b>Control box (plastic enclosure)</b>", "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 200, 70, 1200, 850)
+v("enclosure", "<b>Control box (plastic enclosure)</b>", "rounded=1;arcSize=2;fillColor=#FAFAFA;strokeColor=#666666;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;fontSize=13;fontColor=#444444;html=1;whiteSpace=wrap;", 200, 70, 1200, 945)
 # legend
-v("legend", "", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1010, 90, 370, 215)
+v("legend", "", "rounded=0;fillColor=#FFFFFF;strokeColor=#999999;html=1;", 1010, 90, 370, 222)
 v("lg_t", "<b>Legend</b>", txt("left", 13), 1022, 96, 200, 24)
-for i, (c, t) in enumerate([("red", "+12 VDC"), ("blue", "Float loop: through the float to the relay coil"), ("orange", "Switched by the ARM switch or K1 contacts")]):
+for i, (c, t) in enumerate([("red", "+12 VDC"), ("blue", "Float loop: through the float to the relay coil"), ("orange", "Switched by the ARM switch or K1 contacts"), ("purple", "PT100 temperature probe")]):
     y = 128 + i * 24
     cells.append(f'<mxCell id="lg_l{i}" value="" style="line;strokeWidth=4;strokeColor={COL[c]};html=1;" vertex="1" parent="1"><mxGeometry x="1022" y="{y}" width="40" height="10" as="geometry" /></mxCell>')
     v(f"lg_x{i}", t, txt("left", 12), 1072, y - 7, 300, 24)
-v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry: K1 held in,<br>siren off, ARM lamp lit (ARM on).<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 205, 350, 90)
+v("lg_n", "All <b>DC GND</b> tags connect together.<br>Shown with the probe dry: K1 held in,<br>siren off, ARM lamp lit (ARM on).<br>Component values: see HARDWARE.md.", txt("left", 12), 1022, 222, 350, 84)
 
 # power entry
 v("adapter", label("12 VDC adapter", "UL-listed, 1 A or more<br>2.1 mm plug, center +<br><br>Plugs into an outlet<br>(GFCI recommended)"), BOX_W, 20, 150, 140, 130)
@@ -48,7 +48,11 @@ v("jack", label("Power jack", "Panel mount, 2.1 mm"), BOX_W, 270, 190, 120, 50)
 v("d1", label("D1 Reverse-polarity diode", "1N5819, stripe toward S1"), BOX_W, 445, 185, 180, 60)
 v("s1", label("S1 Power switch", "SPST rocker, no lamp<br>Left rear corner"), BOX_Y, 665, 180, 180, 70)
 v("g_jack", "DC GND", GND, 282, 290, 96, 24)
-v("led1", label("LED1 Power light", "Red 12 V panel LED"), BOX_Y, 665, 303, 180, 54)
+v("led1", label("Temperature meter", "Auber SYL-1612B, 12 V<br>PT100, °F or °C"), BOX_Y, 665, 295, 180, 70)
+v("tconn", label("Temperature connector", "On a cable"), BOX_Y, 250, 375, 165, 50)
+v("pt100", label("PT100 probe", "3-wire. Goes wherever<br>you want to measure"), BOX_W, 20, 365, 140, 70)
+e("w_tcab", "pt100", "tconn", "purple", "", (1, .5), (0, .5))
+e("w_rtd", "tconn", "led1", "purple", "3 wires, to 6, 7 and 8", (1, .5), (.5, 1), [(755, 400)])
 v("g_led", "DC GND", GND, 530, 318, 96, 24)
 e("w_ad", "adapter", "jack", "red", "12 VDC plug", (1, .5), (0, .5))
 e("w_jd", "jack", "d1", "red", "+ (center)", (1, .5), (0, .5))
@@ -97,13 +101,20 @@ e("w_cable", "conn", "probe", "blue", "2-wire cable", (1, .5), (0, .5))
 v("j3", "", DOTB, 935, 725, 10, 10)
 e("w_pin2", "conn", "j3", "blue", "Pin 2 (float loop)", (0, .5), (1, .5))
 e("w_coil", "j3", "k1", "blue", "", (0, .5), (1, fy(730)))
+v("j4", "", DOTB, 835, 725, 10, 10)
+v("r1", label("R1 and D3, side by side", "100 Ω 3 W, and 1N5819<br>with its stripe toward Coil +"), BOX_G, 745, 905, 190, 70)
+v("c1", label("C1 Splash delay", "4700 µF, 25 V<br>+ toward R1 and D3"), BOX_G, 990, 905, 160, 70)
+v("g_c1", "DC GND", GND, 1200, 928, 96, 24)
+e("w_r1", "j4", "r1", "blue", "", (.5, 1), (.5, 0))
+e("w_c1", "r1", "c1", "blue", "", (1, .5), (0, .5))
+e("w_c1g", "c1", "g_c1", "grey", "", (1, .5), (0, .5))
 v("d2", label("D2 Flyback diode", "1N4001, stripe to Coil +<br>(omit if built into K1)"), BOX_G, 860, 785, 160, 60)
 v("g_d2", "DC GND", GND, 1050, 803, 96, 24)
 e("w_d2", "j3", "d2", "blue", "", (.5, 1), (.5, 0))
 e("w_d2g", "d2", "g_d2", "grey", "", (1, .5), (0, .5))
 
 xml = ('<mxfile host="app.diagrams.net">\n  <diagram id="relay-box" name="Relay Control Box Wiring">\n'
-       '    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="940" background="#FFFFFF" math="0" shadow="0">\n'
+       '    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1660" pageHeight="1035" background="#FFFFFF" math="0" shadow="0">\n'
        '      <root>\n        <mxCell id="0" />\n        <mxCell id="1" parent="0" />\n'
        + "".join("        " + c + "\n" for c in cells) +
        '      </root>\n    </mxGraphModel>\n  </diagram>\n</mxfile>\n')

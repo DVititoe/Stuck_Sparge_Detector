@@ -1,6 +1,6 @@
 # Optional Upgrade: Arduino Nano Control Box
 
-**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can add an optional temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware is a PlatformIO project in [`src/`](../src/) (see [Firmware](#firmware)); it builds, but hasn't been tested on hardware yet. A circuit board for the control box is in [`pcb/`](pcb/) (see [Controller PCB](#controller-pcb)); it passes KiCad's checks but hasn't been made or tested yet.
+**Status:** Optional. The primary design is the relay control box in [HARDWARE.md](HARDWARE.md). This upgrade replaces the relay with an Arduino Nano for builders who are comfortable loading firmware, and can include a temperature readout. The float sensor, probe plug, fixture and mechanical layout are the same as in [HARDWARE.md](HARDWARE.md). The firmware is a PlatformIO project in [`src/`](../src/) (see [Firmware](#firmware)); it builds, but hasn't been tested on hardware yet. A circuit board for the control box is in [`pcb/`](pcb/) (see [Controller PCB](#controller-pcb)); it passes KiCad's checks but hasn't been made or tested yet.
 
 | Parameter | Specification |
 | :--- | :--- |
@@ -20,17 +20,17 @@
 
 | Feature | Relay box (primary) | Arduino box (upgrade) |
 | :--- | :--- | :--- |
-| Alarm delay | None: the siren sounds as soon as the float lifts | 1–2 s debounce rides through splashes |
-| Stirring the mash | Turn ARM off first, then back on | No action needed |
+| Alarm delay | About 1 s, from a capacitor. Varies with the relay | 1–2 s, set in the firmware |
+| Stirring the mash | Usually no action needed | Usually no action needed |
 | Silencing an alarm | ARM switch, turned back on by hand | Same: ARM switch, turned back on by hand |
-| Probe unplugged | Siren sounds (when armed), ARM lamp off | ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; siren stays quiet |
+| Probe unplugged | Siren sounds after about 1 s (when armed), ARM lamp off | ARM lamp blinks at 2 Hz and the board buzzer beeps rapidly; siren stays quiet |
 | Shorted cable | Not detected | Not detected |
-| Temperature readout | None | Optional: PT100 probe and 4-digit display, °F or °C, for any brewing temperature (see [section 2](#temperature-readout-optional)) |
+| Temperature readout | PT100 probe and an off-the-shelf meter, °F or °C | Optional: PT100 probe and 4-digit display, °F or °C, for any brewing temperature (see [section 2](#temperature-readout-optional)) |
 | Firmware | None | Loaded onto the Nano from [`src/`](../src/) with PlatformIO |
 
-The upgrade removes one manual step of the relay box: turning ARM off to stir. In exchange, it needs firmware, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
+The upgrade tells an unplugged probe from high water, sets the delay in firmware, and fits a box 20 mm shorter. In exchange, it needs firmware, and an unplugged probe is shown by the blinking ARM lamp and the quieter board buzzer rather than the siren. Silencing an alarm works the same way in both: the brewer turns ARM off, and turns it back on when ready.
 
-**Reused from the relay box:** adapter, DC jack, power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself. **No longer needed:** the relay, its socket, the flyback diode and the power light. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. Both boxes use the same brackets.
+**Reused from the relay box:** adapter, DC jack, power switch, 1N5819 diode, lighted ARM switch, siren, float connector and the float probe itself, and the PT100 probe and its connector. **No longer needed:** the relay, its socket, the flyback diode, the splash delay parts and the temperature meter. The 3D-printed enclosure is not reused: the Arduino box has [its own](#enclosure), with more openings. The brackets have the same holes, but the relay box's are 7/8" longer.
 
 ---
 
@@ -175,7 +175,7 @@ To edit the drawing, change its script in [`tools/diagrams/`](../tools/README.md
 
 ### Enclosure
 
-The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It has the same outside shape as the relay box: a sloped body 200 mm wide, 90 mm deep and 52 mm tall, with two legs behind it. The opening between the legs lets your hand reach the Solo's own on/off switch.
+The draft [3D-printed Arduino box](ENCLOSURE.md#arduino-box) holds the [controller PCB](#controller-pcb) and hangs under the Spike Solo controller on two aluminum brackets, following the shape of its underside. It has the same shape from below as the relay box, but is 20 mm shorter: a sloped body 200 mm wide, 90 mm deep and 52 mm tall, with two legs behind it. The opening between the legs lets your hand reach the Solo's own on/off switch.
 
 ![Inside of the Arduino box, with the hood lifted and each part labelled](enclosure/arduino/arduino-inside.png)
 
@@ -196,7 +196,7 @@ Each circuit is drawn with its wires. Net labels mark only the connections to th
 **Supporting details**
 
 * **DC input:** The 12 VDC adapter plugs into a panel-mount 2.1 mm DC jack. The jack's center (+) contact goes to the anode of a **1N5819** Schottky diode, and the diode's cathode (striped end) goes to the power switch's supply terminal. The switch's load terminal is the box's **+12 V**. The jack's sleeve (−) contact is DC GND. There is no 120 VAC inside the box.
-* **Power switch:** a sealed rocker with no lamp, at the left rear corner as in the relay box, so it can't be turned off by mistake while reaching for the ARM switch. J2-3, the board's lamp ground, isn't used. Without the temperature display, and with ARM off, nothing on the front shows that the box is on. If you want a light, connect a red 12 V panel LED between J2-2 (+) and J2-3 (−), like the [relay box's power light](HARDWARE.md#3-control-box-wiring).
+* **Power switch:** a sealed rocker with no lamp, at the left rear corner as in the relay box, so it can't be turned off by mistake while reaching for the ARM switch. J2-3, the board's lamp ground, isn't used. Without the temperature display, and with ARM off, nothing on the front shows that the box is on. If you want a light, connect a red 12 V panel LED with a built-in resistor between J2-2 (+) and J2-3 (−).
 * **Reverse-polarity protection:** The 1N5819 blocks current if someone uses a center-negative adapter, which would otherwise damage the electronics. It drops about 0.4 V, so the box runs at about 11.6 V.
 * **+12 V:** feeds the 5 V regulator, and the alarm (+) and ARM lamp through the ARM switch.
 * **Input capacitor:** a **47 µF 25 V** electrolytic from +12 V to DC GND (+ lead to +12 V), next to the regulator. Pololu recommends 33 µF or more at the regulator's input when the supply leads are long, to absorb the voltage spike when the adapter is plugged in.

@@ -33,7 +33,8 @@ MOUNT_FRONT_W = 6.375 * IN                   # its width where it meets the cont
 ANGLE = 15.1                                 # the underside gets lower toward the back, measured from square to the mounting plate
 FACE_TILT = 3.4                              # the front face leans forward at the top. ANGLE + FACE_TILT = 18.5 and the split were found with paper gauges. The boxes don't use it
 # ---- Brackets --------------------------------------------------------------
-BRACKET_L, BRACKET_T = 2.0 * IN, 0.125 * IN  # length below the mount, thickness
+BRACKET_LENGTHS = (2.0 * IN, 2.875 * IN)     # below the mount: Arduino box, relay box (level with the bottom of its flanges)
+BRACKET_L, BRACKET_T = BRACKET_LENGTHS[0], 0.125 * IN   # the length is set by configure()
 BRACKET_IN, BRACKET_W = 2.25 * IN, 2.0 * IN  # from the middle of the box to the inner edge; width
 BRACKET_R = 0.375 * IN                       # rounded corners, to match the Solo's feet (estimated from a photo)
 BOLT_SPREAD = 7.5 * IN                       # between the left and right box holes: in line with the plate holes above them
@@ -157,10 +158,11 @@ SCREW_IN = 4.4         # from the inside of the wall
 
 def configure(relay):
     """Choose the relay or Arduino box. Call before building a part."""
-    global RELAY, HEIGHT, ARM_X, ALARM_X, FRONT_Z
+    global RELAY, HEIGHT, BRACKET_L, ARM_X, ALARM_X, FRONT_Z
     RELAY = relay
     ARM_X, ALARM_X, FRONT_Z = RELAY_FRONT if relay else ARDUINO_FRONT
     HEIGHT = RELAY_HEIGHT if relay else ARDUINO_HEIGHT
+    BRACKET_L = BRACKET_LENGTHS[bool(relay)]
 
 
 def solo_z(y):
